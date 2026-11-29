@@ -125,6 +125,28 @@ Requires authentication. Body:
 from cache. That is the common case for popular songs, and clients should treat it as
 success rather than a no-op.
 
+### `GET /v1/maps/:provider/:mapId/audio`
+
+Server-delivered audio, for sources a browser cannot reach. Today that is YouTube
+only. The service extracts YouTube audio itself, because a browser cannot, and keeps
+it at most 24 hours.
+
+| Status | Body |
+| :--- | :--- |
+| `200` | The exact audio the charts were generated from; `x-aerobeat-expires` header |
+| `422` | `audio_unavailable`: not a server-delivered source, or expired |
+
+The manifest's `source.serverDelivered` says which path to use. When it is true, fetch
+`/audio`; the SHA-256 in `verify` matches those bytes exactly. BeatSaver archives allow
+cross-origin requests (`access-control-allow-origin: *`, checked 2026-11-29), so the
+browser fetches BeatSaver audio directly and the service never sends it.
+
+### Map identity is the source's normalized id
+
+`mapId` may be a form the source understands. For YouTube that includes full URLs such
+as `watch?v=` and `youtu.be/` links. The service normalizes it, so one video is one
+cache entry and one takedown target.
+
 ### Versions
 
 Recipes may name a `version`: `stable` (default), `preview`, `legacy`, or the exact
@@ -209,6 +231,8 @@ because the songs are worth more.
 
 Implemented today: the routes above, charts-only storage with the audio manifest, the
 reference assembly step, version tiers, takedown with tombstones, the error taxonomy,
-cache identity, admission rules, and the generation pipeline. Not yet: the browser port
-of assembly, the YouTube provider and its server-side audio fallback, playlist and
-batch endpoints, and the AWS vendor implementation.
+cache identity, admission rules, and the generation pipeline. Also implemented: browser assembly
+(`assembleGeneratedPackage` in `aerobeat-web-content-authoring`), the YouTube provider
+(`aerobeat-vendor-youtube`), and AWS stores (`aerobeat-vendor-aws`, emulator-tested).
+Not yet: a shipped browser Vorbis encoder (assembly takes one as a parameter), playlist
+and batch endpoints, GPU workers and the API front door on real AWS.
