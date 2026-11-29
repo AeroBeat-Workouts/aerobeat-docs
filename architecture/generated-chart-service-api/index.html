@@ -2737,10 +2737,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#post-v1uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /v1/uploads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#post-v1requests" class="md-nav__link">
     <span class="md-ellipsis">
       
         POST /v1/requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-v1requestsjobid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/requests/:jobId
       
     </span>
   </a>
@@ -5592,10 +5614,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#post-v1uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /v1/uploads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#post-v1requests" class="md-nav__link">
     <span class="md-ellipsis">
       
         POST /v1/requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-v1requestsjobid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/requests/:jobId
       
     </span>
   </a>
@@ -5759,7 +5803,9 @@ provider, so the client stays thin.</p>
    re-validate, and export AEROPKG1. This is the format AeroBeat's runtime already loads.</li>
 </ol>
 <p><code>renderGeneratedSong</code> and <code>exportConvertedPackages</code> in <code>aerobeat-web-content-authoring</code>
-do steps 2–4. The Vorbis encoder is injected; ffmpeg.wasm is the planned one.</p>
+do steps 2–4. The Vorbis encoder is <code>createFfmpegWasmVorbisEncoder</code> (ffmpeg.wasm with
+libvorbis, about 31 MB, loaded only when edits are needed). On a real YouTube song it
+builds all five packages in about 6 s, at 0 ms lag versus bsgen.</p>
 <p><strong>Verified with no fakes (2026-11-29):</strong> a YouTube song from the home-network mirror,
 real bsgen on a Spark (68 s), real conversion (1.7 s), real Chromium assembly. All five
 AEROPKG1 files pass AeroBeat's runtime parse and validation, and the assembled song
@@ -5871,6 +5917,12 @@ audio and export AEROPKG1 before import.</p>
 </tbody>
 </table>
 <p>The digest header lets a client verify the download without unzipping it first.</p>
+<h3 id="post-v1uploads"><code>POST /v1/uploads</code><a class="headerlink" href="#post-v1uploads" title="Permanent link">&para;</a></h3>
+<p>Stage the athlete's own audio (raw bytes as the body; optional <code>?title=&amp;artist=</code>).
+Signed-in only, 64 MB maximum, must be a real audio file. Returns <code>201 {provider:
+"upload", mapId}</code>, where <code>mapId</code> is the file's SHA-256, so one file is one map. Then
+request charts with <code>POST /v1/requests</code> using that <code>mapId</code>. The service deletes the
+audio after generation; the athlete re-attaches the same file, checked by that hash.</p>
 <h3 id="post-v1requests"><code>POST /v1/requests</code><a class="headerlink" href="#post-v1requests" title="Permanent link">&para;</a></h3>
 <p>Request generation of a chart that is not cached.</p>
 <p>Requires authentication. Body:</p>
@@ -5886,7 +5938,11 @@ audio and export AEROPKG1 before import.</p>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>200</code></td>
-<td style="text-align: left;"><code>{chartKey, skipped, packageSha256, stars}</code></td>
+<td style="text-align: left;"><code>{state: "done", chartKey, skipped, packageSha256, stars}</code>: already cached</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>202</code></td>
+<td style="text-align: left;"><code>{state: "queued", jobId, chartKey}</code>, <code>Location: /v1/requests/:jobId</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>400</code></td>
@@ -5914,9 +5970,16 @@ audio and export AEROPKG1 before import.</p>
 </tr>
 </tbody>
 </table>
+<p>Generation runs on a worker, not inside the request; poll <code>GET /v1/requests/:jobId</code>.
+Only newly queued work counts against the athlete's daily allowance. Joining work
+another athlete already queued is free.</p>
 <p><code>skipped: true</code> means another request had already generated it and this call was served
 from cache. That is the common case for popular songs, and clients should treat it as
 success rather than a no-op.</p>
+<h3 id="get-v1requestsjobid"><code>GET /v1/requests/:jobId</code><a class="headerlink" href="#get-v1requestsjobid" title="Permanent link">&para;</a></h3>
+<p><code>{jobId, state, attempts}</code> with <code>state</code> one of <code>queued</code>, <code>leased</code> (running), <code>done</code>
+(adds <code>chartKey</code>, <code>packageSha256</code>, <code>stars</code>) or <code>failed</code> (adds <code>error</code>). A failed job
+is re-queued by requesting the same song again. Unknown id: <code>404</code>.</p>
 <h3 id="get-v1mapsprovidermapidaudio"><code>GET /v1/maps/:provider/:mapId/audio</code><a class="headerlink" href="#get-v1mapsprovidermapidaudio" title="Permanent link">&para;</a></h3>
 <p>Server-delivered audio, for sources a browser cannot reach. Today that is YouTube
 only. The service extracts YouTube audio itself, because a browser cannot, and keeps
@@ -6132,15 +6195,11 @@ not.</p>
 <td style="text-align: left;">yes</td>
 <td style="text-align: left;">folder batch</td>
 </tr>
-<tr>
-<td style="text-align: left;">Admin</td>
-<td style="text-align: left;">yes</td>
-<td style="text-align: left;">unrestricted</td>
-<td style="text-align: left;">yes</td>
-<td style="text-align: left;">yes</td>
-</tr>
 </tbody>
 </table>
+<p>YouTube songs are an experimental paid feature, limited to 10 per athlete per hour,
+on top of a shared hourly limit across all athletes.
+| Admin | yes | unrestricted | yes | yes |</p>
 <p>No signed-in tier is excluded from cold generation. Playlists and batch upload are
 paid-only because one request can consume a day's allowance in a single click, not
 because the songs are worth more.</p>
@@ -6172,7 +6231,7 @@ and batch endpoints, GPU workers and the API front door on real AWS.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 18:22:16 UTC">November 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 18:58:29 UTC">November 29, 2026</span>
   </span>
 
     
