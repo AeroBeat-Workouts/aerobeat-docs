@@ -2676,10 +2676,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#manifest-shape" class="md-nav__link">
+  <a href="#bundle-shape" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Manifest shape
+        Bundle shape
       
     </span>
   </a>
@@ -5531,10 +5531,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#manifest-shape" class="md-nav__link">
+  <a href="#bundle-shape" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Manifest shape
+        Bundle shape
       
     </span>
   </a>
@@ -5739,37 +5739,38 @@ contract: routes, payloads, and the error codes an athlete's app can branch on.<
 <p>The service is owned by <code>aerobeat-bsgen-service</code>. It does <strong>not</strong> own accounts. It
 consumes a trust decision from the existing identity system and nothing more.</p>
 <h2 id="what-the-service-stores">What the service stores<a class="headerlink" href="#what-the-service-stores" title="Permanent link">&para;</a></h2>
-<p>Charts, never songs. A worker fetches the song's audio, generates, checks the full
-package against AeroBeat's real importer, then stores the package <strong>without the song
-file</strong> plus an audio manifest, <code>aerobeat-generation.json</code>. The audio is deleted.</p>
-<p>The client therefore has one extra step before import: <strong>assembly</strong>.</p>
+<p>Converted charts, never songs. The server generates with bsgen, runs AeroBeat's own
+converter (<code>aerobeat-web-content-authoring</code>, unchanged) on every difficulty, validates
+the result, and stores a bundle: one Flow/Boxing authored package per difficulty plus
+an audio manifest. Raw bsgen charts are kept too, so a converter change re-runs only
+the conversion (about a second of CPU), never the GPU. The song is deleted after the
+job. Decided by Derrick, 2026-11-29: server-side conversion is the standard for every
+provider, so the client stays thin.</p>
+<p>The client never parses Beat Saber files or runs the converter. Its steps:</p>
 <ol>
-<li>Get the original audio itself. BeatSaver: download the map's archive. Upload: the
-   athlete already has it. YouTube: extract it on the device, or, if the device cannot,
-   the service sends the audio once alongside the charts (kept at most 24 hours).</li>
-<li>Check it against the manifest's <code>verify</code> field. Archive and upload audio must match
-   an exact SHA-256. Extracted YouTube audio varies by stream, so it is checked by
-   length within a tolerance. A mismatch is <code>audio_mismatch</code>, and the client must not
-   import: the notes would be timed to a different song.</li>
-<li>Replay the manifest's <code>edits</code>. bsgen pads up to 2 s of silence before songs that
-   start at once and raises quiet songs to a target loudness, and every note is timed
-   against that edited audio. Skipping the lead-in makes every note land early.</li>
-<li>Write the result under <code>songFilename</code> and zip everything flat at the archive root.</li>
+<li>Get the original audio. BeatSaver: download the map's archive (cross-origin
+   allowed). Upload: the athlete has it. YouTube: <code>GET …/audio</code> from the service,
+   kept at most 24 hours.</li>
+<li>Check it against <code>audioManifest.verify</code> (exact SHA-256). A mismatch is
+   <code>audio_mismatch</code> and must not be imported.</li>
+<li>Replay <code>audioManifest.edits</code>: bsgen adds up to 2 s of silence and raises quiet songs,
+   and every note is timed against that edited audio.</li>
+<li>For each difficulty, set <code>song.audio = {filePath: songFilename, contentHash}</code>,
+   re-validate, and export AEROPKG1. This is the format AeroBeat's runtime already loads.</li>
 </ol>
-<p>The reference implementation is <code>src/client/assemble.js</code> in <code>aerobeat-bsgen-service</code>
-(Node + ffmpeg). Verified on a real bsgen package: the rebuilt song matches bsgen's at
-0 ms lag, and the assembled package passes <code>inspectBeatSaverArchive</code>. The browser
-client needs a port (ffmpeg.wasm or WebCodecs); the manifest is the contract.</p>
-<h3 id="manifest-shape">Manifest shape<a class="headerlink" href="#manifest-shape" title="Permanent link">&para;</a></h3>
+<p><code>renderGeneratedSong</code> and <code>exportConvertedPackages</code> in <code>aerobeat-web-content-authoring</code>
+do steps 2–4. The Vorbis encoder is injected; ffmpeg.wasm is the planned one.</p>
+<p><strong>Verified with no fakes (2026-11-29):</strong> a YouTube song from the home-network mirror,
+real bsgen on a Spark (68 s), real conversion (1.7 s), real Chromium assembly. All five
+AEROPKG1 files pass AeroBeat's runtime parse and validation, and the assembled song
+lines up with bsgen's at 0 ms lag at 5, 60 and 150 s.</p>
+<h3 id="bundle-shape">Bundle shape<a class="headerlink" href="#bundle-shape" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aerobeat/generated-audio-manifest"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"provider"</span><span class="p">:</span><span class="w"> </span><span class="s2">"beatsaver"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mapId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5aa2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"archiveSha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"entry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"song.egg"</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"verify"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"edits"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"leadSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.55</span><span class="p">,</span><span class="w"> </span><span class="nt">"gainDb"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.3</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"encode"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"codec"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vorbis"</span><span class="p">,</span><span class="w"> </span><span class="nt">"quality"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"container"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ogg"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aerobeat/generated-converted-charts"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"songFilename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"song.egg"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"sourceDurationSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mf">114.08</span>
+<span class="w">  </span><span class="nt">"packages"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"difficulty"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Easy"</span><span class="p">,</span><span class="w"> </span><span class="nt">"packageId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"packageHash"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256:…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"package"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"…"</span><span class="p">:</span><span class="w"> </span><span class="s2">"authored package, no song.audio"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"audioManifest"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aerobeat/generated-audio-manifest"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"verify"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nt">"edits"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"leadSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"gainDb"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nt">"…"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"rawChartsKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"raw/…"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>A song that has never been requested must be generated first, which takes longer. The
@@ -5845,8 +5846,8 @@ for a specific map and should know it changed.</p>
 <p>A cache miss is deliberately a plain <code>404</code> with <code>cache: "miss"</code> rather than an error
 code. Asking "do you have this?" and hearing "no" is a normal answer, not a failure.</p>
 <h3 id="get-v1mapsprovidermapidpackage"><code>GET /v1/maps/:provider/:mapId/package</code><a class="headerlink" href="#get-v1mapsprovidermapidpackage" title="Permanent link">&para;</a></h3>
-<p>Download the charts-only zip (no song; includes <code>aerobeat-generation.json</code>). Assemble
-it with the athlete's audio before import.</p>
+<p>Download the converted bundle (JSON, above). No song is included. Attach the athlete's
+audio and export AEROPKG1 before import.</p>
 <table>
 <thead>
 <tr>
@@ -5857,7 +5858,7 @@ it with the athlete's audio before import.</p>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>200</code></td>
-<td style="text-align: left;">Zip bytes, <code>content-type: application/zip</code>, <code>x-aerobeat-sha256</code> header</td>
+<td style="text-align: left;">Bundle JSON, <code>content-type: application/json</code>, <code>x-aerobeat-sha256</code> header (of the stored gzip)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>404</code></td>
@@ -6171,7 +6172,7 @@ and batch endpoints, GPU workers and the API front door on real AWS.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 15:43:50 UTC">November 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 18:22:16 UTC">November 29, 2026</span>
   </span>
 
     
