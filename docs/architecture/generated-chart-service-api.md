@@ -9,15 +9,46 @@ consumes a trust decision from the existing identity system and nothing more.
 
 ## What the service stores
 
-Charts, and only charts. A worker fetches the song's audio, uses it to generate, then
-discards it. The corpus holds packages; it never holds a song library.
+Charts, never songs. A worker fetches the song's audio, generates, checks the full
+package against AeroBeat's real importer, then stores the package **without the song
+file** plus an audio manifest, `aerobeat-generation.json`. The audio is deleted.
 
-Two consequences worth knowing as a client author:
+The client therefore has one extra step before import: **assembly**.
 
-- A cached chart is served without any audio on our side. The package carries what it
-  needs, the same way any other AeroBeat package does.
-- A song that has never been requested must be generated first, which takes longer.
-  The response tells you which case you got.
+1. Get the original audio itself. BeatSaver: download the map's archive. Upload: the
+   athlete already has it. YouTube: extract it on the device, or, if the device cannot,
+   the service sends the audio once alongside the charts (kept at most 24 hours).
+2. Check it against the manifest's `verify` field. Archive and upload audio must match
+   an exact SHA-256. Extracted YouTube audio varies by stream, so it is checked by
+   length within a tolerance. A mismatch is `audio_mismatch`, and the client must not
+   import: the notes would be timed to a different song.
+3. Replay the manifest's `edits`. bsgen pads up to 2 s of silence before songs that
+   start at once and raises quiet songs to a target loudness, and every note is timed
+   against that edited audio. Skipping the lead-in makes every note land early.
+4. Write the result under `songFilename` and zip everything flat at the archive root.
+
+The reference implementation is `src/client/assemble.js` in `aerobeat-bsgen-service`
+(Node + ffmpeg). Verified on a real bsgen package: the rebuilt song matches bsgen's at
+0 ms lag, and the assembled package passes `inspectBeatSaverArchive`. The browser
+client needs a port (ffmpeg.wasm or WebCodecs); the manifest is the contract.
+
+### Manifest shape
+
+```json
+{
+  "schema": "aerobeat/generated-audio-manifest",
+  "version": 1,
+  "source": { "provider": "beatsaver", "mapId": "5aa2", "archiveSha256": "…", "entry": "song.egg" },
+  "verify": { "kind": "sha256", "sha256": "…" },
+  "edits": { "leadSeconds": 1.55, "gainDb": 4.3 },
+  "encode": { "codec": "vorbis", "quality": 6, "container": "ogg" },
+  "songFilename": "song.egg",
+  "sourceDurationSeconds": 114.08
+}
+```
+
+A song that has never been requested must be generated first, which takes longer. The
+response tells you which case you got.
 
 ## Cache identity
 
@@ -59,12 +90,14 @@ code. Asking "do you have this?" and hearing "no" is a normal answer, not a fail
 
 ### `GET /v1/maps/:provider/:mapId/package`
 
-Download the chart package itself.
+Download the charts-only zip (no song; includes `aerobeat-generation.json`). Assemble
+it with the athlete's audio before import.
 
 | Status | Body |
 | :--- | :--- |
 | `200` | Zip bytes, `content-type: application/zip`, `x-aerobeat-sha256` header |
 | `404` | `provider_not_found` when nothing is cached for that map |
+| `410` | `taken_down` |
 
 The digest header lets a client verify the download without unzipping it first.
 
@@ -91,6 +124,22 @@ Requires authentication. Body:
 `skipped: true` means another request had already generated it and this call was served
 from cache. That is the common case for popular songs, and clients should treat it as
 success rather than a no-op.
+
+### Versions
+
+Recipes may name a `version`: `stable` (default), `preview`, `legacy`, or the exact
+bsgen version of one of them. Stable is backfilled. Preview generates on request and is
+never backfilled. Legacy serves cached charts only and never generates. Anything else
+is `version_unavailable`, with the served versions listed in the message.
+
+### Admin: takedown
+
+`DELETE /v1/admin/maps/:provider/:mapId` with body `{ "reason": "…" }`. Admin accounts
+only; the reason is required. Removes that map's charts across all versions and writes
+a **tombstone**, so the map is never regenerated. Requests for it then return
+`410 taken_down`. `POST /v1/admin/maps/:provider/:mapId/restore` (also with a reason)
+lifts the tombstone; the next request regenerates. Every takedown and restore is
+logged with actor, time, reason, and the charts removed.
 
 ## Error taxonomy
 
@@ -120,6 +169,9 @@ matching on codes.
 | `compute_unavailable` | 503 | yes | No generation capacity; request is queued |
 | `generation_failed` | 500 | yes | Generator ran but output failed acceptance |
 | `input_stale` | 409 | no | Provider archive changed since charts were generated |
+| `taken_down` | 410 | no | An admin removed the map; it is never regenerated |
+| `version_unavailable` | 400 | no | Version not served, or tier does not allow new generation (legacy) |
+| `audio_mismatch` | 422 | no | Client assembly: the athlete's audio is not the file the charts were made for |
 | `internal` | 500 | yes | Unclassified failure; each occurrence is a bug |
 
 ### Why `audio_unavailable` is separate from `provider_payload`
@@ -155,7 +207,8 @@ because the songs are worth more.
 
 ## Not yet implemented
 
-This document describes the intended contract. Implemented today: the four routes above,
-the full error taxonomy, cache identity, admission rules, and the generation pipeline.
-Not yet: multi-version corpus retention, playlist and batch endpoints, and the AWS
-vendor implementation.
+Implemented today: the routes above, charts-only storage with the audio manifest, the
+reference assembly step, version tiers, takedown with tombstones, the error taxonomy,
+cache identity, admission rules, and the generation pipeline. Not yet: the browser port
+of assembly, the YouTube provider and its server-side audio fallback, playlist and
+batch endpoints, and the AWS vendor implementation.
