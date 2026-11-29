@@ -30,7 +30,9 @@ The client never parses Beat Saber files or runs the converter. Its steps:
    re-validate, and export AEROPKG1. This is the format AeroBeat's runtime already loads.
 
 `renderGeneratedSong` and `exportConvertedPackages` in `aerobeat-web-content-authoring`
-do steps 2–4. The Vorbis encoder is injected; ffmpeg.wasm is the planned one.
+do steps 2–4. The Vorbis encoder is `createFfmpegWasmVorbisEncoder` (ffmpeg.wasm with
+libvorbis, about 31 MB, loaded only when edits are needed). On a real YouTube song it
+builds all five packages in about 6 s, at 0 ms lag versus bsgen.
 
 **Verified with no fakes (2026-11-29):** a YouTube song from the home-network mirror,
 real bsgen on a Spark (68 s), real conversion (1.7 s), real Chromium assembly. All five
@@ -103,6 +105,14 @@ audio and export AEROPKG1 before import.
 
 The digest header lets a client verify the download without unzipping it first.
 
+### `POST /v1/uploads`
+
+Stage the athlete's own audio (raw bytes as the body; optional `?title=&artist=`).
+Signed-in only, 64 MB maximum, must be a real audio file. Returns `201 {provider:
+"upload", mapId}`, where `mapId` is the file's SHA-256, so one file is one map. Then
+request charts with `POST /v1/requests` using that `mapId`. The service deletes the
+audio after generation; the athlete re-attaches the same file, checked by that hash.
+
 ### `POST /v1/requests`
 
 Request generation of a chart that is not cached.
@@ -115,7 +125,8 @@ Requires authentication. Body:
 
 | Status | Body |
 | :--- | :--- |
-| `200` | `{chartKey, skipped, packageSha256, stars}` |
+| `200` | `{state: "done", chartKey, skipped, packageSha256, stars}`: already cached |
+| `202` | `{state: "queued", jobId, chartKey}`, `Location: /v1/requests/:jobId` |
 | `400` | `invalid_request` |
 | `401` | `unauthenticated` |
 | `403` | `forbidden_tier` |
@@ -123,9 +134,19 @@ Requires authentication. Body:
 | `500` | `generation_failed`, `internal` |
 | `503` | `compute_unavailable` |
 
+Generation runs on a worker, not inside the request; poll `GET /v1/requests/:jobId`.
+Only newly queued work counts against the athlete's daily allowance. Joining work
+another athlete already queued is free.
+
 `skipped: true` means another request had already generated it and this call was served
 from cache. That is the common case for popular songs, and clients should treat it as
 success rather than a no-op.
+
+### `GET /v1/requests/:jobId`
+
+`{jobId, state, attempts}` with `state` one of `queued`, `leased` (running), `done`
+(adds `chartKey`, `packageSha256`, `stars`) or `failed` (adds `error`). A failed job
+is re-queued by requesting the same song again. Unknown id: `404`.
 
 ### `GET /v1/maps/:provider/:mapId/audio`
 
@@ -223,6 +244,9 @@ Tiers change queue priority and daily allowance, never the code path.
 | Guest | yes | no — sign in to request | no | no |
 | Free | yes | small daily allowance, normal priority | no | single songs only |
 | Paid | yes | larger allowance, higher priority | yes | folder batch |
+
+YouTube songs are an experimental paid feature, limited to 10 per athlete per hour,
+on top of a shared hourly limit across all athletes.
 | Admin | yes | unrestricted | yes | yes |
 
 No signed-in tier is excluded from cold generation. Playlists and batch upload are
