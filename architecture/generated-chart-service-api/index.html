@@ -2672,6 +2672,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the service stores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manifest-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manifest shape
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2724,6 +2741,28 @@
     <span class="md-ellipsis">
       
         POST /v1/requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#admin-takedown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin: takedown
       
     </span>
   </a>
@@ -5466,6 +5505,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the service stores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manifest-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manifest shape
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5518,6 +5574,28 @@
     <span class="md-ellipsis">
       
         POST /v1/requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#admin-takedown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin: takedown
       
     </span>
   </a>
@@ -5617,15 +5695,41 @@ contract: routes, payloads, and the error codes an athlete's app can branch on.<
 <p>The service is owned by <code>aerobeat-bsgen-service</code>. It does <strong>not</strong> own accounts. It
 consumes a trust decision from the existing identity system and nothing more.</p>
 <h2 id="what-the-service-stores">What the service stores<a class="headerlink" href="#what-the-service-stores" title="Permanent link">&para;</a></h2>
-<p>Charts, and only charts. A worker fetches the song's audio, uses it to generate, then
-discards it. The corpus holds packages; it never holds a song library.</p>
-<p>Two consequences worth knowing as a client author:</p>
-<ul>
-<li>A cached chart is served without any audio on our side. The package carries what it
-  needs, the same way any other AeroBeat package does.</li>
-<li>A song that has never been requested must be generated first, which takes longer.
-  The response tells you which case you got.</li>
-</ul>
+<p>Charts, never songs. A worker fetches the song's audio, generates, checks the full
+package against AeroBeat's real importer, then stores the package <strong>without the song
+file</strong> plus an audio manifest, <code>aerobeat-generation.json</code>. The audio is deleted.</p>
+<p>The client therefore has one extra step before import: <strong>assembly</strong>.</p>
+<ol>
+<li>Get the original audio itself. BeatSaver: download the map's archive. Upload: the
+   athlete already has it. YouTube: extract it on the device, or, if the device cannot,
+   the service sends the audio once alongside the charts (kept at most 24 hours).</li>
+<li>Check it against the manifest's <code>verify</code> field. Archive and upload audio must match
+   an exact SHA-256. Extracted YouTube audio varies by stream, so it is checked by
+   length within a tolerance. A mismatch is <code>audio_mismatch</code>, and the client must not
+   import: the notes would be timed to a different song.</li>
+<li>Replay the manifest's <code>edits</code>. bsgen pads up to 2 s of silence before songs that
+   start at once and raises quiet songs to a target loudness, and every note is timed
+   against that edited audio. Skipping the lead-in makes every note land early.</li>
+<li>Write the result under <code>songFilename</code> and zip everything flat at the archive root.</li>
+</ol>
+<p>The reference implementation is <code>src/client/assemble.js</code> in <code>aerobeat-bsgen-service</code>
+(Node + ffmpeg). Verified on a real bsgen package: the rebuilt song matches bsgen's at
+0 ms lag, and the assembled package passes <code>inspectBeatSaverArchive</code>. The browser
+client needs a port (ffmpeg.wasm or WebCodecs); the manifest is the contract.</p>
+<h3 id="manifest-shape">Manifest shape<a class="headerlink" href="#manifest-shape" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aerobeat/generated-audio-manifest"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"provider"</span><span class="p">:</span><span class="w"> </span><span class="s2">"beatsaver"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mapId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5aa2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"archiveSha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"entry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"song.egg"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"verify"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"edits"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"leadSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.55</span><span class="p">,</span><span class="w"> </span><span class="nt">"gainDb"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.3</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"encode"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"codec"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vorbis"</span><span class="p">,</span><span class="w"> </span><span class="nt">"quality"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nt">"container"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ogg"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"songFilename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"song.egg"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sourceDurationSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mf">114.08</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A song that has never been requested must be generated first, which takes longer. The
+response tells you which case you got.</p>
 <h2 id="cache-identity">Cache identity<a class="headerlink" href="#cache-identity" title="Permanent link">&para;</a></h2>
 <p>Two requests return the same cached chart only when all of these match:</p>
 <table>
@@ -5697,7 +5801,8 @@ for a specific map and should know it changed.</p>
 <p>A cache miss is deliberately a plain <code>404</code> with <code>cache: "miss"</code> rather than an error
 code. Asking "do you have this?" and hearing "no" is a normal answer, not a failure.</p>
 <h3 id="get-v1mapsprovidermapidpackage"><code>GET /v1/maps/:provider/:mapId/package</code><a class="headerlink" href="#get-v1mapsprovidermapidpackage" title="Permanent link">&para;</a></h3>
-<p>Download the chart package itself.</p>
+<p>Download the charts-only zip (no song; includes <code>aerobeat-generation.json</code>). Assemble
+it with the athlete's audio before import.</p>
 <table>
 <thead>
 <tr>
@@ -5713,6 +5818,10 @@ code. Asking "do you have this?" and hearing "no" is a normal answer, not a fail
 <tr>
 <td style="text-align: left;"><code>404</code></td>
 <td style="text-align: left;"><code>provider_not_found</code> when nothing is cached for that map</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>410</code></td>
+<td style="text-align: left;"><code>taken_down</code></td>
 </tr>
 </tbody>
 </table>
@@ -5763,6 +5872,18 @@ code. Asking "do you have this?" and hearing "no" is a normal answer, not a fail
 <p><code>skipped: true</code> means another request had already generated it and this call was served
 from cache. That is the common case for popular songs, and clients should treat it as
 success rather than a no-op.</p>
+<h3 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h3>
+<p>Recipes may name a <code>version</code>: <code>stable</code> (default), <code>preview</code>, <code>legacy</code>, or the exact
+bsgen version of one of them. Stable is backfilled. Preview generates on request and is
+never backfilled. Legacy serves cached charts only and never generates. Anything else
+is <code>version_unavailable</code>, with the served versions listed in the message.</p>
+<h3 id="admin-takedown">Admin: takedown<a class="headerlink" href="#admin-takedown" title="Permanent link">&para;</a></h3>
+<p><code>DELETE /v1/admin/maps/:provider/:mapId</code> with body <code>{ "reason": "…" }</code>. Admin accounts
+only; the reason is required. Removes that map's charts across all versions and writes
+a <strong>tombstone</strong>, so the map is never regenerated. Requests for it then return
+<code>410 taken_down</code>. <code>POST /v1/admin/maps/:provider/:mapId/restore</code> (also with a reason)
+lifts the tombstone; the next request regenerates. Every takedown and restore is
+logged with actor, time, reason, and the charts removed.</p>
 <h2 id="error-taxonomy">Error taxonomy<a class="headerlink" href="#error-taxonomy" title="Permanent link">&para;</a></h2>
 <p>Every error response has this shape:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"quota_exhausted"</span><span class="p">,</span><span class="w"> </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"retryable"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
@@ -5865,6 +5986,24 @@ matching on codes.</p>
 <td style="text-align: left;">Provider archive changed since charts were generated</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>taken_down</code></td>
+<td style="text-align: left;">410</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">An admin removed the map; it is never regenerated</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>version_unavailable</code></td>
+<td style="text-align: left;">400</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">Version not served, or tier does not allow new generation (legacy)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>audio_mismatch</code></td>
+<td style="text-align: left;">422</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">Client assembly: the athlete's audio is not the file the charts were made for</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>internal</code></td>
 <td style="text-align: left;">500</td>
 <td style="text-align: left;">yes</td>
@@ -5931,10 +6070,11 @@ not.</p>
 paid-only because one request can consume a day's allowance in a single click, not
 because the songs are worth more.</p>
 <h2 id="not-yet-implemented">Not yet implemented<a class="headerlink" href="#not-yet-implemented" title="Permanent link">&para;</a></h2>
-<p>This document describes the intended contract. Implemented today: the four routes above,
-the full error taxonomy, cache identity, admission rules, and the generation pipeline.
-Not yet: multi-version corpus retention, playlist and batch endpoints, and the AWS
-vendor implementation.</p>
+<p>Implemented today: the routes above, charts-only storage with the audio manifest, the
+reference assembly step, version tiers, takedown with tombstones, the error taxonomy,
+cache identity, admission rules, and the generation pipeline. Not yet: the browser port
+of assembly, the YouTube provider and its server-side audio fallback, playlist and
+batch endpoints, and the AWS vendor implementation.</p>
 
 
 
@@ -5955,7 +6095,7 @@ vendor implementation.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 28, 2026 22:25:43 UTC">November 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 06:22:39 UTC">November 29, 2026</span>
   </span>
 
     
