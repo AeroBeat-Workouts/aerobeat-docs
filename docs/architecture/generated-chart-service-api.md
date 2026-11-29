@@ -9,41 +9,43 @@ consumes a trust decision from the existing identity system and nothing more.
 
 ## What the service stores
 
-Charts, never songs. A worker fetches the song's audio, generates, checks the full
-package against AeroBeat's real importer, then stores the package **without the song
-file** plus an audio manifest, `aerobeat-generation.json`. The audio is deleted.
+Converted charts, never songs. The server generates with bsgen, runs AeroBeat's own
+converter (`aerobeat-web-content-authoring`, unchanged) on every difficulty, validates
+the result, and stores a bundle: one Flow/Boxing authored package per difficulty plus
+an audio manifest. Raw bsgen charts are kept too, so a converter change re-runs only
+the conversion (about a second of CPU), never the GPU. The song is deleted after the
+job. Decided by Derrick, 2026-11-29: server-side conversion is the standard for every
+provider, so the client stays thin.
 
-The client therefore has one extra step before import: **assembly**.
+The client never parses Beat Saber files or runs the converter. Its steps:
 
-1. Get the original audio itself. BeatSaver: download the map's archive. Upload: the
-   athlete already has it. YouTube: extract it on the device, or, if the device cannot,
-   the service sends the audio once alongside the charts (kept at most 24 hours).
-2. Check it against the manifest's `verify` field. Archive and upload audio must match
-   an exact SHA-256. Extracted YouTube audio varies by stream, so it is checked by
-   length within a tolerance. A mismatch is `audio_mismatch`, and the client must not
-   import: the notes would be timed to a different song.
-3. Replay the manifest's `edits`. bsgen pads up to 2 s of silence before songs that
-   start at once and raises quiet songs to a target loudness, and every note is timed
-   against that edited audio. Skipping the lead-in makes every note land early.
-4. Write the result under `songFilename` and zip everything flat at the archive root.
+1. Get the original audio. BeatSaver: download the map's archive (cross-origin
+   allowed). Upload: the athlete has it. YouTube: `GET …/audio` from the service,
+   kept at most 24 hours.
+2. Check it against `audioManifest.verify` (exact SHA-256). A mismatch is
+   `audio_mismatch` and must not be imported.
+3. Replay `audioManifest.edits`: bsgen adds up to 2 s of silence and raises quiet songs,
+   and every note is timed against that edited audio.
+4. For each difficulty, set `song.audio = {filePath: songFilename, contentHash}`,
+   re-validate, and export AEROPKG1. This is the format AeroBeat's runtime already loads.
 
-The reference implementation is `src/client/assemble.js` in `aerobeat-bsgen-service`
-(Node + ffmpeg). Verified on a real bsgen package: the rebuilt song matches bsgen's at
-0 ms lag, and the assembled package passes `inspectBeatSaverArchive`. The browser
-client needs a port (ffmpeg.wasm or WebCodecs); the manifest is the contract.
+`renderGeneratedSong` and `exportConvertedPackages` in `aerobeat-web-content-authoring`
+do steps 2–4. The Vorbis encoder is injected; ffmpeg.wasm is the planned one.
 
-### Manifest shape
+**Verified with no fakes (2026-11-29):** a YouTube song from the home-network mirror,
+real bsgen on a Spark (68 s), real conversion (1.7 s), real Chromium assembly. All five
+AEROPKG1 files pass AeroBeat's runtime parse and validation, and the assembled song
+lines up with bsgen's at 0 ms lag at 5, 60 and 150 s.
+
+### Bundle shape
 
 ```json
 {
-  "schema": "aerobeat/generated-audio-manifest",
-  "version": 1,
-  "source": { "provider": "beatsaver", "mapId": "5aa2", "archiveSha256": "…", "entry": "song.egg" },
-  "verify": { "kind": "sha256", "sha256": "…" },
-  "edits": { "leadSeconds": 1.55, "gainDb": 4.3 },
-  "encode": { "codec": "vorbis", "quality": 6, "container": "ogg" },
+  "schema": "aerobeat/generated-converted-charts", "version": 1,
   "songFilename": "song.egg",
-  "sourceDurationSeconds": 114.08
+  "packages": [{ "difficulty": "Easy", "packageId": "…", "packageHash": "sha256:…", "package": { "…": "authored package, no song.audio" } }],
+  "audioManifest": { "schema": "aerobeat/generated-audio-manifest", "version": 1, "verify": { "kind": "sha256", "sha256": "…" }, "edits": { "leadSeconds": 2, "gainDb": 5 }, "…": "…" },
+  "rawChartsKey": "raw/…"
 }
 ```
 
@@ -90,12 +92,12 @@ code. Asking "do you have this?" and hearing "no" is a normal answer, not a fail
 
 ### `GET /v1/maps/:provider/:mapId/package`
 
-Download the charts-only zip (no song; includes `aerobeat-generation.json`). Assemble
-it with the athlete's audio before import.
+Download the converted bundle (JSON, above). No song is included. Attach the athlete's
+audio and export AEROPKG1 before import.
 
 | Status | Body |
 | :--- | :--- |
-| `200` | Zip bytes, `content-type: application/zip`, `x-aerobeat-sha256` header |
+| `200` | Bundle JSON, `content-type: application/json`, `x-aerobeat-sha256` header (of the stored gzip) |
 | `404` | `provider_not_found` when nothing is cached for that map |
 | `410` | `taken_down` |
 
