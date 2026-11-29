@@ -2748,6 +2748,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-v1mapsprovidermapidaudio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/maps/:provider/:mapId/audio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-identity-is-the-sources-normalized-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Map identity is the source's normalized id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#versions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5581,6 +5603,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-v1mapsprovidermapidaudio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/maps/:provider/:mapId/audio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-identity-is-the-sources-normalized-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Map identity is the source's normalized id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#versions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5872,6 +5916,36 @@ it with the athlete's audio before import.</p>
 <p><code>skipped: true</code> means another request had already generated it and this call was served
 from cache. That is the common case for popular songs, and clients should treat it as
 success rather than a no-op.</p>
+<h3 id="get-v1mapsprovidermapidaudio"><code>GET /v1/maps/:provider/:mapId/audio</code><a class="headerlink" href="#get-v1mapsprovidermapidaudio" title="Permanent link">&para;</a></h3>
+<p>Server-delivered audio, for sources a browser cannot reach. Today that is YouTube
+only. The service extracts YouTube audio itself, because a browser cannot, and keeps
+it at most 24 hours.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;">The exact audio the charts were generated from; <code>x-aerobeat-expires</code> header</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>422</code></td>
+<td style="text-align: left;"><code>audio_unavailable</code>: not a server-delivered source, or expired</td>
+</tr>
+</tbody>
+</table>
+<p>The manifest's <code>source.serverDelivered</code> says which path to use. When it is true, fetch
+<code>/audio</code>; the SHA-256 in <code>verify</code> matches those bytes exactly. BeatSaver archives allow
+cross-origin requests (<code>access-control-allow-origin: *</code>, checked 2026-11-29), so the
+browser fetches BeatSaver audio directly and the service never sends it.</p>
+<h3 id="map-identity-is-the-sources-normalized-id">Map identity is the source's normalized id<a class="headerlink" href="#map-identity-is-the-sources-normalized-id" title="Permanent link">&para;</a></h3>
+<p><code>mapId</code> may be a form the source understands. For YouTube that includes full URLs such
+as <code>watch?v=</code> and <code>youtu.be/</code> links. The service normalizes it, so one video is one
+cache entry and one takedown target.</p>
 <h3 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h3>
 <p>Recipes may name a <code>version</code>: <code>stable</code> (default), <code>preview</code>, <code>legacy</code>, or the exact
 bsgen version of one of them. Stable is backfilled. Preview generates on request and is
@@ -6072,9 +6146,11 @@ because the songs are worth more.</p>
 <h2 id="not-yet-implemented">Not yet implemented<a class="headerlink" href="#not-yet-implemented" title="Permanent link">&para;</a></h2>
 <p>Implemented today: the routes above, charts-only storage with the audio manifest, the
 reference assembly step, version tiers, takedown with tombstones, the error taxonomy,
-cache identity, admission rules, and the generation pipeline. Not yet: the browser port
-of assembly, the YouTube provider and its server-side audio fallback, playlist and
-batch endpoints, and the AWS vendor implementation.</p>
+cache identity, admission rules, and the generation pipeline. Also implemented: browser assembly
+(<code>assembleGeneratedPackage</code> in <code>aerobeat-web-content-authoring</code>), the YouTube provider
+(<code>aerobeat-vendor-youtube</code>), and AWS stores (<code>aerobeat-vendor-aws</code>, emulator-tested).
+Not yet: a shipped browser Vorbis encoder (assembly takes one as a parameter), playlist
+and batch endpoints, GPU workers and the API front door on real AWS.</p>
 
 
 
@@ -6095,7 +6171,7 @@ batch endpoints, and the AWS vendor implementation.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 06:22:39 UTC">November 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 15:43:50 UTC">November 29, 2026</span>
   </span>
 
     
