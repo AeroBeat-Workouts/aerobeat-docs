@@ -2334,10 +2334,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#scope-note" class="md-nav__link">
+  <a href="#the-vendor-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scope note
+        The vendor rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-from-the-godot-topology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed from the Godot topology
       
     </span>
   </a>
@@ -2805,10 +2816,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#scope-note" class="md-nav__link">
+  <a href="#the-vendor-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scope note
+        The vendor rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-from-the-godot-topology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changed from the Godot topology
       
     </span>
   </a>
@@ -2836,9 +2858,77 @@
 
 
 <h1 id="repository-topology">Repository Topology<a class="headerlink" href="#repository-topology" title="Permanent link">&para;</a></h1>
-<p>AeroBeat uses a lane-based polyrepo structure.</p>
-<h2 id="scope-note">Scope note<a class="headerlink" href="#scope-note" title="Permanent link">&para;</a></h2>
-<p>The topology can accommodate more features and platforms than the current product slice actively ships. Today, the active gameplay focus is camera-first Boxing + Flow, while other feature/input/platform repos may remain as future-support lanes.</p>
+<p>AeroBeat is a polyrepo: many small repos, each with one job. They fall into four groups.</p>
+<ol>
+<li><strong>The game</strong> runs in the browser. <code>aerobeat-web-assembly</code> composes the <code>aerobeat-web-*</code> packages into the <code>&lt;aero-game&gt;</code> web component.</li>
+<li><strong>The server</strong> runs on AWS. <code>aerobeat-bsgen-service</code> is the API and chart generation pipeline.</li>
+<li><strong>Vendor repos</strong> each wrap one outside provider behind an AeroBeat interface.</li>
+<li><strong>Support repos</strong> hold the website, end-to-end tests, art, themes and these docs.</li>
+</ol>
+<pre class="mermaid"><code>flowchart TB
+  subgraph game["Game (browser)"]
+    A["aerobeat-web-assembly"]
+    P["aerobeat-web-* packages"]
+    WV["aerobeat-web-vendor-*"]
+    WA["aerobeat-web-api"]
+  end
+  subgraph server["Server (AWS)"]
+    S["aerobeat-bsgen-service"]
+    V["aerobeat-vendor-aws / -cognito / -stripe / -youtube"]
+  end
+  A --&gt; P
+  P --&gt; WV
+  A -. "planned" .-&gt; WA
+  WA --&gt; S
+  S --&gt; V</code></pre>
+<p>The dotted line is planned: <code>aerobeat-web-api</code> exists, but the game does not call it yet.</p>
+<h2 id="the-vendor-rule">The vendor rule<a class="headerlink" href="#the-vendor-rule" title="Permanent link">&para;</a></h2>
+<p>Product code never talks to an outside provider directly. It talks to an interface that AeroBeat defines. A vendor repo implements that interface for one provider.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Provider</th>
+<th style="text-align: left;">Browser vendor repo</th>
+<th style="text-align: left;">Server vendor repo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">BeatSaver</td>
+<td style="text-align: left;"><code>aerobeat-web-vendor-beatsaver</code></td>
+<td style="text-align: left;">none; the service has a small built-in BeatSaver adapter</td>
+</tr>
+<tr>
+<td style="text-align: left;">MediaPipe (pose tracking)</td>
+<td style="text-align: left;"><code>aerobeat-web-vendor-mediapipe</code></td>
+<td style="text-align: left;">none</td>
+</tr>
+<tr>
+<td style="text-align: left;">Amazon Cognito (sign-in)</td>
+<td style="text-align: left;"><code>aerobeat-web-vendor-cognito</code></td>
+<td style="text-align: left;"><code>aerobeat-vendor-cognito</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Stripe (payments)</td>
+<td style="text-align: left;">none; checkout and portal pages come from the API</td>
+<td style="text-align: left;"><code>aerobeat-vendor-stripe</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS (S3, DynamoDB, Lambda)</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;"><code>aerobeat-vendor-aws</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">YouTube (yt-dlp)</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;"><code>aerobeat-vendor-youtube</code></td>
+</tr>
+</tbody>
+</table>
+<p>Swapping a provider means writing a new vendor repo and changing one composition line. Records that matter to AeroBeat, such as athletes and their tiers, stay in AeroBeat's own tables.</p>
+<h2 id="what-changed-from-the-godot-topology">What changed from the Godot topology<a class="headerlink" href="#what-changed-from-the-godot-topology" title="Permanent link">&para;</a></h2>
+<p>The Godot prototype used six "core lanes" (<code>aerobeat-input-core</code>, <code>aerobeat-feature-core</code>, <code>aerobeat-content-core</code>, <code>aerobeat-asset-core</code>, <code>aerobeat-ui-core</code>, <code>aerobeat-tool-core</code>) plus many addon repos installed with GodotEnv. That structure is retired. The ideas carried over as separate <code>aerobeat-web-*</code> packages. The <a href="../repository-map/">Repository Map</a> shows which web repo replaced which Godot repo.</p>
+<p>The layout inside each repo is in the <a href="../repo-structure-reference/">Repo Structure Reference</a>.</p>
 
 
 
@@ -2859,7 +2949,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 1, 2026 13:58:33 UTC">May 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:44:02 UTC">November 30, 2026</span>
   </span>
 
     
