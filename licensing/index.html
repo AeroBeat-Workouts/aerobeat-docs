@@ -393,10 +393,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#quick-reference-table" class="md-nav__link">
+  <a href="#the-short-version" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick Reference Table
+        The short version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-find-the-license-of-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to find the license of a file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trademark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trademark
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#older-repos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Older repos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pages-in-this-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages in this section
       
     </span>
   </a>
@@ -2805,10 +2849,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#quick-reference-table" class="md-nav__link">
+  <a href="#the-short-version" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick Reference Table
+        The short version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-find-the-license-of-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to find the license of a file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trademark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trademark
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#older-repos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Older repos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pages-in-this-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages in this section
       
     </span>
   </a>
@@ -2836,127 +2924,60 @@
 
 
 <h1 id="licensing-overview">Licensing Overview<a class="headerlink" href="#licensing-overview" title="Permanent link">&para;</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Licensing for the web repos is not settled</p>
-<p>The licence scheme on this page was written for the Godot-era repos (<code>aerobeat-input-*</code>, <code>aerobeat-ui-*</code>, <code>aerobeat-assembly-*</code> and so on). As of November 2026, most <code>aerobeat-web-*</code> repos say "License pending", <code>aerobeat-web-hash</code> is MIT, and the server and account repos carry no licence file yet. Treat this page as the intended policy, not as the licence of any web repo.</p>
-</div>
-<p>At AeroBeat, we believe in Open Source, but we also respect that the reality of Game Development involves proprietary hardware, third-party assets, and commercial partnerships.</p>
-<p>We use a <strong>Hybrid Licensing Strategy</strong> to balance these needs. This section explains exactly what you can do, what you must share, and how to safely contribute.</p>
-<h2 id="quick-reference-table">Quick Reference Table<a class="headerlink" href="#quick-reference-table" title="Permanent link">&para;</a></h2>
+<p>AeroBeat is made by Gambit Games LLC. We use two licenses, one for code and one for everything creative. This scheme was decided on 30 November 2026 and replaces the older Godot-era scheme (GPLv3 and MPL 2.0).</p>
+<h2 id="the-short-version">The short version<a class="headerlink" href="#the-short-version" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Repository Prefix</th>
+<th style="text-align: left;">What</th>
 <th style="text-align: left;">License</th>
-<th style="text-align: left;">Can I Close Source?</th>
-<th style="text-align: left;">Proprietary Strategy</th>
+<th style="text-align: left;">You may</th>
+<th style="text-align: left;">You may not</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>aerobeat-input-core</code></td>
-<td style="text-align: left;"><strong>MPL 2.0</strong></td>
-<td style="text-align: left;">Only your new files.</td>
-<td style="text-align: left;"><strong>Link / Import</strong></td>
+<td style="text-align: left;"><strong>Code</strong> (all <code>aerobeat-web-*</code> repos, the server and vendor repos, the website, tests, and the code and config in <code>aerobeat-docs</code>)</td>
+<td style="text-align: left;"><strong>MIT</strong></td>
+<td style="text-align: left;">Use, change and share it, including in commercial products. Keep the copyright notice.</td>
+<td style="text-align: left;">Use the AeroBeat name or branding (see below).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>aerobeat-feature-core</code></td>
-<td style="text-align: left;"><strong>MPL 2.0</strong></td>
-<td style="text-align: left;">Only your new files.</td>
-<td style="text-align: left;"><strong>Link / Import</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-content-core</code></td>
-<td style="text-align: left;"><strong>MPL 2.0</strong></td>
-<td style="text-align: left;">Only your new files.</td>
-<td style="text-align: left;"><strong>Link / Import</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-asset-core</code></td>
-<td style="text-align: left;"><strong>MPL 2.0</strong></td>
-<td style="text-align: left;">Only your new files.</td>
-<td style="text-align: left;"><strong>Link / Import</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-assembly-*</code></td>
-<td style="text-align: left;"><strong>GPLv3</strong></td>
-<td style="text-align: left;"><strong>No.</strong></td>
-<td style="text-align: left;"><strong>Rewrite</strong> or Dual License</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-feature-*</code></td>
-<td style="text-align: left;"><strong>GPLv3</strong></td>
-<td style="text-align: left;"><strong>No.</strong></td>
-<td style="text-align: left;"><strong>Rewrite</strong> or Dual License</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-input-*</code></td>
-<td style="text-align: left;"><strong>MPL 2.0</strong></td>
-<td style="text-align: left;">Only your new files/SDKs.</td>
-<td style="text-align: left;"><strong>Link / Wrapper</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-tool-*</code></td>
-<td style="text-align: left;"><strong>MPL 2.0</strong></td>
-<td style="text-align: left;">Only your new files.</td>
-<td style="text-align: left;"><strong>Link / Import</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-ui-core</code></td>
-<td style="text-align: left;"><strong>MPL 2.0</strong></td>
-<td style="text-align: left;">Only your new files.</td>
-<td style="text-align: left;"><strong>Link / Import</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-ui-kit-*</code></td>
-<td style="text-align: left;"><strong>MPL 2.0</strong></td>
-<td style="text-align: left;">Only your new files.</td>
-<td style="text-align: left;"><strong>Link / Import</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-ui-shell-*</code></td>
-<td style="text-align: left;"><strong>GPLv3</strong></td>
-<td style="text-align: left;"><strong>No.</strong></td>
-<td style="text-align: left;"><strong>Rewrite</strong> or Dual License</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-skins-*</code></td>
+<td style="text-align: left;"><strong>Art, audio, branding and documentation prose</strong> (<code>aerobeat-branding</code>, art in <code>LICENSE-ASSETS.md</code> files, these docs)</td>
 <td style="text-align: left;"><strong>CC BY-NC 4.0</strong></td>
-<td style="text-align: left;"><strong>No</strong> (and no commercial use).</td>
-<td style="text-align: left;"><strong>Replace Assets</strong></td>
+<td style="text-align: left;">Share and adapt it for non-commercial purposes, with credit.</td>
+<td style="text-align: left;">Sell it or use it in a commercial product.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>aerobeat-avatars-*</code></td>
-<td style="text-align: left;"><strong>CC BY-NC 4.0</strong></td>
-<td style="text-align: left;"><strong>No</strong> (and no commercial use).</td>
-<td style="text-align: left;"><strong>Replace Assets</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-cosmetics-*</code></td>
-<td style="text-align: left;"><strong>CC BY-NC 4.0</strong></td>
-<td style="text-align: left;"><strong>No</strong> (and no commercial use).</td>
-<td style="text-align: left;"><strong>Replace Assets</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-environments-*</code></td>
-<td style="text-align: left;"><strong>CC BY-NC 4.0</strong></td>
-<td style="text-align: left;"><strong>No</strong> (and no commercial use).</td>
-<td style="text-align: left;"><strong>Replace Assets</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-asset-*</code></td>
-<td style="text-align: left;"><strong>CC BY-NC 4.0</strong></td>
-<td style="text-align: left;"><strong>No</strong> (and no commercial use).</td>
-<td style="text-align: left;"><strong>Internal / System</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>aerobeat-docs</code></td>
-<td style="text-align: left;"><strong>CC BY-NC 4.0</strong></td>
-<td style="text-align: left;"><strong>No.</strong> (and no commercial use).</td>
-<td style="text-align: left;">N/A</td>
+<td style="text-align: left;"><strong>Third-party files</strong> (MediaPipe, PlayCanvas, fonts, vendored libraries)</td>
+<td style="text-align: left;"><strong>Their own licenses</strong></td>
+<td style="text-align: left;">Whatever their license allows.</td>
+<td style="text-align: left;">Assume our licenses apply to them.</td>
 </tr>
 </tbody>
 </table>
+<p>Code copyright: <code>Copyright (c) 2026 Gambit Games LLC</code>.</p>
+<h2 id="where-to-find-the-license-of-a-file">Where to find the license of a file<a class="headerlink" href="#where-to-find-the-license-of-a-file" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Each code repo has a <code>LICENSE</code> file with the MIT text.</li>
+<li>A repo that also holds its own art (for example <code>aerobeat-web-assembly</code> and <code>aerobeat-web-renderer</code>) has a <code>LICENSE-ASSETS.md</code> that names the folders under CC BY-NC 4.0.</li>
+<li><code>aerobeat-branding</code> is all art, so its <code>LICENSE</code> is CC BY-NC 4.0.</li>
+<li>Third-party files carry their own license text next to them, or are listed in an <code>ASSETS.md</code>, a decision record, or the README's License section.</li>
+</ul>
+<h2 id="trademark">Trademark<a class="headerlink" href="#trademark" title="Permanent link">&para;</a></h2>
+<p>AeroBeat, the AeroBeat logo and AeroBeat art are trademarks of Gambit Games LLC. The open-source license covers the code only and grants no right to use the AeroBeat name or branding; forks must use a different name.</p>
+<p>You may say your project is "based on AeroBeat" or "compatible with AeroBeat" to describe it truthfully. You may not name it AeroBeat, use the logo, or make it look like an official AeroBeat product.</p>
+<h2 id="older-repos">Older repos<a class="headerlink" href="#older-repos" title="Permanent link">&para;</a></h2>
+<p>The archived Godot-era repos (<code>aerobeat-input-*</code>, <code>aerobeat-ui-*</code>, <code>aerobeat-assembly-community</code> and others) keep the licenses they were published under (GPLv3 or MPL 2.0, and CC BY-NC 4.0 for art). They are no longer developed.</p>
+<h2 id="pages-in-this-section">Pages in this section<a class="headerlink" href="#pages-in-this-section" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="engineers/">For Engineers</a>: using the code.</li>
+<li><a href="creative/">For Creatives</a>: using the art, audio and docs.</li>
+<li><a href="commercial/">For Commercial Partners</a>: selling something built on AeroBeat.</li>
+<li><a href="hardware/">For Hardware Partners</a>: writing support for a device.</li>
+<li><a href="attribution/">Attribution Guide</a>: how to give credit.</li>
+<li><a href="CONTRIBUTING/">Contributing</a> and the historical <a href="CLA/">CLA</a>.</li>
+</ul>
 
 
 
@@ -2977,7 +2998,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:49:25 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 19:07:16 UTC">November 30, 2026</span>
   </span>
 
     
