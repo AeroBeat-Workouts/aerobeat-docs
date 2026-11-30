@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ugc-api-manager-topology" class="md-skip">
+        <a href="#browser-api-manager-aerobeat-web-api" class="md-skip">
           Skip to content
         </a>
       
@@ -2502,304 +2502,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#decision-summary" class="md-nav__link">
+  <a href="#what-it-replaced" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Decision summary
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Decision summary">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-aerobeat-tool-api-should-be-the-godot-imported-identityaccessentitlement-manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. aerobeat-tool-api should be the Godot-imported identity/access/entitlement manager
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-modio-specific-behavior-should-stay-in-dedicated-adapter-repos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. mod.io-specific behavior should stay in dedicated adapter repos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-a-separate-workflowdomain-repo-is-still-premature" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. A separate workflow/domain repo is still premature
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#recommended-repo-responsibilities" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Recommended repo responsibilities
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Recommended repo responsibilities">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#aerobeat-tool-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        aerobeat-tool-api
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#aerobeat-vendor-modio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        aerobeat-vendor-modio
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#aerobeat-tool-core" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        aerobeat-tool-core
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#product-repos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Product repos
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dependency-direction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dependency direction
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Dependency direction">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#day-one-dependency-graph" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Day-one dependency graph
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#expanded-directional-view" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Expanded directional view
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#why-aerobeat-tool-api-is-the-cleanest-owner" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why aerobeat-tool-api is the cleanest owner
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Why aerobeat-tool-api is the cleanest owner">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#it-matches-the-documented-architecture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        It matches the documented architecture
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#it-matches-godotenv-package-consumption" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        It matches GodotEnv package consumption
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#it-preserves-vendor-replaceability" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        It preserves vendor replaceability
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#it-keeps-public-contracts-aerobeat-shaped" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        It keeps public contracts AeroBeat-shaped
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#anti-patterns-aerobeat-should-avoid" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Anti-patterns AeroBeat should avoid
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Anti-patterns AeroBeat should avoid">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-direct-modio-calls-from-product-repos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Direct mod.io calls from product repos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-treating-provider-ids-as-canonical-content-ids" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Treating provider IDs as canonical content IDs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-letting-provider-ownership-semantics-become-the-durable-product-contract" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Letting provider ownership semantics become the durable product contract
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-letting-provider-moderation-or-availability-imply-runtime-trust" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Letting provider moderation or availability imply runtime trust
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#5-smearing-network-policy-across-many-repos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Smearing network policy across many repos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#6-over-splitting-before-stable-seams-exist" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Over-splitting before stable seams exist
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#recommended-public-shape-for-aerobeat-tool-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Recommended public shape for aerobeat-tool-api
+        What it replaced
       
     </span>
   </a>
@@ -2807,10 +2513,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#repo-creation-recommendation" class="md-nav__link">
+  <a href="#the-idea-that-carried-over" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Repo-creation recommendation
+        The idea that carried over
       
     </span>
   </a>
@@ -2818,10 +2524,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#final-recommendation" class="md-nav__link">
+  <a href="#what-it-offers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Final recommendation
+        What it offers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sign-in-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sign-in interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next step
       
     </span>
   </a>
@@ -3121,304 +2860,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#decision-summary" class="md-nav__link">
+  <a href="#what-it-replaced" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Decision summary
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Decision summary">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-aerobeat-tool-api-should-be-the-godot-imported-identityaccessentitlement-manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. aerobeat-tool-api should be the Godot-imported identity/access/entitlement manager
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-modio-specific-behavior-should-stay-in-dedicated-adapter-repos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. mod.io-specific behavior should stay in dedicated adapter repos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-a-separate-workflowdomain-repo-is-still-premature" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. A separate workflow/domain repo is still premature
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#recommended-repo-responsibilities" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Recommended repo responsibilities
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Recommended repo responsibilities">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#aerobeat-tool-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        aerobeat-tool-api
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#aerobeat-vendor-modio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        aerobeat-vendor-modio
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#aerobeat-tool-core" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        aerobeat-tool-core
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#product-repos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Product repos
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dependency-direction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dependency direction
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Dependency direction">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#day-one-dependency-graph" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Day-one dependency graph
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#expanded-directional-view" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Expanded directional view
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#why-aerobeat-tool-api-is-the-cleanest-owner" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why aerobeat-tool-api is the cleanest owner
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Why aerobeat-tool-api is the cleanest owner">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#it-matches-the-documented-architecture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        It matches the documented architecture
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#it-matches-godotenv-package-consumption" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        It matches GodotEnv package consumption
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#it-preserves-vendor-replaceability" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        It preserves vendor replaceability
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#it-keeps-public-contracts-aerobeat-shaped" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        It keeps public contracts AeroBeat-shaped
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#anti-patterns-aerobeat-should-avoid" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Anti-patterns AeroBeat should avoid
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Anti-patterns AeroBeat should avoid">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-direct-modio-calls-from-product-repos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Direct mod.io calls from product repos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-treating-provider-ids-as-canonical-content-ids" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Treating provider IDs as canonical content IDs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-letting-provider-ownership-semantics-become-the-durable-product-contract" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Letting provider ownership semantics become the durable product contract
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-letting-provider-moderation-or-availability-imply-runtime-trust" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Letting provider moderation or availability imply runtime trust
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#5-smearing-network-policy-across-many-repos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Smearing network policy across many repos
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#6-over-splitting-before-stable-seams-exist" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Over-splitting before stable seams exist
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#recommended-public-shape-for-aerobeat-tool-api" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Recommended public shape for aerobeat-tool-api
+        What it replaced
       
     </span>
   </a>
@@ -3426,10 +2871,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#repo-creation-recommendation" class="md-nav__link">
+  <a href="#the-idea-that-carried-over" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Repo-creation recommendation
+        The idea that carried over
       
     </span>
   </a>
@@ -3437,10 +2882,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#final-recommendation" class="md-nav__link">
+  <a href="#what-it-offers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Final recommendation
+        What it offers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sign-in-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sign-in interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next step
       
     </span>
   </a>
@@ -3467,279 +2945,86 @@
   
 
 
-<h1 id="ugc-api-manager-topology">UGC API Manager Topology<a class="headerlink" href="#ugc-api-manager-topology" title="Permanent link">&para;</a></h1>
-<p>This document defines the recommended repo and package topology for AeroBeat's online content stack now that:</p>
+<h1 id="browser-api-manager-aerobeat-web-api">Browser API Manager (<code>aerobeat-web-api</code>)<a class="headerlink" href="#browser-api-manager-aerobeat-web-api" title="Permanent link">&para;</a></h1>
+<p><code>aerobeat-web-api</code> is the one place the browser game talks to the AeroBeat API. It knows who the athlete is, what tier they have, and how to call the API with their sign-in token attached.</p>
+<p>It is built and tested as of 2026-11-30. The game does not use it yet.</p>
+<h2 id="what-it-replaced">What it replaced<a class="headerlink" href="#what-it-replaced" title="Permanent link">&para;</a></h2>
+<p>The Godot prototype planned an <code>aerobeat-tool-api</code> singleton (<code>AeroApiManager</code>). That singleton would have wrapped a mod.io community catalog (<code>aerobeat-vendor-modio</code>) and platform-store purchases of "premium workouts". This page used to describe that plan under the title "UGC API Manager Topology".</p>
+<p>That plan was dropped:</p>
 <ul>
-<li><strong>AeroBeat is explicitly free-to-play</strong></li>
-<li>the product supports <strong>free workouts</strong> and <strong>premium workouts</strong></li>
-<li><strong>mod.io is the current outer community/distribution layer</strong></li>
-<li>AeroBeat still needs an <strong>AeroBeat-owned account and entitlement architecture</strong></li>
+<li>There is no mod.io catalog. Songs come from BeatSaver, local files and the chart generation service.</li>
+<li>There are no per-workout purchases. Payment is one subscription, AeroBeat Premium.</li>
+<li>The Godot singleton is replaced by a browser package with the same job.</li>
 </ul>
-<p>The short version:</p>
-<ul>
-<li><strong>Yes:</strong> <code>aerobeat-tool-api</code> should be the Godot-imported singleton/service layer.</li>
-<li><strong>No:</strong> product repos should not talk to mod.io directly.</li>
-<li><strong>Yes:</strong> provider-specific code should live behind explicit adapter repos.</li>
-<li><strong>No:</strong> <code>aerobeat-tool-api</code> must not be framed as a thin mod.io wrapper.</li>
-</ul>
-<p>The goal is to keep AeroBeat's public contracts, identity model, access policy, and trust decisions <strong>AeroBeat-owned</strong>, while making the current mod.io path concrete enough to build now and replace later if needed.</p>
-<h2 id="decision-summary">Decision summary<a class="headerlink" href="#decision-summary" title="Permanent link">&para;</a></h2>
-<h3 id="1-aerobeat-tool-api-should-be-the-godot-imported-identityaccessentitlement-manager">1. <code>aerobeat-tool-api</code> should be the Godot-imported identity/access/entitlement manager<a class="headerlink" href="#1-aerobeat-tool-api-should-be-the-godot-imported-identityaccessentitlement-manager" title="Permanent link">&para;</a></h3>
-<p><code>aerobeat-tool-api</code> is the correct semantic lane for the client-facing online manager because it should own the AeroBeat-facing surface for:</p>
-<ul>
-<li>athlete session and account state</li>
-<li>linked-account and access status</li>
-<li>free vs premium workout access checks</li>
-<li>library sync and owned-workout views</li>
-<li>discovery of AeroBeat-approved content</li>
-<li>creator submission/status flows</li>
-<li>trusted install/download policy</li>
-<li>provider orchestration behind an AeroBeat-shaped contract</li>
-</ul>
-<p>It should become the <strong>only repo that assemblies and product-level Godot packages import for online workout/content access</strong>.</p>
-<p>That means <code>aerobeat-assembly-community</code>, <code>aerobeat-feature-boxing</code>, <code>aerobeat-feature-flow</code>, and future UI shells should depend on <code>aerobeat-tool-api</code> for online content behavior instead of embedding provider calls or bespoke HTTP glue.</p>
-<h3 id="2-modio-specific-behavior-should-stay-in-dedicated-adapter-repos">2. mod.io-specific behavior should stay in dedicated adapter repos<a class="headerlink" href="#2-modio-specific-behavior-should-stay-in-dedicated-adapter-repos" title="Permanent link">&para;</a></h3>
-<p>Provider-specific behavior should not accumulate inside gameplay repos, UI repos, or the public API manager contract.</p>
-<p>The minimum concrete provider repo needed now is:</p>
-<ul>
-<li><strong><code>aerobeat-vendor-modio</code></strong></li>
-<li>owns mod.io REST/auth/listing/upload/download mapping</li>
-<li>owns provider-side purchase/ownership transport only where official, non-deprecated surfaces legitimately support it</li>
-<li>owns provider DTOs and provider-specific error normalization</li>
-<li>translates provider objects into AeroBeat-facing results consumed by <code>aerobeat-tool-api</code></li>
-</ul>
-<p>A creator-specific split such as <code>aerobeat-vendor-modio-creator</code> remains a future-only option if real code pressure proves it necessary.</p>
-<h3 id="3-a-separate-workflowdomain-repo-is-still-premature">3. A separate workflow/domain repo is still premature<a class="headerlink" href="#3-a-separate-workflowdomain-repo-is-still-premature" title="Permanent link">&para;</a></h3>
-<p>For the current stage, AeroBeat does <strong>not</strong> need a separate repo like:</p>
-<ul>
-<li><code>aerobeat-tool-ugc-workflows</code></li>
-<li><code>aerobeat-domain-ugc</code></li>
-<li><code>aerobeat-service-submissions</code></li>
-</ul>
-<p>Right now the cleaner split is:</p>
-<ul>
-<li><strong>AeroBeat-facing identity/access/entitlement manager</strong> in <code>aerobeat-tool-api</code></li>
-<li><strong>provider-specific mod.io implementation</strong> in <code>aerobeat-vendor-modio</code></li>
-<li><strong>product repos consume only the manager</strong></li>
-</ul>
-<p>A separate workflow/domain repo becomes justified only if AeroBeat later has multiple providers, non-Godot consumers that need the same orchestration cleanly, or backend orchestration large enough to deserve its own boundary.</p>
-<h2 id="recommended-repo-responsibilities">Recommended repo responsibilities<a class="headerlink" href="#recommended-repo-responsibilities" title="Permanent link">&para;</a></h2>
-<h3 id="aerobeat-tool-api"><code>aerobeat-tool-api</code><a class="headerlink" href="#aerobeat-tool-api" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> AeroBeat-facing client API manager singleton imported into Godot consumers.</p>
-<p><strong>Owns:</strong></p>
-<ul>
-<li>repo-specific singleton/autoload entrypoint (for example <code>AeroApiManager.gd</code> in <code>aerobeat-tool-api</code>)</li>
-<li>explicit post-clone rename away from template placeholder names such as <code>AeroToolManager</code>, using the canonical <code>aerobeat-template-tool</code> GitHub repo as the clone source rather than any docs-hosted payload</li>
-<li>guest/session handling for AeroBeat APIs</li>
-<li>athlete identity/access status exposed in AeroBeat terms</li>
-<li>request orchestration to AeroBeat-owned endpoints</li>
-<li>resilience behavior such as retry/backoff and rate-limit handling</li>
-<li>response parsing into AeroBeat-facing DTOs/resources</li>
-<li>trusted install/download policy helpers</li>
-<li>library sync helpers used by assemblies</li>
-<li>creator submission/status service surfaces</li>
-<li>provider selection only as configuration/composition, not vendor business logic</li>
-</ul>
-<p><strong>Must not own:</strong></p>
-<ul>
-<li>raw mod.io DTOs as its primary public contract</li>
-<li>direct platform-account-linking mechanics as public API shape</li>
-<li>vendor wallet/purchased-content terminology as the canonical long-term vocabulary</li>
-<li>direct gameplay logic</li>
-<li>feature-specific UI flows</li>
-<li>ad hoc one-off HTTP calls in random scenes/scripts</li>
-</ul>
-<h3 id="aerobeat-vendor-modio"><code>aerobeat-vendor-modio</code><a class="headerlink" href="#aerobeat-vendor-modio" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> replaceable provider adapter for mod.io.</p>
-<p><strong>Owns:</strong></p>
-<ul>
-<li>mod.io auth/session exchange helpers as needed</li>
-<li>mod.io request construction and response parsing</li>
-<li>provider listing/search/subscription/upload/download mapping</li>
-<li>provider-side ownership/purchase sync mechanics only through official, non-deprecated surfaces we can actually rely on</li>
-<li>provider object ID ↔ AeroBeat mapping helpers where required</li>
-<li>provider-specific error normalization for the manager layer</li>
-<li>mod.io-specific DTOs kept out of product repos</li>
-<li>vendor-local facade/workbench helpers named after the actual provider (for example <code>ModioVendorFacade.gd</code>), not as generic public manager identities</li>
-</ul>
-<p><strong>Must not own:</strong></p>
-<ul>
-<li>canonical AeroBeat athlete/account identity</li>
-<li>long-term AeroBeat entitlement vocabulary</li>
-<li>gameplay/runtime code</li>
-<li>direct assembly integration contracts</li>
-<li>the public product-facing singleton surface</li>
-</ul>
-<h3 id="aerobeat-tool-core"><code>aerobeat-tool-core</code><a class="headerlink" href="#aerobeat-tool-core" title="Permanent link">&para;</a></h3>
-<p><strong>Role:</strong> common tool-side contracts.</p>
-<p><strong>Owns:</strong></p>
-<ul>
-<li>shared tool/service abstractions</li>
-<li>shared request/result/progress DTO patterns where those are tool-common</li>
-<li>interfaces that <code>aerobeat-tool-api</code> or provider adapters may share</li>
-</ul>
-<p><strong>Must not own:</strong></p>
-<ul>
-<li>mod.io-specific implementation</li>
-<li>the concrete API manager singleton implementation</li>
-</ul>
-<h3 id="product-repos">Product repos<a class="headerlink" href="#product-repos" title="Permanent link">&para;</a></h3>
-<p>Examples:</p>
-<ul>
-<li><code>aerobeat-assembly-community</code></li>
-<li><code>aerobeat-feature-boxing</code></li>
-<li><code>aerobeat-feature-flow</code></li>
-<li><code>aerobeat-ui-shell-desktop-community</code></li>
-</ul>
-<p><strong>Role:</strong> consume trusted AeroBeat-facing online services.</p>
-<p><strong>Owns:</strong></p>
-<ul>
-<li>product UX</li>
-<li>feature/runtime behavior</li>
-<li>assembly wiring</li>
-<li>calling the manager's stable AeroBeat-facing interfaces</li>
-</ul>
-<p><strong>Must not own:</strong></p>
-<ul>
-<li>direct mod.io HTTP calls</li>
-<li>direct provider DTO usage as durable product contracts</li>
-<li>duplicated auth/retry/network policy stacks</li>
-</ul>
-<h2 id="dependency-direction">Dependency direction<a class="headerlink" href="#dependency-direction" title="Permanent link">&para;</a></h2>
-<p>The dependency rule should be simple and strict.</p>
-<h3 id="day-one-dependency-graph">Day-one dependency graph<a class="headerlink" href="#day-one-dependency-graph" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>product repos / assemblies / UI shells
-  -&gt; aerobeat-tool-api
-    -&gt; aerobeat-tool-core
-    -&gt; aerobeat-vendor-modio
+<p>The Godot-era page is in the <a href="../../archive/godot-era/architecture/ugc-api-manager-topology/">archive</a>.</p>
+<h2 id="the-idea-that-carried-over">The idea that carried over<a class="headerlink" href="#the-idea-that-carried-over" title="Permanent link">&para;</a></h2>
+<p><strong>Product code talks to one AeroBeat-shaped manager. The manager talks to vendors through interfaces.</strong> No game package imports a Cognito or Stripe SDK. Swapping a vendor means changing one constructor argument.</p>
+<pre class="mermaid"><code>flowchart LR
+  G["Game (aerobeat-web-assembly)"] -. planned .-&gt; M["aerobeat-web-api"]
+  M -- "SignInProvider interface" --&gt; C["aerobeat-web-vendor-cognito"]
+  M -- "fetch with token" --&gt; API["api.aerobeat-workouts.com"]
+  C --&gt; COG["Cognito hosted sign-in"]
+  API -- "checkout / portal URLs" --&gt; M</code></pre>
+<h2 id="what-it-offers">What it offers<a class="headerlink" href="#what-it-offers" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createCognitoSignIn</span><span class="p">,</span><span class="w"> </span><span class="nx">AEROBEAT_COGNITO</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@aerobeat/web-vendor-cognito"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createAeroWebApi</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@aerobeat/web-api"</span><span class="p">;</span>
 
-AeroBeat-owned backend APIs
-  &lt;- aerobeat-tool-api
+<span class="kd">const</span><span class="w"> </span><span class="nx">api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">createAeroWebApi</span><span class="p">({</span><span class="w"> </span><span class="nx">signIn</span><span class="o">:</span><span class="w"> </span><span class="nx">createCognitoSignIn</span><span class="p">({</span><span class="w"> </span><span class="p">...</span><span class="nx">AEROBEAT_COGNITO</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">redirectUri</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="si">}</span><span class="sb">/auth/callback`</span><span class="p">,</span><span class="w"> </span><span class="nx">logoutUri</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="si">}</span><span class="sb">/`</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">});</span>
 
-mod.io APIs
-  &lt;- aerobeat-vendor-modio
+<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">ready</span><span class="p">();</span><span class="w">          </span><span class="c1">// finish a sign-in redirect if this page load is one; load the athlete</span>
+<span class="nx">api</span><span class="p">.</span><span class="nx">athlete</span><span class="p">;</span><span class="w">                </span><span class="c1">// {athleteId, email, tier: "free" | "paid" | "admin"} or null</span>
+<span class="nx">api</span><span class="p">.</span><span class="nx">onChange</span><span class="p">((</span><span class="nx">a</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">render</span><span class="p">(</span><span class="nx">a</span><span class="p">));</span>
+<span class="nx">api</span><span class="p">.</span><span class="nx">signIn</span><span class="p">({</span><span class="w"> </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="s2">"Google"</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// or api.signIn() for email and password</span>
+<span class="nx">api</span><span class="p">.</span><span class="nx">signOut</span><span class="p">();</span>
+<span class="nx">api</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">();</span><span class="w">            </span><span class="c1">// go to the Stripe payment page (URL comes from the API)</span>
+<span class="nx">api</span><span class="p">.</span><span class="nx">manageBilling</span><span class="p">();</span><span class="w">        </span><span class="c1">// go to the Stripe billing portal</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">request</span><span class="p">(</span><span class="s2">"/v1/requests"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="s2">"beatsaver"</span><span class="p">,</span><span class="w"> </span><span class="nx">mapId</span><span class="o">:</span><span class="w"> </span><span class="s2">"3a5d4"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
-<h3 id="expanded-directional-view">Expanded directional view<a class="headerlink" href="#expanded-directional-view" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>aerobeat-assembly-community
-  -&gt; aerobeat-tool-api
-  -&gt; aerobeat-feature-boxing
-  -&gt; aerobeat-feature-flow
-
-future product/UI repos
-  -&gt; aerobeat-tool-api
-
-`aerobeat-tool-api`
-  -&gt; `aerobeat-tool-core`
-  -&gt; `aerobeat-vendor-modio`
-
-`aerobeat-vendor-modio`
-  -&gt; provider SDK/HTTP client glue only
-
-never:
-  product repo -&gt; mod.io directly
-  feature repo -&gt; mod.io directly
-  UI shell -&gt; mod.io directly
-  product repo -&gt; vendor DTO repo as primary contract
-</code></pre></div>
-<h2 id="why-aerobeat-tool-api-is-the-cleanest-owner">Why <code>aerobeat-tool-api</code> is the cleanest owner<a class="headerlink" href="#why-aerobeat-tool-api-is-the-cleanest-owner" title="Permanent link">&para;</a></h2>
-<h3 id="it-matches-the-documented-architecture">It matches the documented architecture<a class="headerlink" href="#it-matches-the-documented-architecture" title="Permanent link">&para;</a></h3>
-<p>The backend API and hybrid UGC docs already say the game client should integrate through AeroBeat API surfaces. Making <code>aerobeat-tool-api</code> the singleton manager keeps that direction coherent while tightening the newer identity/access/entitlement framing.</p>
-<h3 id="it-matches-godotenv-package-consumption">It matches GodotEnv package consumption<a class="headerlink" href="#it-matches-godotenv-package-consumption" title="Permanent link">&para;</a></h3>
-<p><code>aerobeat-tool-api</code> is already set up as a repo-root-consumed package with a hidden <code>.testbed/</code> workbench for development. That is the right shape for a reusable autoload/service package that multiple assemblies can install without importing gameplay baggage.</p>
-<p><code>aerobeat-vendor-modio</code> should follow the same hidden <code>.testbed/</code> workbench pattern for provider-local smoke tests and fixtures, but its public teaching surface should stay vendor-local: think <code>ModioVendorFacade</code> and provider adapters behind it, not a second generic product-wide manager.</p>
-<h3 id="it-preserves-vendor-replaceability">It preserves vendor replaceability<a class="headerlink" href="#it-preserves-vendor-replaceability" title="Permanent link">&para;</a></h3>
-<p>If <code>aerobeat-tool-api</code> depends on a provider adapter instead of inlining mod.io concerns everywhere, AeroBeat can later:</p>
 <ul>
-<li>replace mod.io with another shell</li>
-<li>support a second provider in parallel</li>
-<li>shift more traffic back to first-party endpoints</li>
-<li>preserve a stable athlete/account/access contract while transport changes underneath</li>
+<li><code>athlete</code> comes from <code>GET /v1/me</code>, so it reflects AeroBeat's own record, not the sign-in token.</li>
+<li><code>request()</code> attaches the token when signed in. API errors become <code>AeroApiError</code> with the published <code>code</code>, <code>status</code> and <code>retryable</code>.</li>
+<li>The default API base is <code>https://api.aerobeat-workouts.com</code>.</li>
 </ul>
-<h3 id="it-keeps-public-contracts-aerobeat-shaped">It keeps public contracts AeroBeat-shaped<a class="headerlink" href="#it-keeps-public-contracts-aerobeat-shaped" title="Permanent link">&para;</a></h3>
-<p>The manager's public surface should speak in AeroBeat concepts such as:</p>
+<h2 id="the-sign-in-interface">The sign-in interface<a class="headerlink" href="#the-sign-in-interface" title="Permanent link">&para;</a></h2>
+<p><code>aerobeat-web-api</code> accepts any object with four methods:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>beginSignIn({provider?})</code></td>
+<td style="text-align: left;">Send the browser to the sign-in page.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>completeSignIn(url)</code></td>
+<td style="text-align: left;">Finish the redirect back to <code>/auth/callback</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>getToken()</code></td>
+<td style="text-align: left;">Return a current ID token, refreshing it if needed, or <code>null</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>signOut()</code></td>
+<td style="text-align: left;">Revoke the session and clear local tokens.</td>
+</tr>
+</tbody>
+</table>
+<p><code>aerobeat-web-vendor-cognito</code> implements it with Cognito's hosted page and the authorization code flow with PKCE. No secret is stored in the browser.</p>
+<p>There is no browser payment vendor. Checkout and the billing portal are Stripe pages whose URLs come from the API.</p>
+<h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h2>
 <ul>
-<li>athlete identity</li>
-<li>linked accounts</li>
-<li>workout access</li>
-<li>free vs premium entitlement state</li>
-<li>content IDs</li>
-<li>approval/trust state</li>
-<li>library sync</li>
-<li>install/download intent</li>
-<li>creator submission state</li>
+<li><code>npm test</code> runs unit tests with fakes.</li>
+<li><code>npm run test:browser</code> runs real Chromium against the real hosted sign-in page and the live API, using a throwaway athlete. It needs the <code>aerobeat</code> AWS profile.</li>
+<li><code>npm run testpage</code> serves a manual sign-in page at <code>http://localhost:5173</code>.</li>
 </ul>
-<p>not raw provider-native field names, wallet mechanics, or object lifecycles.</p>
-<h2 id="anti-patterns-aerobeat-should-avoid">Anti-patterns AeroBeat should avoid<a class="headerlink" href="#anti-patterns-aerobeat-should-avoid" title="Permanent link">&para;</a></h2>
-<h3 id="1-direct-modio-calls-from-product-repos">1. Direct mod.io calls from product repos<a class="headerlink" href="#1-direct-modio-calls-from-product-repos" title="Permanent link">&para;</a></h3>
-<p>This is still the main architectural hiss point.</p>
-<h3 id="2-treating-provider-ids-as-canonical-content-ids">2. Treating provider IDs as canonical content IDs<a class="headerlink" href="#2-treating-provider-ids-as-canonical-content-ids" title="Permanent link">&para;</a></h3>
-<p>mod.io IDs should remain mappings, not the primary identity the runtime or access system keys off.</p>
-<h3 id="3-letting-provider-ownership-semantics-become-the-durable-product-contract">3. Letting provider ownership semantics become the durable product contract<a class="headerlink" href="#3-letting-provider-ownership-semantics-become-the-durable-product-contract" title="Permanent link">&para;</a></h3>
-<p>Even if mod.io currently serves as the purchased-content server after platform-originated sync, AeroBeat should not hard-code vendor wallet semantics into its long-term public API vocabulary.</p>
-<h3 id="4-letting-provider-moderation-or-availability-imply-runtime-trust">4. Letting provider moderation or availability imply runtime trust<a class="headerlink" href="#4-letting-provider-moderation-or-availability-imply-runtime-trust" title="Permanent link">&para;</a></h3>
-<p>A provider listing being visible or downloadable must not imply that the client is allowed to mount or trust it.</p>
-<h3 id="5-smearing-network-policy-across-many-repos">5. Smearing network policy across many repos<a class="headerlink" href="#5-smearing-network-policy-across-many-repos" title="Permanent link">&para;</a></h3>
-<p>Retries, token handling, guest/session behavior, rate-limit handling, and error normalization should not be reimplemented in every product surface.</p>
-<h3 id="6-over-splitting-before-stable-seams-exist">6. Over-splitting before stable seams exist<a class="headerlink" href="#6-over-splitting-before-stable-seams-exist" title="Permanent link">&para;</a></h3>
-<p>One manager repo plus one provider adapter repo is still the clean starting point.</p>
-<h2 id="recommended-public-shape-for-aerobeat-tool-api">Recommended public shape for <code>aerobeat-tool-api</code><a class="headerlink" href="#recommended-public-shape-for-aerobeat-tool-api" title="Permanent link">&para;</a></h2>
-<p>The manager should expose a small AeroBeat-facing service surface, for example:</p>
-<ul>
-<li><code>services/auth/</code></li>
-<li><code>services/account/</code></li>
-<li><code>services/discovery/</code></li>
-<li><code>services/library/</code></li>
-<li><code>services/entitlements/</code></li>
-<li><code>services/submissions/</code></li>
-<li><code>services/downloads/</code></li>
-<li><code>interfaces/provider_adapter.gd</code></li>
-<li><code>providers/</code> composition glue that wires the active adapter</li>
-<li><code>autoload/</code> or <code>src/AeroApiManager.gd</code> singleton entrypoint</li>
-<li>rename template placeholder manager names during repo creation instead of shipping <code>AeroToolManager</code> verbatim; the docs should link to the canonical template repo and never embed the placeholder runtime payload themselves</li>
-</ul>
-<p>A healthy shape is:</p>
-<div class="highlight"><pre><span></span><code>aerobeat-tool-api/
-├── src/
-│   ├── AeroApiManager.gd
-│   ├── interfaces/
-│   │   └── ugc_provider_adapter.gd
-│   ├── services/
-│   │   ├── auth/
-│   │   ├── account/
-│   │   ├── discovery/
-│   │   ├── library/
-│   │   ├── entitlements/
-│   │   ├── submissions/
-│   │   └── downloads/
-│   ├── models/
-│   └── providers/
-│       └── active_provider_registry.gd
-└── .testbed/
-</code></pre></div>
-<p>The mod.io-specific implementation should stay outside this repo unless kept behind extremely strict internal boundaries during an early bootstrap. Even then, the target state should remain an extracted adapter repo.</p>
-<h2 id="repo-creation-recommendation">Repo-creation recommendation<a class="headerlink" href="#repo-creation-recommendation" title="Permanent link">&para;</a></h2>
-<p>Recommended next repo-creation / hardening order:</p>
-<ol>
-<li><strong>Harden <code>aerobeat-tool-api</code> as the singleton identity/access/entitlement manager</strong></li>
-<li>define public AeroBeat-facing service interfaces</li>
-<li>add provider-adapter seam</li>
-<li>keep package import shape GodotEnv-friendly</li>
-<li><strong>Create or continue hardening <code>aerobeat-vendor-modio</code></strong></li>
-<li>implement the first provider adapter behind that seam</li>
-<li>keep all mod.io DTOs and request logic there</li>
-<li><strong>Only then evaluate additional splits</strong></li>
-<li>only create further workflow/provider repos if code pressure proves it necessary</li>
-</ol>
-<h2 id="final-recommendation">Final recommendation<a class="headerlink" href="#final-recommendation" title="Permanent link">&para;</a></h2>
-<p>For the current AeroBeat online content stack:</p>
-<ul>
-<li>treat <strong><code>aerobeat-tool-api</code> as the Godot-imported identity/access/entitlement manager</strong></li>
-<li>keep <strong><code>aerobeat-vendor-modio</code> as the single provider adapter repo actually needed now</strong></li>
-<li><strong>do not</strong> create a separate workflow/domain repo yet</li>
-<li>enforce dependency direction so <strong>product repos only consume <code>aerobeat-tool-api</code></strong></li>
-<li>prohibit direct mod.io integration from assemblies, features, and UI shells</li>
-</ul>
-<p>That keeps the current mod.io path practical without giving mod.io ownership over AeroBeat's long-term account, access, or trust architecture.</p>
+<h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">&para;</a></h2>
+<p>Wire <code>aerobeat-web-api</code> into <code>aerobeat-web-assembly</code>: a sign-in button, the athlete's tier, Subscribe and Manage billing, and requesting generated charts. That work belongs to the AeroBeat game integration and has not started.</p>
+<p>See also: <a href="../account-identity-and-entitlements/">Account, Identity, and Entitlements</a> and <a href="../backend_api/">Backend API</a>.</p>
 
 
 
@@ -3760,7 +3045,7 @@ never:
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 31, 2026 00:28:29 UTC">May 31, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:45:16 UTC">November 30, 2026</span>
   </span>
 
     
