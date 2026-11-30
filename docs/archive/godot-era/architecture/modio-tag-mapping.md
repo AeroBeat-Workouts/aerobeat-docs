@@ -195,4 +195,4 @@ When uploader or sync tooling prepares a mod.io package/tag payload, it should f
 - [UGC Distribution Strategy](ugc-distribution-strategy.md)
 - [Content Repo Shapes](content-repo-shapes.md)
 - [Workout Package Storage and Discovery (Historical)](workout-package-storage-and-discovery.md)
-- [Content Model](content-model.md)
+- [Content Model](../../../architecture/content-model.md)

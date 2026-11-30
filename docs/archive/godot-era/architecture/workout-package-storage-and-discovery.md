@@ -6,12 +6,12 @@
 
     For current truth, use these pages instead:
 
-    - [Architecture Overview](overview.md)
-    - [Content Model](content-model.md)
+    - [Architecture Overview](../../../architecture/overview.md)
+    - [Content Model](../../../architecture/content-model.md)
     - [Content Repo Shapes (Current Contract Notes)](content-repo-shapes.md)
     - [UGC Distribution Strategy](ugc-distribution-strategy.md)
-    - [BeatSaver to Boxing v1 Conversion](beatsaver-boxing-v1-conversion.md)
-    - [BeatSaver to Flow v1 Conversion](beatsaver-flow-v1-conversion.md)
+    - [BeatSaver to Boxing v1 Conversion](../../../architecture/beatsaver-boxing-v1-conversion.md)
+    - [BeatSaver to Flow v1 Conversion](../../../architecture/beatsaver-flow-v1-conversion.md)
 
 ## Why this page was retired
 

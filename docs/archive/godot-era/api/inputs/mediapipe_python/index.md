@@ -16,7 +16,7 @@ Use these pages as the current architecture anchors:
 - [Input Pipeline](../../../architecture/input.md)
 - [Repository Map](../../../architecture/repository-map.md)
 - [Repo Structure Reference](../../../architecture/repo-structure-reference.md)
-- [Home](../../../index.md)
+- [Home](../../../../../index.md)
 
 ## Why this path still says `mediapipe_python`
 

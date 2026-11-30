@@ -38,11 +38,11 @@ If you need current implementation guidance for the default imported lane:
 
 ## Related current-truth docs
 
-- [Overview](overview.md)
-- [Content Model](content-model.md)
+- [Overview](../../../architecture/overview.md)
+- [Content Model](../../../architecture/content-model.md)
 - [UGC Modding](ugc_modding.md)
-- [BeatSaver to AeroBeat Boxing v1 Conversion](beatsaver-boxing-v1-conversion.md)
-- [BeatSaver to AeroBeat Flow v1 Conversion](beatsaver-flow-v1-conversion.md)
+- [BeatSaver to AeroBeat Boxing v1 Conversion](../../../architecture/beatsaver-boxing-v1-conversion.md)
+- [BeatSaver to AeroBeat Flow v1 Conversion](../../../architecture/beatsaver-flow-v1-conversion.md)
 
 ## Historical retention note
 

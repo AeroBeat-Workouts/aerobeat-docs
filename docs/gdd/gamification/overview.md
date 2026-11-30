@@ -12,8 +12,8 @@ That is enough to make progress visible without turning v1 into a premature live
 
 See also:
 
-- [Account and Retention Feature Phasing](../../architecture/account-retention-phasing.md)
-- [V1 Account and Retention Behavior](../../architecture/v1-account-retention-behavior.md)
+- [Account and Retention Feature Phasing](../../archive/godot-era/architecture/account-retention-phasing.md)
+- [V1 Account and Retention Behavior](../../archive/godot-era/architecture/v1-account-retention-behavior.md)
 
 ## V1 retention loop
 

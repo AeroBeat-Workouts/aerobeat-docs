@@ -11,11 +11,11 @@ For the current docs slice, AeroBeat's default creator-facing/imported content c
 
 Use these as the canonical sources of truth:
 
-- [BeatSaver to AeroBeat Flow v1 Conversion](beatsaver-flow-v1-conversion.md)
-- [BeatSaver to AeroBeat Boxing v1 Conversion](beatsaver-boxing-v1-conversion.md)
-- [Content Model](content-model.md)
-- [User Content Overview](../gdd/user-content/overview.md)
-- [Community Creations](../gdd/user-content/community-creations.md)
+- [BeatSaver to AeroBeat Flow v1 Conversion](../../../architecture/beatsaver-flow-v1-conversion.md)
+- [BeatSaver to AeroBeat Boxing v1 Conversion](../../../architecture/beatsaver-boxing-v1-conversion.md)
+- [Content Model](../../../architecture/content-model.md)
+- [User Content Overview](../../../gdd/user-content/overview.md)
+- [Community Creations](../../../gdd/user-content/community-creations.md)
 
 ## What is not current truth
 

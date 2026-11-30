@@ -2,99 +2,99 @@ import os
 
 # Mapping of local documentation paths to their GitHub repositories
 PLACEHOLDERS = {
-    "docs/api/assembly/community": {
+    "docs/archive/godot-era/api/assembly/community": {
         "title": "Assembly (Community)",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-assembly-community"
     },
-    "docs/api/assets/prototypes": {
+    "docs/archive/godot-era/api/assets/prototypes": {
         "title": "Prototype Assets",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-asset-prototypes"
     },
-    "docs/api/core": {
+    "docs/archive/godot-era/api/core": {
         "title": "Input Core Contracts",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-core"
     },
-    "docs/api/features/boxing": {
+    "docs/archive/godot-era/api/features/boxing": {
         "title": "Boxing Feature",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-feature-boxing"
     },
-    "docs/api/features/flow": {
+    "docs/archive/godot-era/api/features/flow": {
         "title": "Flow Feature",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-feature-flow"
     },
-    "docs/api/inputs/gamepad": {
+    "docs/archive/godot-era/api/inputs/gamepad": {
         "title": "Gamepad Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-gamepad"
     },
-    "docs/api/inputs/keyboard": {
+    "docs/archive/godot-era/api/inputs/keyboard": {
         "title": "Keyboard Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-keyboard"
     },
-    "docs/api/inputs/mouse": {
+    "docs/archive/godot-era/api/inputs/mouse": {
         "title": "Mouse Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-mouse"
     },
-    "docs/api/inputs/touch": {
+    "docs/archive/godot-era/api/inputs/touch": {
         "title": "Touch Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-touch"
     },
-    "docs/api/inputs/joycon-hid": {
+    "docs/archive/godot-era/api/inputs/joycon-hid": {
         "title": "Joycon Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-joycon-hid"
     },
-    "docs/api/inputs/keyboard": {
+    "docs/archive/godot-era/api/inputs/keyboard": {
         "title": "Keyboard Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-keyboard"
     },
-    "docs/api/inputs/mediapipe_native": {
+    "docs/archive/godot-era/api/inputs/mediapipe_native": {
         "title": "MediaPipe Native Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-mediapipe-native"
     },
-    "docs/api/inputs/mediapipe_python": {
+    "docs/archive/godot-era/api/inputs/mediapipe_python": {
         "title": "MediaPipe Python Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-mediapipe-python"
     },
-    "docs/api/inputs/mouse": {
+    "docs/archive/godot-era/api/inputs/mouse": {
         "title": "Mouse Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-mouse"
     },
-    "docs/api/inputs/touch": {
+    "docs/archive/godot-era/api/inputs/touch": {
         "title": "Touch Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-touch"
     },
-    "docs/api/inputs/xr": {
+    "docs/archive/godot-era/api/inputs/xr": {
         "title": "XR Input",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-input-xr"
     },
-    "docs/api/tools/api": {
+    "docs/archive/godot-era/api/tools/api": {
         "title": "Backend Api",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-tool-api"
     },
-    "docs/api/tools/settings": {
+    "docs/archive/godot-era/api/tools/settings": {
         "title": "Athlete Settings",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-tool-settings"
     },
-    "docs/api/ui/core": {
+    "docs/archive/godot-era/api/ui/core": {
         "title": "UI Core",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-ui-core"
     },
-    "docs/api/ui/kit-community": {
+    "docs/archive/godot-era/api/ui/kit-community": {
         "title": "UI-Kit Community",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-ui-kit-community"
     },
-    "docs/api/ui/shell-desktop-community": {
+    "docs/archive/godot-era/api/ui/shell-desktop-community": {
         "title": "UI-Shell Desktop Community",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-ui-shell-desktop-community"
     },
-    "docs/api/ui/shell-mobile-community": {
+    "docs/archive/godot-era/api/ui/shell-mobile-community": {
         "title": "UI-Shell Mobile Community",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-ui-shell-mobile-community"
     },
-    "docs/api/ui/shell-web-community": {
+    "docs/archive/godot-era/api/ui/shell-web-community": {
         "title": "UI-Shell Web Community",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-ui-shell-web-community"
     },
-    "docs/api/ui/shell-xr-community": {
+    "docs/archive/godot-era/api/ui/shell-xr-community": {
         "title": "UI-Shell XR Community",
         "repo": "https://github.com/AeroBeat-Workouts/aerobeat-ui-shell-xr-community"
     }

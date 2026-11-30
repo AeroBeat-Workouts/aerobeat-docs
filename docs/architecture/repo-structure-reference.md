@@ -48,7 +48,7 @@ aerobeat-content-core/
 
 `Song`, `Chart`, `Set`, and `Workout` live in `aerobeat-content-core`. Shared chart-envelope fields, content-package manifest contracts, registry/query interfaces, workout-resolution contracts, schema-version rules, migration interfaces, and cross-tool/runtime validation types also live there.
 
-For the more opinionated day-one shape of both `aerobeat-content-core` and the first concrete authoring repo, see [Content Repo Shapes](content-repo-shapes.md).
+For the more opinionated day-one shape of both `aerobeat-content-core` and the first concrete authoring repo, see [Content Repo Shapes](../archive/godot-era/architecture/content-repo-shapes.md).
 
 ## D. Asset Core (`aerobeat-asset-core`)
 

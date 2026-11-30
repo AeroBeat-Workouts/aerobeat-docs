@@ -5,11 +5,11 @@
 
     Use these pages for current truth instead:
 
-    - [Architecture Overview](overview.md)
+    - [Architecture Overview](../../../architecture/overview.md)
     - [Content Repo Shapes](content-repo-shapes.md)
     - [Content Repo Shapes](content-repo-shapes.md)
-    - [BeatSaver Flow v1 Conversion](beatsaver-flow-v1-conversion.md)
-    - [BeatSaver Boxing v1 Conversion](beatsaver-boxing-v1-conversion.md)
+    - [BeatSaver Flow v1 Conversion](../../../architecture/beatsaver-flow-v1-conversion.md)
+    - [BeatSaver Boxing v1 Conversion](../../../architecture/beatsaver-boxing-v1-conversion.md)
 
 ## Why this page was superseded
 

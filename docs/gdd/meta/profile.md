@@ -6,7 +6,7 @@ It should feel useful the first week without pretending AeroBeat already ships a
 
 See also:
 
-- [V1 Account and Retention Behavior](../../architecture/v1-account-retention-behavior.md)
+- [V1 Account and Retention Behavior](../../archive/godot-era/architecture/v1-account-retention-behavior.md)
 - [Gamification & Habit Building](../gamification/overview.md)
 - [Athlete Preferences & Overrides](preferences.md)
 

@@ -58,8 +58,8 @@ For current work, prefer tool flows that align with the landed repos:
 
 ## Related current-truth docs
 
-- [Overview](overview.md)
-- [Content Model](content-model.md)
+- [Overview](../../../architecture/overview.md)
+- [Content Model](../../../architecture/content-model.md)
 - [UGC Modding](ugc_modding.md)
 - [Content Repo Shapes](content-repo-shapes.md)
 

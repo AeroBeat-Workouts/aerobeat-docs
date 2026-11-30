@@ -5,7 +5,7 @@
 
     Use these pages for current truth instead:
 
-    - [BeatSaver Boxing v1 Conversion](beatsaver-boxing-v1-conversion.md)
+    - [BeatSaver Boxing v1 Conversion](../../../architecture/beatsaver-boxing-v1-conversion.md)
     - [GodotEnv Convention Contract](godotenv-convention-contract.md)
     - [GodotEnv Clean-Break Removal Policy](godotenv-clean-break-removal-policy.md)
     - [Workflow](workflow.md)

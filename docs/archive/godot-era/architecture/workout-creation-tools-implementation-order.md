@@ -42,8 +42,8 @@ For current work, prefer implementation planning that:
 
 ## Related current-truth docs
 
-- [Overview](overview.md)
-- [Content Model](content-model.md)
+- [Overview](../../../architecture/overview.md)
+- [Content Model](../../../architecture/content-model.md)
 - [Content Repo Shapes](content-repo-shapes.md)
 - [UGC Modding](ugc_modding.md)
 

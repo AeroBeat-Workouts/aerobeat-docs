@@ -8,7 +8,7 @@
     - [GodotEnv Convention Contract](godotenv-convention-contract.md)
     - [GodotEnv Clean-Break Removal Policy](godotenv-clean-break-removal-policy.md)
     - [Workflow](workflow.md)
-    - [Architecture Overview](overview.md)
+    - [Architecture Overview](../../../architecture/overview.md)
 
 ## Historical context
 

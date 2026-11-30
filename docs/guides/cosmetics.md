@@ -16,9 +16,9 @@ Use cosmetics wording that stays inside these boundaries:
 For adjacent current-truth context, see:
 
 - [Account, Identity, and Entitlements](../architecture/account-identity-and-entitlements.md)
-- [UGC & Modding Architecture](../architecture/ugc_modding.md)
+- [UGC & Modding Architecture](../archive/godot-era/architecture/ugc_modding.md)
 - [Content Model](../architecture/content-model.md)
-- [Avatar Creation](avatar_creation.md)
+- [Avatar Creation](../archive/godot-era/guides/avatar_creation.md)
 
 ## What counts as a cosmetic
 

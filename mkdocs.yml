@@ -35,6 +35,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Status (November 2026): architecture/status-2026-11.md
   - Licensing:
     - Overview: licensing/index.md
     - For Engineers: licensing/engineers.md
@@ -45,123 +46,64 @@ nav:
     - CLA: licensing/CLA.md
     - Contributing: licensing/CONTRIBUTING.md
     - Code of Conduct: CODE_OF_CONDUCT.md
-    - Refund Policy: legal/refund_policy.md
   - Release Notes: releases/changelog.md
   - Guides:
     - Contributing Workflow: guides/contributing_workflow.md
-    - Feature Development: guides/feature_development.md
-    - Calibration Wizard: guides/calibration.md
+    - Calibration: guides/calibration.md
     - Accessibility Guide: guides/accessibility.md
     - Creator Quickstart: guides/modding_quickstart.md
     - Choreography:
       - Overview: guides/choreography/overview.md
       - Boxing: guides/choreography/boxing.md
       - Flow: guides/choreography/flow.md
-    - Skin Creation: guides/skins.md
-    - Avatar Creation: guides/avatar_creation.md
-    - Cosmetics Creation: guides/cosmetics.md
+    - Cosmetics (planned): guides/cosmetics.md
   - Game Design:
     - Overview: gdd/concept.md
     - Art:
       - Overview: gdd/art/overview.md
     - Economy:
-      - Currency: gdd/economy/currency.md
-      - Supporter Perks: gdd/economy/supporter_perks.md
+      - Workout Points (planned): gdd/economy/currency.md
     - Glossary: gdd/glossary/terms.md
     - Gameplay:
       - Boxing: gdd/gameplay/boxing.md
       - Flow: gdd/gameplay/flow.md
       - View Modes: gdd/gameplay/view-modes.md
     - Gamification:
-      - Overview: gdd/gamification/overview.md
-      - Quests: gdd/gamification/quests.md
+      - Overview (planned): gdd/gamification/overview.md
+      - Quests (planned): gdd/gamification/quests.md
     - Input System:
       - Overview: gdd/input-system/agnostic-input.md
     - Meta:
-      - Profile Hub: gdd/meta/profile.md
+      - Profile Hub (planned): gdd/meta/profile.md
       - Preferences: gdd/meta/preferences.md
-      - Locker Room: gdd/meta/locker_room.md
+      - Locker Room (planned): gdd/meta/locker_room.md
     - Modifiers:
-      - Overview: gdd/modifiers/accessibility.md
+      - Accessibility: gdd/modifiers/accessibility.md
       - Difficulty: gdd/modifiers/difficulty.md
     - Releases:
-      - Community: gdd/releases/community.md
-      - Stores & Arcades: gdd/releases/digital-stores-and-arcades.md
+      - Stores & Arcades (future): gdd/releases/digital-stores-and-arcades.md
     - Roadmap:
       - Future Roadmap: gdd/roadmap/future-roadmap.md
     - Social:
-      - Crews: gdd/social/crews.md
+      - Crews (planned): gdd/social/crews.md
     - User Content:
       - Overview: gdd/user-content/overview.md
       - Community Creations: gdd/user-content/community-creations.md
-      - Policing Content: gdd/user-content/policing-content.md
   - Architecture:
-    - Architecture:
-      - Overview: architecture/overview.md
-      - Audio: architecture/audio.md
-      - Account, Identity, and Entitlements: architecture/account-identity-and-entitlements.md
-      - Account and Retention Feature Phasing: architecture/account-retention-phasing.md
-      - V1 Account and Retention Behavior: architecture/v1-account-retention-behavior.md
-      - Backend API: architecture/backend_api.md
-      - Generated Chart Service API: architecture/generated-chart-service-api.md
-      - BeatSaver to Boxing v1 Conversion: architecture/beatsaver-boxing-v1-conversion.md
-      - BeatSaver to Flow v1 Conversion: architecture/beatsaver-flow-v1-conversion.md
-      - Cloud Baker: architecture/cloud_baker.md
-      - Coding Style: architecture/coding-style.md
-      - Content Model: architecture/content-model.md
-      - Content Repo Shapes (Current Contract Notes): architecture/content-repo-shapes.md
-      - mod.io Tag Mapping: architecture/modio-tag-mapping.md
-      - Input: architecture/input.md
-      - Multiplayer: architecture/multiplayer.md
-      - Performance: architecture/performance.md
-      - Repo Structure Reference: architecture/repo-structure-reference.md
-      - Repository Map: architecture/repository-map.md
-      - Security: architecture/security.md
-      - State Management: architecture/state-management.md
-      - Telemetry & Privacy: architecture/telemetry.md
-      - Testing Strategy: architecture/testing.md
-      - Tools: architecture/tool.md
-      - Workout Creation Tools Architecture (Historical): architecture/workout-creation-tools-architecture.md
-      - Workout Creation Tools CLI Surface (Historical): architecture/workout-creation-tools-cli-surface.md
-      - Workout Creation Tools Import Format Matrix (Historical): architecture/workout-creation-tools-import-format-matrix.md
-      - Workout Creation Tools Implementation Order (Historical): architecture/workout-creation-tools-implementation-order.md
-      - Repository Topology: architecture/topology.md
-      - UGC Modding: architecture/ugc_modding.md
-      - UGC Distribution Executive Summary: architecture/ugc-distribution-executive-summary.md
-      - UGC Distribution Strategy: architecture/ugc-distribution-strategy.md
-      - UGC Hybrid Integration Architecture: architecture/ugc-hybrid-integration-architecture.md
-      - UGC API Manager Topology: architecture/ugc-api-manager-topology.md
-      - UI-UX Architecture: architecture/ui-ux.md
-      - Workflow & Assets: architecture/workflow.md
-    - API:
-      - Assembly:
-        - Overview: api/assembly/index.md
-        - Community Edition: api/assembly/community/index.md
-      - Assets:
-        - Prototypes: api/assets/prototypes/
-      - Core Contracts: api/core/
-      - Features:
-        - Boxing: api/features/boxing/
-        - Flow: api/features/flow/
-      - Input Systems:
-        - Camera (PC): api/inputs/mediapipe_python/
-        - Camera (Mobile, future): api/inputs/mediapipe_native/
-        - Joycon (future): api/inputs/joycon-hid/
-        - Keyboard (future): api/inputs/keyboard/
-        - Controller (future): api/inputs/gamepad/
-        - Mouse (future): api/inputs/mouse/
-        - Touch (future): api/inputs/touch/
-        - XR (future): api/inputs/xr/
-      - Tools:
-        - Overview: api/tools/index.md
-        - Backend API: api/tools/api/index.md
-        - Athlete Settings: api/tools/settings/index.md
-      - UI:
-        - Core: api/ui/core/index.md
-        - Community:
-          - Kit: api/ui/kit-community/index.md
-          - Shells:
-            - Desktop: api/ui/shell-desktop-community/index.md
-            - Mobile (future): api/ui/shell-mobile-community/index.md
-            - Web (future): api/ui/shell-web-community/index.md
-            - XR (future): api/ui/shell-xr-community/index.md
+    - Status (November 2026): architecture/status-2026-11.md
+    - Overview: architecture/overview.md
+    - Repository Topology: architecture/topology.md
+    - Repository Map: architecture/repository-map.md
+    - Repo Structure Reference: architecture/repo-structure-reference.md
+    - Account, Identity, and Entitlements: architecture/account-identity-and-entitlements.md
+    - Backend API: architecture/backend_api.md
+    - Generated Chart Service API: architecture/generated-chart-service-api.md
+    - Browser API Manager (aerobeat-web-api): architecture/ugc-api-manager-topology.md
+    - Content Model: architecture/content-model.md
+    - BeatSaver to Boxing v1 Conversion: architecture/beatsaver-boxing-v1-conversion.md
+    - BeatSaver to Flow v1 Conversion: architecture/beatsaver-flow-v1-conversion.md
+    - Performance: architecture/performance.md
+    - Security: architecture/security.md
+    - Testing Strategy: architecture/testing.md
+  - Archive:
+    - Godot-era archive: archive/godot-era/README.md

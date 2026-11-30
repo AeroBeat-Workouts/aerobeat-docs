@@ -9,7 +9,7 @@
     - [GodotEnv Clean-Break Removal Policy](godotenv-clean-break-removal-policy.md)
     - [Workflow](workflow.md)
     - [Content Repo Shapes](content-repo-shapes.md)
-    - [Architecture Overview](overview.md)
+    - [Architecture Overview](../../../architecture/overview.md)
 
 ## Historical context
 

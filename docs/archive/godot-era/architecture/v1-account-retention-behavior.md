@@ -10,8 +10,8 @@ See also:
 
 - [Account, Identity, and Entitlements Strategy](account-identity-and-entitlements.md)
 - [Account and Retention Feature Phasing](account-retention-phasing.md)
-- [Workout Points (WP) Economy](../gdd/economy/currency.md)
-- [Gamification & Habit Building](../gdd/gamification/overview.md)
+- [Workout Points (WP) Economy](../../../gdd/economy/currency.md)
+- [Gamification & Habit Building](../../../gdd/gamification/overview.md)
 
 ## Product stance
 
