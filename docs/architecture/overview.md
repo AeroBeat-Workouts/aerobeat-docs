@@ -1,81 +1,95 @@
 # Technical Architecture Overview
 
-**Project:** AeroBeat Platform  
-**Target Version:** Prototype toward v1  
-**Engine:** Godot 4.x  
-**Language:** GDScript (Primary), Python/CV sidecar where still needed
+AeroBeat is a browser game. It ships as one web component, `<aero-game>`, built from small JavaScript packages. A separate service on AWS generates charts and handles accounts.
 
-## Executive summary
+For a one-page map of what is live today, see [AeroBeat status, November 2026](status-2026-11.md).
 
-AeroBeat keeps a modular lane-based architecture, but the active product scope is now intentionally narrower:
+## At a glance
 
-- official v1 gameplay features: **Boxing** and **Flow**
-- official v1 gameplay input: **camera only**
-- release priority: **PC community first**, then **mobile**, then **VR**
-- default content direction: **BeatSaver-powered song import/conversion**
+| | |
+| :--- | :--- |
+| **Runtime** | Any modern browser. No install, no desktop wrapper. |
+| **Language** | JavaScript (ES modules) with JSDoc types. |
+| **Build** | Vite. Packages link to each other as local `file:` dependencies. |
+| **3D rendering** | PlayCanvas. |
+| **Body tracking** | MediaPipe Pose Landmarker Lite, running on the CPU (WebAssembly) in a Web Worker. |
+| **Audio** | Web Audio. The audio clock is the game clock. |
+| **Storage** | IndexedDB in the browser for the song library, settings and scores. |
+| **Server** | `aerobeat-bsgen-service` on AWS Lambda, with DynamoDB and S3. |
 
-The architecture should keep future-compatible seams without overstating current product promises.
+The earlier Godot prototype (Godot 4, GDScript, a Python camera sidecar) is no longer developed. Its documents are in the [Godot-era archive](../archive/godot-era/README.md).
 
-## Lane-based polyrepo topology
+## The game: `<aero-game>`
 
-AeroBeat is documented as six domain-specific lanes:
+`aerobeat-web-assembly` builds the game. It defines the `<aero-game>` element. The element fills its parent box. It can run on a page directly or inside a cross-origin iframe.
 
-1. `aerobeat-input-core`
-2. `aerobeat-feature-core`
-3. `aerobeat-content-core`
-4. `aerobeat-asset-core`
-5. `aerobeat-ui-core`
-6. `aerobeat-tool-core`
+Each time the element connects to a page, it builds a fresh set of services. When it disconnects, it tears all of them down. Two games on one page do not share state. One page-wide coordinator decides which game may use the camera and audio at a time.
 
-That topology remains valid. What changed is scope messaging and default content truth, not the need for clean boundaries.
+The services, and the package that owns each one:
 
-## What the current docs should optimize for
+| Service | Package | Owns |
+| :--- | :--- | :--- |
+| Video | `aerobeat-web-video` | Camera permission, camera streams, video surfaces. |
+| Camera/CV | `aerobeat-web-cv` | Turning camera frames into normalized pose frames. |
+| Pose vendor | `aerobeat-web-vendor-mediapipe` | Loading and running MediaPipe. Nothing else sees MediaPipe types. |
+| Input | `aerobeat-web-input` | T-pose calibration and mapping body points onto the athlete's play grid. |
+| Audio | `aerobeat-web-audio` | Playing the song and providing the authoritative song clock. |
+| Gameplay | `aerobeat-web-gameplay` | Judging hits and misses, scoring, pauses and countdowns. |
+| Renderer | `aerobeat-web-renderer` | Drawing notes, walls, sabers and gloves with PlayCanvas. |
+| Content | `aerobeat-web-content` | Loading and verifying song packages; resolving which chart to play. |
+| Content authoring | `aerobeat-web-content-authoring` | Converting Beat Saber maps to AeroBeat charts; the IndexedDB library; `AEROPKG1` export. |
+| BeatSaver vendor | `aerobeat-web-vendor-beatsaver` | Searching BeatSaver, downloading maps, reading map ZIPs. |
+| UI | `aerobeat-web-ui` | DOM web components: calibration, library, HUD, pause, countdown. |
+| Style | `aerobeat-web-style` | CSS design tokens. |
+| Contracts | `aerobeat-web-contracts` | Shared names and data shapes used across packages. |
+| Hash | `aerobeat-web-hash` | SHA-1 and SHA-256 that work in any browser context. |
 
-### 1. Camera-first gameplay runtime
+Packages talk only through public exports. Validation scripts in each repo fail the check if one package reaches into another's internals.
 
-The near-term runtime should make camera-driven Boxing and Flow excellent on PC rather than spreading equal effort across every possible device/input combination.
+## How one run works
 
-### 2. Durable imported content contracts
+1. **Pick a song.** The athlete searches BeatSaver or opens a local ZIP. The browser converts every Standard difficulty into one Flow chart and two Boxing charts (with and without knee strikes). The result is saved to IndexedDB as a song package.
+2. **Calibrate.** The camera starts. The athlete holds a T-pose for two seconds. `aerobeat-web-input` locks a 4×3 grid to the athlete's body.
+3. **Count down and play.** The audio clock drives everything. Gameplay checks measured wrist, nose and knee positions against each note's collider. The renderer draws at the display's own frame rate.
+4. **Finish.** Scores stay in the browser. The athlete can download the run's movement data and replay it in Test mode.
 
-The default imported-player content model should stay centered on:
+Camera video and pose data never leave the device.
 
-- **Song Package** — one imported source song/root
-- **Song** — reusable audio + metadata record inside that package
-- **Chart** — one exact playable feature+difficulty slice
-- **Set** — one exact song+chart playable selection
-- **Playlist** — future multi-song grouping above song packages
+## Modes
 
-Environment selection is outside the default song package. Coaching is not part of the default imported-player contract.
+- **Flow:** the athlete slices notes with virtual sabers on a 4×3 grid. Arrow notes need the right swing direction. Bombs must be avoided. Walls must be dodged with the head.
+- **Boxing:** the athlete throws straights, hooks and uppercuts, holds guards, squats and weaves. Knee strikes are optional.
+- **Test:** an unranked mode that plays a song without the camera. It is used to check charts and tune visuals.
 
-### 3. Honest future-facing docs
+Conversion rules are in [BeatSaver to Flow](beatsaver-flow-v1-conversion.md) and [BeatSaver to Boxing](beatsaver-boxing-v1-conversion.md).
 
-Future-facing repos and APIs can stay documented when they are genuinely useful, especially for:
+## The server
 
-- non-camera input providers
-- VR shells and presentation
-- curated/manual-authored content workflows if they later return in a bounded form
-- platform-specific expansion after the first PC release
+The browser does most of the work. The server exists for two things the browser cannot do alone:
 
-Those surfaces should be labeled as future-platform, future-input, or historical work, not described as present-tense v1 parity.
+1. **Generate charts** for songs that have no Beat Saber map. `aerobeat-bsgen-service` queues the job. A GPU worker runs bsgen, an AI map generator. The server converts the result to AeroBeat charts and stores them. Audio is never stored long-term.
+2. **Know who the athlete is** and what tier they are on (free, paid or admin). The server uses that to apply daily limits and take payment.
 
-## Architectural implications of the current direction
+The service never imports a vendor SDK. It talks to small interfaces ("seams"): storage, queue, sign-in, billing and athlete records. Vendor repos implement them: `aerobeat-vendor-aws`, `aerobeat-vendor-cognito`, `aerobeat-vendor-stripe` and `aerobeat-vendor-youtube`.
 
-- Feature docs and examples should focus on Boxing and Flow.
-- Input docs should treat camera as the only official gameplay path.
-- Imported content docs should teach song packages with multiple difficulties under one song root.
-- Multi-song grouping docs should use **playlist** language instead of teaching workout-package bundles as default truth.
-- Environment docs should stop assuming every imported package owns environments.
-- Coaching docs should stop assuming every imported package carries warm-up/cool-down/overlay baggage.
-- Release docs should stop implying simultaneous PC/mobile/VR parity.
+In the browser, `aerobeat-web-api` is the one place the game talks to the server. It handles sign-in, the current athlete, payment pages and API calls. It is built and tested, but the game does not use it yet.
 
-## Still-valid future directions
+Details:
 
-The architecture still leaves room for:
+- [Generated Chart Service API](generated-chart-service-api.md)
+- [Backend API](backend_api.md)
+- [Account, Identity, and Entitlements](account-identity-and-entitlements.md)
+- [Browser API Manager](ugc-api-manager-topology.md)
 
-- mobile-native camera gameplay
-- VR re-entry
-- additional gameplay features beyond Boxing and Flow
-- deeper avatar/cosmetics systems
-- optional future curated/manual-authored content lanes
+## Design rules that carried over from Godot
 
-Those are roadmap possibilities, not the baseline promise of the current product docs.
+- **Vendors sit behind AeroBeat interfaces.** Each outside provider gets its own vendor repo.
+- **Small packages with one job each.** The Godot "lanes" (input, feature, content, asset, UI, tool) became the `aerobeat-web-*` packages above.
+- **The song clock is the authority.** Timing comes from the audio clock, never from added-up frame times.
+
+## What was dropped
+
+- Godot, GDScript, GodotEnv addons and the Python MediaPipe sidecar.
+- mod.io as a content catalog, and platform-store purchases of "premium workouts".
+- The `song-package.yaml` folder format. Song packages are now validated JSON records, stored in IndexedDB and exported as `AEROPKG1` files.
+- Dance and Step modes.
