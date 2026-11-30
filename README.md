@@ -77,7 +77,7 @@ This repository uses **GitHub Actions** to automatically build and publish the d
 
 The live site is available at: https://aerobeat-workouts.github.io/aerobeat-docs/
 
-
+There are no repo templates for the web (`aerobeat-web-*`) or server repos; copy the layout of an existing repo (see `docs/architecture/repo-structure-reference.md`).
 
 ## Checking the build
 
