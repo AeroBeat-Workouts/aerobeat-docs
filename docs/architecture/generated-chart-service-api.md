@@ -110,6 +110,21 @@ audio and export AEROPKG1 before import.
 
 The digest header lets a client verify the download without unzipping it first.
 
+### Signing in
+
+Athletes sign in through AeroBeat's hosted sign-in page (email and password, or Google):
+`https://aerobeat-workouts.auth.us-east-1.amazoncognito.com`, app client
+`5muqonff85cduklpdd0941qftn`, authorization-code flow with PKCE, redirect
+`https://www.aerobeat-workouts.com/auth/callback` (or `http://localhost:5173/auth/callback`
+in development). Send the **ID token** as `Authorization: Bearer <token>`. The token
+carries the athlete's tier (`custom:tier`; missing means `free`). Tier changes apply
+when the token next refreshes, within an hour.
+
+### `POST /v1/admin/athletes/:subject/tier`
+
+Admin only. Body `{tier: "free" | "paid" | "admin", reason}`. `subject` is the athlete's
+Cognito `sub`. Stripe will call the same store when payments are wired.
+
 ### `POST /v1/uploads`
 
 Stage the athlete's own audio (raw bytes as the body; optional `?title=&artist=`).
