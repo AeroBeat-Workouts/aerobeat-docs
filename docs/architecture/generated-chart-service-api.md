@@ -116,14 +116,27 @@ Athletes sign in through AeroBeat's hosted sign-in page (email and password, or 
 `https://aerobeat-workouts.auth.us-east-1.amazoncognito.com`, app client
 `5muqonff85cduklpdd0941qftn`, authorization-code flow with PKCE, redirect
 `https://www.aerobeat-workouts.com/auth/callback` (or `http://localhost:5173/auth/callback`
-in development). Send the **ID token** as `Authorization: Bearer <token>`. The token
-carries the athlete's tier (`custom:tier`; missing means `free`). Tier changes apply
-when the token next refreshes, within an hour.
+in development). Send the **ID token** as `Authorization: Bearer <token>`. The service
+maps the sign-in to an AeroBeat athlete (created as `free` on first sign-in) and reads the
+tier from its own athlete records (`aerobeat-athletes`), so tier changes apply on the next
+request. In the game, use `aerobeat-web-api`, which handles all of this.
+
+### `GET /v1/me`
+
+The signed-in athlete: `{athleteId, email, tier}`. `401` when not signed in.
 
 ### `POST /v1/admin/athletes/:subject/tier`
 
-Admin only. Body `{tier: "free" | "paid" | "admin", reason}`. `subject` is the athlete's
-Cognito `sub`. Stripe will call the same store when payments are wired.
+Admin only. Body `{tier: "free" | "paid" | "admin", reason}`. `subject` is the AeroBeat
+athlete id or the athlete's email. Use it to give testers paid access.
+
+### Billing
+
+- `POST /v1/billing/checkout` (signed in): `{url}` of the payment page for AeroBeat
+  Premium ($5/month). Promotion codes are accepted.
+- `POST /v1/billing/portal` (signed in): `{url}` of the page to cancel or change card.
+- `POST /v1/billing/webhook`: payment provider events only (signature-verified). Sets
+  the athlete to paid or free; never changes an admin.
 
 ### `POST /v1/uploads`
 
@@ -264,10 +277,11 @@ Tiers change queue priority and daily allowance, never the code path.
 | Guest | yes | no — sign in to request | no | no |
 | Free | yes | small daily allowance, normal priority | no | single songs only |
 | Paid | yes | larger allowance, higher priority | yes | folder batch |
-
-YouTube songs are an experimental paid feature, limited to 10 per athlete per hour,
-on top of a shared hourly limit across all athletes.
 | Admin | yes | unrestricted | yes | yes |
+
+Today's limits: free 3 new songs a day, paid 50 a day. YouTube songs are an experimental
+paid feature, limited to 10 per athlete per hour on top of a shared hourly limit; the
+live API does not offer YouTube yet (it needs a home-network relay).
 
 No signed-in tier is excluded from cold generation. Playlists and batch upload are
 paid-only because one request can consume a day's allowance in a single click, not
@@ -275,10 +289,8 @@ because the songs are worth more.
 
 ## Not yet implemented
 
-Implemented today: the routes above, charts-only storage with the audio manifest, the
-reference assembly step, version tiers, takedown with tombstones, the error taxonomy,
-cache identity, admission rules, and the generation pipeline. Also implemented: browser assembly
-(`assembleGeneratedPackage` in `aerobeat-web-content-authoring`), the YouTube provider
-(`aerobeat-vendor-youtube`), and AWS stores (`aerobeat-vendor-aws`, emulator-tested).
-Not yet: a shipped browser Vorbis encoder (assembly takes one as a parameter), playlist
-and batch endpoints, GPU workers and the API front door on real AWS.
+Live: everything above on https://api.aerobeat-workouts.com, sign-in (email and Google),
+tiers, Stripe billing, the ffmpeg.wasm browser encoder, uploads and job status.
+Not yet: a GPU worker on AWS (requests queue but are not generated yet), YouTube on the
+live API, playlist and batch endpoints, and the game's own UI for sign-in, billing and
+song requests (`aerobeat-web-api` is ready for it).
