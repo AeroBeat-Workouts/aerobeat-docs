@@ -7,6 +7,11 @@ contract: routes, payloads, and the error codes an athlete's app can branch on.
 The service is owned by `aerobeat-bsgen-service`. It does **not** own accounts. It
 consumes a trust decision from the existing identity system and nothing more.
 
+## Where it runs
+
+https://api.aerobeat-workouts.com (AWS us-east-1). The game at aerobeat-workouts.com
+calls it directly; CORS allows that origin and localhost:5173 for development.
+
 ## What the service stores
 
 Converted charts, never songs. The server generates with bsgen, runs AeroBeat's own
