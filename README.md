@@ -1,5 +1,7 @@
 # aerobeat-docs
-Public design and technical documentation in `mkdocs` format for the AeroBeat platform.
+Public design and technical documentation in `mkdocs` format for AeroBeat, the browser fitness rhythm game at https://www.aerobeat-workouts.com.
+
+Start with `docs/architecture/status-2026-11.md` for what exists today. Documents from the earlier Godot prototype live in `docs/archive/godot-era/`.
 
 ## Local Development
 
@@ -7,7 +9,7 @@ To run this documentation site locally, you will need [Python](https://www.pytho
 
 ### Quick Start (Windows)
 
-We have included a helper script that automatically sets up the virtual environment, installs dependencies, creates any missing placeholder docs, and launches the server.
+We have included a helper script that automatically sets up the virtual environment, installs dependencies, creates any missing Godot-era API placeholder pages (under `docs/archive/godot-era/api/`), and launches the server.
 
 ```powershell
 ./serve.ps1
@@ -26,7 +28,7 @@ Then open `http://127.0.0.1:8000/aerobeat-docs/`.
 What `serve.sh` does for you:
 - reuses or creates `venv`
 - installs `requirements.txt`
-- generates any missing placeholder docs
+- generates any missing Godot-era API placeholder pages
 - starts the local MkDocs server
 
 To use a different port:
@@ -77,8 +79,8 @@ The live site is available at: https://aerobeat-workouts.github.io/aerobeat-docs
 
 ## Repository Templates
 
-This repository no longer ships runnable template payloads.
+The `aerobeat-template-*` GitHub template repositories and `templates/README.md` describe Godot-era repos. They are kept for reference. There are no templates for the web (`aerobeat-web-*`) or server repos yet; copy the layout of an existing repo instead (see `docs/architecture/repo-structure-reference.md`).
 
-If you are creating a new AeroBeat repository (Assembly, Feature, Input, Tool, UI Shell, asset package, and so on), start from the canonical `aerobeat-template-*` GitHub repositories documented in `templates/README.md` and use the docs repo only as the guidance/index surface.
+## Checking the build
 
-First step after cloning any template: rename placeholder files, classes, autoloads, and stale identifiers before treating the clone as real runtime code. Known cleanup example: `AeroToolManager` must not survive as the final shipped manager identity in a real tool repo.
+`mkdocs build --strict` must pass before pushing. It fails on broken links between pages.
