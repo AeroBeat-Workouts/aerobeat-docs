@@ -1,73 +1,65 @@
 # Contributing Workflow
 
-!!! info "Not a Programmer?"
-    If you are an Artist, Musician, or Choreographer, this workflow might be too technical.
-    Check out the **Contributing Section** on the homepage to find the right guide for you.
+This guide covers a code change to AeroBeat, from clone to merged change. AeroBeat is a set of JavaScript repos; there is no Godot editor step any more.
 
-This guide outlines the lifecycle of a code contribution to the AeroBeat platform. Follow these steps to ensure your Pull Request (PR) is accepted quickly.
+!!! info "Not a programmer?"
+    Choreography notes for [Boxing](choreography/boxing.md) and [Flow](choreography/flow.md) are in the guides section.
 
-## 1. Fork & Clone
+## 1. Find the right repo
 
-1.  **Fork** the target repository (e.g., `aerobeat-feature-boxing`) to your GitHub account.
-2.  **Clone** your fork locally.
-    ```bash
-    git clone https://github.com/YourUsername/aerobeat-feature-boxing.git
-    ```
+Use the [Repository Map](../architecture/repository-map.md). Each repo has one job, and its README says what it does and does not own. Read the README before you change anything.
 
-## 2. Setup Environment
+## 2. Clone side by side
 
-Before writing code, you must initialize the dependencies.
-
-1.  **Run Setup:**
-    ```bash
-    python setup_dev.py
-    ```
-    This downloads the lane-appropriate core repos (for example `aerobeat-input-core`, `aerobeat-feature-core`, `aerobeat-content-core`, `aerobeat-ui-core`, `aerobeat-tool-core`, or `aerobeat-asset-core`) and other dev dependencies into the `.testbed/addons/` folder (or `addons/` for Assembly).
-
-2.  **Open in Godot:**
-
-    *   **Features/UI/Input:** Open the project inside `.testbed/`.
-    *   **Assembly:** Open the project at the root.
-
-## 3. Create a Branch
-
-Create a descriptive branch for your changes.
+Web packages depend on each other through local `file:../aerobeat-web-<name>` links. Clone the repos you need into one folder:
 
 ```bash
-git checkout -b feature/new-scoring-algo
-# or
-git checkout -b fix/input-latency
+mkdir aerobeat && cd aerobeat
+git clone git@github.com:AeroBeat-Workouts/aerobeat-web-assembly.git
+git clone git@github.com:AeroBeat-Workouts/aerobeat-web-gameplay.git
+# ...and every other aerobeat-web-* repo listed in aerobeat-web-assembly/package.json
 ```
 
-## 4. Development & Testing
+Then install in each repo you touch:
 
-1.  **Write Code:** Follow the Style Guide.
-2.  **Write Tests:** Create unit tests in `test/unit/`.
-3.  **Run Tests:** Use the GUT panel in Godot to ensure all tests pass.
-    *   **Requirement:** We enforce **100% Code Coverage** for logic repositories.
+```bash
+cd aerobeat-web-gameplay && npm install
+```
 
-## 5. Submit Pull Request (PR)
+You need Node.js and npm. Browser tests need Playwright's Chromium (`npx playwright install chromium`).
 
-1.  Push your branch to your fork.
-2.  Open a Pull Request against the `main` branch of the upstream repository.
-3.  **Description:** Clearly explain *what* you changed and *why*. Link to any relevant Issues.
+## 3. Run the game locally
 
-## 6. The Quality Gates
+```bash
+cd aerobeat-web-assembly
+npm install
+npm run dev         # Vite dev server on 127.0.0.1, serving index.html with <aero-game>
+```
 
-Once your PR is open, our automated bots will check your code.
+The camera needs a secure context, so use `localhost` or HTTPS.
 
-### 🤖 CLA Assistant (Legal)
+## 4. Make the change
 
-*   **Check:** Verifies you have signed the Contributor License Agreement.
-*   **Action:** If this is your first time, a bot will comment on your PR. You must reply with:
-    > "I have read and agree to the terms of the AeroBeat-Workouts CLA."
+- Keep the change inside the repo that owns it. Do not reach into another package's files; import only its public exports.
+- Keep JSDoc types complete. The checks reject `any`.
+- Update the repo README when behaviour or the public API changes.
 
-### 🧪 CI/CD (Technical)
+## 5. Test
 
-*   **Check:** Runs the GUT test suite in a headless Godot runner.
-*   **Action:** If any test fails or coverage drops below 100%, the check will fail. You must fix the errors and push again.
+In the repo you changed:
 
-## 7. Review & Merge
+```bash
+npm run check         # static rules
+npm test              # check + unit tests
+npm run test:browser  # if the repo has browser tests
+```
 
-1.  **Code Review:** A maintainer will review your code for architecture and style compliance.
-2.  **Merge:** Once approved and all checks pass, your code will be merged into `main`.
+If you changed a package the game uses, also run `npm test` in `aerobeat-web-assembly`. For server work, see [Testing Strategy](../architecture/testing.md).
+
+## 6. Commit and open a pull request
+
+- Use a short branch name such as `fix/flow-arrow-direction`.
+- Write a commit message that says what changed and why.
+- Open a pull request against `main`. Describe what you tested, and include a screenshot for visual changes.
+
+The earlier Godot workflow (`setup_dev.py`, `.testbed/` projects, GodotEnv) is in the [archive](../archive/godot-era/guides/contributing_workflow.md).
