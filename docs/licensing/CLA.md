@@ -1,4 +1,7 @@
-# AeroBeat-Workouts Individual Contributor License Agreement ("CLA")
+# Contributor License Agreement (historical)
+
+!!! note "Historical: no longer required"
+    This Contributor License Agreement belonged to the Godot-era licensing (GPLv3 with paid dual licensing). Since 30 November 2026 AeroBeat code is MIT, which already lets anyone, including Gambit Games LLC, use contributions commercially, so a CLA is no longer needed. New contributions are accepted under MIT (code) and CC BY-NC 4.0 (art, audio and docs). See [Contributing](CONTRIBUTING.md). The text below is kept unchanged as a record of what earlier contributors agreed to.
 
 Thank you for your interest in contributing to AeroBeat!
 

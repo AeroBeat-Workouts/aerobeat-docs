@@ -1,31 +1,39 @@
 # Licensing Overview
 
-!!! warning "Licensing for the web repos is not settled"
-    The licence scheme on this page was written for the Godot-era repos (`aerobeat-input-*`, `aerobeat-ui-*`, `aerobeat-assembly-*` and so on). As of November 2026, most `aerobeat-web-*` repos say "License pending", `aerobeat-web-hash` is MIT, and the server and account repos carry no licence file yet. Treat this page as the intended policy, not as the licence of any web repo.
+AeroBeat is made by Gambit Games LLC. We use two licenses, one for code and one for everything creative. This scheme was decided on 30 November 2026 and replaces the older Godot-era scheme (GPLv3 and MPL 2.0).
 
+## The short version
 
-At AeroBeat, we believe in Open Source, but we also respect that the reality of Game Development involves proprietary hardware, third-party assets, and commercial partnerships.
-
-We use a **Hybrid Licensing Strategy** to balance these needs. This section explains exactly what you can do, what you must share, and how to safely contribute.
-
-## Quick Reference Table
-
-| Repository Prefix | License | Can I Close Source? | Proprietary Strategy |
+| What | License | You may | You may not |
 | :--- | :--- | :--- | :--- |
-| `aerobeat-input-core` | **MPL 2.0** | Only your new files. | **Link / Import** |
-| `aerobeat-feature-core` | **MPL 2.0** | Only your new files. | **Link / Import** |
-| `aerobeat-content-core` | **MPL 2.0** | Only your new files. | **Link / Import** |
-| `aerobeat-asset-core` | **MPL 2.0** | Only your new files. | **Link / Import** |
-| `aerobeat-assembly-*` | **GPLv3** | **No.** | **Rewrite** or Dual License |
-| `aerobeat-feature-*`| **GPLv3** | **No.** | **Rewrite** or Dual License |
-| `aerobeat-input-*` | **MPL 2.0** | Only your new files/SDKs. | **Link / Wrapper** |
-| `aerobeat-tool-*` | **MPL 2.0** | Only your new files. | **Link / Import** |
-| `aerobeat-ui-core` | **MPL 2.0** | Only your new files. | **Link / Import** |
-| `aerobeat-ui-kit-*` | **MPL 2.0** | Only your new files. | **Link / Import** |
-| `aerobeat-ui-shell-*`| **GPLv3** | **No.** | **Rewrite** or Dual License |
-| `aerobeat-skins-*` | **CC BY-NC 4.0** | **No** (and no commercial use). | **Replace Assets** |
-| `aerobeat-avatars-*` | **CC BY-NC 4.0** | **No** (and no commercial use). | **Replace Assets** |
-| `aerobeat-cosmetics-*`| **CC BY-NC 4.0** | **No** (and no commercial use). | **Replace Assets** |
-| `aerobeat-environments-*`| **CC BY-NC 4.0** | **No** (and no commercial use). | **Replace Assets** |
-| `aerobeat-asset-*` | **CC BY-NC 4.0** | **No** (and no commercial use). | **Internal / System** |
-| `aerobeat-docs` | **CC BY-NC 4.0** | **No.** (and no commercial use). | N/A |
+| **Code** (all `aerobeat-web-*` repos, the server and vendor repos, the website, tests, and the code and config in `aerobeat-docs`) | **MIT** | Use, change and share it, including in commercial products. Keep the copyright notice. | Use the AeroBeat name or branding (see below). |
+| **Art, audio, branding and documentation prose** (`aerobeat-branding`, art in `LICENSE-ASSETS.md` files, these docs) | **CC BY-NC 4.0** | Share and adapt it for non-commercial purposes, with credit. | Sell it or use it in a commercial product. |
+| **Third-party files** (MediaPipe, PlayCanvas, fonts, vendored libraries) | **Their own licenses** | Whatever their license allows. | Assume our licenses apply to them. |
+
+Code copyright: `Copyright (c) 2026 Gambit Games LLC`.
+
+## Where to find the license of a file
+
+- Each code repo has a `LICENSE` file with the MIT text.
+- A repo that also holds its own art (for example `aerobeat-web-assembly` and `aerobeat-web-renderer`) has a `LICENSE-ASSETS.md` that names the folders under CC BY-NC 4.0.
+- `aerobeat-branding` is all art, so its `LICENSE` is CC BY-NC 4.0.
+- Third-party files carry their own license text next to them, or are listed in an `ASSETS.md`, a decision record, or the README's License section.
+
+## Trademark
+
+AeroBeat, the AeroBeat logo and AeroBeat art are trademarks of Gambit Games LLC. The open-source license covers the code only and grants no right to use the AeroBeat name or branding; forks must use a different name.
+
+You may say your project is "based on AeroBeat" or "compatible with AeroBeat" to describe it truthfully. You may not name it AeroBeat, use the logo, or make it look like an official AeroBeat product.
+
+## Older repos
+
+The archived Godot-era repos (`aerobeat-input-*`, `aerobeat-ui-*`, `aerobeat-assembly-community` and others) keep the licenses they were published under (GPLv3 or MPL 2.0, and CC BY-NC 4.0 for art). They are no longer developed.
+
+## Pages in this section
+
+- [For Engineers](engineers.md): using the code.
+- [For Creatives](creative.md): using the art, audio and docs.
+- [For Commercial Partners](commercial.md): selling something built on AeroBeat.
+- [For Hardware Partners](hardware.md): writing support for a device.
+- [Attribution Guide](attribution.md): how to give credit.
+- [Contributing](CONTRIBUTING.md) and the historical [CLA](CLA.md).

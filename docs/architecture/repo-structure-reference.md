@@ -18,7 +18,7 @@ aerobeat-web-<name>/
 ├── assets/             # Package-owned static files, if any
 ├── package.json        # "exports" lists the public surface
 ├── README.md           # Responsibility, public API, boundaries, validation
-└── LICENSE.md
+└── LICENSE           # MIT; LICENSE-ASSETS.md too if the repo has its own art
 ```
 
 Rules every web package follows:

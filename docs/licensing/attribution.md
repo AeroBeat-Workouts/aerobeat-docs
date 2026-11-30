@@ -1,23 +1,32 @@
 # Attribution Guide
 
-!!! warning "Licensing for the web repos is not settled"
-    The licence scheme on this page was written for the Godot-era repos (`aerobeat-input-*`, `aerobeat-ui-*`, `aerobeat-assembly-*` and so on). As of November 2026, most `aerobeat-web-*` repos say "License pending", `aerobeat-web-hash` is MIT, and the server and account repos carry no licence file yet. Treat this page as the intended policy, not as the licence of any web repo.
+How to give credit when you use AeroBeat code or art.
 
+## Code (MIT)
 
-If you fork AeroBeat or use our assets, you must provide proper credit. Here is how to do it correctly.
+Keep the license text and this line with any copy or substantial part of the code:
 
-### 1. In Your Source Code
+```text
+Copyright (c) 2026 Gambit Games LLC
+```
 
-*   **Do Not Remove Headers:** You must keep the existing copyright headers in all source files (GPLv3/MPL 2.0 requirement).
-*   **Add Your Own:** If you modify a file, add your own copyright line below ours.
-    ```gdscript
-    # Copyright (c) 2026 AeroBeat-Workouts
-    # Copyright (c) 2027 Your Name/Company
-    ```
+If you change a file, you may add your own copyright line below ours. Do not remove ours.
 
-### 2. In Your Game Client
+## Art, audio and docs (CC BY-NC 4.0)
 
-If you release a build (even a non-commercial one), you must credit AeroBeat in the user interface.
+When you share or adapt AeroBeat art, audio or docs (for non-commercial use only), give credit like this:
 
-*   **Credits Screen:** Include "Powered by AeroBeat" or "Based on AeroBeat Platform".
-*   **Assets:** If you use our CC BY-NC 4.0 assets, list "AeroBeat-Workouts" in your art credits.
+```text
+"<title or description>" by AeroBeat, Gambit Games LLC, licensed under CC BY-NC 4.0
+(https://creativecommons.org/licenses/by-nc/4.0/). Changes were made.
+```
+
+Drop "Changes were made" if you did not change it. Put the credit where people will see it, for example a credits screen or the description of a video.
+
+## The name
+
+Crediting AeroBeat is not the same as using the brand. AeroBeat, the AeroBeat logo and AeroBeat art are trademarks of Gambit Games LLC. The open-source license covers the code only and grants no right to use the AeroBeat name or branding; forks must use a different name.
+
+## Third-party files
+
+Credit third-party files (fonts, MediaPipe, PlayCanvas and others) as their own licenses require, not as AeroBeat work.

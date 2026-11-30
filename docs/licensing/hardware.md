@@ -1,11 +1,7 @@
 # For Hardware Partners
 
-!!! warning "Licensing for the web repos is not settled"
-    The licence scheme on this page was written for the Godot-era repos (`aerobeat-input-*`, `aerobeat-ui-*`, `aerobeat-assembly-*` and so on). As of November 2026, most `aerobeat-web-*` repos say "License pending", `aerobeat-web-hash` is MIT, and the server and account repos carry no licence file yet. Treat this page as the intended policy, not as the licence of any web repo.
+If you make a device (a smart glove, a haptic vest, a headset or a camera) and want it to work with AeroBeat:
 
-
-If you are a hardware vendor looking to integrate your device (Smart Glove, Haptic Vest, XR Headset) with AeroBeat:
-
-1.  **You are safe.** Our Input Tier (`aerobeat-input-*`) uses **MPL 2.0**.
-2.  **No Viral Infection.** You can create a repository `aerobeat-input-yourbrand` that contains a mix of Open Source GDScript and your **Closed Source SDK/DLLs**.
-3.  **Linking is Allowed.** As long as you do not modify the AeroBeat Core files themselves, your proprietary logic remains yours.
+1. **The code is MIT.** You can write input support for your device on top of AeroBeat code, ship it with your own closed-source SDK, and sell it. Keep the MIT copyright notice with the AeroBeat code you use.
+2. **Your SDK stays yours.** MIT puts no conditions on code you link to it.
+3. **Mind the name.** You may say your device "works with AeroBeat". AeroBeat, the AeroBeat logo and AeroBeat art are trademarks of Gambit Games LLC. The open-source license covers the code only and grants no right to use the AeroBeat name or branding; forks must use a different name.

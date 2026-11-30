@@ -1,10 +1,10 @@
 # Contributing to AeroBeat
 
-We welcome contributions of all kinds! Whether you are fixing a bug in the Core, designing a new environment, or writing an input driver for a new hardware device.
+We welcome contributions: bug fixes, new features, art, and docs.
 
-1.  **Check the License:** Please review our Licensing Overview to understand how your contributions will be protected.
-2.  **Pick a Repo:** Navigate to the specific repository relevant to your skill set.
-3.  **Sign the CLA:** To ensure we can protect the project and support commercial ports (which fund the project), we require a [Contributor License Agreement](CLA.md) for code contributions.
-4.  **Run Setup:** Use the included `./setup_dev` script to initialize your local environment.
+1. **Know the license.** By contributing you agree that your code is licensed under **MIT** and your art, audio and docs under **CC BY-NC 4.0**, the same as the rest of AeroBeat. See the [Licensing Overview](index.md).
+2. **Only contribute what you may share.** Submit only your own work, or third-party work whose license allows it. Name the source and license of any third-party file.
+3. **Pick a repo.** The [Repository Map](../architecture/repository-map.md) shows which repo owns what.
+4. **Check your change.** Run the repo's `npm run check` and `npm test` (or `mkdocs build --strict` here) before you open a pull request.
 
-> **Current Status:** AeroBeat is currently in **Prototype (v0.0.1)**. We are actively building the Core Contracts and the initial Boxing Feature.
+No separate contributor agreement is needed. The old [CLA](CLA.md) is kept only as a historical record.

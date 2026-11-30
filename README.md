@@ -82,3 +82,9 @@ There are no repo templates for the web (`aerobeat-web-*`) or server repos; copy
 ## Checking the build
 
 `mkdocs build --strict` must pass before pushing. It fails on broken links between pages.
+
+## License
+
+The code and configuration in this repo (mkdocs config, scripts, workflows) are MIT. The documentation prose is CC BY-NC 4.0: free to share and adapt for non-commercial use, with credit. Both are Copyright (c) 2026 Gambit Games LLC; see [LICENSE](LICENSE) and the [Licensing Overview](docs/licensing/index.md).
+
+AeroBeat, the AeroBeat logo and AeroBeat art are trademarks of Gambit Games LLC. The open-source license covers the code only and grants no right to use the AeroBeat name or branding; forks must use a different name.

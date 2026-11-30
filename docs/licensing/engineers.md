@@ -1,34 +1,26 @@
 # For Software Engineers
 
-!!! warning "Licensing for the web repos is not settled"
-    The licence scheme on this page was written for the Godot-era repos (`aerobeat-input-*`, `aerobeat-ui-*`, `aerobeat-assembly-*` and so on). As of November 2026, most `aerobeat-web-*` repos say "License pending", `aerobeat-web-hash` is MIT, and the server and account repos carry no licence file yet. Treat this page as the intended policy, not as the licence of any web repo.
+All AeroBeat code is **MIT**: the `aerobeat-web-*` browser packages, `aerobeat-bsgen-service`, the `aerobeat-vendor-*` server repos, `aerobeat-website`, `aerobeat-e2e-testing`, and the code and config in `aerobeat-docs`.
 
+## What MIT lets you do
 
-Our codebase is split into three categories. The license depends on which repository you are touching.
+- Use the code for any purpose, including commercial products.
+- Change it, and keep your changes private if you want.
+- Copy it into other projects, under any license you choose for your own work.
 
-### 1. The Shared Core Lanes (`aerobeat-input-core`, `aerobeat-feature-core`, `aerobeat-content-core`, `aerobeat-asset-core`, `aerobeat-ui-core`, `aerobeat-tool-core`)
-* **License:** **Mozilla Public License 2.0 (MPL 2.0)**
-* **The Rule:** If you modify these files, you **must** share your changes.
-* **The Nuance:** This is "File-Level Copyleft." You can link proprietary modules to these shared cores (for example a closed-source SDK wrapped behind an input or tool integration) as long as the core files themselves remain open.
+## What MIT asks of you
 
-### 2. The Game Client (`aerobeat-assembly-*` & `aerobeat-feature-*`)
-* **License:** **GNU GPLv3**
-* **The Rule:** The "Product" is strictly Open Source. If you distribute a modified version of the AeroBeat Game Client, you must release the entire source code.
-* **Why:** This prevents corporations from taking our community's work, closing the source, and selling it as a clone.
+- Keep the copyright notice and the license text (`Copyright (c) 2026 Gambit Games LLC`) with any copy or substantial part of the code.
+- The code comes with no warranty.
 
-### 3. Hardware Drivers (`aerobeat-input-*`)
-* **License:** **Mozilla Public License 2.0 (MPL 2.0)**
-* **The Rule:** Input drivers are treated like the Engine Core.
-* **Why:** We want hardware vendors (e.g., Smart Watch makers, VR Headset companies) to write official drivers for AeroBeat. MPL 2.0 allows them to link their proprietary SDKs (DLLs/Libs) to our Input System without violating the license.
+## What MIT does not give you
 
-### 4. The UI Stack (`aerobeat-ui-*`)
-* **UI Core & Kits (`aerobeat-ui-core`, `aerobeat-ui-kit-*`):** **Mozilla Public License 2.0 (MPL 2.0)**
-    * **The Rule:** These are treated as standard libraries. You can link them to proprietary shells if needed, but changes to the files themselves must be shared.
-* **UI Shells (`aerobeat-ui-shell-*`):** **GNU GPLv3**
-    * **The Rule:** The Shell contains the specific application flow and wiring. It is treated as part of the Game Client and must be open source.
-    * **Why:** This prevents bad actors from taking the community-built interface, rebranding it as their own, and closing the source.
-
-### 5. Shared Tools (`aerobeat-tool-*`)
-* **License:** **Mozilla Public License 2.0 (MPL 2.0)**
-* **The Rule:** Treated as libraries.
-* **Why:** These are generic services (API clients, Analytics) that can be used in proprietary forks without infecting the application logic, provided file-level changes are shared.
+- **The name and branding.** AeroBeat, the AeroBeat logo and AeroBeat art are trademarks of Gambit Games LLC. The open-source license covers the code only and grants no right to use the AeroBeat name or branding; forks must use a different name.
+- **The art.** Models, images, audio and branding are CC BY-NC 4.0, not MIT. Check for a `LICENSE-ASSETS.md` in the repo. A commercial fork must replace them with its own.
+- **Third-party code and data.** These keep their own licenses. The main ones today:
+    - PlayCanvas (MIT), the 3D engine.
+    - `@mediapipe/tasks-vision` and the Pose Landmarker model (Apache 2.0, Google).
+    - `fflate` (MIT), `esbuild` (MIT) and the AWS SDK (Apache 2.0).
+    - `@ffmpeg/core` (GPL-2.0-or-later), used by `aerobeat-web-content-authoring` to encode audio. Check its terms before you ship it.
+    - Fonts (SIL OFL 1.1, GUST Font License) under `aerobeat-web-assembly/design/`.
+    - The chart generator `gambit-bsgen` is a fork of bsgen and stays **AGPL-3.0**. `aerobeat-bsgen-service` runs it as a separate program.
