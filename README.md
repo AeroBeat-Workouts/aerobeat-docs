@@ -77,9 +77,7 @@ This repository uses **GitHub Actions** to automatically build and publish the d
 
 The live site is available at: https://aerobeat-workouts.github.io/aerobeat-docs/
 
-## Repository Templates
 
-The `aerobeat-template-*` GitHub template repositories and `templates/README.md` describe Godot-era repos. They are kept for reference. There are no templates for the web (`aerobeat-web-*`) or server repos yet; copy the layout of an existing repo instead (see `docs/architecture/repo-structure-reference.md`).
 
 ## Checking the build
 
