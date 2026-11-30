@@ -1,31 +1,32 @@
-# Calibration Wizard
+# Calibration
 
-AeroBeat calibration should now be read through a camera-first lens.
+Before each Play run, AeroBeat calibrates to the athlete's body. It takes a few seconds and needs no buttons.
 
-## Official gameplay calibration in this slice
+## How it works
 
-The primary calibration flow is for **camera gameplay** plus normal audio/video sync.
+1. Press **Start**. The game asks for camera access.
+2. Stand back so the camera sees your head, shoulders, arms and hands. For Boxing with knee strikes on, it must also see both knees.
+3. Hold a **T-pose** (arms straight out to the sides) for two seconds. An on-screen checklist shows what the camera can see.
+4. The game locks a 4×3 play grid to your body, sized from the T-pose it just measured.
+5. A 3-2-1 countdown starts, then the song.
 
-### Global latency
+Calibration is kept only for the current session. Nothing is uploaded or saved to an account.
 
-- audio offset calibration
-- video offset calibration
+## Tips
 
-### Camera calibration
+- Light your face and hands from the front.
+- Keep a plain background behind you if you can.
+- Calibrate from the spot and posture you will play in.
+- If tracking is lost for a moment during a song, the game freezes the grid and keeps going. If it is lost for longer, the game pauses and asks you to recalibrate.
 
-- ensure face and hands are well lit
-- keep enough distance for upper-body framing
-- use a stable background when possible
-- calibrate reach/pose from the athlete's actual play position
+## Changing camera
 
-## Navigation vs gameplay
+Switching camera, mirroring or the camera's aspect ratio throws away the calibration. The next run calibrates again.
 
-UI navigation may still use mouse on PC and touch on mobile, but that is separate from the official v1 gameplay-input story.
+## Not available yet
 
-## Future-input note
+- Separate audio or video latency calibration.
+- A seated mode with its own calibration.
+- Calibration for non-camera input. AeroBeat gameplay is camera only.
 
-JoyCon, gamepad, keyboard, and XR-specific calibration flows may still be worth documenting later, but they should be treated as future support rather than official v1 gameplay requirements.
-
-## Seated play
-
-Seated camera calibration remains important. Athletes should calibrate from the posture they will actually use during play so reach and head-position expectations stay comfortable.
+The calibration rules in detail live in the `aerobeat-web-input` README.

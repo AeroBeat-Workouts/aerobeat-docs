@@ -4,7 +4,7 @@ These will likely change as production continues, but they reflect the current p
 
 ## Launch path
 
-* **Phase 1 (Community Launch):** PC-first free-to-play release with camera-based Boxing + Flow, free workouts, premium workouts, AeroBeat-owned account identity, entitlement/library sync, Workout Points, and simple weekly goals/streaks.
+* **Phase 1 (Community Launch):** free browser game with camera-based Boxing + Flow, BeatSaver import and generated charts, AeroBeat-owned accounts with a paid tier (AeroBeat Premium), Workout Points, and simple weekly goals/streaks.
 
 ## Recommended post-launch order
 

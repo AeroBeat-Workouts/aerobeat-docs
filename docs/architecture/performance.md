@@ -1,154 +1,41 @@
-# Performance Architecture
+# Performance
 
-AeroBeat's current performance story should match the actual product slice:
+AeroBeat's performance goal is stable timing on ordinary phones and laptops. A late or dropped hit judgement ruins a workout. A slightly plainer scene does not.
 
-- **camera-first gameplay**
-- **BeatSaver-powered Boxing + Flow**
-- **PC-first community release**
-- later mobile follow-on, with VR no longer treated as the default design center
+## What runs during a song
 
-This page is intentionally about the **current direction**, not the older broad "mobile + VR + rich UGC everywhere" architecture story.
+Three loops run at different rates:
 
-## Current performance priorities
+| Loop | Rate | Owner |
+| :--- | :--- | :--- |
+| Pose tracking | At most 15 frames per second | `aerobeat-web-cv` with MediaPipe Pose Landmarker Lite on the CPU, in a Web Worker |
+| Gameplay and rendering | The display's own refresh rate | `aerobeat-web-gameplay`, `aerobeat-web-renderer` (PlayCanvas) |
+| Song clock | Continuous | `aerobeat-web-audio` (Web Audio) |
 
-### 1. Stable gameplay timing beats flashy rendering
+The song clock is the authority. Gameplay and rendering read it every frame. Pose tracking feeds the newest measured position; gameplay scores each sample at the song time it was measured. A slow tracking frame therefore delays a verdict but does not move it.
 
-The most important performance rule is still simple:
+## Rules that keep timing stable
 
-- gameplay timing must stay stable
-- camera input, note timing, and obstacle evaluation must not hitch under normal play
-- expensive work belongs **before gameplay** or **after gameplay**, not inside the active song loop
+- **Heavy work happens before or after a song.** Downloading, unzipping, converting and hashing happen at import time, in a Web Worker. Nothing is converted during play.
+- **One frame in flight.** The tracking worker holds at most one camera frame. A newer frame replaces an older one instead of queueing behind it.
+- **One render per display frame.** Gameplay, cursors and effects are staged, then PlayCanvas draws once.
+- **Fixed CPU tracking.** The production game uses one pinned MediaPipe model on the CPU. GPU tracking has been tried in private builds and is not the default.
+- **Hidden tab, paused game.** When the page is hidden, gameplay, audio and tracking pause. Returning goes through a countdown.
+- **Long recordings go to disk.** Movement recordings are written in small compressed chunks to browser storage instead of kept in memory.
 
-For the current BeatSaver-powered direction, a dropped frame is not just a visual blemish. It can corrupt:
+## Targets
 
-- direct 4x3 Flow cell-entry timing
-- Boxing hit timing
-- wrist-motion direction checks
-- obstacle/bomb avoidance windows
+- **Phones are real targets.** Many playtests run on phones in a browser. Builds include phone performance probes (`npm run test:phone-performance` in `aerobeat-web-assembly`).
+- **No fixed FPS number is promised.** Frame budgets are measured on real devices, not inherited from the Godot-era "90 FPS VR" target.
+- **VR is optional.** The new 3D menu can enter WebXR, but gameplay is designed for a flat screen and camera.
 
-## 2. Keep the active song loop lightweight
+## What to measure
 
-During active play, AeroBeat should avoid doing new heavyweight work such as:
+- Display frame interval: median, 95th percentile and missed frames.
+- Tracking time per frame and the age of the newest pose.
+- Renderer CPU time.
+- Hits and misses against a known recording, to catch regressions that frame times miss.
 
-- downloading content
-- unpacking large archives
-- media transcoding
-- first-time package conversion
-- broad package rescans
-- synchronous scene/material churn that can be staged earlier
+`aerobeat-web-assembly` has a private profiling recorder that keeps these numbers locally. They never appear in public snapshots or leave the device.
 
-### Practical implication for the current product slice
-
-BeatSaver acquisition and conversion should be treated as **pre-play preparation work**, not something we casually push into the live song path.
-
-That means the runtime should prefer this order:
-
-1. acquire/import the source package
-2. normalize or convert what needs converting
-3. prepare the local playable artifact
-4. only then enter gameplay
-
-This matches the newer imported-player architecture better than the older always-online or cloud-heavy assumptions.
-
-## 3. Optimize for camera gameplay first
-
-The active runtime is not a generic renderer-first rhythm shell anymore. It is a **camera gameplay system**.
-
-That means the hottest path is dominated by:
-
-- camera frame ingestion
-- landmark/pose extraction
-- direct gameplay-state derivation from those landmarks
-- chart timing / hit-window evaluation
-- lightweight note and obstacle presentation
-
-### Consequence
-
-Performance work should prioritize reducing cost in the camera-input path before spending major effort on richer scene complexity.
-
-Examples:
-
-- keep pose-processing work predictable per frame
-- avoid unnecessary landmark/history bookkeeping
-- keep Flow 4x3 hit detection and Boxing checks simple and deterministic
-- prefer cheaper debug visualizations that can be disabled cleanly
-
-## 4. Presentation should fit the PC-first + webcam-first slice
-
-The current docs no longer assume that AeroBeat's main value comes from heavy VR-style presentation.
-
-For the active slice, performance guidance should bias toward:
-
-- clean 2D backgrounds first
-- lightweight video backgrounds second
-- heavier 3D/advanced environment lanes only when they stay honest about device scope
-
-This matches the newer package/customization cleanup:
-
-- imported-player song packages should not be treated like freeform environment-asset bundles
-- environment choice is no longer the center of the BeatSaver-powered path
-- advanced environment types may still exist, but they are not the baseline assumption performance planning should optimize around
-
-## 5. Package/media preparation should stay conservative
-
-The current imported-player direction is deliberately simpler:
-
-- preserve source provenance under `.artifacts/`
-- use normalized runtime media for actual playback
-- keep the playable package self-contained
-
-From a performance perspective, that means:
-
-- prefer one runtime-canonical audio format for playback
-- avoid repeated on-the-fly media interpretation when a normalized asset can be prepared once
-- treat provenance storage as a tooling/debug concern, not a hot runtime path
-
-## 6. Avoid broad public-customization assumptions in the renderer
-
-Older architecture drift sometimes assumed a much larger package-local customization surface.
-
-That is not the current center of gravity.
-
-Performance planning should therefore **not** assume that every gameplay session must support a huge mix of arbitrary runtime-swapped package assets. The current direction is narrower and easier to optimize:
-
-- official/manual-authored workout packages have a controlled package contract
-- BeatSaver-derived play should center on converted song/chart playback
-- cosmetics/customization should not quietly reopen an unbounded gameplay render surface in these docs
-
-## 7. Quality targets should be phrased honestly
-
-The old page taught fixed targets like "90 FPS VR" as if VR were still the main design anchor.
-
-Current truthful guidance is simpler:
-
-- **PC-first:** prioritize smooth camera gameplay on ordinary desktop hardware
-- **mobile later:** keep future mobile cost in mind, but do not distort the current architecture around hypothetical parity
-- **VR later if it returns:** treat VR as a future-expansion concern, not the present performance contract
-
-If concrete frame budgets are needed later, they should be set from measured implementation reality rather than inherited from the older cross-platform pitch.
-
-## 8. What to measure first
-
-For the current product slice, the most useful performance instrumentation should answer:
-
-- how expensive is camera/pose processing per frame?
-- how stable is the gameplay loop during dense BeatSaver charts?
-- do imported/converted assets cause first-play hitches?
-- do backgrounds or advanced environments materially harm gameplay stability?
-- do debug overlays materially distort camera-gameplay performance?
-
-Those questions are more important right now than legacy platform-wide render-budget tables.
-
-## Current recommendation
-
-AeroBeat should treat performance architecture as a **camera-gameplay stability problem first** and a **presentation-scale problem second**.
-
-That means:
-
-- prepare content before play
-- keep the live song loop small and predictable
-- optimize the direct 4x3 Flow + Boxing camera path first
-- prefer lightweight background defaults
-- keep advanced environment/customization lanes honest and controlled
-
-That is the performance posture that best matches the current BeatSaver-powered product direction.
+The earlier version of this page assumed a desktop PC build. Its points that still apply (prepare content before play, keep the song loop small) are folded in above.

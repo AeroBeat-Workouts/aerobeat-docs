@@ -1,5 +1,9 @@
 # The Locker Room (Customization & Shop)
 
+!!! note "Planned, not built"
+    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../../architecture/status-2026-11.md) for what is real.
+
+
 The Locker Room is the immersive 3D space where athletes customize their Avatar. It functions as both an **Inventory Manager** and the **Item Shop**.
 
 ## 1. Overview
@@ -42,7 +46,7 @@ A grid displaying items for the selected category.
     *   *Thumbnail:* Icon of the item.
     *   *Status:* Equipped / Owned / Price (WP).
     *   *Rarity:* Border color (Common/Rare/Legendary).
-    *   *Exclusivity:* Supporter Icon (if applicable).
+    *   *Exclusivity:* Paid-tier icon (if applicable).
 
 ## 3. The "Fitting Room" Logic
 
@@ -87,13 +91,13 @@ To prevent accidental spending, we use a "Hold to Confirm" interaction.
     *   Server responds `200 OK`.
 6.  **Unlock:** UI plays "Unlock FX", deducts WP from HUD, and switches item state to "Owned".
 
-### Supporter Exclusives
+### Paid-tier exclusives
 
-Certain cosmetic items are tagged as **Supporter Exclusive**.
+Certain cosmetic items are tagged as **Paid-tier exclusive**.
 
 *   **Visibility:** These items are hidden from the Shop for free players (or shown with a lock icon).
-*   **Purchase:** Only active Supporters can purchase them.
-*   **Cost:** They still require **Workout Points (WP)** to unlock. Being a Supporter grants *access*, not the item itself.
+*   **Purchase:** Only paid-tier athletes can unlock them.
+*   **Cost:** They still require **Workout Points (WP)** to unlock. Being on the paid tier grants *access*, not the item itself.
 
 ### Online Requirement
 
@@ -104,5 +108,5 @@ Certain cosmetic items are tagged as **Supporter Exclusive**.
 
 *   **Data Source:** `AeroCosmeticResource` (Price, Slot, Model).
 *   **State:** `AeroUserProfile` (Inventory, Wallet).
-*   **Transaction:** **`aerobeat-tool-api`** (Handles purchase requests).
+*   **Transaction:** the AeroBeat API, through `aerobeat-web-api` in the browser (planned; no shop routes exist).
 *   **Scene:** `LockerRoom.tscn` (3D Environment).

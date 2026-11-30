@@ -1,5 +1,8 @@
 # ♿ Accessibility Modifiers
 
+!!! note "Planned, not built"
+    These modifiers are design ideas; the game does not offer them as of November 2026. Today, Game Setup offers settings such as Boxing knee-strike chance, target heights, collider sizes and a spawn-distance override. See [AeroBeat status](../../architecture/status-2026-11.md).
+
 Before starting a workout, athletes can enable accessibility-focused modifiers to change gameplay.
 
 * **No Squats:** Disables `squat` prompts.

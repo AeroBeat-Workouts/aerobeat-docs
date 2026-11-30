@@ -22,8 +22,7 @@ That architectural flexibility should not be mistaken for current shipping parit
 
 ### Tier 1: Official gameplay support
 
-- **Camera on PC** via MediaPipe or successor camera tracking stacks
-- **Camera on mobile** remains a planned follow-on path, not the first release priority
+- **Camera in the browser** on phones, tablets and computers, through MediaPipe Pose Landmarker running locally
 
 ### Tier 2: Future-input support worth preserving in docs
 
@@ -43,7 +42,6 @@ For now, treat them as **future support**, testing hooks, accessibility experime
 AeroBeat now draws a clearer line between menu navigation and gameplay input:
 
 - **Gameplay:** camera only for official v1
-- **UI navigation on PC:** mouse is fine
-- **UI navigation on mobile:** touch is fine
+- **Menu navigation:** mouse, touch, webcam wrist pointing, and VR controllers or hands in the new 3D menu
 
 That distinction lets the docs stay honest without pretending every pointer or controller path is a first-class workout experience today.

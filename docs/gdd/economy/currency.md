@@ -1,5 +1,9 @@
 # Workout Points (WP) Economy
 
+!!! note "Planned, not built"
+    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../../architecture/status-2026-11.md) for what is real.
+
+
 This document details the "Workout Points" (WP) economy, the primary currency in AeroBeat used to unlock cosmetic items.
 
 ## 1. Philosophy

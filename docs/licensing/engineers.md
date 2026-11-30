@@ -1,5 +1,9 @@
 # For Software Engineers
 
+!!! warning "Licensing for the web repos is not settled"
+    The licence scheme on this page was written for the Godot-era repos (`aerobeat-input-*`, `aerobeat-ui-*`, `aerobeat-assembly-*` and so on). As of November 2026, most `aerobeat-web-*` repos say "License pending", `aerobeat-web-hash` is MIT, and the server and account repos carry no licence file yet. Treat this page as the intended policy, not as the licence of any web repo.
+
+
 Our codebase is split into three categories. The license depends on which repository you are touching.
 
 ### 1. The Shared Core Lanes (`aerobeat-input-core`, `aerobeat-feature-core`, `aerobeat-content-core`, `aerobeat-asset-core`, `aerobeat-ui-core`, `aerobeat-tool-core`)

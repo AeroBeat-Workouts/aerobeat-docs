@@ -2,6 +2,9 @@
 
 AeroBeat content is authored and imported as a layered model rather than a single flat chart blob.
 
+!!! note "How this maps to the web game (November 2026)"
+    The concepts on this page carried over. The file format did not. The Godot-era `song-package.yaml` folder layout is gone. In the browser game, a song package is a validated JSON record (`aerobeat.song-package.v6`) stored in IndexedDB by `aerobeat-web-content-authoring`, loaded and verified by `aerobeat-web-content`, and exported as one `AEROPKG1` file. Each imported difficulty becomes one package holding one Flow chart and two Boxing charts (with and without knee strikes). All difficulties from one BeatSaver map version are grouped into a **collection** that shares one copy of the audio. Playlists are still planned. Environments are chosen by the athlete, not stored in the package.
+
 ## Durable default hierarchy
 
 - **Song Package**

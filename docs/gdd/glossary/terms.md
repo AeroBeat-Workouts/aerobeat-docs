@@ -1,18 +1,27 @@
 # Project Glossary
 
-Use this glossary to keep the docs set aligned with the current AeroBeat scope.
+Terms used across the AeroBeat docs, as of November 2026.
 
 | Term | Definition |
 | :--- | :--- |
-| **Song Package** | A self-contained imported song-root folder containing package metadata plus the song/charts/sets needed for local playback. It may contain multiple exact playable difficulties or feature slices for the same imported source song. |
-| **Song** | The reusable audio and timing source for gameplay content. |
-| **Chart** | One concrete playable authored or converted chart representing a single feature+difficulty slice. |
-| **Set** | The exact playable record that links one Song and one Chart. |
-| **Playlist** | A future multi-song grouping above song packages. |
-| **Input Provider** | The runtime abstraction that bridges hardware input systems to gameplay logic. |
-| **Input Profile** | A concrete runtime or device compatibility target, such as `mediapipe_camera` or another future provider profile. |
-| **Track View** | The broader family of linear 2D runtime presentation modes. |
-| **Portal View** | A presentation/view term only. It is not current authored chart-contract truth. |
-| **Avatar** | A 3D character model representing the player or coach. |
-| **Cosmetic** | An account-level accessory or presentation unlock for an avatar or profile identity. |
-| **leaderboard-cache.db** | The local disposable per-song-package SQLite cache used for leaderboard browsing where applicable. |
+| **Athlete** | A person playing AeroBeat. |
+| **`<aero-game>`** | The web component that is the whole game. Built by `aerobeat-web-assembly`. |
+| **Flow** | The saber mode: slice notes on a 4×3 grid, swing arrows the right way, avoid bombs, dodge walls. |
+| **Boxing** | The strike mode: straights, hooks, uppercuts, guards, squats, weaves, and optional knee strikes. |
+| **Test mode** | An unranked mode that plays a song without the camera, for checking charts and visuals. |
+| **Calibration** | The two-second T-pose at the start of a run that fits the 4×3 grid to the athlete's body. |
+| **Song package** | One song as AeroBeat stores it: metadata, charts for every difficulty and mode, and the audio. Validated JSON in the browser's IndexedDB. |
+| **`AEROPKG1`** | The single-file export format for a song package. |
+| **Chart** | One playable difficulty of one song in one mode. |
+| **Set** | The record inside a song package that pairs one song with one chart. |
+| **Collection** | All difficulties imported from one BeatSaver map version, stored together with shared audio. |
+| **Playlist** | A planned grouping of several songs. Not built. |
+| **BeatSaver** | The public site of community Beat Saber maps. AeroBeat imports from it. |
+| **bsgen** | An AI model that generates Beat Saber maps from audio. Used by the chart service. |
+| **Chart service** | `aerobeat-bsgen-service` at `api.aerobeat-workouts.com`. Generates and caches charts. |
+| **Tier** | What an athlete may do: `free`, `paid` or `admin`. A signed-out visitor is a **guest**. |
+| **AeroBeat Premium** | The paid tier, $5/month through Stripe. |
+| **Vendor repo** | A repo that wraps one outside provider behind an AeroBeat interface. |
+| **Seam** | An AeroBeat-defined interface that a vendor repo implements. |
+| **Track View / Portal View** | Presentation terms from the Godot era. The web game does not use these names; Boxing offers a lanes view and a grid view. |
+| **Avatar, Cosmetic, Workout Points** | Planned progression ideas. Not built. |

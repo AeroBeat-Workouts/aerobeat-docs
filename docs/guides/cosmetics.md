@@ -1,5 +1,9 @@
 # Cosmetics
 
+!!! note "Planned, not built"
+    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../architecture/status-2026-11.md) for what is real.
+
+
 This page is intentionally narrow.
 
 AeroBeat cosmetics are currently documented as a **controlled customization lane**, not as a public mod-pack system.

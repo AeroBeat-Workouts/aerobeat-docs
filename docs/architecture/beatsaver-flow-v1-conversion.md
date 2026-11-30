@@ -1,5 +1,8 @@
 # BeatSaver to AeroBeat Flow v1 Conversion
 
+!!! warning "Partly out of date (November 2026)"
+    This spec was written before the browser game shipped. The web game now has one Flow ruleset, `flow_colliders_v1`. Hits are scored by swept 3D saber colliders against each note, rather than by wrist entry into a grid cell; arrow direction is still enforced. The retired `flow_grid_v2` ruleset can no longer be played. Where this page and the code disagree, the code wins: see the `aerobeat-web-content-authoring` and `aerobeat-web-gameplay` READMEs.
+
 This document is the canonical AeroBeat docs home for the **Flow v1 BeatSaver conversion spec**.
 
 Use this page when you need the current truth for:

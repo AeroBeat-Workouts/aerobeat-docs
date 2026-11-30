@@ -30,7 +30,7 @@ Those pages describe the active direction:
 
 Before presenting a docs change or implementation as current truth, make sure that:
 
-- the package is described as a **song package**, not a one-difficulty workout package
+- the package is described as a **song package**, not a one-difficulty "workout package" (a Godot-era idea)
 - multiple charts/difficulties are allowed under one imported song root
 - multi-song grouping uses **playlist** language
 - environment choice is not taught as package-owned default truth

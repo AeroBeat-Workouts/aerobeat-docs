@@ -6,7 +6,7 @@ Boxing is a core retained AeroBeat gameplay feature and should be authored for t
 
 - keep movement readable on camera
 - favor safe, repeatable workout motion
-- optimize first for the PC community release path
+- keep motions safe for a phone or laptop camera at normal distance
 - align example/chart vocabulary with the locked BeatSaver Boxing v1 conversion contract
 
 ## Chart shape

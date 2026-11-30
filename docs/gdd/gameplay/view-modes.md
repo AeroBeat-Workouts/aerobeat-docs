@@ -1,6 +1,6 @@
 # View Modes & Optimizations
 
-AeroBeat still separates gameplay logic from runtime presentation, but current product wording should favor the PC-first camera slice.
+AeroBeat still separates gameplay logic from runtime presentation, but current product wording should favor the browser camera game.
 
 ## Core views
 

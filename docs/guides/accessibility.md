@@ -12,7 +12,7 @@ AeroBeat is intended to be approachable for a wide range of athletes, and the cu
 
 The official gameplay-accessibility story should be written first around **camera-driven Boxing and Flow**.
 
-UI navigation may still use mouse on PC and touch on mobile, but those should not be confused with official non-camera gameplay support.
+Menus can be used with mouse or touch, but gameplay is camera only.
 
 ## Useful modifier examples
 

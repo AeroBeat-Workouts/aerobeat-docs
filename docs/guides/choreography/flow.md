@@ -6,7 +6,7 @@ Flow is a retained AeroBeat gameplay feature, but the old portal-driven authored
 
 - preserve readable continuous motion on camera
 - keep movement safe and well telegraphed
-- optimize for the PC-first community release path
+- keep motions safe for a phone or laptop camera at normal distance
 - stay honest about the direct calibrated 4x3 gameplay direction instead of re-teaching the older normalized Flow vocabulary
 
 ## Current direction
@@ -16,7 +16,7 @@ Flow is now aimed at a **direct calibrated 4x3 camera-space model**.
 That means current docs should think in terms of:
 
 - a fixed athlete-relative 4x3 grid locked from calibration
-- left/right wrist entry into exact target cells
+- left/right saber hits on exact target cells (scored by swept saber colliders in the web game)
 - arrow-note direction judged from recent wrist motion, not from old authored `portal` / `placement` semantics
 - bombs as wrist-space avoid objects
 - obstacles as nose-space occupancy bans

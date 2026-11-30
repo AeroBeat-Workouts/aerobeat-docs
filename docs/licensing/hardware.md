@@ -1,5 +1,9 @@
 # For Hardware Partners
 
+!!! warning "Licensing for the web repos is not settled"
+    The licence scheme on this page was written for the Godot-era repos (`aerobeat-input-*`, `aerobeat-ui-*`, `aerobeat-assembly-*` and so on). As of November 2026, most `aerobeat-web-*` repos say "License pending", `aerobeat-web-hash` is MIT, and the server and account repos carry no licence file yet. Treat this page as the intended policy, not as the licence of any web repo.
+
+
 If you are a hardware vendor looking to integrate your device (Smart Glove, Haptic Vest, XR Headset) with AeroBeat:
 
 1.  **You are safe.** Our Input Tier (`aerobeat-input-*`) uses **MPL 2.0**.

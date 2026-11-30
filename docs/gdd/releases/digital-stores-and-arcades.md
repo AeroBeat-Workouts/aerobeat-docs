@@ -4,8 +4,8 @@ These release paths remain valid planning spaces, but they are **not** the first
 
 ## Current sequencing
 
-- PC community edition comes first
-- mobile store work comes after the PC community release
+- the browser game at www.aerobeat-workouts.com comes first
+- native or store builds are not planned today
 - VR and deeper arcade variants come later
 
 ## Commercial release direction

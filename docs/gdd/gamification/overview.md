@@ -1,5 +1,9 @@
 # Gamification & Habit Building
 
+!!! note "Planned, not built"
+    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../../architecture/status-2026-11.md) for what is real.
+
+
 AeroBeat should reward **consistency first**, not endless meta-system complexity.
 
 For the launch product, the retention loop should stay narrow and honest:

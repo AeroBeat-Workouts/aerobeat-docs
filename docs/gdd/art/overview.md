@@ -2,7 +2,7 @@
 
 - **Direction:** natural wonder with digital zen UI
 - **Aesthetic:** premium fitness with clean, high-contrast readability
-- **Constraint:** visuals should serve the PC-first camera workout experience first, while staying portable to later mobile and VR work where possible
+- **Constraint:** visuals should serve camera play in a browser on phones and computers first, and stay usable in the WebXR menu
 - **Nature Inspired:** choose environments inspired by strong outdoor or studio energy
 
 ## Art domains that still matter

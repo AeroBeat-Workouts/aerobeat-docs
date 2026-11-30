@@ -1,5 +1,8 @@
 # BeatSaver to AeroBeat Boxing v1 Conversion
 
+!!! warning "Partly out of date (November 2026)"
+    This spec was written before the browser game shipped. Since then, new imports produce two Boxing charts per difficulty: `boxing_collider_v1` (no knees) and `boxing_collider_knee_v1` (with optional knee strikes). The "no knee strikes" rules below apply only to the no-knee chart. Scoring now uses 3D glove colliders. Where this page and the code disagree, the code wins: see the `aerobeat-web-content-authoring` and `aerobeat-web-gameplay` READMEs.
+
 This document is the canonical AeroBeat docs home for the **Boxing v1 BeatSaver conversion spec**.
 
 Use this page when you need the current truth for:

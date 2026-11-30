@@ -1,5 +1,9 @@
 # Attribution Guide
 
+!!! warning "Licensing for the web repos is not settled"
+    The licence scheme on this page was written for the Godot-era repos (`aerobeat-input-*`, `aerobeat-ui-*`, `aerobeat-assembly-*` and so on). As of November 2026, most `aerobeat-web-*` repos say "License pending", `aerobeat-web-hash` is MIT, and the server and account repos carry no licence file yet. Treat this page as the intended policy, not as the licence of any web repo.
+
+
 If you fork AeroBeat or use our assets, you must provide proper credit. Here is how to do it correctly.
 
 ### 1. In Your Source Code

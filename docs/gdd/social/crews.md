@@ -1,19 +1,23 @@
 # Social Crews (Guilds)
 
+!!! note "Planned, not built"
+    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../../architecture/status-2026-11.md) for what is real.
+
+
 Crews are the social backbone of AeroBeat. They allow athletes to form communities, compete on private leaderboards, and find workout partners.
 
 ## 1. Philosophy
 
 *   **Community First:** Crews are about belonging, not just competition.
 *   **Accountability:** Crews provide a structure for athletes to motivate each other, share workouts, and celebrate milestones together.
-*   **Open Access:** While creating a Crew is a Supporter perk, *joining* one is free for everyone. This prevents the community from fracturing into "Paid vs Free" groups.
+*   **Open Access:** While creating a Crew is a paid-tier perk, *joining* one is free for everyone. This prevents the community from fracturing into "Paid vs Free" groups.
 
 ## 2. Structure & Roles
 
 ### A. Creation (The Founder)
 
-*   **Requirement:** Must be an active **Supporter**.
-*   **Cost:** None (included in Supporter perks).
+*   **Requirement:** Must be on the **paid** tier (AeroBeat Premium).
+*   **Cost:** None (included in the paid tier).
 *   **Limits:** One Crew ownership per account.
 
 ### B. Identity
@@ -84,6 +88,6 @@ TABLE CrewMembers (
 );
 ```
 
-### Supporter Logic
-*   **Creation:** API checks `user.is_supporter` before `INSERT INTO Crews`.
-*   **Lapse:** If a Captain's Supporter status expires, the Crew **remains active**. They just cannot edit settings (Name/Tag) until they renew. They do *not* lose ownership.
+### Paid-tier logic
+*   **Creation:** API checks the athlete's tier before `INSERT INTO Crews`.
+*   **Lapse:** If a Captain's paid tier ends, the Crew **remains active**. They just cannot edit settings (Name/Tag) until they renew. They do *not* lose ownership.

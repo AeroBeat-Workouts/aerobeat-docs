@@ -1,5 +1,9 @@
 # Athlete Profile Hub
 
+!!! note "Planned, not built"
+    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../../architecture/status-2026-11.md) for what is real.
+
+
 The Athlete Profile is the v1 home for **identity, continuity, and simple progress visibility**.
 
 It should feel useful the first week without pretending AeroBeat already ships a full social platform or premium analytics suite.
@@ -78,7 +82,7 @@ The profile hub can link to preferences and the locker room, but it should not b
 
 Do **not** treat these as launch requirements:
 
-- supporter-only analytics panes
+- paid-tier analytics panes
 - health-platform sync
 - CSV export
 - public profile sharing

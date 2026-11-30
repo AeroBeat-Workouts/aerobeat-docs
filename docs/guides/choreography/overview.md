@@ -22,7 +22,7 @@ AeroBeat choreography still fits the same durable chain:
 Creators should optimize first for the current official product slice:
 
 - camera-driven gameplay
-- PC-first release
+- the browser game on phones and computers
 
 Portal-aware presentation and broader platform rendering can stay in mind as future-friendly design constraints, but they should not be documented as equal-status v1 product targets.
 
