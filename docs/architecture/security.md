@@ -1,176 +1,65 @@
-# Security Strategy
+# Security
 
-AeroBeat's current security posture should match the product direction that is actually being pursued:
+AeroBeat's security rests on four rules. Camera data never leaves the device. Untrusted song data is checked before use. Accounts and payments go through providers that handle secrets for us. The AWS footprint is small and fenced off.
 
-- **camera-first Boxing + Flow**
-- **BeatSaver-powered imported play**
-- **PC-first release scope**
-- a narrower and cleaner package/customization surface than the older freeform mod-first story
+This page describes what is in place as of 2026-11-30. The Godot-era security plan (signed bakes, cloud validation sandboxes, mod.io curation, device fingerprinting) was not built; it is kept in the [archive](../archive/godot-era/architecture/security.md).
 
-This page replaces older security framing that assumed a broader always-online economy, richer public runtime customization, and more settled backend/security infrastructure than the current docs can honestly claim.
+## 1. Camera and body data stay in the browser
 
-## Security priorities for the current slice
+- The camera stream, video frames and pose data are processed only in the browser. MediaPipe runs locally in a Web Worker.
+- Nothing from the camera is uploaded: no video, images or pose coordinates.
+- Public game snapshots, events and iframe messages carry only bounded plain data, such as scores and counts. They never carry frames, pixels, media streams or raw pose coordinates.
+- Movement recordings for replay are stored in browser storage and are only exported when the athlete clicks **Download Data**.
 
-The main trust problems now cluster around four areas:
+## 2. Untrusted song data is checked before use
 
-1. **untrusted imported content**
-2. **camera/input privacy**
-3. **account/community abuse surfaces**
-4. **future reviewed public UGC lanes**
+Beat Saber maps from BeatSaver or local ZIP files are untrusted input.
 
-## 1. Treat imported BeatSaver content as untrusted input
+- `aerobeat-web-vendor-beatsaver` inspects ZIPs with size and entry limits and verifies BeatSaver's map hash.
+- `aerobeat-web-content-authoring` converts in a Web Worker and validates each result against a strict schema.
+- `aerobeat-web-content` rechecks package, chart and audio hashes before any package plays. It rejects unknown fields, accessors and oversized data instead of trying to clean them up.
+- Older package versions are not silently rewritten. They must be reimported.
 
-The imported-player direction makes BeatSaver source material strategically important, but that does **not** mean imported files should be treated as trusted.
+The chart service applies the same rule. Every generated package must pass AeroBeat's real intake and converter before it is stored or served.
 
-Current principle:
+## 3. Embedding the game
 
-- BeatSaver ZIPs, extracted metadata, cover art, audio, and derived conversion artifacts are all **untrusted input**
+`<aero-game>` can run inside a cross-origin iframe.
 
-### What that means in practice
+- The child page talks only to its immediate parent, at an exact origin.
+- Commands require a versioned handshake first and are size-limited (64 KiB per message).
+- Local files and audio never cross the iframe bridge.
+- The game asks for the camera and fullscreen only after a user action inside the game.
 
-Imported-content tooling should prefer:
+The public site is served from a private S3 bucket through CloudFront. It sends a Content Security Policy and a strict referrer policy.
 
-- strict format parsing
-- conservative file-type handling
-- explicit size and resource limits during import/conversion
-- clean separation between raw source artifacts and runtime-canonical playable assets
+## 4. Accounts and payment
 
-This matches the newer package story:
+- **Sign-in** uses Amazon Cognito's hosted page with the authorization code flow and PKCE. The browser holds no client secret.
+- **Tokens** are checked by the API on every request, locally against Cognito's public keys. Tiers come from AeroBeat's own `aerobeat-athletes` table, not from anything the browser sends.
+- **Athletes cannot raise their own tier.** Only an admin route or a verified Stripe event changes a tier. A payment event never demotes an admin.
+- **Payments** happen on Stripe-hosted pages. AeroBeat never sees card numbers. Webhooks are verified by signature with a 5-minute window.
+- **Secrets** (Stripe keys, admin token) live in AWS Secrets Manager. They are never in a repo or in the browser.
 
-- raw source/provenance can live under `.artifacts/`
-- playable AeroBeat records and normalized media stay separate from raw source
-- the runtime should consume the clean converted result rather than improvising directly over arbitrary source payloads whenever practical
+## 5. The API
 
-## 2. Do not quietly reopen arbitrary-code modding
+- **Rate limits:** API Gateway allows 20 requests per second with bursts of 50.
+- **Allowances:** new chart generations are counted per athlete per day. YouTube requests are capped per athlete and overall per hour. Guests cannot trigger generation.
+- **CORS:** only the game's own origins and `localhost:5173` for development.
+- **Takedowns:** an admin can remove a map and block it from being regenerated. Every takedown and restore is logged with who, when and why.
+- **Error messages** use a fixed list of codes and never echo internal details.
 
-The docs cleanup intentionally moved AeroBeat away from the older "everything is a mod pack" mental model.
+## 6. AWS footprint
 
-Security should say that plainly:
+- Every resource is named `aerobeat-*` and tagged `project=aerobeat`.
+- The Lambda role can reach only AeroBeat's own tables, bucket and secrets.
+- The agents that operate AWS use a policy that only allows changes to AeroBeat-tagged resources.
+- Request logs are kept for 14 days.
+- Song audio is deleted after generation. Audio sent back to an athlete (YouTube) expires within 24 hours.
 
-- the current public/community content direction is **not** a generic arbitrary-code mod platform
-- package-local runtime code and freeform executable payloads should not be treated as normal content inputs
-- customization lanes should stay controlled and explicit rather than becoming a back door for unsafe content execution
+## Known gaps
 
-That matters for both:
-
-- the manual-authored workout-package lane
-- the BeatSaver-powered imported-player lane
-
-## 3. Keep imported-player and reviewed-UGC trust boundaries separate
-
-AeroBeat currently has two distinct content stories in the docs:
-
-### A. Imported-player lane
-
-This is the BeatSaver-powered path.
-
-Security emphasis:
-
-- safe ingestion/conversion
-- provenance retention
-- clean local playable outputs
-- no claim that imported source is automatically review-clean or policy-clean for public redistribution
-
-### B. Reviewed public UGC lane
-
-This is the narrower reviewed workout-package lane documented elsewhere.
-
-Security emphasis:
-
-- review/moderation gates
-- package validation
-- controlled publication/distribution workflow
-- the current provider-shell/trust-core separation already documented in the UGC architecture pages
-
-The important rule is that these lanes should not be collapsed into one vague "mods" bucket.
-
-## 4. Camera/privacy protection is first-class
-
-Because official v1 gameplay input is camera only, privacy is not a side note.
-
-Current security/privacy posture should prefer:
-
-- collecting only the camera-derived gameplay data actually needed for the feature
-- avoiding unnecessary persistence of raw camera frames
-- treating calibration and pose-derived state as sensitive device/user data even when it is not formal health data
-- making debug capture, logging, and replay collection explicit rather than silent
-
-The docs should avoid implying that broad camera/video retention is normal.
-
-## 5. Online features should be described cautiously
-
-Older security text assumed a more settled online economy / global leaderboard / anti-cheat stack than the current product slice justifies.
-
-The current honest stance is narrower:
-
-- AeroBeat may later support accounts, cloud/community features, and scoped competitive systems
-- those systems should remain **AeroBeat-owned trust decisions** even if a third-party shell such as mod.io participates in surrounding workflows
-- but the current security docs should not overclaim a fully finished always-online enforcement model where the product direction is still being actively narrowed
-
-### Practical implication
-
-Use security language that still holds if the near-term product is:
-
-- primarily local/imported play
-- plus optional future community/account layers
-- rather than a giant server-authoritative platform from day one
-
-## 6. Validation and review still matter for public creator content
-
-For the reviewed public workout-package lane, security still depends on layered controls such as:
-
-- package/schema validation
-- media/type restrictions
-- moderation/review gates
-- quarantine/revocation paths when content later proves unsafe, illegal, deceptive, or broken
-
-That remains compatible with the current UGC architecture docs without repeating stale claims about every exact backend implementation detail here.
-
-## 7. Provenance is part of security
-
-The newer BeatSaver conversion direction deliberately preserves source truth and conversion traces.
-
-That is useful for more than debugging. It also supports security/trust goals:
-
-- inspect what source package produced a local playable artifact
-- understand what the converter changed, dropped, or normalized
-- re-run or audit conversion behavior later
-- keep authored runtime records cleaner than the raw import surface
-
-In other words, provenance storage under `.artifacts/` is also a trust and auditability feature.
-
-## 8. Keep provider shells outside the core trust boundary
-
-The broader docs already establish that third-party community/distribution services may act as the current outer shell for some workflows.
-
-Security should stay consistent with that:
-
-- AeroBeat's package truth, validation authority, and runtime trust decisions stay first-party
-- third-party services may assist with discovery, hosting, moderation workflow, or account-linking seams
-- but they should not be described as the canonical source of gameplay/content trust
-
-## 9. Minimal current security rules worth stating clearly
-
-For the current AeroBeat direction, the clearest durable rules are:
-
-1. **Imported files are untrusted.**
-2. **Runtime-playable artifacts should be cleaner than raw source artifacts.**
-3. **Arbitrary executable mod/code payloads are not part of the normal content contract.**
-4. **Camera/privacy handling must stay explicit and minimal.**
-5. **Public creator content requires validation/review gates.**
-6. **AeroBeat-owned trust decisions stay inside AeroBeat's architecture even when outside providers help with distribution/community workflows.**
-
-## Current recommendation
-
-AeroBeat should frame security as a **content-ingestion + privacy + trust-boundary** problem first.
-
-That means:
-
-- secure the BeatSaver/import pipeline
-- keep raw-source and runtime-canonical content separated
-- avoid reopening unsafe freeform modding assumptions
-- treat camera data carefully
-- keep public UGC behind explicit validation/review paths
-- keep provider shells outside the core trust boundary
-
-That is the security posture that best fits the current BeatSaver-powered Boxing + direct-4x3 Flow direction.
+- The legal pages were written by an agent and have not been reviewed by a lawyer.
+- Sign-in emails come from Cognito's shared sender until Amazon SES is set up.
+- Account deletion is by email request; there is no self-service button.
+- There is no server-side check that a submitted score is genuine. Scores are local only today, so this does not matter yet. It will matter if leaderboards are added.
