@@ -223,7 +223,7 @@ of free work.
 ### `GET /v1/picks/today`
 
 Signed in. `{tier, cap, used, left}`: how many new songs the athlete may still pick
-today. The count resets at midnight UTC. Use it for "N new songs left today".
+today. The count resets at midnight US Eastern (05:00 UTC), the same time the daily playlist changes. Use it for "N new songs left today".
 
 ### `GET /v1/library`
 
