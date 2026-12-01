@@ -445,6 +445,6 @@ Use this page together with:
 
 - `docs/gdd/gameplay/boxing.md` for the gameplay feature framing
 - `docs/guides/choreography/boxing.md` for current authoring/choreography guidance
-- the active BeatSaver conversion plan in `/home/derrick/.openclaw/workspace/projects/aerobeat/.plans/2026-06-23-beatsaver-conversion-architecture-and-flow-first.md` for historical decision context
+- the 2026-06-23 BeatSaver conversion architecture plan (Godot-era planning workspace, not public) for historical decision context
 
 When these pages disagree about BeatSaver Boxing conversion specifics, this architecture page is the canonical source.

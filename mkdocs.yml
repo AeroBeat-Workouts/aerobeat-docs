@@ -46,6 +46,11 @@ nav:
     - CLA: licensing/CLA.md
     - Contributing: licensing/CONTRIBUTING.md
     - Code of Conduct: CODE_OF_CONDUCT.md
+  - Operations:
+    - How to Start Work: operations/start-work.md
+    - Verification Standard: operations/verification-standard.md
+    - Release Process: operations/release-process.md
+    - Recovery Runbook: operations/recovery-runbook.md
   - Release Notes: releases/changelog.md
   - Guides:
     - Contributing Workflow: guides/contributing_workflow.md
@@ -98,6 +103,10 @@ nav:
     - Account, Identity, and Entitlements: architecture/account-identity-and-entitlements.md
     - Backend API: architecture/backend_api.md
     - Generated Chart Service API: architecture/generated-chart-service-api.md
+    - Playlists and Curation: architecture/playlists-and-curation.md
+    - Athlete Score: architecture/athlete-score.md
+    - Themes and Theme Kit: architecture/themes-and-theme-kit.md
+    - VR and Webcam Input: architecture/vr-and-webcam-input.md
     - Browser API Manager (aerobeat-web-api): architecture/ugc-api-manager-topology.md
     - Content Model: architecture/content-model.md
     - BeatSaver to Boxing v1 Conversion: architecture/beatsaver-boxing-v1-conversion.md

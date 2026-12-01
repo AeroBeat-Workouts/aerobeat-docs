@@ -1,0 +1,29 @@
+# AeroBeat docs garden
+
+Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
+
+## Goal
+
+aerobeat-docs is the recovery source for agents and developers: if sessions are wiped or production halts, the docs alone must be enough to rebuild, republish and roll back. Treat it as a garden: add what's new, prune what's stale.
+
+## Sources of truth (read-only)
+
+- `.plans/` in aerobeat-web-assembly, aerobeat-web-assembly-menu-integration (branch `menu-integration`), gambit-bsgen, the theme repos.
+- READMEs of aerobeat-bsgen-service, aerobeat-web-api, aerobeat-web-contracts, theme repos, aerobeat-website.
+- Plans: verification standard, release process, tiers v2, curation, athlete score, theme kit, Spark-first generation, capture data.
+
+## First pass (2026-12-01)
+
+1. Inventory pages and mark stale ones.
+2. Write or refresh: architecture overview, how to start work, release process, verification standard, themes and theme kit, playlists and curation, API contract, VR/webcam input, athlete score, recovery runbook.
+3. `mkdocs build --strict` passes; commit and push main.
+
+New section: `docs/operations/` (how to start work, release process, verification standard, recovery runbook).
+
+## Daily pass
+
+Check new commits and plans since the last pass (`git log --since`), update pages, prune stale ones, strict build, push. Record each pass's date below.
+
+## Pass log
+
+- 2026-12-01: first pass in progress.

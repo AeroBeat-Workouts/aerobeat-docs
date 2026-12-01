@@ -1,0 +1,426 @@
+# Menu Themes and the Theme Kit
+
+AeroBeat's new menu is a 3D place you stand in, not a flat screen. A **theme** decides what that place looks like: the sky, the ground, the glass the buttons are made of, and the small toys around you. Every theme shares the same screens, buttons and input rules. A theme only changes looks and motion.
+
+This page explains the shared menu runtime, the two contracts a theme must meet, how to build a new theme, and the themes that exist. All facts are as of 2026-12-01 unless dated otherwise.
+
+## Where things stand (2026-12-01)
+
+The menu and its themes are real code, but the production game does not use them yet. Read this table before trusting any other line on this page.
+
+| Piece | Where it lives | State |
+| :--- | :--- | :--- |
+| Shared menu runtime (`createMenu`, theme registry, verbs `pop`/`draw`/`launch`) | `aerobeat-web-assembly/src/menu/`, branch `main` | Merged on `main`. Not wired into the live game. |
+| Menu theme contract `aerobeat/menu_theme` v2 | `aerobeat-web-contracts/src/menu-theme-contracts.js`, `main` | Merged on `main`. |
+| Theme kit contract `aerobeat/theme_kit` v1 (`theme.json`) | `aerobeat-web-contracts`, branch `theme-kit-schema` (local worktree `aerobeat-web-contracts-theme-kit`) | Pushed on its branch. **Not merged to `main`.** |
+| Theme pipeline tools (Quest 2 frame gate, budget meter, checklist runner) | `aerobeat-web-assembly`, branch `theme-kit-pipeline`, folder `design/theme-pipeline/` | Pushed on its branch. **Not merged to `main`.** |
+| Menu inside the real game | `aerobeat-web-assembly`, branch `menu-integration` (worktree `aerobeat-web-assembly-menu-integration`), entry `integration.html` | Pushed on its branch. Merging to `main` is a later decision for Derrick. |
+| Menu review pages (theme demos, picker, 360°/VR copies) | https://www.aerobeat-workouts.com/review/ (for example `/review/theme-demo/index.html`, `/review/theme-demo/aqua-360/index.html`, `/review/theme-demo/aero-360/index.html`) | **Live**, review only. |
+| Integration review build (real game behind the 3D menu) | https://www.aerobeat-workouts.com/review/integration/ (build `d8ade8b` of `menu-integration`) | **Live**, review only. |
+| Production game (version 0.0.158) | https://www.aerobeat-workouts.com/ | Live. Still uses its old DOM menu, with no 3D menu or themes. |
+| Component gallery (reusable world-space parts Derrick approves one by one) | worktree `aerobeat-web-assembly-theme-kit-components`, `design/components/` | **Planned / in progress.** Files are uncommitted. |
+| Theme template repo `aerobeat-theme-template` | n/a | **Planned.** Use the copy recipe below instead. |
+| New Year's theme `aerobeat-theme-new-years` | n/a | **Planned** (target: live about 2026-12-28). |
+
+"Live" for a theme in December 2026 means: inside the real game if the menu integration work lands in time, otherwise on the published review site attached to its playlist.
+
+See [Status, November 2026](status-2026-11.md) for the rest of the product.
+
+## Terms
+
+- **Athlete:** the player.
+- **Menu runtime:** the shared code that runs the menu: screens, buttons, input and VR. Lives in `aerobeat-web-assembly/src/menu/`.
+- **Theme:** one repo, `aerobeat-theme-<id>`, with a JavaScript module that draws the menu. It holds no menu or input logic.
+- **Target:** a selectable thing in the menu (a playlist card, a song, Play, Back).
+- **Two-wrist hold:** the webcam selection gesture. Both wrists rest on one target; it fires after 520 ms.
+- **Resting-wrist gate:** a safety rule. A target that appears under a resting wrist must be left once before it can fire.
+- **Menu band:** the area of the screen holding the shown targets, plus one wrist radius (28 px).
+- **Verb:** a small toy in the scenery, outside the menu, such as popping a bubble or drawing in snow.
+- **Panorama:** a 360° equirectangular image (2:1) used as the sky and far world.
+- **IWER:** the Immersive Web Emulation Runtime (Meta, MIT). Tests use it to emulate a Quest headset in Chromium.
+- **Golden:** a stored reference screenshot. Tests compare new screenshots against it, with a 5% tolerance.
+
+## How the 3D menu works
+
+### Runtime owns behaviour, theme owns looks
+
+The split is fixed and enforced by the contract.
+
+The **runtime** owns:
+
+- screen flow: home, playlist preview, library, more, back, play, and host-added screens such as results;
+- hit areas and every input: mouse, touch, webcam wrists, VR controllers and hands;
+- the two-wrist hold, input lockout while things move, and the resting-wrist gate;
+- fitting any window shape, from 32:9 to tall portrait, without cropping;
+- entering and leaving VR, and an in-VR "Exit VR" pill under the menu;
+- content loading and all menu text.
+
+The **theme** owns everything you see: sky, ground, scenery, the look of each target, the show/hide motion, the wrist marker, palette and typeface.
+
+### The place
+
+A theme is a 360° place. The athlete stands fixed at the origin and faces north (-Z). Up is +Y and east is +X. One world unit is one metre. The ground or water is the plane y = 0, and the design eye is 1.6 m high (a standing athlete).
+
+The menu sits in a band in front of the athlete. Targets are real-size objects 1.5–2 m away (the hero is about 1.75 m away and 0.6 m across). The flat design frame is 1600×1000 pixels. A wider or taller window shows more of the same world.
+
+In VR, the session uses the `local-floor` reference space, so the athlete's real head height is used. The viewer is never scaled. If `local-floor` is refused, the runtime falls back to `local` with the head at the design eye.
+
+### Inputs
+
+| Input | Hover | Select |
+| :--- | :--- | :--- |
+| Mouse | Pointer simulates both wrists | Rest and hold, or click |
+| Touch | Never hovers | Tap |
+| Webcam wrists | Either wrist | Both wrists on one target for 520 ms |
+| VR controller or hand | Ray hovers | Hold trigger or pinch for 520 ms, once per press |
+
+Webcam wrists use the game's own camera and pose pipeline (`src/menu/webcam.js`, MediaPipe Pose Landmarker Lite). See [VR and Webcam Input](vr-and-webcam-input.md) for detail.
+
+### Using the runtime
+
+```js
+import * as pc from 'playcanvas';   // 2.21.x
+import { createMenu, mountVrButton, createThemeRegistry, createThemeSwitcher }
+  from '@aerobeat/web-assembly/menu';
+
+const menu = await createMenu({ pc, canvas, theme, content, coverUrl, onPlay, onItem });
+mountVrButton(menu);                 // "Enter VR", only where immersive VR is available (needs HTTPS)
+await menu.setPlace('results', {...}); // add a host screen
+menu.goTo({ id: 'results' });
+await menu.setContent(newContent);   // swap playlists
+menu.destroy();                      // removes listeners, frees the WebGL context
+```
+
+The runtime imports only PlayCanvas (passed in as `pc`) and the menu theme contract. Full API: `aerobeat-web-assembly/src/menu/README.md`.
+
+### Choosing a theme
+
+`src/menu/themes.js` provides the theme picker logic:
+
+- `createThemeRegistry({ defaultId })` registers themes. It refuses any theme that fails the contract and lists every problem.
+- The choice is stored in `localStorage` under the key `aerobeat.menuTheme`.
+- A stored id that is unknown or no longer valid falls back to the default.
+- `createThemeSwitcher` destroys the old menu and canvas, then starts the new theme on a fresh canvas.
+
+**Planned:** each playlist carries a `themeId`, and paid athletes can override it in settings (theme kit plan slice 6). See [Playlists and Curation](playlists-and-curation.md) and [Account Identity and Entitlements](account-identity-and-entitlements.md).
+
+## Contract 1: the menu theme module (`aerobeat/menu_theme` v2)
+
+A theme's `src/index.js` default-exports one JavaScript object. The runtime calls it only through these slots. Source: `aerobeat-web-contracts/src/menu-theme-contracts.js`; validator `menuThemeProblems(theme)`.
+
+| Slot | What the theme provides |
+| :--- | :--- |
+| `schema`, `version`, `id`, `name`, `themeVersion` | `"aerobeat/menu_theme"`, `2`, a kebab-case id, a display name, the theme's own version |
+| `palette`, `typeface` | Named `#RRGGBB` colours; main font family |
+| `view` | `eyeHeight` (metres), `horizonY` (row on the 1600×1000 frame), `clearColor`, `farClip` |
+| `load(ctx)` | Load fonts and textures once; reset module state |
+| `environment` | The 360° place: `sky` (`equirect`, `cubemap` or `shader`), optional `build(ctx)` for near geometry, optional `update(ctx, dt)` for motion |
+| `targets` | One visual per role: `hero`, `recommendation`, `songItem`, `secondary`, `primaryAction` |
+| `motion` | The single show/hide motion: steps, delays, staggers, the hero glide and content swap |
+| `art` | `info`, `recommendation`, `song`, `label`, `action`: draw content onto canvases |
+| `wrist` | The wrist marker; in VR it is also the ray cursor |
+| `update(ctx, dt, ready)` | Per-frame global work |
+| `warmUp(ctx, scene, on)` | Draw every material once, so no shader compiles mid-hold |
+
+Version 1 used a camera-pinned `backdrop` slot. Version 2 replaced it with `environment`. A v1 theme is refused with a message naming `backdrop`.
+
+**`PANORAMA`** is not a contract slot. It is a constant in each theme's `src/index.js` that holds the panorama file path. The theme feeds it into `environment.sky`. Swapping a theme's sky means changing `PANORAMA` and re-measuring the sun and any landmarks the theme lines up with it. Winter Holidays sets `PANORAMA = null` and draws a procedural sky until its generated panorama lands.
+
+**Planned:** menu contract version 3. It makes the theme report its `theme.json` id and generalises the verb hook. As of 2026-12-01 the contract is still v2.
+
+### Theme rules
+
+- Use `ctx.pc`, never your own PlayCanvas import.
+- Create entities with `ctx.entity`, so `menu.destroy()` removes them.
+- No input handling, no DOM and no window listeners in a theme.
+- Place targets with `ctx.menuPlace(sx, sy)`, which turns design pixels into a real-size object 1.5–2 m away.
+- Use the per-eye `view_position` in shaders, so VR stereo is correct.
+- Targets must be at least 170–180 px on their short side, with 60 px gaps.
+
+## Contract 2: the theme kit manifest (`theme.json`, `aerobeat/theme_kit` v1)
+
+> **Branch only.** This contract lives on branch `theme-kit-schema` of `aerobeat-web-contracts`, file `src/theme-kit-contracts.js`. It is not on `main` as of 2026-12-01.
+
+Each theme ships one plain JSON file, `theme.json`, next to its module. The client must decide whether it can run a theme before downloading it. Code cannot be inspected without loading it; JSON can. The client, the playlist service and the settings screen can all read it.
+
+Validator: `themeKitProblems(manifest)` lists every problem at once. `themeKitSupport(manifest, client)` decides whether a client runs the theme and which verbs are on. Rationale: `aerobeat-web-contracts/docs/decisions/theme-kit-contract.md` (on the branch).
+
+### Fields
+
+| Field | What it holds |
+| :--- | :--- |
+| `schema`, `version` | `"aerobeat/theme_kit"`, `1` |
+| `id`, `name`, `themeVersion` | Stable id, display name, theme release. Checked against a name blocklist |
+| `occasion` | `{kind, from, to}`; kind is `holiday`, `release`, `sport`, `season` or `evergreen` |
+| `minClient` | Lowest client version that can run it |
+| `viewpoint` | Panorama camera height and a scale note, compared with the 1.6 m athlete eye |
+| `environment` | Panorama per tier (`quest`, `desktop`): URL, size, bytes; sun bearing and elevation |
+| `elements` | One row per scene element: `id`, `placement` (`skybox`, `geometry`, `impostor`), `moves`, `anchor`, `reason`, optional `kind` |
+| `palette` | Named colours, including the gameplay hand, guard, obstacle and receptor colours |
+| `typography` | Font family, weights, file URL, licence (open licence, bundled) |
+| `menuStyle` | `bubbles` or `panels` |
+| `worldUi` | Menu distance 1.5–2 m, eye height 1.6 m, text backing, minimum contrast 4.5:1 normal and 3:1 large text |
+| `hud` | **Required.** Styles for the gameplay HUD parts `panel`, `button`, `timeline`, `row`, `pips`. No generic fallback. See [Athlete Score](athlete-score.md) |
+| `gameplay.tokens` | Hand colours and approach timing used by gameplay |
+| `verbs` | List of `{name, version, fallback}` |
+| `budget.measured` | Measured Quest 2 numbers (filled by the pipeline, not guessed) |
+| `assets` | Every file: URL, bytes, SHA-256, tier `core` (needed to show the menu) or `lazy` (loaded later) |
+| `provenance` | Models and licences used for the art, reviewer verdict, checklist result |
+
+### Rules the validator enforces
+
+- **If it moves, it is not in the skybox.** An element with `moves: true` and `placement: "skybox"` is refused. Water, falling snow, fireworks and trains must be geometry or impostors (flat sprites).
+- **No humans or animals.** Element kinds `person`, `human`, `animal` and `creature` are refused. The allowed kinds are terrain, water, sky, structure, plant, prop, vehicle, effect and light.
+- **Generic names only.** `id` and `name` must not contain a word from `themeKitNameBlocklist`. Name the occasion or genre, never a brand, franchise, team or real landmark. The list is a seed; a reviewer still checks by hand.
+- **Verbs** must be in the registry, at or below its version, and have a fallback.
+- **Budget:** any measured value over its limit is a problem. Asset bytes must add up to the measured `coreBytes` and `totalBytes`.
+
+### Quest 2 budget (`themeKitQuest2Budget`)
+
+Quest 2 is the floor. Every device gets the same theme for now.
+
+| Budget | Limit |
+| :--- | :--- |
+| `core` download | ≤ 8 MiB |
+| Total download | ≤ 25 MiB |
+| Quest panorama | ≤ 4096×2048 |
+| GPU texture memory | ≤ 96 MiB |
+| Theme scenery triangles | ≤ 100,000 |
+| Theme scenery draw calls | ≤ 80 |
+| Any single hero prop | ≤ 20,000 triangles, ≤ 2048² texture, ≤ 8 MiB GPU |
+| Frame time, emulated Quest 2 | ≤ 13.9 ms (72 Hz) |
+| Theme update + render | ≤ 3 ms per frame |
+
+### When a client runs a theme
+
+1. The client publishes `clientVersion` and `clientVerbs` (verb name → highest version it supports).
+2. It refuses a theme only if it does not know the kit version, or if it is older than `minClient`. It then shows its default theme and logs why.
+3. Every verb the client supports is turned on. Every other verb uses its fallback.
+4. A theme is never refused because of a verb.
+
+## Verbs
+
+A verb is a small toy in the scenery. The runtime owns the input on every device. The theme only registers a shape and a callback through `ctx.verbs`, and draws the result.
+
+| Verb | What the athlete does | Theme hook | State (2026-12-01) |
+| :--- | :--- | :--- | :--- |
+| `pop` | Points at an ambient object and selects it | `ctx.verbs.pop(entity, { radius, onPop })` (same function as the older `ctx.addPoppable`) | On `main` runtime |
+| `draw` | Holds select and drags across a declared surface | `ctx.verbs.draw(entity, { plane, extent, onStroke })`; `onStroke` gets `phase`, `point`, `uv` | On `main` runtime |
+| `launch` | Selects an empty patch of sky | `ctx.verbs.launch({ minElevationDeg, rateLimitMs, onLaunch })` | On `main` runtime |
+| `spin` | Grabs a floating object and flicks it; it keeps turning | not in the runtime yet | In the contract registry only. **Planned** in the runtime |
+
+`ctx.verbs.supported` reports what the runtime offers: `{ pop: 1, draw: 1, launch: 1 }`. Themes should feature-detect a verb before using it.
+
+| Verb | Mouse | Touch | Webcam wrists | VR controller or hand |
+| :--- | :--- | :--- | :--- | :--- |
+| `pop` | Click on it | Tap on it | One wrist passes over it | Trigger or pinch aimed at it |
+| `draw` | Press and drag | Touch and drag | One wrist still 300 ms over the surface starts a stroke | Hold trigger or pinch and move the ray |
+| `launch` | Click on open sky | Tap on open sky | One wrist raised into the sky, held 400 ms | Trigger or pinch aimed at open sky |
+
+Rules for every input:
+
+1. **Menu targets always win.** A press on a target never reaches a verb.
+2. **The menu band never reaches a verb.** A stroke ends as soon as its pointer enters the band.
+3. **Resting wrists never start a verb.** Both wrists on the same surface start nothing.
+4. **Off during gameplay.** Every verb is off while the menu is hidden.
+5. **Reduced motion keeps verbs on;** themes shorten their effects.
+
+Tests: `test/menu-verbs.test.js` (in `npm run test:unit`) and `node scripts/probe-menu-verbs.mjs` in `aerobeat-web-assembly`.
+
+## Existing themes
+
+| Theme (`id`) | Repo / package | Version (committed) | Menu style | Verbs | Kit manifest |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Frutiger Aqua (`frutiger-aqua`), formerly Helvetica Aqua | GitHub `AeroBeat-Workouts/aerobeat-theme-frutiger-aqua`; local folder still `aerobeat-theme-helvetica-aqua`; package `@aerobeat/theme-frutiger-aqua` | 0.1.0, commit `b49b33f` (2026-12-01) | bubbles | `pop` | Fixture only (`test/fixtures/theme-kit/helvetica-aqua.json` on the contracts branch) |
+| Frutiger Aero (`frutiger-aero`) | `aerobeat-theme-frutiger-aero`, package `@aerobeat/theme-frutiger-aero` | 0.3.0, commit `89d4242` (2026-12-01) | panels | `pop` | Fixture only (`test/fixtures/theme-kit/frutiger-aero.json`) |
+| Winter Holidays (`winter-holidays`) | `aerobeat-theme-winter-holidays`, package `@aerobeat/theme-winter-holidays` | 0.1.0, commit `e143d19` (2026-12-01) | panels | `pop`, `draw` | Yes: `theme.json`, checked by `npm run check:kit` |
+
+### Frutiger Aqua (formerly Helvetica Aqua)
+
+A bright shallow sea under a cumulus sky, with clear glass targets. The hero is a glass ring standing in the water; playlists and songs are glass spheres; actions are glass domes. Around the athlete, 28 floating glass shapes ("Trapper Keeper" style) and 12 rising bubbles that pop. It is the simplest theme to copy (few assets).
+
+- Renamed on 2026-12-01 because Helvetica is a paid font name. The font is "Aqua Sans": TeX Gyre Heros renamed, GUST Font License. No Helvetica font ships.
+- Sky: Poly Haven "Kloofendal 48d Partly Cloudy (Pure Sky)", CC0.
+- In VR each target is scaled so its water line meets the real sea (y = 0) at the same angular size (`applyMode` in `src/index.js`).
+- The `menu-integration` branch still pins the pre-rename commit `1293147` under the old id `helvetica-aqua`.
+
+### Frutiger Aero
+
+A sunny 2000s "Vista wallpaper" shore: meadow, turquoise lagoon, glass tower, a cliff and waterfall to the west, and a monorail bridge to the east. The menu is frosted-glass panels, with a cobalt "gel" Play bar. Ambient soap bubbles pop.
+
+- Version 0.2.0 (2026-11-30) replaced bubbles and pods with frosted panels and retired the terrarium orb and splat.
+- Version 0.3.0 (2026-12-01) improved panel text contrast and the glass edge.
+- Committed `PANORAMA` is candidate A (`assets/sky/frutiger-aero-360-A.jpg`). The working tree has uncommitted changes that switch to the V4 panorama and add a moving monorail train (`src/monorail.js`, `npm run test:train`). Treat V4 and the train as not landed until committed.
+- The `menu-integration` branch pins commit `1c7a972` (version 0.2.0).
+
+### Winter Holidays
+
+The first theme-kit pilot. A snowy forest clearing at blue hour, with spruce trees, stars, a faint aurora in the north and light snowfall. Frutiger Aero's panel system recoloured deep blue, white and warm gold. Snowflake ornaments pop; the athlete can draw in the snow in front of them, and grooves fade over 60 s.
+
+- Featured dates in `theme.json`: 2026-12-18 to 2027-01-01. Target "live" date about 2026-12-18.
+- `PANORAMA` is `null`: the sky is procedural until the generated panorama lands. Chimney smoke and window lights are TODO hooks waiting for it.
+- `draw` is feature-detected (`ctx.verbs.draw`). Without it, drawing is off.
+- `npm run check:kit` reads the contract from the sibling worktree `../aerobeat-web-contracts-theme-kit` until that contract merges.
+- `budget.measured.frameMsQuest2` is a placeholder (13.9 ms) until a real-GPU Quest 2 run.
+- Measured on software rendering (2026-12-01): all 88 text lines pass WCAG AA; 22 candidate goldens; 38 draw calls; 12,556 triangles.
+- Not yet published on the review site.
+
+## How to create a new theme
+
+The authoritative guide is "How to create an AeroBeat menu theme" in `aerobeat-web-assembly/src/menu/README.md`. The copy recipe is `design/theme-pipeline/TEMPLATE.md` on branch `theme-kit-pipeline`. This is the short version.
+
+### 1. Set up
+
+Clone side by side under `~/.dsh/projects/aerobeat/`:
+
+- `aerobeat-web-assembly` (the runtime);
+- `aerobeat-web-contracts` (the menu contract);
+- `aerobeat-web-contracts-theme-kit` (branch `theme-kit-schema`; needed for `check:kit` until it merges);
+- the new theme repo.
+
+### 2. Copy a reference theme
+
+Pick the reference that matches your `menuStyle`:
+
+| `menuStyle` | Copy from |
+| :--- | :--- |
+| `panels` | `aerobeat-theme-frutiger-aero` (or `aerobeat-theme-winter-holidays`, which already has `theme.json` and `check:kit`) |
+| `bubbles` | `aerobeat-theme-helvetica-aqua` (Frutiger Aqua) |
+
+Copy `src/`, `demo/`, `tools/`, `fonts/`, `LICENSE.md`, `package.json` and `.gitignore`. Do not copy `node_modules/`, `shots/`, `tests/goldens/` or `.git/`. Strip the reference's art: scenery cards, cliff, fish, balloons, its panorama.
+
+### 3. Rename
+
+- `package.json`: `name` → `@aerobeat/theme-<id>`, `version` → `0.1.0`.
+- `src/index.js`: `id`, `name`, `themeVersion`.
+- `demo/index.html` import-map key and `demo/demo.js` import.
+- `tools/review-copy.mjs` output folder names.
+- `grep -rn "<old id>" src demo tools README.md package.json` must find nothing.
+
+### 4. Make the place
+
+- Put the 4096×2048 panorama in `assets/sky/<id>-360.webp` (north at the image centre). Set `PANORAMA` to it.
+- Build near geometry (ground, water edge, props) in `environment.build`.
+- Animate anything that moves in `environment.update`. Never paint moving things into the panorama.
+- No people or animals anywhere.
+
+### 5. Write `theme.json`
+
+Start from `test/fixtures/theme-kit/frutiger-aero.json` (or `helvetica-aqua.json`) on the contracts branch, or from Winter Holidays' `theme.json`. Change every value. Then:
+
+```sh
+npm run check:kit          # validate theme.json against aerobeat/theme_kit v1
+npm run check:kit -- --fix # refresh asset bytes and SHA-256 hashes
+```
+
+### 6. Run the checks
+
+From the theme repo:
+
+```sh
+npm install
+npm run serve       # demo URL
+npm test            # contract check, kit check, alignment, flow script, WebXR probe
+npm run contrast    # text contrast on the real background (WCAG AA)
+npm run goldens     # compare every menu state with tests/goldens/ (5% tolerance)
+node tools/env-shots.mjs   # 360° and VR N/E/S/W/up/down screenshots
+```
+
+What `npm test` proves:
+
+| Script | Proof |
+| :--- | :--- |
+| `check` | `menuThemeProblems` is empty; every asset and licence file exists |
+| `check:kit` | `themeKitProblems` is empty for `theme.json` |
+| `test:align` | Wrist markers within 3 px at 1600×1000, 1715×1032, 844×390, 390×844, DPR 1 and 2 (existing themes measure 0.00 px) |
+| `test:flow` | Hero hold, previews, back, library, more, Play fires once, resting-wrist gate, target sizes and gaps, verb pops and strokes |
+| `test:xr` | Emulated Quest 3 (IWER): enter VR, look around, controller and hand select, Play fires once, true scale, exit VR |
+
+Wrap browser runs in the shared lock on fleet machines: `flock ~/.dsh/projects/aerobeat/.browser.lock <command>`. Goldens live in `tests/goldens/` with a `manifest.json`; they are candidates until Derrick accepts them. See [Verification Standard](../operations/verification-standard.md) and [Testing Strategy](testing.md).
+
+### 7. Run the pipeline gates (branch `theme-kit-pipeline`)
+
+From `aerobeat-web-assembly-theme-kit-pipeline` (`P=design/theme-pipeline`, `T=` the theme repo):
+
+```sh
+node $P/budget.mjs $T/theme.json $T --assets $T --map element=entity+entity   # budget meter
+node $P/quest2-frame.mjs $T                       # emulated Quest 2 frame gate (needs a real GPU)
+node $P/checklist.mjs --theme $T --manifest $T/theme.json --brief brief.md   # 19-line checklist
+```
+
+- `quest2-frame.mjs` exits 0 under budget, 1 over, and 3 when there is no real GPU (no verdict). It throttles CPU ×2 and scales GPU time ×7.4. It is an emulation, not a headset.
+- `checklist.mjs` writes `out/<id>/checklist.md` and `checklist.json` with evidence links.
+- Then a fresh **adversarial reviewer** agent gets `reviewer-prompt.md`, the brief, crops and shots, and hunts for faults.
+
+The common-issues checklist covers: blended panorama regions, text contrast, painted movers, smeared floors, floating effects, VR scale and height, trademarks, seam and poles, unwanted people, Quest 2 budget, verbs vs targets, moving things in the skybox, viewpoint height, frame time, humans or animals, wrap-seam smear, HUD parts, clone/patch seams, and cloud type from horizon to zenith. Derrick's catches become new lines; the list only grows.
+
+### 8. Review and publish
+
+1. `node tools/review-copy.mjs` writes a self-contained copy to `aerobeat-web-assembly/design/theme-demo/<id>/` (add `--camera` and a `<id>-360` folder for the webcam/VR copy). Never edit a review copy by hand.
+2. To add the theme to the picker page, add its import-map entry to `design/theme-demo/index.html` and a `registry.register(...)` line in `design/theme-demo/theme-demo.js`, then run `node design/theme-demo/probe.mjs`.
+3. The Lead sends the theme to Derrick only when every checklist line passes, the reviewer finds nothing likely, and goldens and E2E pass.
+4. `design/publish-review.sh` publishes `/review/`. Publishing requires the AeroBeat AWS profile; see [Release Process](../operations/release-process.md).
+
+### Licences
+
+- Record every third-party file in `LICENSE.md`: file, source, author, licence.
+- Prefer CC0 art and OFL or GUST fonts. Avoid AGPL and non-commercial terms.
+- Theme code is MIT (Gambit Games LLC). AeroBeat-made theme art is CC BY-NC 4.0.
+
+## How the menu reaches the real game (`menu-integration` branch)
+
+Branch `menu-integration` puts the 3D menu in front of the real game, in a separate entry so `main` builds are unchanged.
+
+- Entry `integration.html`, host `src/integration/app.js`, Vite config `vite.integration.config.js`, build `npm run build:integration`.
+- Themes come in as `file:` package dependencies pinned to exact commits in `scripts/release-fingerprint.js`. They are built from a `git archive` snapshot of the pin, so uncommitted theme edits never leak in.
+- More → Settings switches the theme (`createThemeRegistry`, `aerobeat.menuTheme`).
+- Play runs the whole playlist; results show in the same world.
+- E2E: `npm run test:e2e-integration` (`scripts/e2e-integration.mjs`). Published run at build `d8ade8b`: 80/80 pass; 8 candidate goldens at 0.05–0.33%.
+- Review build: `scripts/build-integration-review.sh`, published only to `/review/integration/` by `design/publish-integration.sh`.
+
+Derrick's rule for this branch: never change scenes. Menu, gameplay and results stay in one theme world. The only allowed transition is a fade to black when swapping themes in VR. Gameplay rendering inside the theme's world is still waiting on the VR gameplay work (`game.playInHosted`).
+
+## Recovery notes
+
+- **Menu works on review but not in the game:** expected. Only the `menu-integration` branch wires it in. Check which build you are on.
+- **`check:kit` fails to import the contract:** the sibling `aerobeat-web-contracts-theme-kit` worktree (branch `theme-kit-schema`) is missing. Clone it next to the theme repo.
+- **A stored theme vanished:** the registry fell back to the default because the stored id is unknown or the theme fails the contract. Clear `localStorage` key `aerobeat.menuTheme` or fix the theme.
+- **Quest 2 gate prints `cannot-measure`:** no real GPU (for example a sandbox with no `/dev/dri`). Run from a session with GPU access. `--allow-software` numbers are never a result.
+- **A theme rename broke a build:** check pins in `scripts/release-fingerprint.js` and `package.json` `file:` dependencies; folder names and package names may differ (see Frutiger Aqua above).
+
+## Known gaps and contradictions (2026-12-01)
+
+- **Rename not finished everywhere.** Frutiger Aqua's local folder, the integration branch's pin and import (`@aerobeat/theme-helvetica-aqua`), the kit fixture `helvetica-aqua.json`, and older docs still say Helvetica Aqua.
+- **`spin` verb:** in the contract registry and planned for Frutiger Aqua, but not in the runtime.
+- **Menu contract v3:** the theme kit plan says it moves to v3; the contract decision record says this slice leaves it at v2. It is v2 today.
+- **Frutiger Aero panorama:** its uncommitted sky README calls V4 approved; the committed code uses candidate A; the menu themes plan still lists the A–F pick as open.
+- **Frutiger Aero has fish.** The pipeline checklist (line 15, no animals) fails on them.
+- **Over budget:** Frutiger Aqua peaks at 82 draw calls against the 80 limit (budget meter, 2026-12-01).
+- **No real-GPU Quest 2 numbers** for any theme yet. VR panel-edge contrast falls to 2.2–2.7:1 on 8 of 12 panels in both panel themes (needs 3:1).
+- **Winter Holidays** differs from its plan brief (village square, decorated tree). It is a forest clearing; the village and tree are expected in the generated panorama. Its manifest already lists them.
+- **Not tried on a real Quest** for the latest changes; IWER always grants `local-floor`, so the `local` fallback is untested.
+
+## Sources
+
+- aerobeat-web-assembly/.plans/2026-11-29-menu-themes.md
+- aerobeat-web-assembly/.plans/2026-12-01-theme-kit.md
+- aerobeat-web-assembly/src/menu/README.md
+- aerobeat-web-assembly/src/menu/index.js
+- aerobeat-web-assembly/src/menu/themes.js
+- aerobeat-web-assembly/design/REVIEW.md
+- aerobeat-web-assembly/design/publish-review.sh
+- aerobeat-web-assembly-menu-integration/.plans/2026-12-01-menu-integration.md (branch `menu-integration`)
+- aerobeat-web-assembly-menu-integration/package.json
+- aerobeat-web-assembly-menu-integration/scripts/release-fingerprint.js
+- aerobeat-web-assembly-menu-integration/src/integration/app.js
+- aerobeat-web-assembly-theme-kit-pipeline/design/theme-pipeline/README.md (branch `theme-kit-pipeline`)
+- aerobeat-web-assembly-theme-kit-pipeline/design/theme-pipeline/TEMPLATE.md
+- aerobeat-web-assembly-theme-kit-verbs and aerobeat-web-assembly-theme-kit-components (git log, branch state)
+- aerobeat-web-contracts/src/menu-theme-contracts.js
+- aerobeat-web-contracts-theme-kit/src/theme-kit-contracts.js (branch `theme-kit-schema`)
+- aerobeat-web-contracts-theme-kit/docs/decisions/theme-kit-contract.md
+- aerobeat-web-contracts-theme-kit/README.md
+- aerobeat-theme-frutiger-aero/README.md, package.json, assets/sky/README.md, LICENSE.md
+- aerobeat-theme-helvetica-aqua/README.md, package.json, src/index.js
+- aerobeat-theme-winter-holidays/README.md, package.json, theme.json, tools/check-kit.mjs
+- aerobeat-docs/docs/architecture/status-2026-11.md

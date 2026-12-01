@@ -1,0 +1,309 @@
+# VR and Webcam Input
+
+AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
+
+As of 2026-12-01:
+
+- **Shipped (live game 0.0.158):** webcam play only. The live game contains no VR gameplay code.
+- **On `main` of `aerobeat-web-assembly`, not released:** VR gameplay with controllers and tracked hands, camera-free "Play in VR", and a VR menu that hands off to a song in one VR session. It runs on review pages and has been checked on an emulated Quest 3 and in Derrick's Quest 2 playtests.
+- **On the `menu-integration` branch, not merged:** the real game behind the new 3D menu, with mouse, touch, webcam wrists and VR as menu inputs.
+- **Planned:** see [Planned work](#planned-work).
+
+For the whole-product picture, read [Status (2026-11)](status-2026-11.md) and [Architecture overview](overview.md) first.
+
+## Terms
+
+- **Athlete:** the person playing.
+- **Pose frame:** one set of body landmarks (nose, shoulders, elbows, wrists, optionally hips, knees and ankles) from one camera image. Coordinates are 0..1 across the camera image, plus a confidence per landmark.
+- **T-pose:** standing with both arms straight out to the sides. AeroBeat uses it to measure the athlete before play.
+- **Body grid:** a 4 column × 3 row grid locked to the athlete's body by the T-pose. Charts place notes in its 12 cells (and a finer 8 × 6 subgrid).
+- **Judge space, world units (WU):** the coordinate space the judge scores in. It is body-relative, not screen pixels and not metres. Columns sit at X = 0, 1, 2, 3; shoulder height is Y = 1. Z is time, not depth: notes cross the Z = 0 hit plane at their beat time.
+- **Equipment pose:** the `AeroResolvedEquipmentPose` record from `aerobeat-web-contracts`. It holds a role, a mode, a 3D anchor, a scale and a rotation (quaternion). Flow uses a saber; Boxing uses a glove, scored as a cylinder.
+- **Play / Test:** Play is the normal scored mode. Test ("Visual Test") plays a song without a camera, unranked, for checking charts and visuals.
+- **WebXR:** the browser standard for VR headsets. A page asks for an "immersive-vr" session; the headset then draws the page's 3D scene in stereo and tracks the head and hands.
+- **IWER:** Meta's Immersive Web Emulation Runtime. It fakes a Quest 3 inside headless Chromium so VR tests run without a headset.
+
+## How both inputs reach the same judge
+
+The gameplay coordinator in `aerobeat-web-gameplay` does not know whether the input came from a webcam or a headset. On every frame it gets:
+
+1. an **input snapshot**: calibration state, tracking-safety flags and the latest measured evidence (wrist and nose anchors with timestamps);
+2. **two equipment poses**, one per hand;
+3. a **media lease**: proof that this game owns the camera and/or audio.
+
+It then sweeps each hand's path between samples (a smooth curve for position, slerp for rotation) and tests it against the notes in their timing window. Hits, misses, combo and score come out the same way for both inputs.
+
+| Step | Webcam path (shipped) | VR path (on `main`) |
+| :--- | :--- | :--- |
+| Raw input | Camera frames, up to 15 per second | WebXR grip poses or hand joints, one per display frame (72–120 Hz) |
+| Turn into body data | MediaPipe pose model in a Web Worker → pose frame | Not needed: the headset already gives 3D positions and rotations |
+| Measure the athlete | Webcam T-pose held 2 s (`aerobeat-web-input`) | Controller T-pose held 1 s (`xrTposeCalibration`) |
+| Map into judge space | Grid from wrist-to-wrist span | `xrPointToJudge` from metres, using a per-mode geometry |
+| Equipment rotation | Inferred: saber from wrist position, glove from the next chart beat | Measured: the real controller or hand rotation |
+| Hand into judge | Two equipment poses + evidence | The same two records, same contract |
+| Media lease | Camera + audio | Audio only (`input: "xr"`) |
+
+## Webcam input (shipped)
+
+### The pipeline
+
+1. **Camera.** `aerobeat-web-video` owns camera permission and the stream. Camera play needs HTTPS or localhost. Plain HTTP still works for Test, import and the library, but not for the camera.
+2. **Pose model.** `aerobeat-web-cv` samples new video frames, at most 15 per second. It is "latest frame wins": while the model is busy, at most one frame waits, and a newer frame replaces it.
+3. **Vendor.** `aerobeat-web-vendor-mediapipe` runs Google's MediaPipe Tasks Vision `1.0.1` with the **Pose Landmarker Lite (float16)** model. Nothing outside this repo sees MediaPipe types. The vendor maps MediaPipe `visibility` to AeroBeat `confidence`.
+4. **The locked production profile** (`aerobeat-web-assembly/src/production-cv-profile.js`): MediaPipe on the CPU (`cpu-wasm`), running in a Web Worker, full-size input with no resize, 15 submissions per second. Detection confidence 0.4, presence 0.5, tracking 0.3. Only measured poses feed gameplay; predicted poses are diagnostics.
+5. **Calibration and evidence.** `aerobeat-web-input` (`createAeroBodyGridService()`) turns pose frames into calibrated anchors and evidence.
+6. **Equipment poses.** The assembly builds two equipment poses from the wrists and hands them to gameplay.
+
+Camera video and pose data never leave the device.
+
+**Real throughput.** The 15 per second figure is a ceiling, not a promise. On a desktop the measured rate was 14.7 poses per second with about 72 ms pose age on screen (`design/equipment-replay/LATENCY.md`). On phones a valid 60-second full-game run measured about 6.9 poses per second on CPU and 5.7 on GPU (WebGL). The GPU path is a private experiment, not the default.
+
+### Calibration
+
+The athlete holds a T-pose. `aerobeat-web-input` checks, on measured frames only:
+
+- Seven upper-body landmarks (nose, both shoulders, elbows, wrists) each have confidence ≥ 0.5.
+- Each wrist and elbow is within 0.35 × shoulder width of its shoulder vertically.
+- Each shoulder–elbow–wrist angle is at least 130°.
+- Knee-strike Boxing also needs both knees visible in the same frames.
+
+The pose must be held for **2000 ms**; the samples are averaged. Calibration is not saved: the athlete T-poses every session.
+
+### Grid mapping
+
+- The camera image is mirrored once: camera `(x, y)` becomes athlete `(1 − x, y)`, so the athlete's left hand is on the athlete's left.
+- The grid is exactly as wide as the T-pose wrist span. Its height is ¾ of its width, so the 4 × 3 cells are square. It is centred on the shoulders.
+- So **1 WU is a quarter of the athlete's wrist span**, about 0.4 m for an adult.
+- Calibrated athlete coordinates map to judge space as `sx = 4x − 0.5`, `sy = 2.5 − 3y`.
+- Mapping never clamps. A wrist outside the grid keeps its raw position and simply has no grid cell.
+
+### Tracking loss
+
+- After three failed frames in a row and 750 ms without the nose or a wrist, the loss gate trips.
+- If a calibration exists, the input **freezes** the last anchors instead of pausing. The next good frame clears the freeze.
+- Without a calibration, the run pauses and asks for a new T-pose.
+- A change of camera, mirroring or image aspect invalidates the calibration.
+
+### What the webcam cannot measure
+
+- **Depth.** Equipment anchors are pinned to Z = 0.
+- **Saber rotation.** It is inferred from where the wrist sits relative to the shoulder.
+- **Glove rotation.** It is predicted from the next authored beat (straight, hook, uppercut or guard).
+
+### Wrist pointing in the menu
+
+The new 3D menu (`aerobeat-web-assembly/src/menu`) can be driven by the athlete's wrists. It is not in the live game; it runs on review pages and on the `menu-integration` branch.
+
+- `src/menu/webcam.js` starts the same production CV service the game uses: MediaPipe in a Worker, CPU, Pose Landmarker Lite, the locked thresholds.
+- Each wrist with confidence ≥ 0.5 becomes a 56 px disc on screen. The camera picture is cover-fitted to the canvas and mirrored.
+- Either wrist **hovers** a target. **Both wrists** on one target arm it, and it selects after **520 ms**. Both must leave before it can fire again.
+- A target that rises under a resting wrist must be left once before it can fire. This stops accidental selections.
+- If no new pose arrives for 500 ms, both discs disappear instead of freezing.
+- Mouse clicks and touch taps still select while the camera is on.
+- The MediaPipe files must come from the page's own origin; the worker refuses other origins.
+
+**Gap:** this maps the whole camera picture onto the screen. Mapping wrists through the calibrated T-pose grid is a later step, even though the 2026-11-08 design says the stored grid should drive menu cursors.
+
+## VR input (on `main`, not released)
+
+All VR gameplay code is in `aerobeat-web-assembly` (`src/xr-equipment-source.js`, `src/index.js`) and `aerobeat-web-renderer` (`src/renderer-facade.js`). The work is tracked under epic Bead `aerobeat-web-assembly-m5ix`.
+
+### Where it runs
+
+- WebXR needs HTTPS. It runs in the Quest Browser and desktop Chromium. It does not run in iOS Safari.
+- The **Enter VR** and **Play in VR** buttons appear only where immersive VR is available.
+- VR is an extra mode. Webcam play stays the default and is unchanged.
+
+### Entering VR
+
+There are three entry points:
+
+1. **Test → Enter VR.** Plays the selected song in Visual Test with controllers. It needs no camera and no calibration.
+2. **Play in VR** (button under Start and Test). Enters VR, then starts real Play with no camera, no CV and no movement recording.
+3. **The VR menu → Play.** The menu enters VR itself. Picking Play runs the song inside the menu's own scene and session (see [One VR session](#one-vr-session-from-menu-to-song)).
+
+### Room setup and calibration
+
+- The session uses the `local-floor` reference space, so the floor is at y = 0 and the head is at the athlete's real height. If the browser refuses it, it falls back to `local`.
+- On the first head pose the view recentres. Shoulders are assumed 25 cm below the eyes, facing the head's direction.
+- Play waits in "calibrating" with an in-world **"Hold a T-pose"** prompt. A controller T-pose counts when the arms are level, at least 1 m apart and below the eyes. Hold it for **1 s**, then the normal countdown runs.
+- Calibration gives shoulder height, arm span, facing direction and body centre. `xrPointToJudge` then maps metres into judge WU. The judge rules and charts need no change.
+- Rows stay tied to the athlete's own T-pose: row 1 is shoulder height.
+- **Recalibrate** from the pause panel with a stick click.
+
+### Play-space geometry per mode
+
+The geometry is chosen per mode by `xrModeCalibration`. It applies only in VR.
+
+| | Flow (Beat Saber style) | Boxing |
+| :--- | :--- | :--- |
+| Lane spacing | 0.6 m (Beat Saber's lane width) | Arm span ÷ 4 (about 0.4 m) |
+| Row spacing | 0.6 m (our grid is uniform) | Same as lanes |
+| Hit plane | 0.9 m ahead of the body (our choice) | 87.5% of arm reach ahead of the shoulders; reach = span ÷ 2 − 0.18 m (about 0.54 m for a 1.6 m span) |
+| Equipment | Saber with the tip about 1 m from the grip | Glove anchored 6 cm forward of the grip |
+
+Squat depth for weaves is not measured yet. Obstacles use the headset as the nose, so real head height already counts.
+
+### Controllers and tracked hands
+
+- **Controllers:** each grip pose (`XRInputSource.gripSpace`) gives a 6-degree-of-freedom pose per hand at display rate. Flow lays the blade along the grip's forward axis. Boxing uses the grip rotation directly.
+- **Tracked hands:** when no controller is held for a hand, the tracked hand drives it. The palm centre (middle-finger metacarpal joint) gives the position. The wrist joint gives the rotation. A held controller always wins over the tracked hand (`xrMergeHandInput`).
+- **Real rotation is kept.** Gameplay is given `xrIdentityEquipmentProjector`, so the judge slerps the real controller rotation between samples. The webcam path instead re-derives the saber rotation from position.
+- **Timestamps:** samples are stamped with the XR frame-callback time, not `predictedDisplayTime`. A future timestamp would be rejected as negative age.
+- **Haptics:** the hand that scored gets a 60 ms pulse (1.0 for a great hit, 0.7 otherwise). Hands have no haptics.
+
+### VR rules
+
+Derrick decided on 2026-11-30:
+
+1. VR Flow scores in **3D**, using the saber's real collider volume against the note at its moving Z (Beat Saber style). Webcam Flow flattens the blade onto the grid plane.
+2. **Punch reach counts** in VR Boxing. The coordinator accepts the measured controller depth (|z| ≤ 4 WU) for XR runs only.
+3. Separate leaderboards only matter for athlete-versus-athlete comparison.
+
+These rules apply only to runs started with `input: "xr"`. Webcam scoring is unchanged.
+
+Other VR rules:
+
+- A hand parked in the target through its whole window **misses**. VR Boxing needs a real punch.
+- VR Play uses the **non-knee Boxing** chart, because controllers cannot strike with knees.
+- **Scores are kept apart.** XR runs add `|input:xr` to their score partition key, so VR and webcam scores never mix.
+
+### Tracking loss, pause and exit
+
+- Controllers missing for more than 300 ms pause the run (`paused_tracking`) and ask for a fresh T-pose. Test keeps the last valid pair instead.
+- **B or Y** pauses; **A or X** resumes. On the pause panel, B or Y leaves VR.
+- Leaving VR mid-run pauses the run.
+
+### In-world HUD
+
+DOM elements are invisible inside a VR session. The renderer draws an in-world HUD instead (`setXrHud`): the T-pose prompt, the countdown numeral, score and combo, Paused and Song complete. It also shows a "Loading song" panel and fades in from black (`setXrFade`).
+
+### How the renderer presents VR
+
+- `startXrPresentation({rig, onFrame, onEnd})` hands the frame loop to PlayCanvas. The XR session's `requestAnimationFrame` drives it, because window animation frames stop inside an immersive session on Quest.
+- While presenting, the assembly runs one display frame per XR frame. Nose parallax, the fixed camera, the responsive field of view and manual canvas sizing are suspended.
+- The world is scaled from WU to metres by the calibration (for example 2.5 WU per metre when a cell is 0.4 m).
+- In VR the renderer uses foveation, a 72 Hz target and no shadows.
+- `endXrPresentation()` restores the flat camera, canvas size and window loop.
+
+### One VR session from menu to song
+
+A WebXR session belongs to one WebGL context. The first handoff design ended the menu's session and started a second one for the game, and Derrick's Quest 2 threw him out of VR. The fix is one continuous scene (Bead `m5ix.14`):
+
+- The renderer's `attachHosted({ app, camera, parent })` builds the gameplay world under the menu's athlete rig, inside the menu's PlayCanvas app.
+- `<aero-game>.playInHostedVr(host, playlist)` runs camera-free VR Play inside the menu's running session. It never calls `requestSession` again.
+- The menu's `setHidden(true)` sinks its targets. The menu's sky and sea stay.
+- `<aero-game>.endHostedPlay(reason)` ends the run without ending the session. The menu returns in VR with results. It fires `aerobeat-hosted-play-end`.
+- The menu must be built with the game's PlayCanvas (`game.playcanvas`), so there is one engine copy.
+
+### The VR menu
+
+The menu's own VR mode (`src/menu/xr.js`) uses true scale: 1 world unit is 1 metre, and targets stand 1.5–2 m in front. Each controller or tracked hand casts a ray. Aim to hover; hold the trigger or pinch to arm; it selects after 520 ms, once per press. A world-space **Exit VR** pill sits just below the menu.
+
+## Menu-integration branch
+
+The `menu-integration` branch puts the real game behind the shared menu. It lives in a separate checkout, `aerobeat-web-assembly-menu-integration`. Plan: `.plans/2026-12-01-menu-integration.md`. Its review build is at https://www.aerobeat-workouts.com/review/integration/.
+
+Input on that branch, as of 2026-12-01:
+
+- **Mouse and touch** work everywhere in the menu.
+- **Webcam wrists:** "Use camera" drives the menu. The menu's camera is stopped before gameplay takes the camera, then restarted after. Sharing one CV service is a later step.
+- **Flat play** still needs the normal webcam T-pose.
+- **VR:** Enter VR in the menu, then Play runs through `playInHostedVr` in the same session. Exit VR works in the menu and in gameplay.
+- **VR playlist advance is not done.** A VR run ends after the first song (results show in VR). It waits on pooled hosted teardown (Bead `m5ix.20`). Flat play advances through the whole playlist.
+
+## Map format implications
+
+The audit `2026-11-30-map-format-webcam-vr-audit.md` asked whether stored charts are safe for VR. Short answer: yes, the expensive data is mode-neutral.
+
+- **The source is plain Beat Saber format.** The chart service stores the generated map (minus audio) as `raw/<intermediateKey>.zip`. It keeps every note position, cut direction, bomb, wall and arc. See [Generated chart service API](generated-chart-service-api.md).
+- **All webcam assumptions are in the cheap step.** Converting `raw/` into Flow and Boxing charts takes about 2 seconds of CPU. The results are cached as `converted/<chartKey>.json.gz` and can be rebuilt without the GPU or the audio (`reconvert()`).
+- **Grid sizes are not in the charts.** Charts hold only cell numbers. Each input supplies its own calibration at play time.
+- **Flow charts are VR-ready, with one distortion.** Crossed-hand note pairs are swapped to the same side at conversion (`swapCrossedFlowNotes`). Beat Saber players expect crossovers. See [BeatSaver Flow conversion](beatsaver-flow-v1-conversion.md).
+- **Boxing charts are written for the webcam but playable in VR.** Rows set the punch type, targets stay in the centre columns, and punches are at least 360 ms apart. VR loses density, cut direction, bombs and edge columns. See [BeatSaver Boxing conversion](beatsaver-boxing-v1-conversion.md).
+- **Webcam timing values are baked onto Boxing beats** (180 ms window, 150 ms freshness). They are harmless at VR frame rates.
+- **Knee strikes** live in a separate Boxing-with-knees chart. VR plays the plain Boxing chart.
+- **A VR chart variant is a CPU re-conversion,** not a new GPU generation. It needs a new converter profile with its own cache key.
+
+Fixes the audit asked for before the large backfill (status not checked for this page):
+
+1. Derive the converter version from the converter code, not the fixed `web-content-authoring@0.1.0`, and stamp it into each package.
+2. Use one converter identity for precompute, backfill and production.
+3. Store the full generation recipe (seed, weights hash, format, stars) on the catalog row.
+
+## Testing
+
+| What | Command (in `aerobeat-web-assembly`) | Notes |
+| :--- | :--- | :--- |
+| XR unit tests | `npm run test:unit` | Includes `test/xr-equipment-source.test.js`: synthetic 90 Hz swings through the real coordinator, T-pose, head-as-nose, per-mode geometry |
+| VR end to end | `node scripts/e2e-vr-visual-test.mjs` | IWER Quest 3 on the built review page. Journeys: `test`, `play`, `hands`, `boxing`, `handoff`. `--local` serves `design/` locally with the public CSP |
+| VR judge speed | `npm run perf:vr-judge` | Fails if scoring takes more than 8 ms per frame (p95) |
+| Menu VR | `npm run test:xr` in a theme repo | Enter VR, look around, controller and hand rays, exit |
+| Menu integration | `npm run test:e2e-integration` (branch) | Flat, touch, webcam (fake camera) and VR journeys |
+
+The default E2E target is the public review page https://www.aerobeat-workouts.com/review/vr-visual-test/index.html. On Quest: Music → BeatSaver → import a song → Test → Enter VR.
+
+Emulated headsets render only about 15 frames per second headless. A fast hook can then land its only in-window frames past the target. This does not happen at real headset frame rates.
+
+See [Testing strategy](testing.md) for the general rules.
+
+## Known issues and audit findings
+
+As of 2026-12-01:
+
+- **Not released.** No VR gameplay is in the live 0.0.158 game.
+- **Limited real-headset proof.** Derrick has playtested on a Quest 2 and his fixes are in. The one-session menu-to-song handoff and the frame rate in the shared scene were proven only on the emulated headset as of 2026-11-30.
+- **Goldens are candidates.** The VR golden screenshots (16–17 states) await Derrick's approval.
+- **The shared scene has no gameplay photosphere.** The menu's sky and sea replace it.
+- **The handoff E2E covers Flow only.** A Boxing playlist in the shared scene is not exercised.
+- **Hand tracking drops out** on Quest during fast punches and when hands hide each other. Controllers are the primary VR input.
+- **Quest CPU.** The swept judge keeps about 1.4 s of history per hand. At 90 Hz that is about 125 samples. Scoring was brought from p95 137 ms to 3.4 ms per frame on the benchmark, and the perf gate now guards it.
+- **Webcam flow flattens the saber.** Webcam Flow judges the blade projected onto the grid plane. This is deliberate for webcam and is not used in VR.
+- **Webcam phone tracking feels delayed.** Phones reach 6–7 poses per second; Derrick's phone tests found tracking still lags.
+- **Webcam menu wrists are not calibrated** (see [Wrist pointing in the menu](#wrist-pointing-in-the-menu)).
+
+## Planned work
+
+- **Silent VR-versus-webcam routing** (2026-11-08 design): check `navigator.xr.isSessionSupported('immersive-vr')` while loading. A standalone headset browser would lead with Enter VR and skip the camera. A desktop with a tethered headset would show the webcam flow plus Play in VR. No such routing exists in code yet.
+- **One CV service** shared by the menu wrists and gameplay.
+- **Calibrated menu wrists** using the T-pose grid.
+- **VR playlist advance** in one session (Bead `m5ix.20`), and a flat hosted mode so flat play also stays in the menu's world.
+- **VR chart profiles:** a Flow profile that keeps crossovers, and a denser Boxing profile with timing left to play time.
+- **Squat depth** measured in VR for weaves.
+
+## Contradictions between sources
+
+These were found while writing this page. They are listed so a reader trusts the code over stale text.
+
+- **Worker or main thread.** The `aerobeat-web-cv` and `aerobeat-web-vendor-mediapipe` READMEs call the direct main-thread adapter the recommended default and the Worker "experimental". The locked production profile in `aerobeat-web-assembly` runs MediaPipe in a Worker. The production profile is what ships.
+- **Confidence thresholds.** The vendor README gives 0.5 for detection, presence and tracking. Production uses 0.4 / 0.5 / 0.3.
+- **Calibration timing.** The ADR `aerobeat-web-input/docs/decisions/calibrated-athlete-body-grid.md` says a 4000 ms hold and 500 ms loss. The input README and code use 2000 ms and 750 ms. The map-format audit also flags this ADR as stale.
+- **VR calibration shape.** The 2026-11-08 design says VR calibration is "a quick height and reach check, not a T-pose". The built VR path uses a 1-second controller T-pose.
+- **"Gameplay is camera only."** [Repository map](repository-map.md) and `aerobeat-docs/docs/gdd/concept.md` say this, and the concept lists controllers as out of scope. That is true for the live game. It is no longer true on `main`.
+- **Iframe XR note.** The assembly README says AeroBeat never starts an XR session. The code on `main` now does.
+
+## Sources
+
+- aerobeat-web-assembly/.plans/2026-11-30-vr-gameplay-input-audit.md
+- aerobeat-web-assembly/.plans/2026-11-30-map-format-webcam-vr-audit.md
+- aerobeat-web-assembly/.plans/2026-11-08-playlists-and-hands-mode.md
+- aerobeat-web-assembly/README.md
+- aerobeat-web-assembly/package.json
+- aerobeat-web-assembly/src/production-cv-profile.js
+- aerobeat-web-assembly/src/xr-equipment-source.js
+- aerobeat-web-assembly/src/index.js
+- aerobeat-web-assembly/src/menu/README.md
+- aerobeat-web-assembly/src/menu/xr.js
+- aerobeat-web-assembly/design/REVIEW.md
+- aerobeat-web-assembly/scripts/e2e-vr-visual-test.mjs
+- aerobeat-web-assembly git log (Bead aerobeat-web-assembly-m5ix commits, 2026-11-30 to 2026-12-01)
+- aerobeat-web-assembly-menu-integration/.plans/2026-12-01-menu-integration.md
+- aerobeat-web-assembly-menu-integration/src/integration/app.js
+- aerobeat-web-input/README.md
+- aerobeat-web-input/docs/decisions/calibrated-athlete-body-grid.md
+- aerobeat-web-cv/README.md
+- aerobeat-web-vendor-mediapipe/README.md
+- aerobeat-web-contracts/README.md
+- aerobeat-web-gameplay/README.md
+- aerobeat-docs/docs/gdd/concept.md
+- aerobeat-docs/docs/architecture/repository-map.md

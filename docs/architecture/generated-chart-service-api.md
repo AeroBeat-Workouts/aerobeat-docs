@@ -4,8 +4,13 @@ The generative map service turns a song request into playable AeroBeat charts an
 keeps a durable cache of everything it has generated. This document is the client
 contract: routes, payloads, and the error codes an athlete's app can branch on.
 
-The service is owned by `aerobeat-bsgen-service`. It does **not** own accounts. It
-consumes a trust decision from the existing identity system and nothing more.
+The service is owned by `aerobeat-bsgen-service`. It does **not** own sign-in. It
+consumes a trust decision from the existing identity system (Amazon Cognito), then keeps
+its own athlete records: tier, roles, preferences and athlete rating.
+
+This page is current as of 2026-12-01 (bsgen-service commit `b4ad303`, aerobeat-web-api
+commit `e77bb70`). The handler in `aerobeat-bsgen-service/src/api/handler.js` is the
+source of truth when this page and the code disagree.
 
 ## Where it runs
 
@@ -30,6 +35,14 @@ calls it directly; CORS allows that origin and localhost:5173 for development.
    entitled to the song (see [Package downloads](#get-v1mapsprovidermapidpackage)).
 6. **Record activity** with `POST /v1/activity`: one `playlist_play` event when a
    playlist starts and one `song_play` event when a song finishes. Guests send nothing.
+   A `song_play` with the v2 rating fields (`ratingKey`, `sections`) also updates the
+   athlete rating and returns it (see [Athlete rating](#athlete-rating)).
+7. **Show the athlete score** from `GET /v1/rating`. When a guest signs in, call
+   `POST /v1/rating/claim` once with the ratings they built as a guest. Paid athletes
+   can see a chart of it from `GET /v1/rating/history`.
+8. **Upload Capture Data** (the recorded movement of a play) with `POST /v1/captures`,
+   unless `GET /v1/me` says `capture: false`. The athlete can turn it off with
+   `PUT /v1/me/prefs`.
 
 Never hard-code caps or tier rules in the game. Read them from the API; every number is
 a server setting.
@@ -81,6 +94,21 @@ lines up with bsgen's at 0 ms lag at 5, 60 and 150 s.
 A song that has never been requested must be generated first, which takes longer. The
 response tells you which case you got.
 
+### Chart sanity
+
+Since 2026-12-01, every bundle passes a **sanity check** before it is stored
+(`src/domain/chart-sanity.js`). It catches two faults the Playlist Reviewer found:
+
+- notes that run past the end of the audio, so the song can never finish;
+- a difficulty or chart with no notes.
+
+The audio end is the source duration plus bsgen's lead-in silence. If the last notes
+overshoot it by at most 5 seconds, the service drops those notes and keeps the chart.
+A larger overshoot means the whole chart is mistimed. That chart is refused with
+`generation_failed` ("chart failed sanity: …") and is never stored. The same check runs
+in the curation playlist check (see
+[Admin: settings, curation and stats](#admin-settings-curation-and-stats)).
+
 ## Cache identity
 
 Two requests return the same cached chart only when all of these match:
@@ -92,6 +120,14 @@ Two requests return the same cached chart only when all of these match:
 | `inputDigest` | Digest of the provider's archive |
 | generator fingerprint | bsgen version, model weights hash, star ladder, seed, and generation options |
 | converter fingerprint | AeroBeat converter version and profile |
+
+The converter fingerprint is **pinned** in the deployment, not computed from the
+converter source (`aerobeat-vendor-aws/ops/converter-version`, since 2026-12-01). An
+unpinned deploy on 2026-12-01 recomputed it after a converter source change, every
+stored chart's key stopped matching, and every package returned `404`. Now a source
+change only prints a warning at deploy time. Bump the pin only together with a
+reconversion of the stored charts. After each deploy, a guard checks that every song in
+an approved or scheduled playlist still serves.
 
 Identity is **per map**, not per song. Two mappers covering the same song are two
 different charts and never collapse into one entry.
@@ -133,6 +169,11 @@ audio and export AEROPKG1 before import.
 
 The digest header lets a client verify the download without unzipping it first.
 
+On the live API, any response body over about 4 MB is always sent gzip-compressed
+(`content-encoding: gzip`), even when the client did not ask for it. AWS Lambda limits a
+response to 6 MB, and large packages hit that limit before 2026-12-01. Browsers and HTTP
+libraries decode this on their own; `curl` needs `--compressed`.
+
 A download needs an **entitlement**. Any one of these is enough:
 
 - the song is in today's daily playlist (anyone, including guests);
@@ -157,12 +198,49 @@ request. In the game, use `aerobeat-web-api`, which handles all of this.
 
 ### `GET /v1/me`
 
-The signed-in athlete: `{athleteId, email, tier}`. `401` when not signed in.
+The signed-in athlete. `401 unauthenticated` when not signed in.
+
+```json
+{ "athleteId": "…", "email": "…", "tier": "paid", "roles": ["dev"], "devMode": true,
+  "prefs": { "captureOptOut": false }, "capture": true }
+```
+
+| Field | Meaning |
+| :--- | :--- |
+| `tier` | `free`, `paid` or `admin`: what the athlete may use |
+| `roles` | Capability flags, separate from the tier: `admin`, `dev`. The `admin` tier always includes the `admin` role |
+| `devMode` | `true` when `roles` has `admin` or `dev`. The game then shows its developer settings (for example hidden stats such as raw ratings) |
+| `prefs` | Settings the athlete controls (see `PUT /v1/me/prefs`) |
+| `capture` | Whether the game should record Capture Data. On for every signed-in athlete unless they opted out (decided by Derrick, 2026-12-01). Always `false` for the service's admin token |
+| `email` | Present when the sign-in provider supplied one |
+
+### `PUT /v1/me/prefs`
+
+Signed in. Changes the athlete's own settings. The only known setting today is
+`captureOptOut` (boolean):
+
+```json
+{ "captureOptOut": true }
+```
+
+Returns `200 {prefs}` with the settings that were changed. Unknown or missing settings
+are `400 invalid_request`. Other stored settings are kept. The admin token cannot call
+this route (`401`).
 
 ### `POST /v1/admin/athletes/:subject/tier`
 
 Admin only. Body `{tier: "free" | "paid" | "admin", reason}`. `subject` is the AeroBeat
-athlete id or the athlete's email. Use it to give testers paid access.
+athlete id or the athlete's email. Use it to give testers paid access. Returns
+`{subject, tier, by, reason, effective: "next request"}`.
+
+### `POST /v1/admin/athletes/:subject/roles`
+
+Admin only. Body `{roles: [...], reason}`, where each role is `admin` or `dev`. The
+list replaces the athlete's roles; send `[]` to clear them. `subject` is the athlete id
+or email. A `dev` role gives an athlete developer settings in the game (`devMode`)
+without paid or admin access. Returns `{subject, roles, by, reason}`. Unknown athlete:
+`404 provider_not_found`. Note that admin-route access is still decided by the
+`admin` **tier**, not the `admin` role.
 
 ### Billing
 
@@ -194,7 +272,9 @@ Requires authentication. Body:
 
 `via` is optional: `"daily"` when the song came from today's daily playlist,
 `"playlist"` when it came from any AeroBeat playlist (archive or For You). Leave it out
-for a song from search. An optional `recipe` (as in the lookup query) is still accepted.
+for a song from search. The handler also accepts `"recommended"`, which it treats like
+`"playlist"`; any other value counts as a search pick. An optional `recipe` (as in the
+lookup query) is still accepted.
 
 What counts against the daily cap:
 
@@ -303,17 +383,129 @@ Signed in. Records one thing the athlete did. Returns `201 {id}`. The game shoul
 | `difficulty` | string | For example `Hard` |
 | `score` | `{points, accuracy, combo}` | Numbers, all optional |
 | `calories` | number | Optional estimate |
+| `ratingKey` | `flow-webcam`, `flow-vr`, `boxing-webcam` or `boxing-vr` | v2. Which athlete rating this play updates |
+| `sections` | list of `{stars, notes, s}` | v2. Per-section results, at most 64 (extra ones are dropped). `stars` 0–10 is the section's chart difficulty, `notes` 0–10000 the notes judged, `s` 0–1 the weighted hit rate. A section missing any of the three is dropped |
+| `accuracy` | number, 0–100 | v2. Song accuracy in percent |
+| `avgStars` | number, 0–10 | v2. Note-weighted average stars of the sections played |
 
-Unknown `kind`, `mode` or `input` is `400 invalid_request`. Other fields are optional;
-out-of-range numbers are dropped. These events feed Popular, Recommended and New To You,
-and later leaderboards, fitness tracking and rewards. `POST /v1/plays` is an older
-name for the same route.
+Unknown `kind`, `mode`, `input` or `ratingKey` is `400 invalid_request`. Other fields
+are optional; out-of-range numbers are dropped. Stored events carry `schema: 2` since
+2026-12-01. These events feed Popular, Recommended and New To You, and later
+leaderboards, fitness tracking and rewards. `POST /v1/plays` is an older name for the
+same route; `aerobeat-web-api`'s `postPlay` still uses it.
+
+**Rated plays.** When a `song_play` has a `ratingKey` and at least one valid section,
+the server updates that athlete rating, stores the before/after values on the event, and
+returns the new rating view with the id:
+
+```json
+{ "id": "2026-12-01T19:00:00.000Z#ab12cd", "rating": { "ratings": { "…": "…" }, "score": 54, "…": "…" } }
+```
+
+The rating shape is under [Athlete rating](#athlete-rating). A `rating` field sent by the
+client is ignored; the server computes it.
 
 ### `GET /v1/stats/popular`
 
 Paid. `{window: "30d", playlists: [{kind, id, athletes}], songs: […]}`: the top 25
 playlists and songs by unique athletes over 30 days. Rebuilt at most once a day. Only
 counts are shown, never who played.
+
+### Athlete rating
+
+The **athlete rating** measures how hard a chart an athlete can play comfortably. It is
+kept as four separate ratings, one per mode and input family: `flow-webcam`, `flow-vr`,
+`boxing-webcam` and `boxing-vr`. Each rating is `R` (skill, in chart stars: Easy 2 to
+ExpertPlus 6), `sigma` (uncertainty) and `sections` (how many sections it is based on).
+A new rating starts at `R` 2, `sigma` 1.5. The athlete sees one **score** from 0 to 100,
+blended from the four ratings by play time in the last 30 days. The model and its
+reasons are on [Athlete score](athlete-score.md). The math is one pure module shared by
+the game and the server (`src/domain/athlete-rating.js`, vendored from
+`aerobeat-web-gameplay`).
+
+All three routes need a signed-in athlete (`401 unauthenticated` otherwise). They exist
+since 2026-12-01.
+
+**`GET /v1/rating`** (any signed-in tier): the rating view.
+
+```json
+{ "ratings": { "flow-webcam": { "R": 3.1, "sigma": 1.2, "sections": 24 },
+               "flow-vr": null, "boxing-webcam": null, "boxing-vr": null },
+  "playSeconds30d": { "flow-webcam": 540 },
+  "blended": 3.1, "score": 32, "updatedAt": "2026-12-01T19:00:00.000Z" }
+```
+
+A rating the athlete has never played is `null`. `score` is
+`round((blended − 1.5) / 5 × 100)`, clamped to 0–100. An athlete with no rating at all
+gets a new rating's score.
+
+**`POST /v1/rating/claim`** (any signed-in tier): adopt the ratings a guest built before
+signing in. Guests keep their ratings in the browser's session storage and send nothing
+to the server.
+
+```json
+{ "ratings": { "flow-webcam": { "R": 3.2, "sigma": 1.1, "sections": 12 } } }
+```
+
+- It works **once**, and only while the account has no rating yet. Otherwise it is
+  `400 invalid_request`.
+- The server bounds each value: `R` at most 6.5, `sigma` between 0.5 and 1.5,
+  `sections` 0–10000. Unknown keys and non-numbers are skipped. With nothing valid left,
+  the claim is refused with `400`.
+- Returns `200` with the rating view above.
+
+**`GET /v1/rating/history?days=90`** (paid or admin; free athletes get
+`403 forbidden_tier`): rating points over time, for a chart. `days` is 1–365, default 90.
+
+```json
+{ "days": 90, "points": [{ "day": "2026-12-01", "ratingKey": "flow-webcam", "R": 3.1 }] }
+```
+
+There is one point per day and rating key: the rating after the last rated play that
+day (UTC date). Points are oldest first.
+
+### Capture Data
+
+**Capture Data** is the recorded movement of one play (for example webcam pose tracking
+over the song). The game uploads it as one compressed file. The file goes straight
+between the game and storage (Amazon S3) through short-lived **presigned URLs** (links
+signed to allow one upload or download for a limited time); the API never carries the
+bytes. Added 2026-12-01.
+
+Every capture route needs a signed-in athlete; guests and the admin token get
+`401 unauthenticated`. An athlete only ever sees their own captures. Recording is on by
+default; check `capture` in `GET /v1/me` before uploading.
+
+1. **`POST /v1/captures`** (no body): get an upload link.
+   Returns `201 {captureId, uploadUrl, expiresIn: 3600, maxBytes: 10485760}`. An
+   athlete who opted out gets `403 forbidden_tier` ("Capture Data is turned off for
+   this account").
+2. **`PUT` the file to `uploadUrl`** with `content-type: application/octet-stream`,
+   within one hour. The file is stored as `captures/<athleteId>/<captureId>.bin.gz`.
+   Keep it under `maxBytes` (10 MB).
+3. **`POST /v1/captures/:captureId/complete`**: record the capture. Body:
+
+    ```json
+    { "map": "beatsaver:562b2", "mode": "flow", "input": "vr",
+      "difficulty": "Hard", "durationSec": 180, "bytes": 204800 }
+    ```
+
+    Returns `201 {captureId, recorded: true}`. Calling it again for the same capture is
+    safe and returns `200 {captureId, recorded: true, repeat: true}`. A malformed id or
+    an unknown `mode`/`input` is `400 invalid_request`.
+
+Reading captures back:
+
+- **`GET /v1/captures`**, optional `?map=provider:mapId`:
+  `{captures: [{captureId, map, at, mode, input, difficulty, durationSec, bytes}]}`.
+- **`GET /v1/captures/:captureId`**: `{captureId, downloadUrl, expiresIn: 3600}`.
+
+Capture files are meant to be deleted after 90 days by an S3 lifecycle rule. The
+record of the capture stays in the athlete's activity. As of 2026-12-01 the rule was
+applied by hand: the `aerobeat-vendor-aws` commit that added it says so, but
+`ops/deploy.sh` still sets a bucket lifecycle with no `captures/` rule. Re-running
+deploy may therefore remove the 90-day rule. Check the bucket's lifecycle after a
+deploy.
 
 ### `GET /v1/maps/:provider/:mapId/audio`
 
@@ -362,19 +554,49 @@ Admin accounts only. The game never calls these.
   `tiers.paid.dailyNewSongs` (12), `tiers.free.dailyNewSongs` (0), `daily.size` (4),
   `daily.minMinutes`/`daily.maxMinutes` (15/25), `daily.releaseHourUtc` (5),
   `daily.enabled`.
-- **`GET /v1/admin/playlists`**: every playlist with its status and review log.
-- **`POST /v1/admin/playlists`** `{id, title, theme, songs}`: save a draft.
-- **`POST /v1/admin/playlists/:id/check`**: mechanical checks (charts ready, audio
-  available, nothing explicit, no repeat within 12 weeks, length, no repeated artist,
-  tempo order). The report is stored on the playlist.
+- **`GET /v1/admin/playlists`**: `{playlists: […]}`, every playlist in every status,
+  with its `status`, `date`, review `log` and stored `checks`.
+- **`POST /v1/admin/playlists`** `{id, title, theme, songs}`: save a draft. `id`,
+  `title` and a non-empty `songs` list are required. A playlist can only be saved while
+  it is `draft` or `changes_requested`. Returns the saved playlist.
+- **`POST /v1/admin/playlists/:id/check`**: mechanical checks. Returns
+  `{at, passed, results: [{rule, ok, detail?}]}` and stores the report on the playlist.
+  Rules:
+    - song count between `daily.minSongs` (3) and `daily.size` (4);
+    - per song: chart ready with all 5 difficulties; **chart sanity** (notes end within
+      the audio, no empty difficulty; added 2026-12-01); audio available at the source;
+      nothing explicit; not used in a scheduled playlist within 12 weeks;
+    - total length between `daily.minMinutes` and `daily.maxMinutes`;
+    - no repeated artist;
+    - tempo: BPM spread of at least 10, warm-up first (first song at or below the median
+      BPM), hardest not last.
 - **`POST /v1/admin/playlists/:id/status`** `{to, reason?, evidence?, date?}`: move a
-  playlist through review: `draft` → `submitted` → `approved` → `scheduled`, with
-  `derrick_pending` between the last two while Derrick checks early batches, and
-  `changes_requested` or `rejected` (with a reason) to send it back. Submitting and approving need a
-  passing check by that actor; the approver must differ from the submitter and give
-  evidence; scheduling needs a free date.
-- **`GET /v1/admin/calendar`**: `{today, bufferDays}`, how many days ahead are scheduled.
-- **`GET /v1/admin/stats`**: 30-day totals by kind, mode and input, plus the top items.
+  playlist through review. Returns the updated playlist. Allowed moves:
+
+    | From | To |
+    | :--- | :--- |
+    | `draft` | `submitted` |
+    | `submitted` | `approved`, `changes_requested` |
+    | `changes_requested` | `submitted` |
+    | `approved` | `derrick_pending`, `scheduled`, `rejected` |
+    | `derrick_pending` | `scheduled`, `rejected` |
+    | `scheduled` | `rejected` |
+
+    `derrick_pending` is the hold while Derrick checks early batches. Submitting needs a
+    passing check run by the submitter. Approving needs a different actor from the
+    submitter, a passing check run by that approver, and `evidence` (the game end-to-end
+    result). `changes_requested` and `rejected` need a `reason`. Scheduling needs a
+    `date` (`YYYY-MM-DD`) that no other playlist holds; rejecting a scheduled playlist
+    frees its date. Any other move is `400 invalid_request`.
+- **`GET /v1/admin/calendar`**: `{today, bufferDays}`. `today` is the playlist day
+  (it rolls over at `daily.releaseHourUtc`). `bufferDays` counts consecutive days from
+  today that have a scheduled playlist, stopping at the first gap.
+- **`GET /v1/admin/stats`**: `{window: "30d", events, athletes, byKind, byMode,
+  byInput, top}`: 30-day event and athlete totals, counts by kind, mode and input, and
+  the top 10 playlists and songs.
+
+An admin can also read any playlist, released or not, with `GET /v1/playlists/:id`; the
+admin view includes the review log.
 
 Curation calls send `x-aerobeat-actor: curator` or `reviewer`. The process (agent
 curator and reviewer, watchdog, a month ahead) is described in
@@ -395,8 +617,8 @@ matching on codes.
 | Code | Status | Retryable | When |
 | :--- | :--- | :--- | :--- |
 | `invalid_request` | 400 | no | Malformed fields, unknown provider or mode, bad star ladder, unmatched route |
-| `unauthenticated` | 401 | no | A signed-in route (picks, library, activity) called without a valid token |
-| `forbidden_tier` | 403 | no | Not included in the tier: free picking outside the daily, archive, For You, stats, or a package download without an entitlement |
+| `unauthenticated` | 401 | no | A signed-in route (picks, library, activity, rating, captures, prefs) called without a valid token |
+| `forbidden_tier` | 403 | no | Not included in the tier: free picking outside the daily, archive, For You, stats, rating history, or a package download without an entitlement. Also a capture upload after the athlete opted out, and a non-admin on an admin route |
 | `quota_exhausted` | 429 | no | Today's new-song picks are used up |
 | `rate_limited` | 429 | yes | Burst or hourly limit exceeded (YouTube), independent of the pick cap |
 | `provider_payload` | 422 | no | Provider archive readable but contents unusable |
@@ -406,7 +628,7 @@ matching on codes.
 | `provider_unavailable` | 502 | yes | Provider 5xx, timeout, or transport failure |
 | `audio_unavailable` | 422 | no | Map exists but its audio cannot be obtained |
 | `compute_unavailable` | 503 | yes | No generation capacity; request is queued |
-| `generation_failed` | 500 | yes | Generator ran but output failed acceptance |
+| `generation_failed` | 500 | yes | Generator ran but output failed acceptance, including [chart sanity](#chart-sanity) |
 | `input_stale` | 409 | no | Provider archive changed since charts were generated |
 | `taken_down` | 410 | no | An admin removed the map; it is never regenerated |
 | `version_unavailable` | 400 | no | Version not served, or tier does not allow new generation (legacy) |
@@ -445,7 +667,13 @@ not.
 | Playlist archive | no | no | yes | yes |
 | For You (`/v1/playlists/mine`) | no | no | yes | yes |
 | Record activity, popular stats | no | activity only | yes | yes |
+| Athlete rating and score (`/v1/rating`, claim) | browser only | yes | yes | yes |
+| Rating history (`/v1/rating/history`) | no | no | yes | yes |
+| Capture Data (unless opted out) | no | yes | yes | yes |
 | Queue priority | n/a | normal | higher | highest |
+
+The `dev` **role** is separate from the tier. It turns on `devMode` (developer settings
+in the game) for any tier and grants no paid or admin access.
 
 Replays and AeroBeat playlist songs never count against the cap. YouTube songs are an
 experimental paid feature, limited to 10 per athlete per hour on top of a shared hourly
@@ -453,9 +681,44 @@ limit; the live API does not offer YouTube yet (it needs a home-network relay).
 
 ## Not yet implemented
 
+As of 2026-12-01.
+
 Live: everything above on https://api.aerobeat-workouts.com, sign-in (email and Google),
-tiers, Stripe billing, picks and library, playlists and For You, activity and stats,
-curation routes, the on-demand GPU worker, the ffmpeg.wasm browser encoder, uploads and
-job status. Not yet: YouTube on the live API, batch upload, and the game's own UI for
-sign-in, billing, picks, playlists and activity (`aerobeat-web-api` is the place for
-these calls).
+tiers, roles and `devMode`, Stripe billing, picks and library, playlists and For You,
+activity and stats, curation routes, the on-demand GPU worker, the ffmpeg.wasm browser
+encoder, uploads and job status. Added 2026-12-01 and checked against the live API by
+`aerobeat-vendor-aws/ops/e2e-rating-capture.sh` (19/19): song_play v2 and the athlete
+rating routes, Capture Data and `captureOptOut`.
+
+Client library: `aerobeat-web-api` has `postPlay` (v2 fields), `getRating`,
+`claimGuestRating`, `getRatingHistory` and `RATING_KEYS` since 2026-12-01, with a live
+check in `scripts/live-rating.mjs`. It has no Capture Data, prefs or roles methods yet;
+call those routes through its generic `request`.
+
+Not yet: YouTube on the live API, batch upload, and parts of the game's own UI for
+sign-in, billing, picks, playlists, activity, rating and capture.
+
+## Sources
+
+- aerobeat-bsgen-service/src/api/handler.js
+- aerobeat-bsgen-service/src/domain/activity.js
+- aerobeat-bsgen-service/src/domain/rating.js
+- aerobeat-bsgen-service/src/domain/athlete-rating.js
+- aerobeat-bsgen-service/src/domain/accounts.js
+- aerobeat-bsgen-service/src/domain/playlists.js
+- aerobeat-bsgen-service/src/domain/playlist-check.js
+- aerobeat-bsgen-service/src/domain/chart-sanity.js
+- aerobeat-bsgen-service/src/pipeline/generate.js
+- aerobeat-bsgen-service/src/local/settings-picks.js
+- aerobeat-bsgen-service/src/seams/accounts.js
+- aerobeat-bsgen-service/test/rating-capture.test.js
+- aerobeat-bsgen-service/README.md
+- aerobeat-web-api/src/index.js
+- aerobeat-web-api/README.md
+- aerobeat-web-api/scripts/live-rating.mjs
+- aerobeat-vendor-aws/src/lambda.js
+- aerobeat-vendor-aws/src/index.js
+- aerobeat-vendor-aws/ops/e2e-rating-capture.sh
+- aerobeat-vendor-aws/ops/converter-version
+- aerobeat-vendor-aws/ops/deploy.sh
+- aerobeat-vendor-aws/ops/guard-scheduled-packages.mjs
