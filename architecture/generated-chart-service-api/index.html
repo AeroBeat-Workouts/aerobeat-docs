@@ -4482,9 +4482,9 @@ client is ignored; the server computes it.</p>
 <span class="w"> </span><span class="nt">"song"</span><span class="p">:{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"beatsaver:562b2"</span><span class="p">,</span><span class="nt">"athletes"</span><span class="p">:</span><span class="mi">17</span><span class="p">,</span><span class="nt">"plays"</span><span class="p">:</span><span class="mi">25</span><span class="p">,</span><span class="nt">"minutes"</span><span class="p">:</span><span class="mi">80</span><span class="p">,</span><span class="nt">"punches"</span><span class="p">:</span><span class="mi">9000</span><span class="p">},</span>
 <span class="w"> </span><span class="nt">"region"</span><span class="p">:{</span><span class="nt">"code"</span><span class="p">:</span><span class="s2">"US"</span><span class="p">,</span><span class="nt">"athletes"</span><span class="p">:</span><span class="mi">70</span><span class="p">,</span><span class="nt">"plays"</span><span class="p">:</span><span class="mi">600</span><span class="p">,</span><span class="nt">"minutes"</span><span class="p">:</span><span class="mi">2100</span><span class="p">,</span><span class="nt">"punches"</span><span class="p">:</span><span class="mi">250000</span><span class="p">}}</span>
 </code></pre></div>
-<p>Totals come from <code>song_play</code> events: send <code>durationSec</code>, <code>punches</code> (Boxing) and <code>region</code>
+<p>Totals come from <code>song_play</code> events: send <code>durationSec</code>, <code>hits</code> (all judged hits, Flow and Boxing), <code>punches</code> (Boxing) and <code>region</code>
 (the athlete's country, ISO 3166-1 alpha-2) so minutes and punches count. A
-<code>playlist_play</code> counts the athlete toward that playlist's weekly athletes.</p>
+<code>playlist_play</code> counts the athlete toward that playlist's weekly athletes. A country with fewer than 50 athletes in the window returns <code>{code, hidden: true}</code>. Athletes can opt out of country with <code>PUT /v1/me/prefs {"regionOptOut": true}</code>; their region is then never stored.</p>
 <h3 id="get-v1statspopular"><code>GET /v1/stats/popular</code><a class="headerlink" href="#get-v1statspopular" title="Permanent link">&para;</a></h3>
 <p>Paid. <code>{window: "30d", playlists: [{kind, id, athletes}], songs: […]}</code>: the top 25
 playlists and songs by unique athletes over 30 days. Rebuilt at most once a day. Only
@@ -4982,7 +4982,7 @@ sign-in, billing, picks, playlists, activity, rating and capture.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 23:19:07 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 23:32:44 UTC">December 1, 2026</span>
   </span>
 
     
