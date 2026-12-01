@@ -26,4 +26,4 @@ Check new commits and plans since the last pass (`git log --since`), update page
 
 ## Pass log
 
-- 2026-12-01: first pass in progress.
+- 2026-12-01: first pass done (5c0a2d5 pages, then overview/status/repo-map/index refresh). Next: work down stale rows in `.plans/2026-12-01-docs-inventory.md`.

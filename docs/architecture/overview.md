@@ -1,14 +1,14 @@
 # Technical Architecture Overview
 
-AeroBeat is a browser game. It ships as one web component, `<aero-game>`, built from small JavaScript packages. A separate service on AWS generates charts and handles accounts.
+AeroBeat is a browser game. It ships as one web component, `<aero-game>`, built from small JavaScript packages. A separate service on AWS generates charts, serves daily playlists and handles accounts.
 
-For a one-page map of what is live today, see [AeroBeat status, November 2026](status-2026-11.md).
+This page describes the live game (version 0.0.158) and then what is built but not yet live. Facts are as of 2026-12-01. For a one-page map of what is live and who owns what, see [AeroBeat status](status-2026-11.md).
 
 ## At a glance
 
 | | |
 | :--- | :--- |
-| **Runtime** | Any modern browser. No install, no desktop wrapper. |
+| **Runtime** | Any modern browser. No install, no desktop wrapper. VR headsets use the browser's WebXR support (built on `main`, not released). |
 | **Language** | JavaScript (ES modules) with JSDoc types. |
 | **Build** | Vite. Packages link to each other as local `file:` dependencies. |
 | **3D rendering** | PlayCanvas. |
@@ -35,7 +35,7 @@ The services, and the package that owns each one:
 | Input | `aerobeat-web-input` | T-pose calibration and mapping body points onto the athlete's play grid. |
 | Audio | `aerobeat-web-audio` | Playing the song and providing the authoritative song clock. |
 | Gameplay | `aerobeat-web-gameplay` | Judging hits and misses, scoring, pauses and countdowns. |
-| Renderer | `aerobeat-web-renderer` | Drawing notes, walls, sabers and gloves with PlayCanvas. |
+| Renderer | `aerobeat-web-renderer` | Drawing notes, walls, sabers and gloves with PlayCanvas. On `main` (not released), also the VR view. |
 | Content | `aerobeat-web-content` | Loading and verifying song packages; resolving which chart to play. |
 | Content authoring | `aerobeat-web-content-authoring` | Converting Beat Saber maps to AeroBeat charts; the IndexedDB library; `AEROPKG1` export. |
 | BeatSaver vendor | `aerobeat-web-vendor-beatsaver` | Searching BeatSaver, downloading maps, reading map ZIPs. |
@@ -51,9 +51,11 @@ Packages talk only through public exports. Validation scripts in each repo fail 
 1. **Pick a song.** The athlete searches BeatSaver or opens a local ZIP. The browser converts every Standard difficulty into one Flow chart and two Boxing charts (with and without knee strikes). The result is saved to IndexedDB as a song package.
 2. **Calibrate.** The camera starts. The athlete holds a T-pose for two seconds. `aerobeat-web-input` locks a 4×3 grid to the athlete's body.
 3. **Count down and play.** The audio clock drives everything. Gameplay checks measured wrist, nose and knee positions against each note's collider. The renderer draws at the display's own frame rate.
-4. **Finish.** Scores stay in the browser. The athlete can download the run's movement data and replay it in Test mode.
+4. **Finish.** In the live game, scores stay in the browser. The athlete can download the run's movement data and replay it in Test mode.
 
 Camera video and pose data never leave the device.
+
+In VR (built on `main` of `aerobeat-web-assembly`, not released) the same judge is used. The headset supplies the two hand poses directly, so there is no camera and no pose model. The VR input code lives in `aerobeat-web-assembly` and `aerobeat-web-renderer`. See [VR and webcam input](vr-and-webcam-input.md).
 
 ## Modes
 
@@ -65,14 +67,15 @@ Conversion rules are in [BeatSaver to Flow](beatsaver-flow-v1-conversion.md) and
 
 ## The server
 
-The browser does most of the work. The server exists for two things the browser cannot do alone:
+The browser does most of the work. The server exists for things the browser cannot do alone:
 
-1. **Generate charts** for songs that have no Beat Saber map. `aerobeat-bsgen-service` queues the job. A GPU worker runs bsgen, an AI map generator. The server converts the result to AeroBeat charts and stores them. Audio is never stored long-term.
-2. **Know who the athlete is** and what tier they are on (free, paid or admin). The server uses that to apply daily limits and take payment.
+1. **Generate charts** for songs that have no Beat Saber map. `aerobeat-bsgen-service` queues the job. A GPU worker runs bsgen, an AI map generator (source: `gambit-bsgen`). Workers run first on AeroBeat's home GPU machines, with AWS GPUs as overflow. The server converts the result to AeroBeat charts and stores them. Audio is never stored long-term.
+2. **Know who the athlete is** and what tier they are on (guest, free, paid or admin). The server uses that to decide playlist access and the daily song allowance, and to take payment.
+3. **Serve playlists and record play.** The daily playlist, the archive, the athlete's library, play activity and the athlete rating live on the server. See [Playlists and curation](playlists-and-curation.md) and [Athlete score](athlete-score.md).
 
 The service never imports a vendor SDK. It talks to small interfaces ("seams"): storage, queue, sign-in, billing and athlete records. Vendor repos implement them: `aerobeat-vendor-aws`, `aerobeat-vendor-cognito`, `aerobeat-vendor-stripe` and `aerobeat-vendor-youtube`.
 
-In the browser, `aerobeat-web-api` is the one place the game talks to the server. It handles sign-in, the current athlete, payment pages and API calls. It is built and tested, but the game does not use it yet.
+In the browser, `aerobeat-web-api` is the one place the game talks to the server. It handles sign-in, the current athlete, payment pages and API calls. It is built and tested, but the live game does not use it yet.
 
 Details:
 
@@ -80,6 +83,23 @@ Details:
 - [Backend API](backend_api.md)
 - [Account, Identity, and Entitlements](account-identity-and-entitlements.md)
 - [Browser API Manager](ugc-api-manager-topology.md)
+- [Playlists and curation](playlists-and-curation.md)
+- [Athlete score](athlete-score.md)
+
+## Built, not yet live
+
+These parts are real code, but the live game (0.0.158) does not include them yet. Each will reach athletes through the release process; the first release under it is planned as **0.1.0**.
+
+| Part | Where it is | What it does | Read more |
+| :--- | :--- | :--- | :--- |
+| 3D menu in the real game | `aerobeat-web-assembly`, branch `menu-integration`; review build at [/review/integration/](https://www.aerobeat-workouts.com/review/integration/) | The 3D menu becomes the front door. It loads the daily playlist from the API, plays its songs in order, and accepts mouse, touch, webcam wrists and VR controllers. In VR, one session goes from menu to song. | [Themes and theme kit](themes-and-theme-kit.md) |
+| Menu themes | `aerobeat-theme-frutiger-aero`, `aerobeat-theme-frutiger-aqua`, `aerobeat-theme-winter-holidays` | Swappable looks for the menu. The theme kit plan aims for four new themes a week from January. | [Themes and theme kit](themes-and-theme-kit.md) |
+| VR gameplay | `aerobeat-web-assembly` `main` (not released) | Play Flow and Boxing on a Quest with controllers or tracked hands, without a camera. | [VR and webcam input](vr-and-webcam-input.md) |
+| Athlete score | Rating code in `aerobeat-web-gameplay`; API live | The game picks and switches charts from the athlete's rating, so there is no difficulty menu. Game wiring is the next slice. | [Athlete score](athlete-score.md) |
+| Daily playlists in the game | Server live; game reads the daily on `menu-integration` only | A free daily playlist for everyone; archive, For You and a song library for paid athletes. | [Playlists and curation](playlists-and-curation.md) |
+| Sign-in and payment in the game | `aerobeat-web-api`, `aerobeat-web-vendor-cognito` | Sign-in button, Subscribe and Manage billing. | [Account, Identity, and Entitlements](account-identity-and-entitlements.md) |
+
+How work is proven and shipped: [Verification standard](../operations/verification-standard.md) and [Release process](../operations/release-process.md).
 
 ## Design rules that carried over from Godot
 
