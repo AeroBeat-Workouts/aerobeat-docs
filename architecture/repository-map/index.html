@@ -2561,6 +2561,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#side-checkouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side checkouts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#godot-era-repos-where-the-ideas-went" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3149,6 +3160,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#side-checkouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side checkouts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#godot-era-repos-where-the-ideas-went" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3180,8 +3202,8 @@
 
 
 <h1 id="repository-map">Repository Map<a class="headerlink" href="#repository-map" title="Permanent link">&para;</a></h1>
-<p>Use this map to find the repo that owns a piece of work. All repos live in the <a href="https://github.com/AeroBeat-Workouts">AeroBeat-Workouts</a> GitHub organisation.</p>
-<p>The map has three parts: active web repos, active server repos, and the Godot-era repos that are no longer developed.</p>
+<p>Use this map to find the repo that owns a piece of work. Facts are as of 2026-12-01. All repos live in the <a href="https://github.com/AeroBeat-Workouts">AeroBeat-Workouts</a> GitHub organisation, except the bsgen generator (<code>gambit-bsgen</code>), which lives under GambitGamesLLC.</p>
+<p>The map covers the active web repos, the server repos, site and art repos, side checkouts on the agent machines, and the Godot-era repos that are no longer developed. For which agent role maintains each area, see the ownership table on the <a href="../status-2026-11/#ownership">status page</a>.</p>
 <h2 id="the-game-browser">The game (browser)<a class="headerlink" href="#the-game-browser" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3193,11 +3215,11 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>aerobeat-web-assembly</code></td>
-<td style="text-align: left;">The <code>&lt;aero-game&gt;</code> web component and deployable game builds. Wires every package below into one game. Also holds the new 3D menu runtime (<code>src/menu</code>, not yet in the live game).</td>
+<td style="text-align: left;">The <code>&lt;aero-game&gt;</code> web component and deployable game builds. Wires every package below into one game. Also holds the new 3D menu runtime (<code>src/menu</code>), and on <code>main</code> the VR gameplay code; neither is in the live game yet. Branch <code>menu-integration</code> puts the menu in front of the real game.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>aerobeat-web-contracts</code></td>
-<td style="text-align: left;">Shared service IDs, event names, element names, coordinate spaces and data shapes.</td>
+<td style="text-align: left;">Shared service IDs, event names, element names, coordinate spaces and data shapes. Also the menu theme contract (<code>aerobeat/menu_theme</code>) and, on branch <code>theme-kit-schema</code>, the theme kit schema.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>aerobeat-web-video</code></td>
@@ -3257,7 +3279,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>aerobeat-web-api</code></td>
-<td style="text-align: left;">The game's single manager for athlete identity, entitlements and calls to the AeroBeat API. Not yet used by the game.</td>
+<td style="text-align: left;">The game's single manager for athlete identity, entitlements and calls to the AeroBeat API (including rating and play posting). Not yet used by the live game.</td>
 </tr>
 </tbody>
 </table>
@@ -3272,11 +3294,11 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>aerobeat-bsgen-service</code></td>
-<td style="text-align: left;">The API at <code>api.aerobeat-workouts.com</code>: chart cache, generation queue, workers, admission and tiers, uploads, takedowns, accounts. Names no vendors; uses seams.</td>
+<td style="text-align: left;">The API at <code>api.aerobeat-workouts.com</code>: chart cache, generation queue, workers, admission and tiers, uploads, takedowns, accounts, playlists and curation, activity, athlete rating. Names no vendors; uses seams.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>aerobeat-vendor-aws</code></td>
-<td style="text-align: left;">S3 and DynamoDB stores (including <code>aerobeat-athletes</code>), the Lambda entry point that composes all vendors, and the deploy script.</td>
+<td style="text-align: left;">S3 and DynamoDB stores (including <code>aerobeat-athletes</code>, <code>aerobeat-meta</code> and <code>aerobeat-activity</code>), the Lambda entry point that composes all vendors, the AWS GPU worker launcher, the API deploy script, and the playlist curation and Spark backfill scripts under <code>ops/</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>aerobeat-vendor-cognito</code></td>
@@ -3294,6 +3316,10 @@
 <td style="text-align: left;"><code>aerobeat-e2e-testing</code></td>
 <td style="text-align: left;">End-to-end tests: real maps through real AeroBeat intake and conversion; the service on real or emulated AWS stores.</td>
 </tr>
+<tr>
+<td style="text-align: left;"><code>gambit-bsgen</code></td>
+<td style="text-align: left;">The AI map generator the GPU workers run. A fork of the upstream bsgen project, hosted at <code>GambitGamesLLC/bsgen</code> (a different GitHub organisation) and licensed AGPL-3.0. Its <code>.plans/</code> folder also holds the server, accounts, tiers and generation plans.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="site-art-and-docs">Site, art and docs<a class="headerlink" href="#site-art-and-docs" title="Permanent link">&para;</a></h2>
@@ -3307,7 +3333,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>aerobeat-website</code></td>
-<td style="text-align: left;">Publishes the game, <code>/legal/</code> pages and <code>/review/</code> to www.aerobeat-workouts.com (S3 + CloudFront).</td>
+<td style="text-align: left;">Publishes the game and <code>/legal/</code> pages to www.aerobeat-workouts.com (S3 + CloudFront). The <code>/review/</code> pages are published separately by <code>aerobeat-web-assembly/design/publish-review.sh</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>aerobeat-asset-gameplay</code></td>
@@ -3318,8 +3344,16 @@
 <td style="text-align: left;">Logos, icons and gameplay icon masters.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>aerobeat-theme-frutiger-aero</code>, <code>aerobeat-theme-helvetica-aqua</code></td>
-<td style="text-align: left;">Menu themes for the new 3D menu.</td>
+<td style="text-align: left;"><code>aerobeat-theme-frutiger-aero</code></td>
+<td style="text-align: left;">Frutiger Aero menu theme (<code>frutiger-aero</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>aerobeat-theme-frutiger-aqua</code></td>
+<td style="text-align: left;">Frutiger Aqua menu theme (<code>frutiger-aqua</code>). Renamed from Helvetica Aqua on 2026-12-01. The local checkout folder is still called <code>aerobeat-theme-helvetica-aqua</code>, and the <code>menu-integration</code> branch still links it under the old name.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>aerobeat-theme-winter-holidays</code></td>
+<td style="text-align: left;">Winter Holidays menu theme (<code>winter-holidays</code>), the first theme kit pilot.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>aerobeat-docs</code></td>
@@ -3327,6 +3361,16 @@
 </tr>
 </tbody>
 </table>
+<p>Menu themes are described in <a href="../themes-and-theme-kit/">Themes and theme kit</a>.</p>
+<h2 id="side-checkouts">Side checkouts<a class="headerlink" href="#side-checkouts" title="Permanent link">&para;</a></h2>
+<p>The agent machines keep extra working copies next to the main checkouts. They are not separate GitHub repos.</p>
+<ul>
+<li><code>aerobeat-web-assembly-*-candidate</code>, <code>-fullgame-preview</code> and <code>-r149probe</code> are disposable snapshots of old builds. Do no new work in them.</li>
+<li><code>aerobeat-web-assembly-menu-integration</code>, <code>-release-tooling</code>, <code>-athlete-score</code> and <code>-theme-kit-*</code> are live topic-branch worktrees, each owned by a Task Lead.</li>
+<li><code>aerobeat-web-contracts-theme-kit</code> is a worktree of <code>aerobeat-web-contracts</code> on branch <code>theme-kit-schema</code>.</li>
+<li>Other scratch folders on the agent machines (bisect and baseline copies) are not part of the map.</li>
+</ul>
+<p>Details are in <a href="../../operations/start-work/#side-checkouts">How to start work</a>.</p>
 <h2 id="godot-era-repos-where-the-ideas-went">Godot-era repos: where the ideas went<a class="headerlink" href="#godot-era-repos-where-the-ideas-went" title="Permanent link">&para;</a></h2>
 <p>These repos belong to the earlier Godot prototype. They are no longer developed, and the plan is to archive them on GitHub. Where a concept carried over, the web successor is listed.</p>
 <table>
@@ -3355,8 +3399,8 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>aerobeat-input-keyboard</code>, <code>-mouse</code>, <code>-touch</code>, <code>-gamepad</code>, <code>-joycon-hid</code>, <code>-xr</code></td>
-<td style="text-align: left;">none</td>
-<td style="text-align: left;">Dropped. Gameplay input is camera only. The new menu accepts mouse, touch and VR controllers for navigation.</td>
+<td style="text-align: left;"><code>aerobeat-web-assembly</code> (VR)</td>
+<td style="text-align: left;">Keyboard, mouse, touch, gamepad and JoyCon gameplay input were dropped. The live game uses the webcam only. VR gameplay with Quest controllers or tracked hands is built on <code>main</code> of <code>aerobeat-web-assembly</code>, not released; see <a href="../vr-and-webcam-input/">VR and webcam input</a>. The new menu accepts mouse, touch, webcam wrists and VR controllers for navigation.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>aerobeat-mode-core</code>, <code>aerobeat-mode-boxing</code>, <code>aerobeat-mode-flow</code>, <code>aerobeat-gameplay-runner</code> (earlier <code>aerobeat-feature-*</code>)</td>
@@ -3441,7 +3485,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:44:02 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:57:36 UTC">December 1, 2026</span>
   </span>
 
     
