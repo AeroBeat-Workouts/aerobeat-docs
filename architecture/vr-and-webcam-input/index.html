@@ -1,0 +1,4181 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://aerobeat-workouts.github.io/aerobeat-docs/architecture/vr-and-webcam-input/">
+      
+      
+        <link rel="prev" href="../themes-and-theme-kit/">
+      
+      
+        <link rel="next" href="../ugc-api-manager-topology/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>VR and Webcam Input - AeroBeat Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vr-and-webcam-input" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AeroBeat Documentation" class="md-header__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AeroBeat Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VR and Webcam Input
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AeroBeat Documentation" class="md-nav__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AeroBeat Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Licensing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/engineers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Engineers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/creative/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Creatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/commercial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Commercial Partners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Hardware Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attribution Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CLA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of Conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/start-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Start Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/verification-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/release-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/recovery-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery Runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/contributing_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/modding_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creator Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choreography
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Choreography
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cosmetics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosmetics (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Game Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Art
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Art
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/art/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Economy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/economy/currency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workout Points (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/glossary/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gameplay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gameplay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/view-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    View Modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gamification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gamification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/quests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quests (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Input System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/input-system/agnostic-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meta
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meta
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profile Hub (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/locker_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Locker Room (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_9" id="__nav_7_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modifiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modifiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/difficulty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Difficulty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_10" id="__nav_7_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Releases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/releases/digital-stores-and-arcades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stores & Arcades (future)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_11" id="__nav_7_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/roadmap/future-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_12" id="__nav_7_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Social
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/social/crews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crews (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_13" id="__nav_7_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Content
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Content
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/community-creations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community Creations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../repository-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../repo-structure-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repo Structure Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../account-identity-and-entitlements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account, Identity, and Entitlements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backend_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated-chart-service-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated Chart Service API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playlists-and-curation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playlists and Curation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../athlete-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Athlete Score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../themes-and-theme-kit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and Theme Kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VR and Webcam Input
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VR and Webcam Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-both-inputs-reach-the-same-judge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How both inputs reach the same judge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webcam-input-shipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Webcam input (shipped)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Webcam input (shipped)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grid-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grid mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tracking-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking loss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-webcam-cannot-measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the webcam cannot measure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrist-pointing-in-the-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wrist pointing in the menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vr-input-on-main-not-released" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VR input (on main, not released)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VR input (on main, not released)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-it-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where it runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entering-vr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entering VR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#room-setup-and-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room setup and calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#play-space-geometry-per-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Play-space geometry per mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllers-and-tracked-hands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers and tracked hands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vr-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VR rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tracking-loss-pause-and-exit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking loss, pause and exit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-world-hud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In-world HUD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-renderer-presents-vr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the renderer presents VR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-vr-session-from-menu-to-song" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One VR session from menu to song
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-vr-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The VR menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menu-integration-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menu-integration branch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#map-format-implications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Map format implications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-issues-and-audit-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known issues and audit findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planned work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contradictions-between-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contradictions between sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ugc-api-manager-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser API Manager (aerobeat-web-api)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../content-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beatsaver-boxing-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Boxing v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beatsaver-flow-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Flow v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/godot-era/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Godot-era archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-both-inputs-reach-the-same-judge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How both inputs reach the same judge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webcam-input-shipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Webcam input (shipped)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Webcam input (shipped)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grid-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grid mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tracking-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking loss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-webcam-cannot-measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the webcam cannot measure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrist-pointing-in-the-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wrist pointing in the menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vr-input-on-main-not-released" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VR input (on main, not released)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VR input (on main, not released)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-it-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where it runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entering-vr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entering VR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#room-setup-and-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room setup and calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#play-space-geometry-per-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Play-space geometry per mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controllers-and-tracked-hands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controllers and tracked hands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vr-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VR rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tracking-loss-pause-and-exit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracking loss, pause and exit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-world-hud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In-world HUD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-renderer-presents-vr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the renderer presents VR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-vr-session-from-menu-to-song" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One VR session from menu to song
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-vr-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The VR menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menu-integration-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menu-integration branch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#map-format-implications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Map format implications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-issues-and-audit-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known issues and audit findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planned work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contradictions-between-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contradictions between sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="vr-and-webcam-input">VR and Webcam Input<a class="headerlink" href="#vr-and-webcam-input" title="Permanent link">&para;</a></h1>
+<p>AeroBeat has two ways to play: a <strong>webcam</strong> in front of the athlete, or a <strong>VR headset</strong> in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.</p>
+<p>As of 2026-12-01:</p>
+<ul>
+<li><strong>Shipped (live game 0.0.158):</strong> webcam play only. The live game contains no VR gameplay code.</li>
+<li><strong>On <code>main</code> of <code>aerobeat-web-assembly</code>, not released:</strong> VR gameplay with controllers and tracked hands, camera-free "Play in VR", and a VR menu that hands off to a song in one VR session. It runs on review pages and has been checked on an emulated Quest 3 and in Derrick's Quest 2 playtests.</li>
+<li><strong>On the <code>menu-integration</code> branch, not merged:</strong> the real game behind the new 3D menu, with mouse, touch, webcam wrists and VR as menu inputs.</li>
+<li><strong>Planned:</strong> see <a href="#planned-work">Planned work</a>.</li>
+</ul>
+<p>For the whole-product picture, read <a href="../status-2026-11/">Status (2026-11)</a> and <a href="../overview/">Architecture overview</a> first.</p>
+<h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Athlete:</strong> the person playing.</li>
+<li><strong>Pose frame:</strong> one set of body landmarks (nose, shoulders, elbows, wrists, optionally hips, knees and ankles) from one camera image. Coordinates are 0..1 across the camera image, plus a confidence per landmark.</li>
+<li><strong>T-pose:</strong> standing with both arms straight out to the sides. AeroBeat uses it to measure the athlete before play.</li>
+<li><strong>Body grid:</strong> a 4 column × 3 row grid locked to the athlete's body by the T-pose. Charts place notes in its 12 cells (and a finer 8 × 6 subgrid).</li>
+<li><strong>Judge space, world units (WU):</strong> the coordinate space the judge scores in. It is body-relative, not screen pixels and not metres. Columns sit at X = 0, 1, 2, 3; shoulder height is Y = 1. Z is time, not depth: notes cross the Z = 0 hit plane at their beat time.</li>
+<li><strong>Equipment pose:</strong> the <code>AeroResolvedEquipmentPose</code> record from <code>aerobeat-web-contracts</code>. It holds a role, a mode, a 3D anchor, a scale and a rotation (quaternion). Flow uses a saber; Boxing uses a glove, scored as a cylinder.</li>
+<li><strong>Play / Test:</strong> Play is the normal scored mode. Test ("Visual Test") plays a song without a camera, unranked, for checking charts and visuals.</li>
+<li><strong>WebXR:</strong> the browser standard for VR headsets. A page asks for an "immersive-vr" session; the headset then draws the page's 3D scene in stereo and tracks the head and hands.</li>
+<li><strong>IWER:</strong> Meta's Immersive Web Emulation Runtime. It fakes a Quest 3 inside headless Chromium so VR tests run without a headset.</li>
+</ul>
+<h2 id="how-both-inputs-reach-the-same-judge">How both inputs reach the same judge<a class="headerlink" href="#how-both-inputs-reach-the-same-judge" title="Permanent link">&para;</a></h2>
+<p>The gameplay coordinator in <code>aerobeat-web-gameplay</code> does not know whether the input came from a webcam or a headset. On every frame it gets:</p>
+<ol>
+<li>an <strong>input snapshot</strong>: calibration state, tracking-safety flags and the latest measured evidence (wrist and nose anchors with timestamps);</li>
+<li><strong>two equipment poses</strong>, one per hand;</li>
+<li>a <strong>media lease</strong>: proof that this game owns the camera and/or audio.</li>
+</ol>
+<p>It then sweeps each hand's path between samples (a smooth curve for position, slerp for rotation) and tests it against the notes in their timing window. Hits, misses, combo and score come out the same way for both inputs.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Webcam path (shipped)</th>
+<th style="text-align: left;">VR path (on <code>main</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Raw input</td>
+<td style="text-align: left;">Camera frames, up to 15 per second</td>
+<td style="text-align: left;">WebXR grip poses or hand joints, one per display frame (72–120 Hz)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Turn into body data</td>
+<td style="text-align: left;">MediaPipe pose model in a Web Worker → pose frame</td>
+<td style="text-align: left;">Not needed: the headset already gives 3D positions and rotations</td>
+</tr>
+<tr>
+<td style="text-align: left;">Measure the athlete</td>
+<td style="text-align: left;">Webcam T-pose held 2 s (<code>aerobeat-web-input</code>)</td>
+<td style="text-align: left;">Controller T-pose held 1 s (<code>xrTposeCalibration</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Map into judge space</td>
+<td style="text-align: left;">Grid from wrist-to-wrist span</td>
+<td style="text-align: left;"><code>xrPointToJudge</code> from metres, using a per-mode geometry</td>
+</tr>
+<tr>
+<td style="text-align: left;">Equipment rotation</td>
+<td style="text-align: left;">Inferred: saber from wrist position, glove from the next chart beat</td>
+<td style="text-align: left;">Measured: the real controller or hand rotation</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hand into judge</td>
+<td style="text-align: left;">Two equipment poses + evidence</td>
+<td style="text-align: left;">The same two records, same contract</td>
+</tr>
+<tr>
+<td style="text-align: left;">Media lease</td>
+<td style="text-align: left;">Camera + audio</td>
+<td style="text-align: left;">Audio only (<code>input: "xr"</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="webcam-input-shipped">Webcam input (shipped)<a class="headerlink" href="#webcam-input-shipped" title="Permanent link">&para;</a></h2>
+<h3 id="the-pipeline">The pipeline<a class="headerlink" href="#the-pipeline" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Camera.</strong> <code>aerobeat-web-video</code> owns camera permission and the stream. Camera play needs HTTPS or localhost. Plain HTTP still works for Test, import and the library, but not for the camera.</li>
+<li><strong>Pose model.</strong> <code>aerobeat-web-cv</code> samples new video frames, at most 15 per second. It is "latest frame wins": while the model is busy, at most one frame waits, and a newer frame replaces it.</li>
+<li><strong>Vendor.</strong> <code>aerobeat-web-vendor-mediapipe</code> runs Google's MediaPipe Tasks Vision <code>1.0.1</code> with the <strong>Pose Landmarker Lite (float16)</strong> model. Nothing outside this repo sees MediaPipe types. The vendor maps MediaPipe <code>visibility</code> to AeroBeat <code>confidence</code>.</li>
+<li><strong>The locked production profile</strong> (<code>aerobeat-web-assembly/src/production-cv-profile.js</code>): MediaPipe on the CPU (<code>cpu-wasm</code>), running in a Web Worker, full-size input with no resize, 15 submissions per second. Detection confidence 0.4, presence 0.5, tracking 0.3. Only measured poses feed gameplay; predicted poses are diagnostics.</li>
+<li><strong>Calibration and evidence.</strong> <code>aerobeat-web-input</code> (<code>createAeroBodyGridService()</code>) turns pose frames into calibrated anchors and evidence.</li>
+<li><strong>Equipment poses.</strong> The assembly builds two equipment poses from the wrists and hands them to gameplay.</li>
+</ol>
+<p>Camera video and pose data never leave the device.</p>
+<p><strong>Real throughput.</strong> The 15 per second figure is a ceiling, not a promise. On a desktop the measured rate was 14.7 poses per second with about 72 ms pose age on screen (<code>design/equipment-replay/LATENCY.md</code>). On phones a valid 60-second full-game run measured about 6.9 poses per second on CPU and 5.7 on GPU (WebGL). The GPU path is a private experiment, not the default.</p>
+<h3 id="calibration">Calibration<a class="headerlink" href="#calibration" title="Permanent link">&para;</a></h3>
+<p>The athlete holds a T-pose. <code>aerobeat-web-input</code> checks, on measured frames only:</p>
+<ul>
+<li>Seven upper-body landmarks (nose, both shoulders, elbows, wrists) each have confidence ≥ 0.5.</li>
+<li>Each wrist and elbow is within 0.35 × shoulder width of its shoulder vertically.</li>
+<li>Each shoulder–elbow–wrist angle is at least 130°.</li>
+<li>Knee-strike Boxing also needs both knees visible in the same frames.</li>
+</ul>
+<p>The pose must be held for <strong>2000 ms</strong>; the samples are averaged. Calibration is not saved: the athlete T-poses every session.</p>
+<h3 id="grid-mapping">Grid mapping<a class="headerlink" href="#grid-mapping" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The camera image is mirrored once: camera <code>(x, y)</code> becomes athlete <code>(1 − x, y)</code>, so the athlete's left hand is on the athlete's left.</li>
+<li>The grid is exactly as wide as the T-pose wrist span. Its height is ¾ of its width, so the 4 × 3 cells are square. It is centred on the shoulders.</li>
+<li>So <strong>1 WU is a quarter of the athlete's wrist span</strong>, about 0.4 m for an adult.</li>
+<li>Calibrated athlete coordinates map to judge space as <code>sx = 4x − 0.5</code>, <code>sy = 2.5 − 3y</code>.</li>
+<li>Mapping never clamps. A wrist outside the grid keeps its raw position and simply has no grid cell.</li>
+</ul>
+<h3 id="tracking-loss">Tracking loss<a class="headerlink" href="#tracking-loss" title="Permanent link">&para;</a></h3>
+<ul>
+<li>After three failed frames in a row and 750 ms without the nose or a wrist, the loss gate trips.</li>
+<li>If a calibration exists, the input <strong>freezes</strong> the last anchors instead of pausing. The next good frame clears the freeze.</li>
+<li>Without a calibration, the run pauses and asks for a new T-pose.</li>
+<li>A change of camera, mirroring or image aspect invalidates the calibration.</li>
+</ul>
+<h3 id="what-the-webcam-cannot-measure">What the webcam cannot measure<a class="headerlink" href="#what-the-webcam-cannot-measure" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Depth.</strong> Equipment anchors are pinned to Z = 0.</li>
+<li><strong>Saber rotation.</strong> It is inferred from where the wrist sits relative to the shoulder.</li>
+<li><strong>Glove rotation.</strong> It is predicted from the next authored beat (straight, hook, uppercut or guard).</li>
+</ul>
+<h3 id="wrist-pointing-in-the-menu">Wrist pointing in the menu<a class="headerlink" href="#wrist-pointing-in-the-menu" title="Permanent link">&para;</a></h3>
+<p>The new 3D menu (<code>aerobeat-web-assembly/src/menu</code>) can be driven by the athlete's wrists. It is not in the live game; it runs on review pages and on the <code>menu-integration</code> branch.</p>
+<ul>
+<li><code>src/menu/webcam.js</code> starts the same production CV service the game uses: MediaPipe in a Worker, CPU, Pose Landmarker Lite, the locked thresholds.</li>
+<li>Each wrist with confidence ≥ 0.5 becomes a 56 px disc on screen. The camera picture is cover-fitted to the canvas and mirrored.</li>
+<li>Either wrist <strong>hovers</strong> a target. <strong>Both wrists</strong> on one target arm it, and it selects after <strong>520 ms</strong>. Both must leave before it can fire again.</li>
+<li>A target that rises under a resting wrist must be left once before it can fire. This stops accidental selections.</li>
+<li>If no new pose arrives for 500 ms, both discs disappear instead of freezing.</li>
+<li>Mouse clicks and touch taps still select while the camera is on.</li>
+<li>The MediaPipe files must come from the page's own origin; the worker refuses other origins.</li>
+</ul>
+<p><strong>Gap:</strong> this maps the whole camera picture onto the screen. Mapping wrists through the calibrated T-pose grid is a later step, even though the 2026-11-08 design says the stored grid should drive menu cursors.</p>
+<h2 id="vr-input-on-main-not-released">VR input (on <code>main</code>, not released)<a class="headerlink" href="#vr-input-on-main-not-released" title="Permanent link">&para;</a></h2>
+<p>All VR gameplay code is in <code>aerobeat-web-assembly</code> (<code>src/xr-equipment-source.js</code>, <code>src/index.js</code>) and <code>aerobeat-web-renderer</code> (<code>src/renderer-facade.js</code>). The work is tracked under epic Bead <code>aerobeat-web-assembly-m5ix</code>.</p>
+<h3 id="where-it-runs">Where it runs<a class="headerlink" href="#where-it-runs" title="Permanent link">&para;</a></h3>
+<ul>
+<li>WebXR needs HTTPS. It runs in the Quest Browser and desktop Chromium. It does not run in iOS Safari.</li>
+<li>The <strong>Enter VR</strong> and <strong>Play in VR</strong> buttons appear only where immersive VR is available.</li>
+<li>VR is an extra mode. Webcam play stays the default and is unchanged.</li>
+</ul>
+<h3 id="entering-vr">Entering VR<a class="headerlink" href="#entering-vr" title="Permanent link">&para;</a></h3>
+<p>There are three entry points:</p>
+<ol>
+<li><strong>Test → Enter VR.</strong> Plays the selected song in Visual Test with controllers. It needs no camera and no calibration.</li>
+<li><strong>Play in VR</strong> (button under Start and Test). Enters VR, then starts real Play with no camera, no CV and no movement recording.</li>
+<li><strong>The VR menu → Play.</strong> The menu enters VR itself. Picking Play runs the song inside the menu's own scene and session (see <a href="#one-vr-session-from-menu-to-song">One VR session</a>).</li>
+</ol>
+<h3 id="room-setup-and-calibration">Room setup and calibration<a class="headerlink" href="#room-setup-and-calibration" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The session uses the <code>local-floor</code> reference space, so the floor is at y = 0 and the head is at the athlete's real height. If the browser refuses it, it falls back to <code>local</code>.</li>
+<li>On the first head pose the view recentres. Shoulders are assumed 25 cm below the eyes, facing the head's direction.</li>
+<li>Play waits in "calibrating" with an in-world <strong>"Hold a T-pose"</strong> prompt. A controller T-pose counts when the arms are level, at least 1 m apart and below the eyes. Hold it for <strong>1 s</strong>, then the normal countdown runs.</li>
+<li>Calibration gives shoulder height, arm span, facing direction and body centre. <code>xrPointToJudge</code> then maps metres into judge WU. The judge rules and charts need no change.</li>
+<li>Rows stay tied to the athlete's own T-pose: row 1 is shoulder height.</li>
+<li><strong>Recalibrate</strong> from the pause panel with a stick click.</li>
+</ul>
+<h3 id="play-space-geometry-per-mode">Play-space geometry per mode<a class="headerlink" href="#play-space-geometry-per-mode" title="Permanent link">&para;</a></h3>
+<p>The geometry is chosen per mode by <code>xrModeCalibration</code>. It applies only in VR.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Flow (Beat Saber style)</th>
+<th style="text-align: left;">Boxing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Lane spacing</td>
+<td style="text-align: left;">0.6 m (Beat Saber's lane width)</td>
+<td style="text-align: left;">Arm span ÷ 4 (about 0.4 m)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Row spacing</td>
+<td style="text-align: left;">0.6 m (our grid is uniform)</td>
+<td style="text-align: left;">Same as lanes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hit plane</td>
+<td style="text-align: left;">0.9 m ahead of the body (our choice)</td>
+<td style="text-align: left;">87.5% of arm reach ahead of the shoulders; reach = span ÷ 2 − 0.18 m (about 0.54 m for a 1.6 m span)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Equipment</td>
+<td style="text-align: left;">Saber with the tip about 1 m from the grip</td>
+<td style="text-align: left;">Glove anchored 6 cm forward of the grip</td>
+</tr>
+</tbody>
+</table>
+<p>Squat depth for weaves is not measured yet. Obstacles use the headset as the nose, so real head height already counts.</p>
+<h3 id="controllers-and-tracked-hands">Controllers and tracked hands<a class="headerlink" href="#controllers-and-tracked-hands" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Controllers:</strong> each grip pose (<code>XRInputSource.gripSpace</code>) gives a 6-degree-of-freedom pose per hand at display rate. Flow lays the blade along the grip's forward axis. Boxing uses the grip rotation directly.</li>
+<li><strong>Tracked hands:</strong> when no controller is held for a hand, the tracked hand drives it. The palm centre (middle-finger metacarpal joint) gives the position. The wrist joint gives the rotation. A held controller always wins over the tracked hand (<code>xrMergeHandInput</code>).</li>
+<li><strong>Real rotation is kept.</strong> Gameplay is given <code>xrIdentityEquipmentProjector</code>, so the judge slerps the real controller rotation between samples. The webcam path instead re-derives the saber rotation from position.</li>
+<li><strong>Timestamps:</strong> samples are stamped with the XR frame-callback time, not <code>predictedDisplayTime</code>. A future timestamp would be rejected as negative age.</li>
+<li><strong>Haptics:</strong> the hand that scored gets a 60 ms pulse (1.0 for a great hit, 0.7 otherwise). Hands have no haptics.</li>
+</ul>
+<h3 id="vr-rules">VR rules<a class="headerlink" href="#vr-rules" title="Permanent link">&para;</a></h3>
+<p>Derrick decided on 2026-11-30:</p>
+<ol>
+<li>VR Flow scores in <strong>3D</strong>, using the saber's real collider volume against the note at its moving Z (Beat Saber style). Webcam Flow flattens the blade onto the grid plane.</li>
+<li><strong>Punch reach counts</strong> in VR Boxing. The coordinator accepts the measured controller depth (|z| ≤ 4 WU) for XR runs only.</li>
+<li>Separate leaderboards only matter for athlete-versus-athlete comparison.</li>
+</ol>
+<p>These rules apply only to runs started with <code>input: "xr"</code>. Webcam scoring is unchanged.</p>
+<p>Other VR rules:</p>
+<ul>
+<li>A hand parked in the target through its whole window <strong>misses</strong>. VR Boxing needs a real punch.</li>
+<li>VR Play uses the <strong>non-knee Boxing</strong> chart, because controllers cannot strike with knees.</li>
+<li><strong>Scores are kept apart.</strong> XR runs add <code>|input:xr</code> to their score partition key, so VR and webcam scores never mix.</li>
+</ul>
+<h3 id="tracking-loss-pause-and-exit">Tracking loss, pause and exit<a class="headerlink" href="#tracking-loss-pause-and-exit" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Controllers missing for more than 300 ms pause the run (<code>paused_tracking</code>) and ask for a fresh T-pose. Test keeps the last valid pair instead.</li>
+<li><strong>B or Y</strong> pauses; <strong>A or X</strong> resumes. On the pause panel, B or Y leaves VR.</li>
+<li>Leaving VR mid-run pauses the run.</li>
+</ul>
+<h3 id="in-world-hud">In-world HUD<a class="headerlink" href="#in-world-hud" title="Permanent link">&para;</a></h3>
+<p>DOM elements are invisible inside a VR session. The renderer draws an in-world HUD instead (<code>setXrHud</code>): the T-pose prompt, the countdown numeral, score and combo, Paused and Song complete. It also shows a "Loading song" panel and fades in from black (<code>setXrFade</code>).</p>
+<h3 id="how-the-renderer-presents-vr">How the renderer presents VR<a class="headerlink" href="#how-the-renderer-presents-vr" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>startXrPresentation({rig, onFrame, onEnd})</code> hands the frame loop to PlayCanvas. The XR session's <code>requestAnimationFrame</code> drives it, because window animation frames stop inside an immersive session on Quest.</li>
+<li>While presenting, the assembly runs one display frame per XR frame. Nose parallax, the fixed camera, the responsive field of view and manual canvas sizing are suspended.</li>
+<li>The world is scaled from WU to metres by the calibration (for example 2.5 WU per metre when a cell is 0.4 m).</li>
+<li>In VR the renderer uses foveation, a 72 Hz target and no shadows.</li>
+<li><code>endXrPresentation()</code> restores the flat camera, canvas size and window loop.</li>
+</ul>
+<h3 id="one-vr-session-from-menu-to-song">One VR session from menu to song<a class="headerlink" href="#one-vr-session-from-menu-to-song" title="Permanent link">&para;</a></h3>
+<p>A WebXR session belongs to one WebGL context. The first handoff design ended the menu's session and started a second one for the game, and Derrick's Quest 2 threw him out of VR. The fix is one continuous scene (Bead <code>m5ix.14</code>):</p>
+<ul>
+<li>The renderer's <code>attachHosted({ app, camera, parent })</code> builds the gameplay world under the menu's athlete rig, inside the menu's PlayCanvas app.</li>
+<li><code>&lt;aero-game&gt;.playInHostedVr(host, playlist)</code> runs camera-free VR Play inside the menu's running session. It never calls <code>requestSession</code> again.</li>
+<li>The menu's <code>setHidden(true)</code> sinks its targets. The menu's sky and sea stay.</li>
+<li><code>&lt;aero-game&gt;.endHostedPlay(reason)</code> ends the run without ending the session. The menu returns in VR with results. It fires <code>aerobeat-hosted-play-end</code>.</li>
+<li>The menu must be built with the game's PlayCanvas (<code>game.playcanvas</code>), so there is one engine copy.</li>
+</ul>
+<h3 id="the-vr-menu">The VR menu<a class="headerlink" href="#the-vr-menu" title="Permanent link">&para;</a></h3>
+<p>The menu's own VR mode (<code>src/menu/xr.js</code>) uses true scale: 1 world unit is 1 metre, and targets stand 1.5–2 m in front. Each controller or tracked hand casts a ray. Aim to hover; hold the trigger or pinch to arm; it selects after 520 ms, once per press. A world-space <strong>Exit VR</strong> pill sits just below the menu.</p>
+<h2 id="menu-integration-branch">Menu-integration branch<a class="headerlink" href="#menu-integration-branch" title="Permanent link">&para;</a></h2>
+<p>The <code>menu-integration</code> branch puts the real game behind the shared menu. It lives in a separate checkout, <code>aerobeat-web-assembly-menu-integration</code>. Plan: <code>.plans/2026-12-01-menu-integration.md</code>. Its review build is at https://www.aerobeat-workouts.com/review/integration/.</p>
+<p>Input on that branch, as of 2026-12-01:</p>
+<ul>
+<li><strong>Mouse and touch</strong> work everywhere in the menu.</li>
+<li><strong>Webcam wrists:</strong> "Use camera" drives the menu. The menu's camera is stopped before gameplay takes the camera, then restarted after. Sharing one CV service is a later step.</li>
+<li><strong>Flat play</strong> still needs the normal webcam T-pose.</li>
+<li><strong>VR:</strong> Enter VR in the menu, then Play runs through <code>playInHostedVr</code> in the same session. Exit VR works in the menu and in gameplay.</li>
+<li><strong>VR playlist advance is not done.</strong> A VR run ends after the first song (results show in VR). It waits on pooled hosted teardown (Bead <code>m5ix.20</code>). Flat play advances through the whole playlist.</li>
+</ul>
+<h2 id="map-format-implications">Map format implications<a class="headerlink" href="#map-format-implications" title="Permanent link">&para;</a></h2>
+<p>The audit <code>2026-11-30-map-format-webcam-vr-audit.md</code> asked whether stored charts are safe for VR. Short answer: yes, the expensive data is mode-neutral.</p>
+<ul>
+<li><strong>The source is plain Beat Saber format.</strong> The chart service stores the generated map (minus audio) as <code>raw/&lt;intermediateKey&gt;.zip</code>. It keeps every note position, cut direction, bomb, wall and arc. See <a href="../generated-chart-service-api/">Generated chart service API</a>.</li>
+<li><strong>All webcam assumptions are in the cheap step.</strong> Converting <code>raw/</code> into Flow and Boxing charts takes about 2 seconds of CPU. The results are cached as <code>converted/&lt;chartKey&gt;.json.gz</code> and can be rebuilt without the GPU or the audio (<code>reconvert()</code>).</li>
+<li><strong>Grid sizes are not in the charts.</strong> Charts hold only cell numbers. Each input supplies its own calibration at play time.</li>
+<li><strong>Flow charts are VR-ready, with one distortion.</strong> Crossed-hand note pairs are swapped to the same side at conversion (<code>swapCrossedFlowNotes</code>). Beat Saber players expect crossovers. See <a href="../beatsaver-flow-v1-conversion/">BeatSaver Flow conversion</a>.</li>
+<li><strong>Boxing charts are written for the webcam but playable in VR.</strong> Rows set the punch type, targets stay in the centre columns, and punches are at least 360 ms apart. VR loses density, cut direction, bombs and edge columns. See <a href="../beatsaver-boxing-v1-conversion/">BeatSaver Boxing conversion</a>.</li>
+<li><strong>Webcam timing values are baked onto Boxing beats</strong> (180 ms window, 150 ms freshness). They are harmless at VR frame rates.</li>
+<li><strong>Knee strikes</strong> live in a separate Boxing-with-knees chart. VR plays the plain Boxing chart.</li>
+<li><strong>A VR chart variant is a CPU re-conversion,</strong> not a new GPU generation. It needs a new converter profile with its own cache key.</li>
+</ul>
+<p>Fixes the audit asked for before the large backfill (status not checked for this page):</p>
+<ol>
+<li>Derive the converter version from the converter code, not the fixed <code>web-content-authoring@0.1.0</code>, and stamp it into each package.</li>
+<li>Use one converter identity for precompute, backfill and production.</li>
+<li>Store the full generation recipe (seed, weights hash, format, stars) on the catalog row.</li>
+</ol>
+<h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">What</th>
+<th style="text-align: left;">Command (in <code>aerobeat-web-assembly</code>)</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">XR unit tests</td>
+<td style="text-align: left;"><code>npm run test:unit</code></td>
+<td style="text-align: left;">Includes <code>test/xr-equipment-source.test.js</code>: synthetic 90 Hz swings through the real coordinator, T-pose, head-as-nose, per-mode geometry</td>
+</tr>
+<tr>
+<td style="text-align: left;">VR end to end</td>
+<td style="text-align: left;"><code>node scripts/e2e-vr-visual-test.mjs</code></td>
+<td style="text-align: left;">IWER Quest 3 on the built review page. Journeys: <code>test</code>, <code>play</code>, <code>hands</code>, <code>boxing</code>, <code>handoff</code>. <code>--local</code> serves <code>design/</code> locally with the public CSP</td>
+</tr>
+<tr>
+<td style="text-align: left;">VR judge speed</td>
+<td style="text-align: left;"><code>npm run perf:vr-judge</code></td>
+<td style="text-align: left;">Fails if scoring takes more than 8 ms per frame (p95)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Menu VR</td>
+<td style="text-align: left;"><code>npm run test:xr</code> in a theme repo</td>
+<td style="text-align: left;">Enter VR, look around, controller and hand rays, exit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Menu integration</td>
+<td style="text-align: left;"><code>npm run test:e2e-integration</code> (branch)</td>
+<td style="text-align: left;">Flat, touch, webcam (fake camera) and VR journeys</td>
+</tr>
+</tbody>
+</table>
+<p>The default E2E target is the public review page https://www.aerobeat-workouts.com/review/vr-visual-test/index.html. On Quest: Music → BeatSaver → import a song → Test → Enter VR.</p>
+<p>Emulated headsets render only about 15 frames per second headless. A fast hook can then land its only in-window frames past the target. This does not happen at real headset frame rates.</p>
+<p>See <a href="../testing/">Testing strategy</a> for the general rules.</p>
+<h2 id="known-issues-and-audit-findings">Known issues and audit findings<a class="headerlink" href="#known-issues-and-audit-findings" title="Permanent link">&para;</a></h2>
+<p>As of 2026-12-01:</p>
+<ul>
+<li><strong>Not released.</strong> No VR gameplay is in the live 0.0.158 game.</li>
+<li><strong>Limited real-headset proof.</strong> Derrick has playtested on a Quest 2 and his fixes are in. The one-session menu-to-song handoff and the frame rate in the shared scene were proven only on the emulated headset as of 2026-11-30.</li>
+<li><strong>Goldens are candidates.</strong> The VR golden screenshots (16–17 states) await Derrick's approval.</li>
+<li><strong>The shared scene has no gameplay photosphere.</strong> The menu's sky and sea replace it.</li>
+<li><strong>The handoff E2E covers Flow only.</strong> A Boxing playlist in the shared scene is not exercised.</li>
+<li><strong>Hand tracking drops out</strong> on Quest during fast punches and when hands hide each other. Controllers are the primary VR input.</li>
+<li><strong>Quest CPU.</strong> The swept judge keeps about 1.4 s of history per hand. At 90 Hz that is about 125 samples. Scoring was brought from p95 137 ms to 3.4 ms per frame on the benchmark, and the perf gate now guards it.</li>
+<li><strong>Webcam flow flattens the saber.</strong> Webcam Flow judges the blade projected onto the grid plane. This is deliberate for webcam and is not used in VR.</li>
+<li><strong>Webcam phone tracking feels delayed.</strong> Phones reach 6–7 poses per second; Derrick's phone tests found tracking still lags.</li>
+<li><strong>Webcam menu wrists are not calibrated</strong> (see <a href="#wrist-pointing-in-the-menu">Wrist pointing in the menu</a>).</li>
+</ul>
+<h2 id="planned-work">Planned work<a class="headerlink" href="#planned-work" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Silent VR-versus-webcam routing</strong> (2026-11-08 design): check <code>navigator.xr.isSessionSupported('immersive-vr')</code> while loading. A standalone headset browser would lead with Enter VR and skip the camera. A desktop with a tethered headset would show the webcam flow plus Play in VR. No such routing exists in code yet.</li>
+<li><strong>One CV service</strong> shared by the menu wrists and gameplay.</li>
+<li><strong>Calibrated menu wrists</strong> using the T-pose grid.</li>
+<li><strong>VR playlist advance</strong> in one session (Bead <code>m5ix.20</code>), and a flat hosted mode so flat play also stays in the menu's world.</li>
+<li><strong>VR chart profiles:</strong> a Flow profile that keeps crossovers, and a denser Boxing profile with timing left to play time.</li>
+<li><strong>Squat depth</strong> measured in VR for weaves.</li>
+</ul>
+<h2 id="contradictions-between-sources">Contradictions between sources<a class="headerlink" href="#contradictions-between-sources" title="Permanent link">&para;</a></h2>
+<p>These were found while writing this page. They are listed so a reader trusts the code over stale text.</p>
+<ul>
+<li><strong>Worker or main thread.</strong> The <code>aerobeat-web-cv</code> and <code>aerobeat-web-vendor-mediapipe</code> READMEs call the direct main-thread adapter the recommended default and the Worker "experimental". The locked production profile in <code>aerobeat-web-assembly</code> runs MediaPipe in a Worker. The production profile is what ships.</li>
+<li><strong>Confidence thresholds.</strong> The vendor README gives 0.5 for detection, presence and tracking. Production uses 0.4 / 0.5 / 0.3.</li>
+<li><strong>Calibration timing.</strong> The ADR <code>aerobeat-web-input/docs/decisions/calibrated-athlete-body-grid.md</code> says a 4000 ms hold and 500 ms loss. The input README and code use 2000 ms and 750 ms. The map-format audit also flags this ADR as stale.</li>
+<li><strong>VR calibration shape.</strong> The 2026-11-08 design says VR calibration is "a quick height and reach check, not a T-pose". The built VR path uses a 1-second controller T-pose.</li>
+<li><strong>"Gameplay is camera only."</strong> <a href="../repository-map/">Repository map</a> and <code>aerobeat-docs/docs/gdd/concept.md</code> say this, and the concept lists controllers as out of scope. That is true for the live game. It is no longer true on <code>main</code>.</li>
+<li><strong>Iframe XR note.</strong> The assembly README says AeroBeat never starts an XR session. The code on <code>main</code> now does.</li>
+</ul>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>aerobeat-web-assembly/.plans/2026-11-30-vr-gameplay-input-audit.md</li>
+<li>aerobeat-web-assembly/.plans/2026-11-30-map-format-webcam-vr-audit.md</li>
+<li>aerobeat-web-assembly/.plans/2026-11-08-playlists-and-hands-mode.md</li>
+<li>aerobeat-web-assembly/README.md</li>
+<li>aerobeat-web-assembly/package.json</li>
+<li>aerobeat-web-assembly/src/production-cv-profile.js</li>
+<li>aerobeat-web-assembly/src/xr-equipment-source.js</li>
+<li>aerobeat-web-assembly/src/index.js</li>
+<li>aerobeat-web-assembly/src/menu/README.md</li>
+<li>aerobeat-web-assembly/src/menu/xr.js</li>
+<li>aerobeat-web-assembly/design/REVIEW.md</li>
+<li>aerobeat-web-assembly/scripts/e2e-vr-visual-test.mjs</li>
+<li>aerobeat-web-assembly git log (Bead aerobeat-web-assembly-m5ix commits, 2026-11-30 to 2026-12-01)</li>
+<li>aerobeat-web-assembly-menu-integration/.plans/2026-12-01-menu-integration.md</li>
+<li>aerobeat-web-assembly-menu-integration/src/integration/app.js</li>
+<li>aerobeat-web-input/README.md</li>
+<li>aerobeat-web-input/docs/decisions/calibrated-athlete-body-grid.md</li>
+<li>aerobeat-web-cv/README.md</li>
+<li>aerobeat-web-vendor-mediapipe/README.md</li>
+<li>aerobeat-web-contracts/README.md</li>
+<li>aerobeat-web-gameplay/README.md</li>
+<li>aerobeat-docs/docs/gdd/concept.md</li>
+<li>aerobeat-docs/docs/architecture/repository-map.md</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

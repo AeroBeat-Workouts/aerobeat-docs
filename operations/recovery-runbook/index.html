@@ -1,0 +1,4190 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://aerobeat-workouts.github.io/aerobeat-docs/operations/recovery-runbook/">
+      
+      
+        <link rel="prev" href="../release-process/">
+      
+      
+        <link rel="next" href="../../releases/changelog/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Recovery Runbook - AeroBeat Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#recovery-runbook" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AeroBeat Documentation" class="md-header__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AeroBeat Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Recovery Runbook
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AeroBeat Documentation" class="md-nav__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AeroBeat Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Licensing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/engineers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Engineers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/creative/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Creatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/commercial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Commercial Partners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Hardware Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attribution Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CLA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of Conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Start Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery Runbook
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery Runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#terms-used-on-this-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms used on this page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-runs-where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What runs where
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What runs where">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#credentials-you-need-before-anything-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credentials you need before anything else
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rebuild-and-republish-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rebuild and republish the game
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#redeploy-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redeploy the API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roll-back-a-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roll back a release
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Roll back a release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Charts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restart-the-playlist-curator-and-reviewer-leads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restart the playlist curator and reviewer Leads
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restart the playlist curator and reviewer Leads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-their-instructions-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where their instructions live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-lead-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each Lead needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-restart-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to restart them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watchdog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watchdog
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generation-backfill-and-spark-gpu-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generation backfill and Spark GPU windows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generation backfill and Spark GPU windows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-generation-is-routed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How generation is routed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-grants-spark-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who grants Spark time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-up-a-spark-worker-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up a Spark worker host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-watch-and-stop-a-backfill-night" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start, watch and stop a backfill night
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-generation-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other generation scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-gpu-worker-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS GPU worker image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirm-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirm recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/contributing_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/modding_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creator Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choreography
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Choreography
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cosmetics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosmetics (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Game Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Art
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Art
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/art/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Economy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/economy/currency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workout Points (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/glossary/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gameplay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gameplay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/view-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    View Modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gamification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gamification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/quests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quests (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Input System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/input-system/agnostic-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meta
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meta
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profile Hub (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/locker_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Locker Room (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_9" id="__nav_7_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modifiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modifiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/difficulty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Difficulty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_10" id="__nav_7_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Releases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/releases/digital-stores-and-arcades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stores & Arcades (future)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_11" id="__nav_7_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/roadmap/future-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_12" id="__nav_7_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Social
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/social/crews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crews (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_13" id="__nav_7_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Content
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Content
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/community-creations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community Creations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/repository-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/repo-structure-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repo Structure Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/account-identity-and-entitlements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account, Identity, and Entitlements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/backend_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/generated-chart-service-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated Chart Service API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/playlists-and-curation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playlists and Curation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/athlete-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Athlete Score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/themes-and-theme-kit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and Theme Kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/vr-and-webcam-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VR and Webcam Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ugc-api-manager-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser API Manager (aerobeat-web-api)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/content-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/beatsaver-boxing-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Boxing v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/beatsaver-flow-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Flow v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/godot-era/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Godot-era archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#terms-used-on-this-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms used on this page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-runs-where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What runs where
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What runs where">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#credentials-you-need-before-anything-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credentials you need before anything else
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rebuild-and-republish-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rebuild and republish the game
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#redeploy-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redeploy the API
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roll-back-a-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roll back a release
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Roll back a release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Charts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restart-the-playlist-curator-and-reviewer-leads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restart the playlist curator and reviewer Leads
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restart the playlist curator and reviewer Leads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-their-instructions-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where their instructions live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-lead-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each Lead needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-restart-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to restart them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watchdog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watchdog
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generation-backfill-and-spark-gpu-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generation backfill and Spark GPU windows
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generation backfill and Spark GPU windows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-generation-is-routed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How generation is routed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-grants-spark-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who grants Spark time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-up-a-spark-worker-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up a Spark worker host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-watch-and-stop-a-backfill-night" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start, watch and stop a backfill night
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-generation-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other generation scripts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-gpu-worker-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS GPU worker image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirm-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirm recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="recovery-runbook">Recovery runbook<a class="headerlink" href="#recovery-runbook" title="Permanent link">&para;</a></h1>
+<p>Use this page to bring AeroBeat back after a production-halting issue or after agent sessions are wiped. It says what runs where, how to republish each piece, how to restart the agent Leads, and how to confirm everything is healthy again.</p>
+<p>Facts are as of 2026-12-01 unless dated otherwise. Where a procedure is planned but not built, this page says so. The <a href="#known-gaps">Known gaps</a> section lists what you cannot yet recover from the docs alone.</p>
+<h2 id="terms-used-on-this-page">Terms used on this page<a class="headerlink" href="#terms-used-on-this-page" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Game:</strong> the static browser build of AeroBeat, served at <a href="https://www.aerobeat-workouts.com">https://www.aerobeat-workouts.com</a>.</li>
+<li><strong>API:</strong> the chart service at <a href="https://api.aerobeat-workouts.com">https://api.aerobeat-workouts.com</a>. It serves generated charts, playlists, accounts and billing.</li>
+<li><strong>bsgen:</strong> the AI chart generator. It runs only on GPU workers, never inside the API.</li>
+<li><strong>Worker:</strong> a process that takes generation jobs from the shared queue, runs bsgen, checks the result and stores the charts.</li>
+<li><strong>Spark:</strong> one of four home NVIDIA DGX Spark machines, <code>dgx-spark-a</code> to <code>dgx-spark-d</code> (spark-a to spark-d). They are shared with the DSH fleet's DeepSeek model.</li>
+<li><strong>Spark Center Coordinator:</strong> the DSH agent session on <code>chip</code> that owns Spark GPU time. It grants GPU windows.</li>
+<li><strong>Backfill:</strong> bulk, low-priority generation of charts for popular BeatSaver maps ahead of demand.</li>
+<li><strong>Lead (Task Lead):</strong> a DSH agent session that owns one bounded area of work under the AeroBeat Coordinator.</li>
+<li><strong>AeroBeat Coordinator:</strong> the DSH agent session (Pico) that assigns AeroBeat Leads.</li>
+<li><strong>Ops host:</strong> <code>pico</code>, the DSH machine that holds the AWS CLI profile <code>aerobeat</code> and runs every deploy script below.</li>
+</ul>
+<h2 id="what-runs-where">What runs where<a class="headerlink" href="#what-runs-where" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Piece</th>
+<th style="text-align: left;">Where it runs</th>
+<th style="text-align: left;">Source repo</th>
+<th style="text-align: left;">How it is deployed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game (version 0.0.158)</td>
+<td style="text-align: left;">S3 bucket <code>aerobeat-site-&lt;account&gt;</code> (private) behind CloudFront, comment <code>aerobeat-site</code></td>
+<td style="text-align: left;"><code>aerobeat-web-assembly</code> (build), <code>aerobeat-website</code> (hosting, legal pages)</td>
+<td style="text-align: left;"><code>aerobeat-website/ops/deploy.sh</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Legal pages</td>
+<td style="text-align: left;">Same bucket, <code>/legal/privacy/</code> and <code>/legal/terms/</code></td>
+<td style="text-align: left;"><code>aerobeat-website/legal/</code></td>
+<td style="text-align: left;">Same deploy, added on every run</td>
+</tr>
+<tr>
+<td style="text-align: left;">Review pages (staging)</td>
+<td style="text-align: left;">Same bucket, <code>/review/</code></td>
+<td style="text-align: left;"><code>aerobeat-web-assembly/design/</code></td>
+<td style="text-align: left;"><code>design/publish-review.sh</code>; the menu integration build uses <code>design/publish-integration.sh</code> on the <code>menu-integration</code> branch</td>
+</tr>
+<tr>
+<td style="text-align: left;">API</td>
+<td style="text-align: left;">AWS Lambda <code>aerobeat-api</code> (Node 22, arm64, 1 GB) behind HTTP API <code>aerobeat-api</code> and the custom domain <code>api.aerobeat-workouts.com</code>, us-east-1</td>
+<td style="text-align: left;"><code>aerobeat-vendor-aws</code> (AWS adapter), <code>aerobeat-bsgen-service</code> (product logic)</td>
+<td style="text-align: left;"><code>aerobeat-vendor-aws/ops/deploy.sh</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Data</td>
+<td style="text-align: left;">DynamoDB tables <code>aerobeat-catalog</code>, <code>aerobeat-queue</code>, <code>aerobeat-takedowns</code>, <code>aerobeat-usage</code>, <code>aerobeat-athletes</code>, <code>aerobeat-meta</code>, <code>aerobeat-activity</code> (on-demand billing)</td>
+<td style="text-align: left;"><code>aerobeat-vendor-aws</code></td>
+<td style="text-align: left;">Created if missing by the API deploy</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charts</td>
+<td style="text-align: left;">S3 bucket <code>aerobeat-charts-&lt;account&gt;</code> (private). <code>transient-audio/</code> expires after 1 day</td>
+<td style="text-align: left;"><code>aerobeat-vendor-aws</code></td>
+<td style="text-align: left;">Created if missing by the API deploy</td>
+</tr>
+<tr>
+<td style="text-align: left;">Secrets</td>
+<td style="text-align: left;">Secrets Manager <code>aerobeat-admin-token</code>, <code>aerobeat-stripe</code> (live), <code>aerobeat-stripe-test</code>, <code>aerobeat-dev-accounts</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Admin token is created by the API deploy; the others were created by hand</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS GPU workers</td>
+<td style="text-align: left;">EC2 instances from launch template <code>aerobeat-worker</code> (g6.xlarge, then g5.xlarge, then g4dn.xlarge). They exist only while there is work</td>
+<td style="text-align: left;"><code>aerobeat-vendor-aws/src/worker.js</code>, <code>src/launcher.js</code></td>
+<td style="text-align: left;">The API starts them. Code ships through <code>ops/publish-worker-code.sh</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Spark GPU workers</td>
+<td style="text-align: left;"><code>~/aerobeat-worker</code> on spark-a to spark-d, up to 4 processes per Spark</td>
+<td style="text-align: left;">Same worker code, copied by <code>ops/spark-backfill.sh</code></td>
+<td style="text-align: left;">Started by hand from pico, inside a granted window</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sign-in</td>
+<td style="text-align: left;">Amazon Cognito user pool <code>aerobeat-athletes</code>, app client <code>aerobeat-game</code>. Hosted sign-in page on <code>aerobeat-workouts.auth.us-east-1.amazoncognito.com</code></td>
+<td style="text-align: left;"><code>aerobeat-vendor-cognito</code>, <code>aerobeat-web-vendor-cognito</code></td>
+<td style="text-align: left;">Configured by hand; the API reads the pool and client ids from its environment</td>
+</tr>
+<tr>
+<td style="text-align: left;">Payments</td>
+<td style="text-align: left;">Stripe, live mode, account Gambit Games LLC, product "AeroBeat Premium" ($5/month)</td>
+<td style="text-align: left;"><code>aerobeat-vendor-stripe</code></td>
+<td style="text-align: left;">Stripe-hosted pages; signed webhooks arrive at the API</td>
+</tr>
+<tr>
+<td style="text-align: left;">DNS and certificates</td>
+<td style="text-align: left;">Route 53 zone <code>aerobeat-workouts.com</code>; ACM certificates for <code>www</code>, the bare domain and <code>api</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Created or reused by both deploy scripts</td>
+</tr>
+</tbody>
+</table>
+<p>Every AWS resource is named <code>aerobeat-*</code> and tagged <code>project=aerobeat</code>. The AWS account also hosts other sites. The agent credentials can change only AeroBeat resources (see <code>aerobeat-bsgen-service/docs/aws-access-setup.md</code>).</p>
+<p>For the API contract, see <a href="../../architecture/generated-chart-service-api/">Generated chart service API</a>. For sign-in and payment, see <a href="../../architecture/account-identity-and-entitlements/">Account identity and entitlements</a>.</p>
+<h3 id="credentials-you-need-before-anything-else">Credentials you need before anything else<a class="headerlink" href="#credentials-you-need-before-anything-else" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>On pico:</strong> the AWS CLI (at <code>~/.local/bin/aws</code>) with profile <code>aerobeat</code> in <code>~/.aws/credentials</code>. This is IAM user <code>aerobeat-agent</code>. Every command below runs with <code>AWS_PROFILE=aerobeat</code>.</li>
+<li><strong>On each Spark that runs workers:</strong> profile <code>aerobeat-spark-worker</code> in <code>~/.aws/credentials</code>. This is a narrow IAM user that can only read and write the chart bucket and the <code>aerobeat-*</code> tables (policy <code>aerobeat-vendor-aws/ops/spark-worker-policy.json</code>).</li>
+<li><strong>SSH from pico</strong> to <code>derrick@dgx-spark-a</code> … <code>dgx-spark-d</code> and to <code>cookie</code> (which holds the bsgen model weights).</li>
+</ul>
+<p>If pico's AWS key is lost, only Derrick can make a new one. The steps are in <code>aerobeat-bsgen-service/docs/aws-access-setup.md</code>. Never paste the key into chat.</p>
+<h2 id="rebuild-and-republish-the-game">Rebuild and republish the game<a class="headerlink" href="#rebuild-and-republish-the-game" title="Permanent link">&para;</a></h2>
+<p>The public game is the "friend game" build: a signed static snapshot of <code>aerobeat-web-assembly</code>. It is <strong>not</strong> the output of <code>npm run build-release</code>, which makes an unminified raw proof artifact.</p>
+<ol>
+<li>
+<p>In <code>aerobeat-web-assembly</code> on <code>main</code>, with the sibling repos checked out at their pinned commits, run the repo checks:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span><span class="nb">test</span>
+npm<span class="w"> </span>run<span class="w"> </span>test:unit
+npm<span class="w"> </span>run<span class="w"> </span>test:release-pack-policy
+</code></pre></div>
+</li>
+<li>
+<p>Build and sign the game. Output goes to <code>dist-friend-game/</code> with a signature sidecar, <code>friend-game-bundle-manifest.json</code>:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>build:friend-game
+npm<span class="w"> </span>run<span class="w"> </span>test:friend-game-static
+</code></pre></div>
+</li>
+<li>
+<p>Freeze the build. Past releases were copied to <code>.tmp/cpu-r&lt;patch&gt;-verified-&lt;commit&gt;</code>, for example <code>.tmp/cpu-r158-verified-4ac9ba3</code> for 0.0.158. These folders are git-ignored and exist only on pico.</p>
+</li>
+<li>Run the end-to-end checks against the frozen build, as described in the <a href="../verification-standard/">verification standard</a>.</li>
+<li>
+<p>Publish the frozen folder:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>aerobeat-website
+<span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>ops/deploy.sh<span class="w"> </span>../aerobeat-web-assembly/.tmp/&lt;frozen-build-dir&gt;
+</code></pre></div>
+</li>
+</ol>
+<p>What the deploy does:</p>
+<ul>
+<li>uploads the build to the bucket root and adds <code>legal/</code>;</li>
+<li>caches hashed <code>assets/</code> for a year and revalidates everything else;</li>
+<li>leaves <code>/review/</code> alone;</li>
+<li>fixes content types for <code>.wasm</code>, <code>.task</code> and <code>.glb</code> files;</li>
+<li>invalidates the whole CloudFront cache (<code>/*</code>).</li>
+</ul>
+<p>The script is idempotent. Rerunning it also recreates the bucket, certificate, distribution, redirect function and DNS records if any of them are missing.</p>
+<p>The planned release process (versions from 0.1.0, release branches, staging under <code>/review/</code>, GitHub Releases) is on the <a href="../release-process/">release process</a> page. As of 2026-12-01 it is approved but not yet built.</p>
+<h2 id="redeploy-the-api">Redeploy the API<a class="headerlink" href="#redeploy-the-api" title="Permanent link">&para;</a></h2>
+<p>Run from pico, in <code>aerobeat-vendor-aws</code>, with <code>aerobeat-bsgen-service</code> checked out next to it:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>aerobeat-vendor-aws
+npm<span class="w"> </span>install
+<span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>ops/deploy.sh
+</code></pre></div>
+<p>The script is idempotent. In order, it:</p>
+<ol>
+<li>creates the chart bucket and its lifecycle rules if missing;</li>
+<li>creates any missing DynamoDB tables;</li>
+<li>creates the admin token secret if missing;</li>
+<li>updates IAM role <code>aerobeat-api</code>;</li>
+<li>bundles <code>src/lambda.js</code> with esbuild and updates Lambda <code>aerobeat-api</code> and its environment;</li>
+<li>ensures the HTTP API, certificate, custom domain and DNS record;</li>
+<li>publishes the worker code to S3 and updates the <code>aerobeat-worker</code> launch template;</li>
+<li>runs the <strong>post-deploy guard</strong> (<code>ops/guard-scheduled-packages.mjs</code>). The guard checks that every song in every scheduled, approved or Derrick-pending playlist still serves its package. The deploy fails if any song does not.</li>
+</ol>
+<p><strong>Do not change the converter identity casually.</strong> The identity in <code>ops/converter-version</code> is part of the cache key of every stored chart. On 2026-12-01 at 14:00 ET, a deploy recomputed it from changed converter source, and every package returned 404. Since commit <code>891340c</code> the identity is pinned in that file, and the deploy only warns when the source drifts. Bump the pin only together with a reconversion of the catalog.</p>
+<p>Two other values must match between the API and the workers: <code>STABLE_VERSION</code> (bsgen 1.5.3) and <code>STABLE_WEIGHTS</code> (the model weights hash). Both are defaults in <code>ops/deploy.sh</code>.</p>
+<h2 id="roll-back-a-release">Roll back a release<a class="headerlink" href="#roll-back-a-release" title="Permanent link">&para;</a></h2>
+<h3 id="game">Game<a class="headerlink" href="#game" title="Permanent link">&para;</a></h3>
+<p>As of 2026-12-01, rollback means republishing an older frozen build:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>aerobeat-website
+<span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>ops/deploy.sh<span class="w"> </span>../aerobeat-web-assembly/.tmp/cpu-r157-verified-1b3596c
+</code></pre></div>
+<p>This works only while the older frozen folder still exists on pico. Frozen builds for 0.0.154 to 0.0.158 were present on 2026-12-01. The deploy syncs with <code>--delete</code>, so the bucket root becomes exactly the older build.</p>
+<p><strong>Planned, not built:</strong> the release process keeps every release as an immutable copy (for example <code>/releases/&lt;version&gt;/</code>) and rolls back by re-promoting the previous copy to the root path. See <a href="../release-process/">Release process</a>.</p>
+<h3 id="api">API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h3>
+<p>There is no Lambda version history to switch to. The deploy updates the function code in place and does not publish Lambda versions. To roll back:</p>
+<ol>
+<li>check out the last good commit of <code>aerobeat-vendor-aws</code> and <code>aerobeat-bsgen-service</code>;</li>
+<li>rerun <code>AWS_PROFILE=aerobeat ops/deploy.sh</code>;</li>
+<li>keep <code>ops/converter-version</code> unchanged unless the catalog was reconverted.</li>
+</ol>
+<h3 id="charts">Charts<a class="headerlink" href="#charts" title="Permanent link">&para;</a></h3>
+<p>The 2026-12-01 chart sweep saved the rows it changed in <code>aerobeat-vendor-aws/ops/chart-sweep-2026-12-01-rows.json</code> so they can be restored. There is no general restore script.</p>
+<h2 id="restart-the-playlist-curator-and-reviewer-leads">Restart the playlist curator and reviewer Leads<a class="headerlink" href="#restart-the-playlist-curator-and-reviewer-leads" title="Permanent link">&para;</a></h2>
+<p>Daily playlists are made by two agent Leads under the AeroBeat Coordinator. The goal is always 30 days of approved, scheduled daily playlists ahead of today. See <a href="../../architecture/playlists-and-curation/">Playlists and curation</a> for the product side.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Lead</th>
+<th style="text-align: left;">Job</th>
+<th style="text-align: left;">Must never</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Curator</strong></td>
+<td style="text-align: left;">Plans themes a month ahead, picks 3–4 songs (15–25 minutes) per day, queues missing charts, runs the checks, submits playlists</td>
+<td style="text-align: left;">Approve its own playlists</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reviewer</strong></td>
+<td style="text-align: left;">Re-runs the checks, plays every song in the real game end to end, approves with evidence or requests changes</td>
+<td style="text-align: left;">Edit a playlist</td>
+</tr>
+</tbody>
+</table>
+<p>The API enforces the split: an actor can only approve what a different actor submitted.</p>
+<h3 id="where-their-instructions-live">Where their instructions live<a class="headerlink" href="#where-their-instructions-live" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Runbook for both Leads: <code>aerobeat-vendor-aws/ops/curation/README.md</code>.</li>
+<li>Plan and decisions: <code>gambit-bsgen/.plans/2026-12-01-aerobeat-tiers-v2.md</code>.</li>
+<li>Each playlist row in <code>aerobeat-meta</code> records the curator and reviewer session ids and a log of every status change.</li>
+</ul>
+<h3 id="what-each-lead-needs">What each Lead needs<a class="headerlink" href="#what-each-lead-needs" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A DSH session in workspace <code>/home/derrick/.dsh/projects/aerobeat</code> on pico, created by the AeroBeat Coordinator with the <code>task-lead</code> preset.</li>
+<li>The AWS profile <code>aerobeat</code> (to read the admin token from Secrets Manager <code>aerobeat-admin-token</code>).</li>
+<li>On every admin call, the header <code>x-aerobeat-actor: curator</code> or <code>x-aerobeat-actor: reviewer</code>.</li>
+<li>Curator tools, run in <code>aerobeat-vendor-aws</code>:<ul>
+<li><code>node ops/curation/themes.mjs 60</code> lists upcoming holidays and release dates (Nager.Date and Wikidata, no key);</li>
+<li><code>node ops/enqueue-backfill.mjs &lt;ids file&gt;</code> queues uncached songs at backfill priority;</li>
+<li>the admin routes <code>POST /v1/admin/playlists</code>, <code>POST /v1/admin/playlists/:id/check</code> and <code>POST /v1/admin/playlists/:id/status</code>.</li>
+</ul>
+</li>
+<li>
+<p>Reviewer tools: the same <code>check</code> route, and the real-game runner in <code>aerobeat-web-assembly</code>:</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>scripts/e2e-playlist-review.mjs<span class="w"> </span>--playlist<span class="o">=</span>&lt;id&gt;
+</code></pre></div>
+<p>It plays the playlist's songs on the published game in emulated VR, in Flow and Boxing. Pico runs one browser at a time, so the reviewer may have to wait for other Leads' browsers.</p>
+</li>
+</ul>
+<h3 id="how-to-restart-them">How to restart them<a class="headerlink" href="#how-to-restart-them" title="Permanent link">&para;</a></h3>
+<ol>
+<li>The AeroBeat Coordinator creates two new Task Leads. Give each one its role, the runbook path and the plan path above.</li>
+<li>Each Lead reads <code>GET /v1/admin/calendar</code> and <code>GET /v1/admin/playlists</code> to see where the work stands. Every playlist's log shows its last state.</li>
+<li>The curator resumes at the earliest day without an approved playlist. The reviewer takes every playlist in <code>submitted</code>.</li>
+<li>Run the watchdog (below) to confirm the buffer.</li>
+</ol>
+<p>If no playlist is ready for a day, the API falls back to the oldest archive playlist. Athletes always get a daily, so a lost Lead is not an outage.</p>
+<h3 id="watchdog">Watchdog<a class="headerlink" href="#watchdog" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>aerobeat-vendor-aws
+<span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>node<span class="w"> </span>ops/curation/watchdog.mjs
+</code></pre></div>
+<p>It prints one JSON verdict and exits with:</p>
+<ul>
+<li><code>0</code> ok;</li>
+<li><code>1</code> warn (under 21 buffer days, or a stuck playlist): tell the Coordinator;</li>
+<li><code>2</code> alert (under 14 days): tell Derrick;</li>
+<li><code>3</code> emergency (under 7 days): the curator must catch up now.</li>
+</ul>
+<p>It also flags reviews waiting more than 2 days, curators not resubmitting within 2 days, 3 or more review round trips on one playlist, and anything scheduled without review evidence. It is meant to run daily.</p>
+<h2 id="generation-backfill-and-spark-gpu-windows">Generation backfill and Spark GPU windows<a class="headerlink" href="#generation-backfill-and-spark-gpu-windows" title="Permanent link">&para;</a></h2>
+<h3 id="how-generation-is-routed">How generation is routed<a class="headerlink" href="#how-generation-is-routed" title="Permanent link">&para;</a></h3>
+<p>All workers, on AWS or on a Spark, take jobs from the same DynamoDB queue, <code>aerobeat-queue</code>. Each job has a lease. A crashed worker's job returns to the queue when its lease lapses.</p>
+<ul>
+<li><strong>Athlete requests</strong> are queued at priority 1 or higher. The API starts an AWS GPU worker when work is queued and none is running (<code>WORKER_MIN_QUEUED=1</code>). That worker stops itself after 10 idle minutes and has a 6-hour hard stop.</li>
+<li><strong>Backfill</strong> is queued at priority 0. AWS workers run with <code>MIN_PRIORITY=1</code>, so they never take backfill. Backfill runs only on the Sparks.</li>
+</ul>
+<h3 id="who-grants-spark-time">Who grants Spark time<a class="headerlink" href="#who-grants-spark-time" title="Permanent link">&para;</a></h3>
+<p>The Sparks normally run the fleet's DeepSeek model. Any GPU use on a Spark stops DeepSeek for the whole fleet. So:</p>
+<ul>
+<li>Spark GPU time needs a window from the <strong>Spark Center Coordinator</strong>, a DSH session on <code>chip</code> (session <code>session-0c20067c</code> as of 2026-11-30; confirm with <code>peer_sessions</code> on chip).</li>
+<li>The agreed window is nightly, <strong>00:00–06:00 ET</strong> (Derrick, 2026-11-30).</li>
+<li>Do not touch a Spark GPU outside a granted window. A stray CUDA process blocks the Spark Center's stop check.</li>
+</ul>
+<h3 id="set-up-a-spark-worker-host">Set up a Spark worker host<a class="headerlink" href="#set-up-a-spark-worker-host" title="Permanent link">&para;</a></h3>
+<p>Run from a DSH host (pico, cookie, chip or byte), not from a Spark. The Sparks' own internet is slow, so everything is downloaded here and copied over.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>aerobeat-bsgen-service
+ops/setup-gpu-worker.sh<span class="w"> </span>derrick@dgx-spark-b<span class="w">        </span><span class="c1"># installs into ~/aerobeat-worker</span>
+</code></pre></div>
+<p>It installs, under <code>~/aerobeat-worker</code> on the Spark:</p>
+<ul>
+<li><code>bsgen/</code>, a <code>gambit-bsgen</code> checkout with its native rules rebuilt for the Spark's CPU;</li>
+<li><code>.venv/</code>, Python 3.12 with CUDA torch;</li>
+<li><code>bin/</code> with static ffmpeg, and <code>node/</code> with Node 22;</li>
+<li>the bsgen weights, copied from this host's Hugging Face cache or from <code>WEIGHTS_FROM</code> (default <code>cookie</code>).</li>
+</ul>
+<p>It is idempotent and touches no GPU. Set <code>GPU_CHECK=1</code> only inside a granted window to run a small GPU test.</p>
+<p>Then put the narrow worker key on the Spark as profile <code>aerobeat-spark-worker</code> in <code>~/.aws/credentials</code>. Derrick created the IAM user <code>aerobeat-spark-worker</code>; a lost key needs him.</p>
+<h3 id="start-watch-and-stop-a-backfill-night">Start, watch and stop a backfill night<a class="headerlink" href="#start-watch-and-stop-a-backfill-night" title="Permanent link">&para;</a></h3>
+<p>Run from pico, inside a granted window. The script changes to the projects folder itself, so the <code>--ids</code> path is relative to <code>/home/derrick/.dsh/projects/aerobeat</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/home/derrick/.dsh/projects/aerobeat/aerobeat-vendor-aws
+<span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>ops/spark-backfill.sh<span class="w"> </span>start<span class="w"> </span>--ids<span class="w"> </span>aerobeat-vendor-aws/ops/backfill-ids.txt
+ops/spark-backfill.sh<span class="w"> </span>status
+ops/spark-backfill.sh<span class="w"> </span>stop
+</code></pre></div>
+<p>What <code>start</code> does:</p>
+<ol>
+<li>with <code>--ids</code>, queues the next batch (default 1,300 maps) from the popularity-ordered list <code>ops/backfill-ids.txt</code> (23,539 BeatSaver maps, non-NSFW, 8 minutes or shorter, most upvoted first). Maps that already have charts are skipped;</li>
+<li>copies the current service code to each Spark and installs its dependencies;</li>
+<li>starts 4 worker processes per Spark under <code>setsid</code>, with <code>NO_SHUTDOWN=1</code> so a worker never powers off a Spark;</li>
+<li>arms a hard stop at <code>--until</code> (default 05:40 ET, before the window ends).</li>
+</ol>
+<p>Defaults: all four Sparks (<code>--hosts</code> to choose), 4 processes each (<code>--procs</code>). Logs are <code>~/aerobeat-worker/backfill-&lt;n&gt;.log</code> on each Spark. <code>stop</code> sends SIGTERM to every worker; a worker finishes or abandons its job, and an abandoned job returns to the queue when its lease lapses.</p>
+<p>Measured capacity: 4 processes per Spark is the sweet spot, 1.72 times one process. Two Sparks scale nearly linearly. The top 2,000 maps take about 16 hours on one Spark (<code>aerobeat-bsgen-service/docs/stress-results.md</code>).</p>
+<h3 id="other-generation-scripts">Other generation scripts<a class="headerlink" href="#other-generation-scripts" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>aerobeat-vendor-aws/ops/sweep-charts.mjs [--requeue]</code> checks every stored chart for notes past the end of the audio. With <code>--requeue</code> it removes bad rows and queues them again at backfill priority.</li>
+<li><code>aerobeat-bsgen-service/scripts/precompute.js</code> and <code>scripts/stress.js</code> are proof and load tools. They use local file stores, not the production queue. Do not use them to fill production.</li>
+<li><code>aerobeat-bsgen-service/scripts/worker.js</code> is also a local-store worker. The production worker is <code>aerobeat-vendor-aws/src/worker.js</code>.</li>
+</ul>
+<h3 id="aws-gpu-worker-image">AWS GPU worker image<a class="headerlink" href="#aws-gpu-worker-image" title="Permanent link">&para;</a></h3>
+<p>The AWS worker boots from an AMI built with <code>aerobeat-vendor-aws/ops/provision-worker-host.sh</code>. Code fixes do not need a new image: <code>ops/publish-worker-code.sh</code> uploads source that the worker pulls at each boot. <code>ops/worker-template.sh &lt;ami-id&gt;</code> points the launch template at a new image. The API deploy runs both of the last two for you.</p>
+<h2 id="confirm-recovery">Confirm recovery<a class="headerlink" href="#confirm-recovery" title="Permanent link">&para;</a></h2>
+<p>Run these after any recovery. All of them use the real deployed services.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Command (from pico)</th>
+<th style="text-align: left;">Healthy result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game is up</td>
+<td style="text-align: left;"><code>curl -sI https://www.aerobeat-workouts.com/</code></td>
+<td style="text-align: left;"><code>200</code>; open it and check the version shown matches the release</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bare domain redirects</td>
+<td style="text-align: left;"><code>curl -sI https://aerobeat-workouts.com/</code></td>
+<td style="text-align: left;"><code>301</code> to <code>https://www.aerobeat-workouts.com/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Legal pages</td>
+<td style="text-align: left;"><code>curl -sI https://www.aerobeat-workouts.com/legal/privacy/</code></td>
+<td style="text-align: left;"><code>200</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">API answers</td>
+<td style="text-align: left;"><code>curl -s https://api.aerobeat-workouts.com/v1/playlists/daily</code></td>
+<td style="text-align: left;"><code>200</code> with today's playlist (the daily rolls over at 05:00 UTC)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Playlist songs serve</td>
+<td style="text-align: left;"><code>cd aerobeat-vendor-aws &amp;&amp; AWS_PROFILE=aerobeat node ops/guard-scheduled-packages.mjs</code></td>
+<td style="text-align: left;">Exit 0, <code>N/N playlist songs serve</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Curation buffer</td>
+<td style="text-align: left;"><code>AWS_PROFILE=aerobeat node ops/curation/watchdog.mjs</code></td>
+<td style="text-align: left;">Exit 0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Playlists and library</td>
+<td style="text-align: left;"><code>ops/e2e-playlists.sh</code></td>
+<td style="text-align: left;">All <code>ok</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Curation hand-off</td>
+<td style="text-align: left;"><code>ops/e2e-curation.sh</code></td>
+<td style="text-align: left;">All <code>ok</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sign-in and roles (Cognito)</td>
+<td style="text-align: left;"><code>ops/e2e-roles.sh</code></td>
+<td style="text-align: left;">All <code>ok</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Athlete score and Capture Data</td>
+<td style="text-align: left;"><code>ops/e2e-rating-capture.sh</code></td>
+<td style="text-align: left;">All <code>ok</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">A playlist plays in the real game</td>
+<td style="text-align: left;"><code>cd aerobeat-web-assembly &amp;&amp; node scripts/e2e-playlist-review.mjs --playlist=&lt;id&gt;</code></td>
+<td style="text-align: left;">Final line <code>ORACLE playlist-review PASS</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Spark workers</td>
+<td style="text-align: left;"><code>ops/spark-backfill.sh status</code> (during a window)</td>
+<td style="text-align: left;">Worker count per Spark and recent log lines</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>e2e-*.sh</code> scripts run against production with test accounts and clean up after themselves.</p>
+<h2 id="known-gaps">Known gaps<a class="headerlink" href="#known-gaps" title="Permanent link">&para;</a></h2>
+<p>As of 2026-12-01, these are not documented or not built in the sources:</p>
+<ul>
+<li><strong>No immutable release copies.</strong> Rollback depends on old frozen builds in <code>aerobeat-web-assembly/.tmp/</code> on pico. If pico's disk is lost, an older release must be rebuilt from its source commits.</li>
+<li><strong>The freeze step is undocumented.</strong> Sources name the frozen folders but not the exact copy command or the full release check list for the current 0.0.x builds.</li>
+<li><strong>GitHub Releases are not wired.</strong> <code>scripts/submit-release-to-github.js</code> writes a dry-run file with a hard-coded version <code>0.0.1</code>.</li>
+<li><strong>No API rollback switch.</strong> Lambda versions and aliases are not used, so rollback is a redeploy of older code.</li>
+<li><strong>No Stripe check.</strong> No script confirms that Stripe webhooks still reach the API. Stripe and Cognito settings themselves were made by hand and have no setup script.</li>
+<li><strong>The AWS worker AMI build is incomplete in source.</strong> <code>provision-worker-host.sh</code> expects <code>ops/build-worker-ami.sh</code> to have copied the repos, but that script is not in the repo.</li>
+<li><strong>The watchdog is not confirmed scheduled.</strong> Its header says to run it daily on a DSH schedule; no source shows that schedule exists.</li>
+<li><strong>Curator and reviewer Lead session ids are not recorded in docs.</strong> Find them in the playlist logs or with <code>peer_sessions</code>.</li>
+<li><strong>Spark windows are arranged by hand.</strong> The planned worker heartbeat item <code>aerobeat-workers</code>, which would let the API hold back AWS workers while Sparks are running, is not built. The API still uses <code>WORKER_MIN_QUEUED=1</code>.</li>
+<li><strong>Backfill state is not recorded.</strong> The backfill was on hold for the map-format audit, which returned "go after three fixes". The sources do not say whether nightly backfill has started.</li>
+<li><strong>Several READMEs are stale.</strong> <code>aerobeat-bsgen-service/README.md</code> still says "Pre-AWS" and "46 cases" (the suite has 120 tests). <code>aerobeat-vendor-aws/README.md</code> still lists compute, the API front door and CloudFront under "Not yet".</li>
+</ul>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>aerobeat-bsgen-service/README.md</li>
+<li>aerobeat-bsgen-service/package.json</li>
+<li>aerobeat-bsgen-service/docs/aws-access-setup.md</li>
+<li>aerobeat-bsgen-service/docs/aws-seam.md</li>
+<li>aerobeat-bsgen-service/docs/stress-results.md</li>
+<li>aerobeat-bsgen-service/ops/setup-gpu-worker.sh</li>
+<li>aerobeat-bsgen-service/scripts/precompute.js</li>
+<li>aerobeat-bsgen-service/scripts/worker.js</li>
+<li>aerobeat-vendor-aws/README.md</li>
+<li>aerobeat-vendor-aws/src/worker.js</li>
+<li>aerobeat-vendor-aws/ops/deploy.sh</li>
+<li>aerobeat-vendor-aws/ops/converter-version</li>
+<li>aerobeat-vendor-aws/ops/guard-scheduled-packages.mjs</li>
+<li>aerobeat-vendor-aws/ops/spark-backfill.sh</li>
+<li>aerobeat-vendor-aws/ops/enqueue-backfill.mjs</li>
+<li>aerobeat-vendor-aws/ops/sweep-charts.mjs</li>
+<li>aerobeat-vendor-aws/ops/fix-chart-sweep.mjs</li>
+<li>aerobeat-vendor-aws/ops/publish-worker-code.sh</li>
+<li>aerobeat-vendor-aws/ops/worker-template.sh</li>
+<li>aerobeat-vendor-aws/ops/provision-worker-host.sh</li>
+<li>aerobeat-vendor-aws/ops/spark-worker-policy.json</li>
+<li>aerobeat-vendor-aws/ops/e2e-playlists.sh, e2e-curation.sh, e2e-roles.sh, e2e-rating-capture.sh</li>
+<li>aerobeat-vendor-aws/ops/curation/README.md</li>
+<li>aerobeat-vendor-aws/ops/curation/watchdog.mjs</li>
+<li>aerobeat-vendor-aws git log (commit 891340c, converter identity outage fix)</li>
+<li>aerobeat-vendor-cognito/README.md</li>
+<li>aerobeat-vendor-stripe/README.md</li>
+<li>aerobeat-website/README.md</li>
+<li>aerobeat-website/ops/deploy.sh</li>
+<li>aerobeat-web-assembly/README.md</li>
+<li>aerobeat-web-assembly/package.json</li>
+<li>aerobeat-web-assembly/scripts/build-release.js</li>
+<li>aerobeat-web-assembly/scripts/submit-release-to-github.js</li>
+<li>aerobeat-web-assembly/scripts/e2e-playlist-review.mjs</li>
+<li>aerobeat-web-assembly/design/publish-review.sh</li>
+<li>aerobeat-web-assembly/.plans/2026-12-01-release-process.md</li>
+<li>aerobeat-web-assembly/.plans/2026-11-30-map-format-webcam-vr-audit.md</li>
+<li>aerobeat-web-assembly/.plans/skill-draft-aerobeat-delivery.md</li>
+<li>aerobeat-web-assembly-menu-integration/design/publish-integration.sh</li>
+<li>gambit-bsgen/.plans/2026-11-28-aerobeat-bsgen-service-architecture.md</li>
+<li>gambit-bsgen/.plans/2026-11-30-aerobeat-spark-first-generation.md</li>
+<li>gambit-bsgen/.plans/2026-12-01-aerobeat-tiers-v2.md</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

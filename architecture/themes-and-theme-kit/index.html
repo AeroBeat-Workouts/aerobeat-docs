@@ -1,0 +1,4681 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://aerobeat-workouts.github.io/aerobeat-docs/architecture/themes-and-theme-kit/">
+      
+      
+        <link rel="prev" href="../athlete-score/">
+      
+      
+        <link rel="next" href="../vr-and-webcam-input/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Themes and Theme Kit - AeroBeat Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#menu-themes-and-the-theme-kit" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AeroBeat Documentation" class="md-header__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AeroBeat Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Themes and Theme Kit
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AeroBeat Documentation" class="md-nav__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AeroBeat Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Licensing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/engineers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Engineers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/creative/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Creatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/commercial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Commercial Partners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Hardware Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attribution Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CLA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of Conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/start-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Start Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/verification-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/release-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/recovery-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery Runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/contributing_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/modding_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creator Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choreography
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Choreography
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cosmetics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosmetics (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Game Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Art
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Art
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/art/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Economy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/economy/currency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workout Points (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/glossary/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gameplay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gameplay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/view-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    View Modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gamification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gamification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/quests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quests (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Input System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/input-system/agnostic-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meta
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meta
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profile Hub (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/locker_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Locker Room (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_9" id="__nav_7_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modifiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modifiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/difficulty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Difficulty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_10" id="__nav_7_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Releases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/releases/digital-stores-and-arcades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stores & Arcades (future)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_11" id="__nav_7_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/roadmap/future-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_12" id="__nav_7_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Social
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/social/crews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crews (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_13" id="__nav_7_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Content
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Content
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/community-creations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community Creations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../repository-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../repo-structure-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repo Structure Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../account-identity-and-entitlements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account, Identity, and Entitlements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backend_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated-chart-service-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated Chart Service API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playlists-and-curation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playlists and Curation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../athlete-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Athlete Score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and Theme Kit
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and Theme Kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-things-stand-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where things stand (2026-12-01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-3d-menu-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the 3D menu works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the 3D menu works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#runtime-owns-behaviour-theme-owns-looks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime owns behaviour, theme owns looks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a theme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contract-1-the-menu-theme-module-aerobeatmenu_theme-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contract 1: the menu theme module (aerobeat/menu_theme v2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contract 1: the menu theme module (aerobeat/menu_theme v2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theme-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theme rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contract-2-the-theme-kit-manifest-themejson-aerobeattheme_kit-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contract 2: the theme kit manifest (theme.json, aerobeat/theme_kit v1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contract 2: the theme kit manifest (theme.json, aerobeat/theme_kit v1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rules-the-validator-enforces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules the validator enforces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quest-2-budget-themekitquest2budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quest 2 budget (themeKitQuest2Budget)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-client-runs-a-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a client runs a theme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verbs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#existing-themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Existing themes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Existing themes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frutiger-aqua-formerly-helvetica-aqua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frutiger Aqua (formerly Helvetica Aqua)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frutiger-aero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frutiger Aero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#winter-holidays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Winter Holidays
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-create-a-new-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to create a new theme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to create a new theme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-set-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Set up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-copy-a-reference-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Copy a reference theme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-rename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Rename
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-make-the-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Make the place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-write-themejson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Write theme.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-run-the-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Run the checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-run-the-pipeline-gates-branch-theme-kit-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Run the pipeline gates (branch theme-kit-pipeline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-review-and-publish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Review and publish
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licences
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-menu-reaches-the-real-game-menu-integration-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the menu reaches the real game (menu-integration branch)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovery-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovery notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps-and-contradictions-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps and contradictions (2026-12-01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vr-and-webcam-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VR and Webcam Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ugc-api-manager-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser API Manager (aerobeat-web-api)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../content-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beatsaver-boxing-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Boxing v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beatsaver-flow-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Flow v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/godot-era/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Godot-era archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-things-stand-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where things stand (2026-12-01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-3d-menu-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the 3D menu works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the 3D menu works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#runtime-owns-behaviour-theme-owns-looks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime owns behaviour, theme owns looks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a theme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contract-1-the-menu-theme-module-aerobeatmenu_theme-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contract 1: the menu theme module (aerobeat/menu_theme v2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contract 1: the menu theme module (aerobeat/menu_theme v2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theme-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theme rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contract-2-the-theme-kit-manifest-themejson-aerobeattheme_kit-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contract 2: the theme kit manifest (theme.json, aerobeat/theme_kit v1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contract 2: the theme kit manifest (theme.json, aerobeat/theme_kit v1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rules-the-validator-enforces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules the validator enforces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quest-2-budget-themekitquest2budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quest 2 budget (themeKitQuest2Budget)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-client-runs-a-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a client runs a theme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verbs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#existing-themes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Existing themes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Existing themes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frutiger-aqua-formerly-helvetica-aqua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frutiger Aqua (formerly Helvetica Aqua)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frutiger-aero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frutiger Aero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#winter-holidays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Winter Holidays
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-create-a-new-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to create a new theme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to create a new theme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-set-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Set up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-copy-a-reference-theme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Copy a reference theme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-rename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Rename
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-make-the-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Make the place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-write-themejson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Write theme.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-run-the-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Run the checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-run-the-pipeline-gates-branch-theme-kit-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Run the pipeline gates (branch theme-kit-pipeline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-review-and-publish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Review and publish
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#licences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licences
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-menu-reaches-the-real-game-menu-integration-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the menu reaches the real game (menu-integration branch)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recovery-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recovery notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps-and-contradictions-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps and contradictions (2026-12-01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="menu-themes-and-the-theme-kit">Menu Themes and the Theme Kit<a class="headerlink" href="#menu-themes-and-the-theme-kit" title="Permanent link">&para;</a></h1>
+<p>AeroBeat's new menu is a 3D place you stand in, not a flat screen. A <strong>theme</strong> decides what that place looks like: the sky, the ground, the glass the buttons are made of, and the small toys around you. Every theme shares the same screens, buttons and input rules. A theme only changes looks and motion.</p>
+<p>This page explains the shared menu runtime, the two contracts a theme must meet, how to build a new theme, and the themes that exist. All facts are as of 2026-12-01 unless dated otherwise.</p>
+<h2 id="where-things-stand-2026-12-01">Where things stand (2026-12-01)<a class="headerlink" href="#where-things-stand-2026-12-01" title="Permanent link">&para;</a></h2>
+<p>The menu and its themes are real code, but the production game does not use them yet. Read this table before trusting any other line on this page.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Piece</th>
+<th style="text-align: left;">Where it lives</th>
+<th style="text-align: left;">State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Shared menu runtime (<code>createMenu</code>, theme registry, verbs <code>pop</code>/<code>draw</code>/<code>launch</code>)</td>
+<td style="text-align: left;"><code>aerobeat-web-assembly/src/menu/</code>, branch <code>main</code></td>
+<td style="text-align: left;">Merged on <code>main</code>. Not wired into the live game.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Menu theme contract <code>aerobeat/menu_theme</code> v2</td>
+<td style="text-align: left;"><code>aerobeat-web-contracts/src/menu-theme-contracts.js</code>, <code>main</code></td>
+<td style="text-align: left;">Merged on <code>main</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theme kit contract <code>aerobeat/theme_kit</code> v1 (<code>theme.json</code>)</td>
+<td style="text-align: left;"><code>aerobeat-web-contracts</code>, branch <code>theme-kit-schema</code> (local worktree <code>aerobeat-web-contracts-theme-kit</code>)</td>
+<td style="text-align: left;">Pushed on its branch. <strong>Not merged to <code>main</code>.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Theme pipeline tools (Quest 2 frame gate, budget meter, checklist runner)</td>
+<td style="text-align: left;"><code>aerobeat-web-assembly</code>, branch <code>theme-kit-pipeline</code>, folder <code>design/theme-pipeline/</code></td>
+<td style="text-align: left;">Pushed on its branch. <strong>Not merged to <code>main</code>.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Menu inside the real game</td>
+<td style="text-align: left;"><code>aerobeat-web-assembly</code>, branch <code>menu-integration</code> (worktree <code>aerobeat-web-assembly-menu-integration</code>), entry <code>integration.html</code></td>
+<td style="text-align: left;">Pushed on its branch. Merging to <code>main</code> is a later decision for Derrick.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Menu review pages (theme demos, picker, 360°/VR copies)</td>
+<td style="text-align: left;">https://www.aerobeat-workouts.com/review/ (for example <code>/review/theme-demo/index.html</code>, <code>/review/theme-demo/aqua-360/index.html</code>, <code>/review/theme-demo/aero-360/index.html</code>)</td>
+<td style="text-align: left;"><strong>Live</strong>, review only.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Integration review build (real game behind the 3D menu)</td>
+<td style="text-align: left;">https://www.aerobeat-workouts.com/review/integration/ (build <code>d8ade8b</code> of <code>menu-integration</code>)</td>
+<td style="text-align: left;"><strong>Live</strong>, review only.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Production game (version 0.0.158)</td>
+<td style="text-align: left;">https://www.aerobeat-workouts.com/</td>
+<td style="text-align: left;">Live. Still uses its old DOM menu, with no 3D menu or themes.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Component gallery (reusable world-space parts Derrick approves one by one)</td>
+<td style="text-align: left;">worktree <code>aerobeat-web-assembly-theme-kit-components</code>, <code>design/components/</code></td>
+<td style="text-align: left;"><strong>Planned / in progress.</strong> Files are uncommitted.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theme template repo <code>aerobeat-theme-template</code></td>
+<td style="text-align: left;">n/a</td>
+<td style="text-align: left;"><strong>Planned.</strong> Use the copy recipe below instead.</td>
+</tr>
+<tr>
+<td style="text-align: left;">New Year's theme <code>aerobeat-theme-new-years</code></td>
+<td style="text-align: left;">n/a</td>
+<td style="text-align: left;"><strong>Planned</strong> (target: live about 2026-12-28).</td>
+</tr>
+</tbody>
+</table>
+<p>"Live" for a theme in December 2026 means: inside the real game if the menu integration work lands in time, otherwise on the published review site attached to its playlist.</p>
+<p>See <a href="../status-2026-11/">Status, November 2026</a> for the rest of the product.</p>
+<h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Athlete:</strong> the player.</li>
+<li><strong>Menu runtime:</strong> the shared code that runs the menu: screens, buttons, input and VR. Lives in <code>aerobeat-web-assembly/src/menu/</code>.</li>
+<li><strong>Theme:</strong> one repo, <code>aerobeat-theme-&lt;id&gt;</code>, with a JavaScript module that draws the menu. It holds no menu or input logic.</li>
+<li><strong>Target:</strong> a selectable thing in the menu (a playlist card, a song, Play, Back).</li>
+<li><strong>Two-wrist hold:</strong> the webcam selection gesture. Both wrists rest on one target; it fires after 520 ms.</li>
+<li><strong>Resting-wrist gate:</strong> a safety rule. A target that appears under a resting wrist must be left once before it can fire.</li>
+<li><strong>Menu band:</strong> the area of the screen holding the shown targets, plus one wrist radius (28 px).</li>
+<li><strong>Verb:</strong> a small toy in the scenery, outside the menu, such as popping a bubble or drawing in snow.</li>
+<li><strong>Panorama:</strong> a 360° equirectangular image (2:1) used as the sky and far world.</li>
+<li><strong>IWER:</strong> the Immersive Web Emulation Runtime (Meta, MIT). Tests use it to emulate a Quest headset in Chromium.</li>
+<li><strong>Golden:</strong> a stored reference screenshot. Tests compare new screenshots against it, with a 5% tolerance.</li>
+</ul>
+<h2 id="how-the-3d-menu-works">How the 3D menu works<a class="headerlink" href="#how-the-3d-menu-works" title="Permanent link">&para;</a></h2>
+<h3 id="runtime-owns-behaviour-theme-owns-looks">Runtime owns behaviour, theme owns looks<a class="headerlink" href="#runtime-owns-behaviour-theme-owns-looks" title="Permanent link">&para;</a></h3>
+<p>The split is fixed and enforced by the contract.</p>
+<p>The <strong>runtime</strong> owns:</p>
+<ul>
+<li>screen flow: home, playlist preview, library, more, back, play, and host-added screens such as results;</li>
+<li>hit areas and every input: mouse, touch, webcam wrists, VR controllers and hands;</li>
+<li>the two-wrist hold, input lockout while things move, and the resting-wrist gate;</li>
+<li>fitting any window shape, from 32:9 to tall portrait, without cropping;</li>
+<li>entering and leaving VR, and an in-VR "Exit VR" pill under the menu;</li>
+<li>content loading and all menu text.</li>
+</ul>
+<p>The <strong>theme</strong> owns everything you see: sky, ground, scenery, the look of each target, the show/hide motion, the wrist marker, palette and typeface.</p>
+<h3 id="the-place">The place<a class="headerlink" href="#the-place" title="Permanent link">&para;</a></h3>
+<p>A theme is a 360° place. The athlete stands fixed at the origin and faces north (-Z). Up is +Y and east is +X. One world unit is one metre. The ground or water is the plane y = 0, and the design eye is 1.6 m high (a standing athlete).</p>
+<p>The menu sits in a band in front of the athlete. Targets are real-size objects 1.5–2 m away (the hero is about 1.75 m away and 0.6 m across). The flat design frame is 1600×1000 pixels. A wider or taller window shows more of the same world.</p>
+<p>In VR, the session uses the <code>local-floor</code> reference space, so the athlete's real head height is used. The viewer is never scaled. If <code>local-floor</code> is refused, the runtime falls back to <code>local</code> with the head at the design eye.</p>
+<h3 id="inputs">Inputs<a class="headerlink" href="#inputs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Hover</th>
+<th style="text-align: left;">Select</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Mouse</td>
+<td style="text-align: left;">Pointer simulates both wrists</td>
+<td style="text-align: left;">Rest and hold, or click</td>
+</tr>
+<tr>
+<td style="text-align: left;">Touch</td>
+<td style="text-align: left;">Never hovers</td>
+<td style="text-align: left;">Tap</td>
+</tr>
+<tr>
+<td style="text-align: left;">Webcam wrists</td>
+<td style="text-align: left;">Either wrist</td>
+<td style="text-align: left;">Both wrists on one target for 520 ms</td>
+</tr>
+<tr>
+<td style="text-align: left;">VR controller or hand</td>
+<td style="text-align: left;">Ray hovers</td>
+<td style="text-align: left;">Hold trigger or pinch for 520 ms, once per press</td>
+</tr>
+</tbody>
+</table>
+<p>Webcam wrists use the game's own camera and pose pipeline (<code>src/menu/webcam.js</code>, MediaPipe Pose Landmarker Lite). See <a href="../vr-and-webcam-input/">VR and Webcam Input</a> for detail.</p>
+<h3 id="using-the-runtime">Using the runtime<a class="headerlink" href="#using-the-runtime" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">pc</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'playcanvas'</span><span class="p">;</span><span class="w">   </span><span class="c1">// 2.21.x</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createMenu</span><span class="p">,</span><span class="w"> </span><span class="nx">mountVrButton</span><span class="p">,</span><span class="w"> </span><span class="nx">createThemeRegistry</span><span class="p">,</span><span class="w"> </span><span class="nx">createThemeSwitcher</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@aerobeat/web-assembly/menu'</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">menu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">createMenu</span><span class="p">({</span><span class="w"> </span><span class="nx">pc</span><span class="p">,</span><span class="w"> </span><span class="nx">canvas</span><span class="p">,</span><span class="w"> </span><span class="nx">theme</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="p">,</span><span class="w"> </span><span class="nx">coverUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">onPlay</span><span class="p">,</span><span class="w"> </span><span class="nx">onItem</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">mountVrButton</span><span class="p">(</span><span class="nx">menu</span><span class="p">);</span><span class="w">                 </span><span class="c1">// "Enter VR", only where immersive VR is available (needs HTTPS)</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">menu</span><span class="p">.</span><span class="nx">setPlace</span><span class="p">(</span><span class="s1">'results'</span><span class="p">,</span><span class="w"> </span><span class="p">{...});</span><span class="w"> </span><span class="c1">// add a host screen</span>
+<span class="nx">menu</span><span class="p">.</span><span class="nx">goTo</span><span class="p">({</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="s1">'results'</span><span class="w"> </span><span class="p">});</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">menu</span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="nx">newContent</span><span class="p">);</span><span class="w">   </span><span class="c1">// swap playlists</span>
+<span class="nx">menu</span><span class="p">.</span><span class="nx">destroy</span><span class="p">();</span><span class="w">                      </span><span class="c1">// removes listeners, frees the WebGL context</span>
+</code></pre></div>
+<p>The runtime imports only PlayCanvas (passed in as <code>pc</code>) and the menu theme contract. Full API: <code>aerobeat-web-assembly/src/menu/README.md</code>.</p>
+<h3 id="choosing-a-theme">Choosing a theme<a class="headerlink" href="#choosing-a-theme" title="Permanent link">&para;</a></h3>
+<p><code>src/menu/themes.js</code> provides the theme picker logic:</p>
+<ul>
+<li><code>createThemeRegistry({ defaultId })</code> registers themes. It refuses any theme that fails the contract and lists every problem.</li>
+<li>The choice is stored in <code>localStorage</code> under the key <code>aerobeat.menuTheme</code>.</li>
+<li>A stored id that is unknown or no longer valid falls back to the default.</li>
+<li><code>createThemeSwitcher</code> destroys the old menu and canvas, then starts the new theme on a fresh canvas.</li>
+</ul>
+<p><strong>Planned:</strong> each playlist carries a <code>themeId</code>, and paid athletes can override it in settings (theme kit plan slice 6). See <a href="../playlists-and-curation/">Playlists and Curation</a> and <a href="../account-identity-and-entitlements/">Account Identity and Entitlements</a>.</p>
+<h2 id="contract-1-the-menu-theme-module-aerobeatmenu_theme-v2">Contract 1: the menu theme module (<code>aerobeat/menu_theme</code> v2)<a class="headerlink" href="#contract-1-the-menu-theme-module-aerobeatmenu_theme-v2" title="Permanent link">&para;</a></h2>
+<p>A theme's <code>src/index.js</code> default-exports one JavaScript object. The runtime calls it only through these slots. Source: <code>aerobeat-web-contracts/src/menu-theme-contracts.js</code>; validator <code>menuThemeProblems(theme)</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Slot</th>
+<th style="text-align: left;">What the theme provides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>schema</code>, <code>version</code>, <code>id</code>, <code>name</code>, <code>themeVersion</code></td>
+<td style="text-align: left;"><code>"aerobeat/menu_theme"</code>, <code>2</code>, a kebab-case id, a display name, the theme's own version</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>palette</code>, <code>typeface</code></td>
+<td style="text-align: left;">Named <code>#RRGGBB</code> colours; main font family</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>view</code></td>
+<td style="text-align: left;"><code>eyeHeight</code> (metres), <code>horizonY</code> (row on the 1600×1000 frame), <code>clearColor</code>, <code>farClip</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>load(ctx)</code></td>
+<td style="text-align: left;">Load fonts and textures once; reset module state</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>environment</code></td>
+<td style="text-align: left;">The 360° place: <code>sky</code> (<code>equirect</code>, <code>cubemap</code> or <code>shader</code>), optional <code>build(ctx)</code> for near geometry, optional <code>update(ctx, dt)</code> for motion</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>targets</code></td>
+<td style="text-align: left;">One visual per role: <code>hero</code>, <code>recommendation</code>, <code>songItem</code>, <code>secondary</code>, <code>primaryAction</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>motion</code></td>
+<td style="text-align: left;">The single show/hide motion: steps, delays, staggers, the hero glide and content swap</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>art</code></td>
+<td style="text-align: left;"><code>info</code>, <code>recommendation</code>, <code>song</code>, <code>label</code>, <code>action</code>: draw content onto canvases</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wrist</code></td>
+<td style="text-align: left;">The wrist marker; in VR it is also the ray cursor</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>update(ctx, dt, ready)</code></td>
+<td style="text-align: left;">Per-frame global work</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>warmUp(ctx, scene, on)</code></td>
+<td style="text-align: left;">Draw every material once, so no shader compiles mid-hold</td>
+</tr>
+</tbody>
+</table>
+<p>Version 1 used a camera-pinned <code>backdrop</code> slot. Version 2 replaced it with <code>environment</code>. A v1 theme is refused with a message naming <code>backdrop</code>.</p>
+<p><strong><code>PANORAMA</code></strong> is not a contract slot. It is a constant in each theme's <code>src/index.js</code> that holds the panorama file path. The theme feeds it into <code>environment.sky</code>. Swapping a theme's sky means changing <code>PANORAMA</code> and re-measuring the sun and any landmarks the theme lines up with it. Winter Holidays sets <code>PANORAMA = null</code> and draws a procedural sky until its generated panorama lands.</p>
+<p><strong>Planned:</strong> menu contract version 3. It makes the theme report its <code>theme.json</code> id and generalises the verb hook. As of 2026-12-01 the contract is still v2.</p>
+<h3 id="theme-rules">Theme rules<a class="headerlink" href="#theme-rules" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Use <code>ctx.pc</code>, never your own PlayCanvas import.</li>
+<li>Create entities with <code>ctx.entity</code>, so <code>menu.destroy()</code> removes them.</li>
+<li>No input handling, no DOM and no window listeners in a theme.</li>
+<li>Place targets with <code>ctx.menuPlace(sx, sy)</code>, which turns design pixels into a real-size object 1.5–2 m away.</li>
+<li>Use the per-eye <code>view_position</code> in shaders, so VR stereo is correct.</li>
+<li>Targets must be at least 170–180 px on their short side, with 60 px gaps.</li>
+</ul>
+<h2 id="contract-2-the-theme-kit-manifest-themejson-aerobeattheme_kit-v1">Contract 2: the theme kit manifest (<code>theme.json</code>, <code>aerobeat/theme_kit</code> v1)<a class="headerlink" href="#contract-2-the-theme-kit-manifest-themejson-aerobeattheme_kit-v1" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Branch only.</strong> This contract lives on branch <code>theme-kit-schema</code> of <code>aerobeat-web-contracts</code>, file <code>src/theme-kit-contracts.js</code>. It is not on <code>main</code> as of 2026-12-01.</p>
+</blockquote>
+<p>Each theme ships one plain JSON file, <code>theme.json</code>, next to its module. The client must decide whether it can run a theme before downloading it. Code cannot be inspected without loading it; JSON can. The client, the playlist service and the settings screen can all read it.</p>
+<p>Validator: <code>themeKitProblems(manifest)</code> lists every problem at once. <code>themeKitSupport(manifest, client)</code> decides whether a client runs the theme and which verbs are on. Rationale: <code>aerobeat-web-contracts/docs/decisions/theme-kit-contract.md</code> (on the branch).</p>
+<h3 id="fields">Fields<a class="headerlink" href="#fields" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>schema</code>, <code>version</code></td>
+<td style="text-align: left;"><code>"aerobeat/theme_kit"</code>, <code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>id</code>, <code>name</code>, <code>themeVersion</code></td>
+<td style="text-align: left;">Stable id, display name, theme release. Checked against a name blocklist</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>occasion</code></td>
+<td style="text-align: left;"><code>{kind, from, to}</code>; kind is <code>holiday</code>, <code>release</code>, <code>sport</code>, <code>season</code> or <code>evergreen</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>minClient</code></td>
+<td style="text-align: left;">Lowest client version that can run it</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>viewpoint</code></td>
+<td style="text-align: left;">Panorama camera height and a scale note, compared with the 1.6 m athlete eye</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>environment</code></td>
+<td style="text-align: left;">Panorama per tier (<code>quest</code>, <code>desktop</code>): URL, size, bytes; sun bearing and elevation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>elements</code></td>
+<td style="text-align: left;">One row per scene element: <code>id</code>, <code>placement</code> (<code>skybox</code>, <code>geometry</code>, <code>impostor</code>), <code>moves</code>, <code>anchor</code>, <code>reason</code>, optional <code>kind</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>palette</code></td>
+<td style="text-align: left;">Named colours, including the gameplay hand, guard, obstacle and receptor colours</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>typography</code></td>
+<td style="text-align: left;">Font family, weights, file URL, licence (open licence, bundled)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>menuStyle</code></td>
+<td style="text-align: left;"><code>bubbles</code> or <code>panels</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>worldUi</code></td>
+<td style="text-align: left;">Menu distance 1.5–2 m, eye height 1.6 m, text backing, minimum contrast 4.5:1 normal and 3:1 large text</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hud</code></td>
+<td style="text-align: left;"><strong>Required.</strong> Styles for the gameplay HUD parts <code>panel</code>, <code>button</code>, <code>timeline</code>, <code>row</code>, <code>pips</code>. No generic fallback. See <a href="../athlete-score/">Athlete Score</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gameplay.tokens</code></td>
+<td style="text-align: left;">Hand colours and approach timing used by gameplay</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>verbs</code></td>
+<td style="text-align: left;">List of <code>{name, version, fallback}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>budget.measured</code></td>
+<td style="text-align: left;">Measured Quest 2 numbers (filled by the pipeline, not guessed)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>assets</code></td>
+<td style="text-align: left;">Every file: URL, bytes, SHA-256, tier <code>core</code> (needed to show the menu) or <code>lazy</code> (loaded later)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>provenance</code></td>
+<td style="text-align: left;">Models and licences used for the art, reviewer verdict, checklist result</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rules-the-validator-enforces">Rules the validator enforces<a class="headerlink" href="#rules-the-validator-enforces" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>If it moves, it is not in the skybox.</strong> An element with <code>moves: true</code> and <code>placement: "skybox"</code> is refused. Water, falling snow, fireworks and trains must be geometry or impostors (flat sprites).</li>
+<li><strong>No humans or animals.</strong> Element kinds <code>person</code>, <code>human</code>, <code>animal</code> and <code>creature</code> are refused. The allowed kinds are terrain, water, sky, structure, plant, prop, vehicle, effect and light.</li>
+<li><strong>Generic names only.</strong> <code>id</code> and <code>name</code> must not contain a word from <code>themeKitNameBlocklist</code>. Name the occasion or genre, never a brand, franchise, team or real landmark. The list is a seed; a reviewer still checks by hand.</li>
+<li><strong>Verbs</strong> must be in the registry, at or below its version, and have a fallback.</li>
+<li><strong>Budget:</strong> any measured value over its limit is a problem. Asset bytes must add up to the measured <code>coreBytes</code> and <code>totalBytes</code>.</li>
+</ul>
+<h3 id="quest-2-budget-themekitquest2budget">Quest 2 budget (<code>themeKitQuest2Budget</code>)<a class="headerlink" href="#quest-2-budget-themekitquest2budget" title="Permanent link">&para;</a></h3>
+<p>Quest 2 is the floor. Every device gets the same theme for now.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Budget</th>
+<th style="text-align: left;">Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>core</code> download</td>
+<td style="text-align: left;">≤ 8 MiB</td>
+</tr>
+<tr>
+<td style="text-align: left;">Total download</td>
+<td style="text-align: left;">≤ 25 MiB</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quest panorama</td>
+<td style="text-align: left;">≤ 4096×2048</td>
+</tr>
+<tr>
+<td style="text-align: left;">GPU texture memory</td>
+<td style="text-align: left;">≤ 96 MiB</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theme scenery triangles</td>
+<td style="text-align: left;">≤ 100,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theme scenery draw calls</td>
+<td style="text-align: left;">≤ 80</td>
+</tr>
+<tr>
+<td style="text-align: left;">Any single hero prop</td>
+<td style="text-align: left;">≤ 20,000 triangles, ≤ 2048² texture, ≤ 8 MiB GPU</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frame time, emulated Quest 2</td>
+<td style="text-align: left;">≤ 13.9 ms (72 Hz)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Theme update + render</td>
+<td style="text-align: left;">≤ 3 ms per frame</td>
+</tr>
+</tbody>
+</table>
+<h3 id="when-a-client-runs-a-theme">When a client runs a theme<a class="headerlink" href="#when-a-client-runs-a-theme" title="Permanent link">&para;</a></h3>
+<ol>
+<li>The client publishes <code>clientVersion</code> and <code>clientVerbs</code> (verb name → highest version it supports).</li>
+<li>It refuses a theme only if it does not know the kit version, or if it is older than <code>minClient</code>. It then shows its default theme and logs why.</li>
+<li>Every verb the client supports is turned on. Every other verb uses its fallback.</li>
+<li>A theme is never refused because of a verb.</li>
+</ol>
+<h2 id="verbs">Verbs<a class="headerlink" href="#verbs" title="Permanent link">&para;</a></h2>
+<p>A verb is a small toy in the scenery. The runtime owns the input on every device. The theme only registers a shape and a callback through <code>ctx.verbs</code>, and draws the result.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Verb</th>
+<th style="text-align: left;">What the athlete does</th>
+<th style="text-align: left;">Theme hook</th>
+<th style="text-align: left;">State (2026-12-01)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pop</code></td>
+<td style="text-align: left;">Points at an ambient object and selects it</td>
+<td style="text-align: left;"><code>ctx.verbs.pop(entity, { radius, onPop })</code> (same function as the older <code>ctx.addPoppable</code>)</td>
+<td style="text-align: left;">On <code>main</code> runtime</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>draw</code></td>
+<td style="text-align: left;">Holds select and drags across a declared surface</td>
+<td style="text-align: left;"><code>ctx.verbs.draw(entity, { plane, extent, onStroke })</code>; <code>onStroke</code> gets <code>phase</code>, <code>point</code>, <code>uv</code></td>
+<td style="text-align: left;">On <code>main</code> runtime</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>launch</code></td>
+<td style="text-align: left;">Selects an empty patch of sky</td>
+<td style="text-align: left;"><code>ctx.verbs.launch({ minElevationDeg, rateLimitMs, onLaunch })</code></td>
+<td style="text-align: left;">On <code>main</code> runtime</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>spin</code></td>
+<td style="text-align: left;">Grabs a floating object and flicks it; it keeps turning</td>
+<td style="text-align: left;">not in the runtime yet</td>
+<td style="text-align: left;">In the contract registry only. <strong>Planned</strong> in the runtime</td>
+</tr>
+</tbody>
+</table>
+<p><code>ctx.verbs.supported</code> reports what the runtime offers: <code>{ pop: 1, draw: 1, launch: 1 }</code>. Themes should feature-detect a verb before using it.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Verb</th>
+<th style="text-align: left;">Mouse</th>
+<th style="text-align: left;">Touch</th>
+<th style="text-align: left;">Webcam wrists</th>
+<th style="text-align: left;">VR controller or hand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pop</code></td>
+<td style="text-align: left;">Click on it</td>
+<td style="text-align: left;">Tap on it</td>
+<td style="text-align: left;">One wrist passes over it</td>
+<td style="text-align: left;">Trigger or pinch aimed at it</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>draw</code></td>
+<td style="text-align: left;">Press and drag</td>
+<td style="text-align: left;">Touch and drag</td>
+<td style="text-align: left;">One wrist still 300 ms over the surface starts a stroke</td>
+<td style="text-align: left;">Hold trigger or pinch and move the ray</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>launch</code></td>
+<td style="text-align: left;">Click on open sky</td>
+<td style="text-align: left;">Tap on open sky</td>
+<td style="text-align: left;">One wrist raised into the sky, held 400 ms</td>
+<td style="text-align: left;">Trigger or pinch aimed at open sky</td>
+</tr>
+</tbody>
+</table>
+<p>Rules for every input:</p>
+<ol>
+<li><strong>Menu targets always win.</strong> A press on a target never reaches a verb.</li>
+<li><strong>The menu band never reaches a verb.</strong> A stroke ends as soon as its pointer enters the band.</li>
+<li><strong>Resting wrists never start a verb.</strong> Both wrists on the same surface start nothing.</li>
+<li><strong>Off during gameplay.</strong> Every verb is off while the menu is hidden.</li>
+<li><strong>Reduced motion keeps verbs on;</strong> themes shorten their effects.</li>
+</ol>
+<p>Tests: <code>test/menu-verbs.test.js</code> (in <code>npm run test:unit</code>) and <code>node scripts/probe-menu-verbs.mjs</code> in <code>aerobeat-web-assembly</code>.</p>
+<h2 id="existing-themes">Existing themes<a class="headerlink" href="#existing-themes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Theme (<code>id</code>)</th>
+<th style="text-align: left;">Repo / package</th>
+<th style="text-align: left;">Version (committed)</th>
+<th style="text-align: left;">Menu style</th>
+<th style="text-align: left;">Verbs</th>
+<th style="text-align: left;">Kit manifest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Frutiger Aqua (<code>frutiger-aqua</code>), formerly Helvetica Aqua</td>
+<td style="text-align: left;">GitHub <code>AeroBeat-Workouts/aerobeat-theme-frutiger-aqua</code>; local folder still <code>aerobeat-theme-helvetica-aqua</code>; package <code>@aerobeat/theme-frutiger-aqua</code></td>
+<td style="text-align: left;">0.1.0, commit <code>b49b33f</code> (2026-12-01)</td>
+<td style="text-align: left;">bubbles</td>
+<td style="text-align: left;"><code>pop</code></td>
+<td style="text-align: left;">Fixture only (<code>test/fixtures/theme-kit/helvetica-aqua.json</code> on the contracts branch)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frutiger Aero (<code>frutiger-aero</code>)</td>
+<td style="text-align: left;"><code>aerobeat-theme-frutiger-aero</code>, package <code>@aerobeat/theme-frutiger-aero</code></td>
+<td style="text-align: left;">0.3.0, commit <code>89d4242</code> (2026-12-01)</td>
+<td style="text-align: left;">panels</td>
+<td style="text-align: left;"><code>pop</code></td>
+<td style="text-align: left;">Fixture only (<code>test/fixtures/theme-kit/frutiger-aero.json</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Winter Holidays (<code>winter-holidays</code>)</td>
+<td style="text-align: left;"><code>aerobeat-theme-winter-holidays</code>, package <code>@aerobeat/theme-winter-holidays</code></td>
+<td style="text-align: left;">0.1.0, commit <code>e143d19</code> (2026-12-01)</td>
+<td style="text-align: left;">panels</td>
+<td style="text-align: left;"><code>pop</code>, <code>draw</code></td>
+<td style="text-align: left;">Yes: <code>theme.json</code>, checked by <code>npm run check:kit</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="frutiger-aqua-formerly-helvetica-aqua">Frutiger Aqua (formerly Helvetica Aqua)<a class="headerlink" href="#frutiger-aqua-formerly-helvetica-aqua" title="Permanent link">&para;</a></h3>
+<p>A bright shallow sea under a cumulus sky, with clear glass targets. The hero is a glass ring standing in the water; playlists and songs are glass spheres; actions are glass domes. Around the athlete, 28 floating glass shapes ("Trapper Keeper" style) and 12 rising bubbles that pop. It is the simplest theme to copy (few assets).</p>
+<ul>
+<li>Renamed on 2026-12-01 because Helvetica is a paid font name. The font is "Aqua Sans": TeX Gyre Heros renamed, GUST Font License. No Helvetica font ships.</li>
+<li>Sky: Poly Haven "Kloofendal 48d Partly Cloudy (Pure Sky)", CC0.</li>
+<li>In VR each target is scaled so its water line meets the real sea (y = 0) at the same angular size (<code>applyMode</code> in <code>src/index.js</code>).</li>
+<li>The <code>menu-integration</code> branch still pins the pre-rename commit <code>1293147</code> under the old id <code>helvetica-aqua</code>.</li>
+</ul>
+<h3 id="frutiger-aero">Frutiger Aero<a class="headerlink" href="#frutiger-aero" title="Permanent link">&para;</a></h3>
+<p>A sunny 2000s "Vista wallpaper" shore: meadow, turquoise lagoon, glass tower, a cliff and waterfall to the west, and a monorail bridge to the east. The menu is frosted-glass panels, with a cobalt "gel" Play bar. Ambient soap bubbles pop.</p>
+<ul>
+<li>Version 0.2.0 (2026-11-30) replaced bubbles and pods with frosted panels and retired the terrarium orb and splat.</li>
+<li>Version 0.3.0 (2026-12-01) improved panel text contrast and the glass edge.</li>
+<li>Committed <code>PANORAMA</code> is candidate A (<code>assets/sky/frutiger-aero-360-A.jpg</code>). The working tree has uncommitted changes that switch to the V4 panorama and add a moving monorail train (<code>src/monorail.js</code>, <code>npm run test:train</code>). Treat V4 and the train as not landed until committed.</li>
+<li>The <code>menu-integration</code> branch pins commit <code>1c7a972</code> (version 0.2.0).</li>
+</ul>
+<h3 id="winter-holidays">Winter Holidays<a class="headerlink" href="#winter-holidays" title="Permanent link">&para;</a></h3>
+<p>The first theme-kit pilot. A snowy forest clearing at blue hour, with spruce trees, stars, a faint aurora in the north and light snowfall. Frutiger Aero's panel system recoloured deep blue, white and warm gold. Snowflake ornaments pop; the athlete can draw in the snow in front of them, and grooves fade over 60 s.</p>
+<ul>
+<li>Featured dates in <code>theme.json</code>: 2026-12-18 to 2027-01-01. Target "live" date about 2026-12-18.</li>
+<li><code>PANORAMA</code> is <code>null</code>: the sky is procedural until the generated panorama lands. Chimney smoke and window lights are TODO hooks waiting for it.</li>
+<li><code>draw</code> is feature-detected (<code>ctx.verbs.draw</code>). Without it, drawing is off.</li>
+<li><code>npm run check:kit</code> reads the contract from the sibling worktree <code>../aerobeat-web-contracts-theme-kit</code> until that contract merges.</li>
+<li><code>budget.measured.frameMsQuest2</code> is a placeholder (13.9 ms) until a real-GPU Quest 2 run.</li>
+<li>Measured on software rendering (2026-12-01): all 88 text lines pass WCAG AA; 22 candidate goldens; 38 draw calls; 12,556 triangles.</li>
+<li>Not yet published on the review site.</li>
+</ul>
+<h2 id="how-to-create-a-new-theme">How to create a new theme<a class="headerlink" href="#how-to-create-a-new-theme" title="Permanent link">&para;</a></h2>
+<p>The authoritative guide is "How to create an AeroBeat menu theme" in <code>aerobeat-web-assembly/src/menu/README.md</code>. The copy recipe is <code>design/theme-pipeline/TEMPLATE.md</code> on branch <code>theme-kit-pipeline</code>. This is the short version.</p>
+<h3 id="1-set-up">1. Set up<a class="headerlink" href="#1-set-up" title="Permanent link">&para;</a></h3>
+<p>Clone side by side under <code>~/.dsh/projects/aerobeat/</code>:</p>
+<ul>
+<li><code>aerobeat-web-assembly</code> (the runtime);</li>
+<li><code>aerobeat-web-contracts</code> (the menu contract);</li>
+<li><code>aerobeat-web-contracts-theme-kit</code> (branch <code>theme-kit-schema</code>; needed for <code>check:kit</code> until it merges);</li>
+<li>the new theme repo.</li>
+</ul>
+<h3 id="2-copy-a-reference-theme">2. Copy a reference theme<a class="headerlink" href="#2-copy-a-reference-theme" title="Permanent link">&para;</a></h3>
+<p>Pick the reference that matches your <code>menuStyle</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><code>menuStyle</code></th>
+<th style="text-align: left;">Copy from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>panels</code></td>
+<td style="text-align: left;"><code>aerobeat-theme-frutiger-aero</code> (or <code>aerobeat-theme-winter-holidays</code>, which already has <code>theme.json</code> and <code>check:kit</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bubbles</code></td>
+<td style="text-align: left;"><code>aerobeat-theme-helvetica-aqua</code> (Frutiger Aqua)</td>
+</tr>
+</tbody>
+</table>
+<p>Copy <code>src/</code>, <code>demo/</code>, <code>tools/</code>, <code>fonts/</code>, <code>LICENSE.md</code>, <code>package.json</code> and <code>.gitignore</code>. Do not copy <code>node_modules/</code>, <code>shots/</code>, <code>tests/goldens/</code> or <code>.git/</code>. Strip the reference's art: scenery cards, cliff, fish, balloons, its panorama.</p>
+<h3 id="3-rename">3. Rename<a class="headerlink" href="#3-rename" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>package.json</code>: <code>name</code> → <code>@aerobeat/theme-&lt;id&gt;</code>, <code>version</code> → <code>0.1.0</code>.</li>
+<li><code>src/index.js</code>: <code>id</code>, <code>name</code>, <code>themeVersion</code>.</li>
+<li><code>demo/index.html</code> import-map key and <code>demo/demo.js</code> import.</li>
+<li><code>tools/review-copy.mjs</code> output folder names.</li>
+<li><code>grep -rn "&lt;old id&gt;" src demo tools README.md package.json</code> must find nothing.</li>
+</ul>
+<h3 id="4-make-the-place">4. Make the place<a class="headerlink" href="#4-make-the-place" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Put the 4096×2048 panorama in <code>assets/sky/&lt;id&gt;-360.webp</code> (north at the image centre). Set <code>PANORAMA</code> to it.</li>
+<li>Build near geometry (ground, water edge, props) in <code>environment.build</code>.</li>
+<li>Animate anything that moves in <code>environment.update</code>. Never paint moving things into the panorama.</li>
+<li>No people or animals anywhere.</li>
+</ul>
+<h3 id="5-write-themejson">5. Write <code>theme.json</code><a class="headerlink" href="#5-write-themejson" title="Permanent link">&para;</a></h3>
+<p>Start from <code>test/fixtures/theme-kit/frutiger-aero.json</code> (or <code>helvetica-aqua.json</code>) on the contracts branch, or from Winter Holidays' <code>theme.json</code>. Change every value. Then:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>check:kit<span class="w">          </span><span class="c1"># validate theme.json against aerobeat/theme_kit v1</span>
+npm<span class="w"> </span>run<span class="w"> </span>check:kit<span class="w"> </span>--<span class="w"> </span>--fix<span class="w"> </span><span class="c1"># refresh asset bytes and SHA-256 hashes</span>
+</code></pre></div>
+<h3 id="6-run-the-checks">6. Run the checks<a class="headerlink" href="#6-run-the-checks" title="Permanent link">&para;</a></h3>
+<p>From the theme repo:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install
+npm<span class="w"> </span>run<span class="w"> </span>serve<span class="w">       </span><span class="c1"># demo URL</span>
+npm<span class="w"> </span><span class="nb">test</span><span class="w">            </span><span class="c1"># contract check, kit check, alignment, flow script, WebXR probe</span>
+npm<span class="w"> </span>run<span class="w"> </span>contrast<span class="w">    </span><span class="c1"># text contrast on the real background (WCAG AA)</span>
+npm<span class="w"> </span>run<span class="w"> </span>goldens<span class="w">     </span><span class="c1"># compare every menu state with tests/goldens/ (5% tolerance)</span>
+node<span class="w"> </span>tools/env-shots.mjs<span class="w">   </span><span class="c1"># 360° and VR N/E/S/W/up/down screenshots</span>
+</code></pre></div>
+<p>What <code>npm test</code> proves:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Script</th>
+<th style="text-align: left;">Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>check</code></td>
+<td style="text-align: left;"><code>menuThemeProblems</code> is empty; every asset and licence file exists</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>check:kit</code></td>
+<td style="text-align: left;"><code>themeKitProblems</code> is empty for <code>theme.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>test:align</code></td>
+<td style="text-align: left;">Wrist markers within 3 px at 1600×1000, 1715×1032, 844×390, 390×844, DPR 1 and 2 (existing themes measure 0.00 px)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>test:flow</code></td>
+<td style="text-align: left;">Hero hold, previews, back, library, more, Play fires once, resting-wrist gate, target sizes and gaps, verb pops and strokes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>test:xr</code></td>
+<td style="text-align: left;">Emulated Quest 3 (IWER): enter VR, look around, controller and hand select, Play fires once, true scale, exit VR</td>
+</tr>
+</tbody>
+</table>
+<p>Wrap browser runs in the shared lock on fleet machines: <code>flock ~/.dsh/projects/aerobeat/.browser.lock &lt;command&gt;</code>. Goldens live in <code>tests/goldens/</code> with a <code>manifest.json</code>; they are candidates until Derrick accepts them. See <a href="../../operations/verification-standard/">Verification Standard</a> and <a href="../testing/">Testing Strategy</a>.</p>
+<h3 id="7-run-the-pipeline-gates-branch-theme-kit-pipeline">7. Run the pipeline gates (branch <code>theme-kit-pipeline</code>)<a class="headerlink" href="#7-run-the-pipeline-gates-branch-theme-kit-pipeline" title="Permanent link">&para;</a></h3>
+<p>From <code>aerobeat-web-assembly-theme-kit-pipeline</code> (<code>P=design/theme-pipeline</code>, <code>T=</code> the theme repo):</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span><span class="nv">$P</span>/budget.mjs<span class="w"> </span><span class="nv">$T</span>/theme.json<span class="w"> </span><span class="nv">$T</span><span class="w"> </span>--assets<span class="w"> </span><span class="nv">$T</span><span class="w"> </span>--map<span class="w"> </span><span class="nv">element</span><span class="o">=</span>entity+entity<span class="w">   </span><span class="c1"># budget meter</span>
+node<span class="w"> </span><span class="nv">$P</span>/quest2-frame.mjs<span class="w"> </span><span class="nv">$T</span><span class="w">                       </span><span class="c1"># emulated Quest 2 frame gate (needs a real GPU)</span>
+node<span class="w"> </span><span class="nv">$P</span>/checklist.mjs<span class="w"> </span>--theme<span class="w"> </span><span class="nv">$T</span><span class="w"> </span>--manifest<span class="w"> </span><span class="nv">$T</span>/theme.json<span class="w"> </span>--brief<span class="w"> </span>brief.md<span class="w">   </span><span class="c1"># 19-line checklist</span>
+</code></pre></div>
+<ul>
+<li><code>quest2-frame.mjs</code> exits 0 under budget, 1 over, and 3 when there is no real GPU (no verdict). It throttles CPU ×2 and scales GPU time ×7.4. It is an emulation, not a headset.</li>
+<li><code>checklist.mjs</code> writes <code>out/&lt;id&gt;/checklist.md</code> and <code>checklist.json</code> with evidence links.</li>
+<li>Then a fresh <strong>adversarial reviewer</strong> agent gets <code>reviewer-prompt.md</code>, the brief, crops and shots, and hunts for faults.</li>
+</ul>
+<p>The common-issues checklist covers: blended panorama regions, text contrast, painted movers, smeared floors, floating effects, VR scale and height, trademarks, seam and poles, unwanted people, Quest 2 budget, verbs vs targets, moving things in the skybox, viewpoint height, frame time, humans or animals, wrap-seam smear, HUD parts, clone/patch seams, and cloud type from horizon to zenith. Derrick's catches become new lines; the list only grows.</p>
+<h3 id="8-review-and-publish">8. Review and publish<a class="headerlink" href="#8-review-and-publish" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>node tools/review-copy.mjs</code> writes a self-contained copy to <code>aerobeat-web-assembly/design/theme-demo/&lt;id&gt;/</code> (add <code>--camera</code> and a <code>&lt;id&gt;-360</code> folder for the webcam/VR copy). Never edit a review copy by hand.</li>
+<li>To add the theme to the picker page, add its import-map entry to <code>design/theme-demo/index.html</code> and a <code>registry.register(...)</code> line in <code>design/theme-demo/theme-demo.js</code>, then run <code>node design/theme-demo/probe.mjs</code>.</li>
+<li>The Lead sends the theme to Derrick only when every checklist line passes, the reviewer finds nothing likely, and goldens and E2E pass.</li>
+<li><code>design/publish-review.sh</code> publishes <code>/review/</code>. Publishing requires the AeroBeat AWS profile; see <a href="../../operations/release-process/">Release Process</a>.</li>
+</ol>
+<h3 id="licences">Licences<a class="headerlink" href="#licences" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Record every third-party file in <code>LICENSE.md</code>: file, source, author, licence.</li>
+<li>Prefer CC0 art and OFL or GUST fonts. Avoid AGPL and non-commercial terms.</li>
+<li>Theme code is MIT (Gambit Games LLC). AeroBeat-made theme art is CC BY-NC 4.0.</li>
+</ul>
+<h2 id="how-the-menu-reaches-the-real-game-menu-integration-branch">How the menu reaches the real game (<code>menu-integration</code> branch)<a class="headerlink" href="#how-the-menu-reaches-the-real-game-menu-integration-branch" title="Permanent link">&para;</a></h2>
+<p>Branch <code>menu-integration</code> puts the 3D menu in front of the real game, in a separate entry so <code>main</code> builds are unchanged.</p>
+<ul>
+<li>Entry <code>integration.html</code>, host <code>src/integration/app.js</code>, Vite config <code>vite.integration.config.js</code>, build <code>npm run build:integration</code>.</li>
+<li>Themes come in as <code>file:</code> package dependencies pinned to exact commits in <code>scripts/release-fingerprint.js</code>. They are built from a <code>git archive</code> snapshot of the pin, so uncommitted theme edits never leak in.</li>
+<li>More → Settings switches the theme (<code>createThemeRegistry</code>, <code>aerobeat.menuTheme</code>).</li>
+<li>Play runs the whole playlist; results show in the same world.</li>
+<li>E2E: <code>npm run test:e2e-integration</code> (<code>scripts/e2e-integration.mjs</code>). Published run at build <code>d8ade8b</code>: 80/80 pass; 8 candidate goldens at 0.05–0.33%.</li>
+<li>Review build: <code>scripts/build-integration-review.sh</code>, published only to <code>/review/integration/</code> by <code>design/publish-integration.sh</code>.</li>
+</ul>
+<p>Derrick's rule for this branch: never change scenes. Menu, gameplay and results stay in one theme world. The only allowed transition is a fade to black when swapping themes in VR. Gameplay rendering inside the theme's world is still waiting on the VR gameplay work (<code>game.playInHosted</code>).</p>
+<h2 id="recovery-notes">Recovery notes<a class="headerlink" href="#recovery-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Menu works on review but not in the game:</strong> expected. Only the <code>menu-integration</code> branch wires it in. Check which build you are on.</li>
+<li><strong><code>check:kit</code> fails to import the contract:</strong> the sibling <code>aerobeat-web-contracts-theme-kit</code> worktree (branch <code>theme-kit-schema</code>) is missing. Clone it next to the theme repo.</li>
+<li><strong>A stored theme vanished:</strong> the registry fell back to the default because the stored id is unknown or the theme fails the contract. Clear <code>localStorage</code> key <code>aerobeat.menuTheme</code> or fix the theme.</li>
+<li><strong>Quest 2 gate prints <code>cannot-measure</code>:</strong> no real GPU (for example a sandbox with no <code>/dev/dri</code>). Run from a session with GPU access. <code>--allow-software</code> numbers are never a result.</li>
+<li><strong>A theme rename broke a build:</strong> check pins in <code>scripts/release-fingerprint.js</code> and <code>package.json</code> <code>file:</code> dependencies; folder names and package names may differ (see Frutiger Aqua above).</li>
+</ul>
+<h2 id="known-gaps-and-contradictions-2026-12-01">Known gaps and contradictions (2026-12-01)<a class="headerlink" href="#known-gaps-and-contradictions-2026-12-01" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Rename not finished everywhere.</strong> Frutiger Aqua's local folder, the integration branch's pin and import (<code>@aerobeat/theme-helvetica-aqua</code>), the kit fixture <code>helvetica-aqua.json</code>, and older docs still say Helvetica Aqua.</li>
+<li><strong><code>spin</code> verb:</strong> in the contract registry and planned for Frutiger Aqua, but not in the runtime.</li>
+<li><strong>Menu contract v3:</strong> the theme kit plan says it moves to v3; the contract decision record says this slice leaves it at v2. It is v2 today.</li>
+<li><strong>Frutiger Aero panorama:</strong> its uncommitted sky README calls V4 approved; the committed code uses candidate A; the menu themes plan still lists the A–F pick as open.</li>
+<li><strong>Frutiger Aero has fish.</strong> The pipeline checklist (line 15, no animals) fails on them.</li>
+<li><strong>Over budget:</strong> Frutiger Aqua peaks at 82 draw calls against the 80 limit (budget meter, 2026-12-01).</li>
+<li><strong>No real-GPU Quest 2 numbers</strong> for any theme yet. VR panel-edge contrast falls to 2.2–2.7:1 on 8 of 12 panels in both panel themes (needs 3:1).</li>
+<li><strong>Winter Holidays</strong> differs from its plan brief (village square, decorated tree). It is a forest clearing; the village and tree are expected in the generated panorama. Its manifest already lists them.</li>
+<li><strong>Not tried on a real Quest</strong> for the latest changes; IWER always grants <code>local-floor</code>, so the <code>local</code> fallback is untested.</li>
+</ul>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>aerobeat-web-assembly/.plans/2026-11-29-menu-themes.md</li>
+<li>aerobeat-web-assembly/.plans/2026-12-01-theme-kit.md</li>
+<li>aerobeat-web-assembly/src/menu/README.md</li>
+<li>aerobeat-web-assembly/src/menu/index.js</li>
+<li>aerobeat-web-assembly/src/menu/themes.js</li>
+<li>aerobeat-web-assembly/design/REVIEW.md</li>
+<li>aerobeat-web-assembly/design/publish-review.sh</li>
+<li>aerobeat-web-assembly-menu-integration/.plans/2026-12-01-menu-integration.md (branch <code>menu-integration</code>)</li>
+<li>aerobeat-web-assembly-menu-integration/package.json</li>
+<li>aerobeat-web-assembly-menu-integration/scripts/release-fingerprint.js</li>
+<li>aerobeat-web-assembly-menu-integration/src/integration/app.js</li>
+<li>aerobeat-web-assembly-theme-kit-pipeline/design/theme-pipeline/README.md (branch <code>theme-kit-pipeline</code>)</li>
+<li>aerobeat-web-assembly-theme-kit-pipeline/design/theme-pipeline/TEMPLATE.md</li>
+<li>aerobeat-web-assembly-theme-kit-verbs and aerobeat-web-assembly-theme-kit-components (git log, branch state)</li>
+<li>aerobeat-web-contracts/src/menu-theme-contracts.js</li>
+<li>aerobeat-web-contracts-theme-kit/src/theme-kit-contracts.js (branch <code>theme-kit-schema</code>)</li>
+<li>aerobeat-web-contracts-theme-kit/docs/decisions/theme-kit-contract.md</li>
+<li>aerobeat-web-contracts-theme-kit/README.md</li>
+<li>aerobeat-theme-frutiger-aero/README.md, package.json, assets/sky/README.md, LICENSE.md</li>
+<li>aerobeat-theme-helvetica-aqua/README.md, package.json, src/index.js</li>
+<li>aerobeat-theme-winter-holidays/README.md, package.json, theme.json, tools/check-kit.mjs</li>
+<li>aerobeat-docs/docs/architecture/status-2026-11.md</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

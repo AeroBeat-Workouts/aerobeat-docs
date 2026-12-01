@@ -1,0 +1,4277 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://aerobeat-workouts.github.io/aerobeat-docs/architecture/athlete-score/">
+      
+      
+        <link rel="prev" href="../playlists-and-curation/">
+      
+      
+        <link rel="next" href="../themes-and-theme-kit/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Athlete Score - AeroBeat Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#athlete-score-and-capture-data" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AeroBeat Documentation" class="md-header__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AeroBeat Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Athlete Score
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AeroBeat Documentation" class="md-nav__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AeroBeat Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Licensing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/engineers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Engineers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/creative/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Creatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/commercial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Commercial Partners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Hardware Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attribution Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CLA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of Conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/start-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Start Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/verification-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/release-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/recovery-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery Runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/contributing_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/modding_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creator Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choreography
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Choreography
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cosmetics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosmetics (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Game Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Art
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Art
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/art/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Economy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/economy/currency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workout Points (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/glossary/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gameplay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gameplay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/view-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    View Modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gamification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gamification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/quests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quests (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Input System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/input-system/agnostic-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meta
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meta
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profile Hub (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/locker_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Locker Room (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_9" id="__nav_7_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modifiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modifiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/difficulty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Difficulty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_10" id="__nav_7_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Releases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/releases/digital-stores-and-arcades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stores & Arcades (future)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_11" id="__nav_7_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/roadmap/future-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_12" id="__nav_7_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Social
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/social/crews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crews (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_13" id="__nav_7_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Content
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Content
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/community-creations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community Creations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../repository-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../repo-structure-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repo Structure Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../account-identity-and-entitlements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account, Identity, and Entitlements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backend_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated-chart-service-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated Chart Service API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playlists-and-curation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playlists and Curation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Athlete Score
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Athlete Score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-rating-measures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the rating measures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the rating measures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-does-not-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does not count
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-rating-is-computed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the rating is computed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the rating is computed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expected-hit-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected hit rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#update-after-each-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update after each section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#difficulty-controller-built-not-yet-in-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Difficulty controller (built, not yet in the game)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switching-charts-mid-song-built-not-yet-in-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching charts mid-song (built, not yet in the game)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-athlete-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The athlete score (0–100)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The athlete score (0–100)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-keeps-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who keeps what
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API (live)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API (live)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#post-v1plays-with-song_play-v2-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /v1/plays with song_play v2 fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-v1rating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/rating
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-v1ratingclaim-guest-rating-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /v1/rating/claim (guest rating claim)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-v1ratinghistorydays90-paid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/rating/history?days=90 (paid)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-data-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the data lives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#browser-client-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browser client (built)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capture-data-motion-capture-per-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture Data (motion capture per run)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capture Data (motion capture per run)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-by-default-with-opt-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On by default, with opt-out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-capture-contains-planned-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a capture contains (planned format)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture-routes-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture routes (live)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifying-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifying it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps-as-of-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps (as of 2026-12-01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../themes-and-theme-kit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and Theme Kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vr-and-webcam-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VR and Webcam Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ugc-api-manager-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser API Manager (aerobeat-web-api)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../content-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beatsaver-boxing-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Boxing v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beatsaver-flow-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Flow v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/godot-era/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Godot-era archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-rating-measures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the rating measures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the rating measures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-does-not-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What does not count
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-rating-is-computed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the rating is computed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the rating is computed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expected-hit-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected hit rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#update-after-each-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update after each section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#difficulty-controller-built-not-yet-in-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Difficulty controller (built, not yet in the game)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switching-charts-mid-song-built-not-yet-in-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching charts mid-song (built, not yet in the game)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-athlete-score-0100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The athlete score (0–100)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The athlete score (0–100)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-keeps-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who keeps what
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API (live)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API (live)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#post-v1plays-with-song_play-v2-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /v1/plays with song_play v2 fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-v1rating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/rating
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-v1ratingclaim-guest-rating-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /v1/rating/claim (guest rating claim)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-v1ratinghistorydays90-paid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /v1/rating/history?days=90 (paid)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-data-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the data lives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#browser-client-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browser client (built)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capture-data-motion-capture-per-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture Data (motion capture per run)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capture Data (motion capture per run)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-by-default-with-opt-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On by default, with opt-out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-capture-contains-planned-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a capture contains (planned format)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture-routes-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture routes (live)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifying-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verifying it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps-as-of-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps (as of 2026-12-01)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="athlete-score-and-capture-data">Athlete Score and Capture Data<a class="headerlink" href="#athlete-score-and-capture-data" title="Permanent link">&para;</a></h1>
+<p>AeroBeat measures how skilled each athlete is. It uses that measure to pick the chart difficulty for them, so the game has no difficulty menu. This page explains the rating, the 0–100 <strong>athlete score</strong> shown to athletes, the API routes that store them, and <strong>Capture Data</strong>, which records an athlete's motion for each run.</p>
+<p>Facts are as of 2026-12-01. Each section says whether a part is <strong>live</strong> (deployed on <a href="https://api.aerobeat-workouts.com">https://api.aerobeat-workouts.com</a>), <strong>built</strong> (in a repo but not in the game yet) or <strong>planned</strong> (not built).</p>
+<h2 id="status-at-a-glance">Status at a glance<a class="headerlink" href="#status-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">State (2026-12-01)</th>
+<th style="text-align: left;">Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Rating math and difficulty controller</td>
+<td style="text-align: left;">Built, with simulated-athlete tests. Not wired into the game</td>
+<td style="text-align: left;"><code>aerobeat-web-gameplay/src/athlete-rating.js</code> (commit <code>21bdbf8</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mid-song chart switching (seams and live swap)</td>
+<td style="text-align: left;">Built. Not wired into the game</td>
+<td style="text-align: left;"><code>aerobeat-web-gameplay/src/chart-seam.js</code> (<code>e19f00d</code>), <code>aerobeat-web-content</code> (<code>7e43a13</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>song_play</code> v2 fields, <code>GET /v1/rating</code>, guest claim, rating history</td>
+<td style="text-align: left;"><strong>Live</strong>. Live end-to-end check passed</td>
+<td style="text-align: left;"><code>aerobeat-bsgen-service</code> (<code>b4ad303</code>), <code>aerobeat-vendor-aws</code> (<code>36bb33a</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Capture Data API (presigned upload, list, download, opt-out)</td>
+<td style="text-align: left;"><strong>Live</strong>. Live end-to-end check passed</td>
+<td style="text-align: left;">Same commits</td>
+</tr>
+<tr>
+<td style="text-align: left;">Browser API client (<code>postPlay</code>, <code>getRating</code>, <code>claimGuestRating</code>, <code>getRatingHistory</code>)</td>
+<td style="text-align: left;">Built, checked against the live API</td>
+<td style="text-align: left;"><code>aerobeat-web-api</code> (<code>e251eb6</code>, <code>e77bb70</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Privacy policy text for the rating and Capture Data</td>
+<td style="text-align: left;"><strong>Live</strong> on the website source</td>
+<td style="text-align: left;"><code>aerobeat-website</code> (<code>dea8b1c</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Game wiring: no Difficulty select, level indicator, end-of-song card, home badge, guest storage, posting plays</td>
+<td style="text-align: left;">Planned (slice 3). A gameplay panel layout proposal exists</td>
+<td style="text-align: left;"><code>aerobeat-web-assembly</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Dev mode overlay showing hidden ratings</td>
+<td style="text-align: left;">Planned (slice 4b). The account side (<code>devMode</code> in <code>/v1/me</code>) is live</td>
+<td style="text-align: left;"><code>aerobeat-web-assembly</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Game motion recorder and uploader</td>
+<td style="text-align: left;">Planned</td>
+<td style="text-align: left;">VR gameplay work in <code>aerobeat-web-assembly</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Replay viewer, ghost mode, keeping the best run per song</td>
+<td style="text-align: left;">Planned</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Chart:</strong> the notes for one song at one difficulty. The chart service (bsgen) makes five charts per song: Easy, Normal, Hard, Expert and ExpertPlus.</li>
+<li><strong>Stars:</strong> a chart's difficulty on a number scale. Easy is 2 stars and ExpertPlus is 6 stars, one star per step.</li>
+<li><strong>Rating (<code>R</code>):</strong> an athlete's skill, measured in the same stars. A rating of 4.0 means "plays a 4-star chart comfortably".</li>
+<li><strong>Doubt (<code>σ</code>, sigma):</strong> how unsure the rating is, in stars. A new rating is very unsure, so it moves fast.</li>
+<li><strong>Section:</strong> an 8-bar slice of a song. The rating updates once per section.</li>
+<li><strong>Rating key:</strong> which of the four ratings a play belongs to: <code>flow-webcam</code>, <code>flow-vr</code>, <code>boxing-webcam</code> or <code>boxing-vr</code>. Flow and Boxing are the two game modes; webcam and VR are the two counted input types.</li>
+<li><strong>Athlete score:</strong> the single 0–100 number shown to the athlete. It blends the four ratings.</li>
+<li><strong>Guest:</strong> someone who is not signed in.</li>
+</ul>
+<h2 id="what-the-rating-measures">What the rating measures<a class="headerlink" href="#what-the-rating-measures" title="Permanent link">&para;</a></h2>
+<p>The rating measures <strong>hit rate against an expected hit rate</strong>, not points. Points depend on note density and combo, which differ by chart. Hit rate compared with what someone at your rating should hit is fair across difficulties.</p>
+<p>"In flow" means hitting about 85% of notes. The game aims for the hardest chart where the athlete hits about that many.</p>
+<p>The idea is the Elo chess rating. The chart section is the opponent, and its star value is its strength. Doing better than expected raises the rating; doing worse lowers it.</p>
+<h3 id="what-does-not-count">What does not count<a class="headerlink" href="#what-does-not-count" title="Permanent link">&para;</a></h3>
+<p>These plays do not change the rating:</p>
+<ul>
+<li>Visual Test runs.</li>
+<li>Mouse, touch and keyboard input. Only webcam and VR count.</li>
+<li>Hands mode.</li>
+<li>Practice modifiers that remove notes. Modifiers such as <code>no_obstacles</code> still count, because they do not change hits.</li>
+<li>Songs abandoned in their first minute.</li>
+<li>Sections with fewer than 6 notes (too noisy).</li>
+</ul>
+<p>The game is responsible for applying these rules before it sends a play. The server only accepts the four rating keys.</p>
+<h2 id="how-the-rating-is-computed">How the rating is computed<a class="headerlink" href="#how-the-rating-is-computed" title="Permanent link">&para;</a></h2>
+<p>All of the math lives in one pure module: <code>aerobeat-web-gameplay/src/athlete-rating.js</code>. "Pure" means it has no network, clock or randomness, so the game and the server run the same file. The server keeps a copy at <code>aerobeat-bsgen-service/src/domain/athlete-rating.js</code>, marked "vendored from aerobeat-web-gameplay @ 21bdbf8; keep in sync".</p>
+<h3 id="expected-hit-rate">Expected hit rate<a class="headerlink" href="#expected-hit-rate" title="Permanent link">&para;</a></h3>
+<p>For an athlete at rating <code>R</code> playing a section of <code>D</code> stars:</p>
+<div class="highlight"><pre><span></span><code>expected(R, D) = 1 / (1 + exp((D − R) / 0.5 − ln(0.85 / 0.15)))
+</code></pre></div>
+<p>When <code>R</code> equals <code>D</code>, the expected hit rate is 85%. One star easier gives about 97%. One star harder gives about 43%.</p>
+<h3 id="section-result">Section result<a class="headerlink" href="#section-result" title="Permanent link">&para;</a></h3>
+<p>The section result <code>s</code> is weighted hits divided by notes:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Judgement</th>
+<th style="text-align: left;">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">great</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">good, almost</td>
+<td style="text-align: left;">0.75</td>
+</tr>
+<tr>
+<td style="text-align: left;">miss</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">bomb or wall contact</td>
+<td style="text-align: left;">0 (counts as one missed note)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="update-after-each-section">Update after each section<a class="headerlink" href="#update-after-each-section" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>R ← R + K · (s − expected(R, D)) · min(1, notes / 16)
+K = (0.15 + 0.6 · σ / 1.5), halved after 30 minutes of the session
+</code></pre></div>
+<ul>
+<li>A new rating starts at <code>R = 2.0</code> (Easy) and <code>σ = 1.5</code>. A new athlete can move up to about 0.75 stars per section. A settled athlete moves about 0.15.</li>
+<li>Each counted section shrinks <code>σ</code> by 2%, down to a floor of 0.25.</li>
+<li>Every 14 days without play adds 0.1 to <code>σ</code>, up to 1.0. A returning athlete therefore settles quickly again.</li>
+<li>A song's rating change is the sum of its section updates.</li>
+</ul>
+<p>The plan first said <code>σ</code> shrinks 7% per section. Simulation showed strong athletes then took 10–35 songs to converge, so the built code uses 2%.</p>
+<h3 id="difficulty-controller-built-not-yet-in-the-game">Difficulty controller (built, not yet in the game)<a class="headerlink" href="#difficulty-controller-built-not-yet-in-the-game" title="Permanent link">&para;</a></h3>
+<p>The controller runs in the game. At each boundary it decides which chart plays next.</p>
+<ul>
+<li><strong>Target:</strong> the hardest chart with expected hit rate of at least 85%. That is <code>floor(R)</code>, clamped to 2–6. While doubt is above its floor, the target is optimistic: <code>floor(R + σ − 0.25)</code>.</li>
+<li><strong>Start of song:</strong> the target chart. The first song of a session starts one step lower, as a warm-up.</li>
+<li><strong>Step up (slow):</strong> one step, only when the last two sections both scored at least 85% with no run of more than 3 misses.</li>
+<li><strong>Step down:</strong> one step when the last section scored below 70%.</li>
+<li><strong>Settling:</strong> no step up for 2 sections after a step down. This stops flip-flopping.</li>
+<li><strong>Fatigue is asymmetric.</strong> A session clock starts at the first song.</li>
+<li>First 20 minutes: misses mean the chart is too hard. 5 misses in the last 10 notes step down at the next 4-bar boundary. Two bad sections in a row allow a second step at once.</li>
+<li>20–30 minutes: the normal rules.</li>
+<li>After 30 minutes: misses probably mean tiredness. A step down needs two bad sections in a row, and the rating update uses half <code>K</code>.</li>
+<li>After 20 minutes, a step up needs three good sections. Step-ups stop for the rest of the song if the last 3 sections average 10 points below the session best on that chart.</li>
+<li><strong>ExpertPlus is the ceiling.</strong> Ratings above 6 are allowed, but the chart never goes past ExpertPlus.</li>
+</ul>
+<p>The simulation (<code>aerobeat-web-gameplay/scripts/validate-athlete-rating.js</code>, 8 seeds, 40 songs) converged athletes at 2.5, 4.0 and 5.8 stars to within ±0.3 stars in at most 0, 0 and 3 songs.</p>
+<h3 id="switching-charts-mid-song-built-not-yet-in-the-game">Switching charts mid-song (built, not yet in the game)<a class="headerlink" href="#switching-charts-mid-song-built-not-yet-in-the-game" title="Permanent link">&para;</a></h3>
+<p>All five charts of a bsgen song share one tempo and one beat grid. A check on 20 real songs confirmed this for all 20 (<code>aerobeat-bsgen-service/scripts/grid-check.js</code>). The game can therefore splice: old-chart notes before a switch time <code>T</code>, new-chart notes from <code>T</code> on.</p>
+<p><code>T</code> starts at an 8-bar boundary and may slide up to 8 beats later in half-beat steps. It must have no wall, arc or chain crossing it and a gap of at least 250 ms around it (Boxing: 360 ms, and no hand punching twice within 360 ms). On 5 real songs, a seam was found for 99% of Flow switches and 100% of Boxing switches. See the <code>aerobeat-web-gameplay</code> README section "Live chart swaps" for the function names.</p>
+<h2 id="the-athlete-score-0100">The athlete score (0–100)<a class="headerlink" href="#the-athlete-score-0100" title="Permanent link">&para;</a></h2>
+<p>Athletes see one number. It is computed in two steps:</p>
+<ol>
+<li><strong>Blend</strong> the four ratings, weighted by seconds played on each in the last 30 days. A rating with no play in 30 days drops out. With no play at all, the most recently used rating is shown. With no rating at all, the new-athlete value 2.0 is used.</li>
+<li><strong>Normalize:</strong> <code>score = clamp(round((R_blend − 1.5) / 5 × 100), 0, 100)</code>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Blended rating</th>
+<th style="text-align: left;">Athlete score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2.0 (new athlete, Easy)</td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">4.0 (Hard)</td>
+<td style="text-align: left;">50</td>
+</tr>
+<tr>
+<td style="text-align: left;">6.0 (comfortable on ExpertPlus)</td>
+<td style="text-align: left;">90</td>
+</tr>
+<tr>
+<td style="text-align: left;">6.5 or more</td>
+<td style="text-align: left;">100</td>
+</tr>
+</tbody>
+</table>
+<p>Internally the ratings stay on the star scale. Dev mode will show them as <code>R × 100</code> (Easy = 200, ExpertPlus = 600).</p>
+<h3 id="who-keeps-what">Who keeps what<a class="headerlink" href="#who-keeps-what" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Athlete</th>
+<th style="text-align: left;">What is kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Guest</td>
+<td style="text-align: left;">The four ratings live in the browser's <code>sessionStorage</code> for the session. Nothing is sent. A new browser session starts at 10 again (planned game behavior).</td>
+</tr>
+<tr>
+<td style="text-align: left;">Free (signed in)</td>
+<td style="text-align: left;">The rating is stored on the server and updated by each play. Play events are recorded.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paid</td>
+<td style="text-align: left;">Also the rating history (<code>GET /v1/rating/history</code>), for a planned "Trends" chart.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="api-live">API (live)<a class="headerlink" href="#api-live" title="Permanent link">&para;</a></h2>
+<p>Base URL: <a href="https://api.aerobeat-workouts.com">https://api.aerobeat-workouts.com</a>. All routes below need a signed-in athlete (<code>Authorization: Bearer &lt;Cognito ID token&gt;</code>); without one they return <code>401 unauthenticated</code>. The wider API is described in <a href="../generated-chart-service-api/">Generated Chart Service API</a>. Tiers and sign-in are in <a href="../account-identity-and-entitlements/">Account, Identity, and Entitlements</a>.</p>
+<h3 id="post-v1plays-with-song_play-v2-fields"><code>POST /v1/plays</code> with <code>song_play</code> v2 fields<a class="headerlink" href="#post-v1plays-with-song_play-v2-fields" title="Permanent link">&para;</a></h3>
+<p><code>POST /v1/plays</code> and <code>POST /v1/activity</code> are the same route. It records one play event in the DynamoDB table <code>aerobeat-activity</code>. Activity events are now schema version 2. Version-1 events (without the fields below) are still accepted.</p>
+<p>Fields added in v2:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ratingKey</code></td>
+<td style="text-align: left;"><code>flow-webcam</code>, <code>flow-vr</code>, <code>boxing-webcam</code> or <code>boxing-vr</code></td>
+<td style="text-align: left;">Any other value is <code>400 invalid_request</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sections</code></td>
+<td style="text-align: left;">array of <code>{stars, notes, s}</code></td>
+<td style="text-align: left;">At most 64 are kept. <code>stars</code> 0–10, <code>notes</code> 0–10000, <code>s</code> 0–1; entries out of range are dropped</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>accuracy</code></td>
+<td style="text-align: left;">number 0–100</td>
+<td style="text-align: left;">Weighted hits ÷ notes served, as a percentage</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>avgStars</code></td>
+<td style="text-align: left;">number 0–10</td>
+<td style="text-align: left;">Section stars weighted by notes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rating</code></td>
+<td style="text-align: left;"><code>{before, after}</code></td>
+<td style="text-align: left;">Set by the server, not trusted from the client</td>
+</tr>
+</tbody>
+</table>
+<p>When a <code>song_play</code> has a <code>ratingKey</code> and at least one section, the server:</p>
+<ol>
+<li>sums the athlete's seconds played per rating key over the last 30 days;</li>
+<li>loads the athlete's rating record, applies idle-time doubt, then applies each section with the shared module;</li>
+<li>stores the new record and writes <code>rating: {before, after}</code> into the event;</li>
+<li>returns <code>201 {id, rating}</code>, where <code>rating</code> has the same shape as <code>GET /v1/rating</code>.</li>
+</ol>
+<p>The client sends a section summary, not raw hits. The server bounds each field but does not try to detect cheating in v1.</p>
+<h3 id="get-v1rating"><code>GET /v1/rating</code><a class="headerlink" href="#get-v1rating" title="Permanent link">&para;</a></h3>
+<p>Returns the athlete's rating view:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"ratings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"flow-webcam"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"R"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.31</span><span class="p">,</span><span class="w"> </span><span class="nt">"sigma"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.38</span><span class="p">,</span><span class="w"> </span><span class="nt">"sections"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"flow-vr"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"boxing-webcam"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"boxing-vr"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"playSeconds30d"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"flow-webcam"</span><span class="p">:</span><span class="w"> </span><span class="mi">180</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"blended"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.31</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-01T19:00:00.000Z"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A rating the athlete has never played is <code>null</code>. The values above are an example, not real data.</p>
+<h3 id="post-v1ratingclaim-guest-rating-claim"><code>POST /v1/rating/claim</code> (guest rating claim)<a class="headerlink" href="#post-v1ratingclaim-guest-rating-claim" title="Permanent link">&para;</a></h3>
+<p>Body: <code>{"ratings": {"&lt;ratingKey&gt;": {"R": …, "sigma": …, "sections": …}}}</code>.</p>
+<p>This lets a guest who signs up keep the rating they earned in the browser session. The server adopts it only once per account, and only while the account has no rating. It bounds what it adopts:</p>
+<ul>
+<li><code>R</code> is limited to 0–6.5;</li>
+<li><code>sigma</code> is limited to 0.5–1.5, so a claimed rating stays unsure and settles on real play;</li>
+<li><code>sections</code> is limited to 0–10000.</li>
+</ul>
+<p>It returns the rating view on success. A second claim, or a claim on an account that already has a rating, returns <code>400 invalid_request</code>.</p>
+<h3 id="get-v1ratinghistorydays90-paid"><code>GET /v1/rating/history?days=90</code> (paid)<a class="headerlink" href="#get-v1ratinghistorydays90-paid" title="Permanent link">&para;</a></h3>
+<p>Returns <code>{days, points: [{day, ratingKey, R}]}</code>, one point per day and rating key, built from the <code>rating.after</code> value of play events. <code>days</code> defaults to 90 and is limited to 1–365. Free athletes get <code>403 forbidden_tier</code>. Paid and admin tiers are allowed.</p>
+<h3 id="where-the-data-lives">Where the data lives<a class="headerlink" href="#where-the-data-lives" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Data</th>
+<th style="text-align: left;">Store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Rating record</td>
+<td style="text-align: left;">DynamoDB table <code>aerobeat-meta</code>, item <code>pk = rating#&lt;athleteId&gt;</code>, attribute <code>rec</code> = <code>{ratings: {&lt;key&gt;: {R, sigma, sections, updatedAt}}, playSeconds30d, mostRecentKey, claimedAt?, updatedAt}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Play events (including sections and rating before/after)</td>
+<td style="text-align: left;">DynamoDB table <code>aerobeat-activity</code>, one item per event (<code>athleteId</code>, <code>sk</code> = event id)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Athlete preferences (<code>captureOptOut</code>)</td>
+<td style="text-align: left;">DynamoDB table <code>aerobeat-athletes</code>, attribute <code>prefs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Capture files</td>
+<td style="text-align: left;">Private S3 bucket <code>aerobeat-charts-&lt;account&gt;</code>, keys <code>captures/&lt;athleteId&gt;/&lt;captureId&gt;.bin.gz</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="browser-client-built">Browser client (built)<a class="headerlink" href="#browser-client-built" title="Permanent link">&para;</a></h3>
+<p><code>aerobeat-web-api</code> wraps these routes:</p>
+<div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">postPlay</span><span class="p">({</span><span class="w"> </span><span class="nx">song</span><span class="p">,</span><span class="w"> </span><span class="nx">ratingKey</span><span class="p">,</span><span class="w"> </span><span class="nx">sections</span><span class="p">,</span><span class="w"> </span><span class="nx">accuracy</span><span class="p">,</span><span class="w"> </span><span class="nx">avgStars</span><span class="p">,</span><span class="w"> </span><span class="nx">durationSec</span><span class="p">,</span><span class="w"> </span><span class="nx">completed</span><span class="w"> </span><span class="p">});</span><span class="w"> </span><span class="c1">// POST /v1/plays</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">getRating</span><span class="p">();</span><span class="w">                    </span><span class="c1">// GET /v1/rating</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">claimGuestRating</span><span class="p">(</span><span class="nx">guestRatings</span><span class="p">);</span><span class="w"> </span><span class="c1">// POST /v1/rating/claim</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">getRatingHistory</span><span class="p">(</span><span class="mf">90</span><span class="p">);</span><span class="w">           </span><span class="c1">// GET /v1/rating/history?days=90</span>
+</code></pre></div>
+<p>When signed out, <code>postPlay</code> and <code>getRating</code> return <code>null</code> and send nothing, because guests keep ratings in <code>sessionStorage</code>.</p>
+<h2 id="capture-data-motion-capture-per-run">Capture Data (motion capture per run)<a class="headerlink" href="#capture-data-motion-capture-per-run" title="Permanent link">&para;</a></h2>
+<p><strong>Capture Data</strong> records an athlete's movement for each song and uploads it after the song. Its purpose is replaying runs and reproducing bugs now, and "ghost mode" (playing against your own past run) later.</p>
+<p>As of 2026-12-01, the <strong>API and storage are live</strong>. The <strong>game recorder is not built</strong>, so no real gameplay captures exist yet.</p>
+<h3 id="on-by-default-with-opt-out">On by default, with opt-out<a class="headerlink" href="#on-by-default-with-opt-out" title="Permanent link">&para;</a></h3>
+<p>Capture Data is <strong>on for every signed-in athlete unless they turn it off</strong> (Derrick's decision, 2026-12-01). Guests are never captured.</p>
+<ul>
+<li><code>GET /v1/me</code> returns <code>capture: true</code> or <code>false</code>, and the athlete's <code>prefs</code>.</li>
+<li><code>PUT /v1/me/prefs</code> with <code>{"captureOptOut": true}</code> turns it off. <code>{"captureOptOut": false}</code> turns it back on. <code>captureOptOut</code> is the only preference today.</li>
+<li>With capture off, <code>POST /v1/captures</code> returns <code>403</code>.</li>
+</ul>
+<h3 id="what-a-capture-contains-planned-format">What a capture contains (planned format)<a class="headerlink" href="#what-a-capture-contains-planned-format" title="Permanent link">&para;</a></h3>
+<p>The format below comes from the Capture Data plan. The game recorder that writes it is not built yet.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Rate</th>
+<th style="text-align: left;">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Header</td>
+<td style="text-align: left;">once</td>
+<td style="text-align: left;">athlete id, map (<code>provider:id</code>), chart, mode, input (VR or webcam), app version, device, start time</td>
+</tr>
+<tr>
+<td style="text-align: left;">VR tracks</td>
+<td style="text-align: left;">72 Hz</td>
+<td style="text-align: left;">head and both controllers: position (3 floats) and rotation (quaternion, 4 floats)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Webcam tracks</td>
+<td style="text-align: left;">about 15 Hz</td>
+<td style="text-align: left;">33 pose landmarks × (x, y, z, visibility). Never video or images</td>
+</tr>
+<tr>
+<td style="text-align: left;">Judge events</td>
+<td style="text-align: left;">per note</td>
+<td style="text-align: left;">note id, time, verdict, timing error in ms</td>
+</tr>
+</tbody>
+</table>
+<p>Files are binary float frames with a JSON header, gzipped. The estimated size is 0.5–1.5 MB per song.</p>
+<h3 id="capture-routes-live">Capture routes (live)<a class="headerlink" href="#capture-routes-live" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>POST /v1/captures</code> returns <code>201 {captureId, uploadUrl, expiresIn: 3600, maxBytes}</code>. <code>uploadUrl</code> is a presigned S3 PUT URL valid for one hour. The game uploads the file straight to S3 with <code>content-type: application/octet-stream</code>. This avoids the API's 6 MB request limit.</li>
+<li><code>POST /v1/captures/:id/complete</code> with <code>{map, mode, input, durationSec, bytes}</code> records a <code>capture</code> event in <code>aerobeat-activity</code>. It is safe to retry; a repeat returns <code>{recorded: true, repeat: true}</code>.</li>
+<li><code>GET /v1/captures?map=&lt;provider:id&gt;</code> lists the athlete's own captures.</li>
+<li><code>GET /v1/captures/:id</code> returns a presigned download URL, valid for one hour, for the athlete's own capture.</li>
+</ol>
+<h3 id="retention">Retention<a class="headerlink" href="#retention" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Capture files are deleted automatically <strong>after 90 days</strong> by an S3 lifecycle rule on the <code>captures/</code> prefix.</li>
+<li><strong>Planned:</strong> keep each athlete's <strong>best run per song</strong> (pinned) beyond 90 days, until they turn Capture Data off or delete their account. The privacy policy already promises this. The server has no pinning yet, so today every capture expires at 90 days.</li>
+</ul>
+<h2 id="privacy">Privacy<a class="headerlink" href="#privacy" title="Permanent link">&para;</a></h2>
+<p>The public privacy policy (<a href="https://www.aerobeat-workouts.com/legal/privacy/">https://www.aerobeat-workouts.com/legal/privacy/</a>, source <code>aerobeat-website/legal/privacy/index.html</code>) says, as of 2026-12-01:</p>
+<ul>
+<li><strong>Athlete rating:</strong> for signed-in athletes, a skill estimate computed from how they play each section of a song, used to pick the right difficulty.</li>
+<li><strong>Capture Data:</strong> for signed-in athletes who have not turned it off, head and hand positions in VR, or body landmarks computed from the camera, <strong>never video or images</strong>. Used to replay runs, fix bugs and play against past runs. Deleted after 90 days, except the best run on each song. It can be turned off at any time.</li>
+<li>Activity data is only ever shown as totals across all athletes.</li>
+<li>Account deletion is on request by email, within 30 days.</li>
+</ul>
+<p>Leaderboards are planned to rank song scores only within the same mode and input. The rating itself is never shown to other athletes today.</p>
+<h2 id="verifying-it-works">Verifying it works<a class="headerlink" href="#verifying-it-works" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Server unit tests:</strong> <code>cd aerobeat-bsgen-service &amp;&amp; npm test</code> (120 tests at <code>b4ad303</code>; rating and capture tests are in <code>test/rating-capture.test.js</code>).</li>
+<li><strong>Rating model simulation:</strong> <code>aerobeat-web-gameplay/scripts/validate-athlete-rating.js</code>.</li>
+<li><strong>Live end-to-end check:</strong> <code>aerobeat-vendor-aws/ops/e2e-rating-capture.sh</code>. It signs in as a dev test account (credentials come from AWS Secrets Manager; never print them), exercises claim, plays, rating, history, capture upload, download and opt-out, and then resets that account. It passed 19/19 at <code>36bb33a</code>.</li>
+<li><strong>Live client check:</strong> <code>aerobeat-web-api/scripts/live-rating.mjs</code> (needs a dev account ID token in <code>AEROBEAT_TOKEN</code>).</li>
+<li><strong>Quick smoke test:</strong> <code>curl -s https://api.aerobeat-workouts.com/v1/rating</code> should return <code>401 {"code":"unauthenticated",…}</code>. A <code>404</code> means the rating routes are not deployed.</li>
+</ul>
+<h2 id="known-gaps-as-of-2026-12-01">Known gaps (as of 2026-12-01)<a class="headerlink" href="#known-gaps-as-of-2026-12-01" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The game does not use any of this yet.</strong> It still has a Difficulty select and sends no plays.</li>
+<li><strong>The 90-day capture lifecycle rule and the bucket CORS rule for browser uploads are not in <code>aerobeat-vendor-aws/ops/deploy.sh</code>.</strong> That script sets the bucket lifecycle with a full replacement that only lists the 1-day <code>transient-audio/</code> rule. Re-running it could remove the 90-day <code>captures/</code> rule. Check the bucket lifecycle after any redeploy.</li>
+<li><strong>Best-run pinning and capture deletion on account deletion are not implemented</strong>, although the privacy policy and plan describe them.</li>
+<li><strong>The 10 MB upload cap is not enforced</strong> by the presigned URL; the server signs the PUT without a size condition.</li>
+<li><strong>Server and game can disagree on late-session play.</strong> The server applies sections with session minutes counted from the start of each song, so its half-<code>K</code> rule only applies inside one very long song. The game uses the real session clock.</li>
+<li><strong>The server's copy of the rating module must be kept in sync by hand</strong> with <code>aerobeat-web-gameplay</code>.</li>
+</ul>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>aerobeat-web-assembly/.plans/2026-12-01-athlete-score.md</li>
+<li>gambit-bsgen/.plans/2026-12-01-aerobeat-capture-data.md</li>
+<li>aerobeat-web-gameplay/src/athlete-rating.js</li>
+<li>aerobeat-web-gameplay/README.md</li>
+<li>aerobeat-bsgen-service/src/domain/athlete-rating.js</li>
+<li>aerobeat-bsgen-service/src/domain/rating.js</li>
+<li>aerobeat-bsgen-service/src/domain/activity.js</li>
+<li>aerobeat-bsgen-service/src/api/handler.js</li>
+<li>aerobeat-bsgen-service/test/rating-capture.test.js</li>
+<li>aerobeat-bsgen-service git log (commits b4ad303, 54cca75, 955b949)</li>
+<li>aerobeat-vendor-aws/src/index.js</li>
+<li>aerobeat-vendor-aws/src/lambda.js</li>
+<li>aerobeat-vendor-aws/ops/deploy.sh</li>
+<li>aerobeat-vendor-aws/ops/e2e-rating-capture.sh</li>
+<li>aerobeat-web-api/src/index.js</li>
+<li>aerobeat-web-api/README.md</li>
+<li>aerobeat-web-api/scripts/live-rating.mjs</li>
+<li>aerobeat-website/legal/privacy/index.html (commit dea8b1c)</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

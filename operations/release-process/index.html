@@ -1,0 +1,4071 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://aerobeat-workouts.github.io/aerobeat-docs/operations/release-process/">
+      
+      
+        <link rel="prev" href="../verification-standard/">
+      
+      
+        <link rel="next" href="../recovery-runbook/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Release Process - AeroBeat Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#release-process" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AeroBeat Documentation" class="md-header__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AeroBeat Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Release Process
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AeroBeat Documentation" class="md-nav__button md-logo" aria-label="AeroBeat Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AeroBeat Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AeroBeat-Workouts/aerobeat-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Licensing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/engineers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Engineers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/creative/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Creatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/commercial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Commercial Partners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For Hardware Vendors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attribution Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CLA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licensing/CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of Conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Start Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Standard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Process
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#terms-used-on-this-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms used on this page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-game-is-hosted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the game is hosted
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-00x-release-ships-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a 0.0.x release ships today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How a 0.0.x release ships today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-set-the-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Set the version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-make-every-sibling-clean-and-pushed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Make every sibling clean and pushed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-run-the-source-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Run the source checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-build-and-sign" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Build and sign
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-run-the-focused-checks-on-the-signed-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Run the focused checks on the signed build
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-freeze-the-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Freeze the snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-publish-and-invalidate-the-cdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Publish and invalidate the CDN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-check-what-is-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Check what is live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback today
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-release-fingerprint-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The release fingerprint check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The release fingerprint check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-older-raw-release-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The older raw release proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-pages-staging-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review pages (staging today)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-new-release-process-policy-from-010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The new release process (policy from 0.1.0)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The new release process (policy from 0.1.0)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#freezes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Freezes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gates-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gates, in order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-notes-tags-and-the-github-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release notes, tags and the GitHub Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-built-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not built yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recovery-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recovery Runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/contributing_workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/modding_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creator Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choreography
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Choreography
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choreography/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cosmetics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosmetics (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Game Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Art
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Art
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/art/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Economy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/economy/currency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workout Points (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/glossary/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gameplay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gameplay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/boxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gameplay/view-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    View Modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gamification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gamification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/gamification/quests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quests (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Input System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/input-system/agnostic-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meta
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Meta
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profile Hub (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/meta/locker_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Locker Room (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_9" id="__nav_7_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modifiers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modifiers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/modifiers/difficulty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Difficulty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_10" id="__nav_7_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Releases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/releases/digital-stores-and-arcades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stores & Arcades (future)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_11" id="__nav_7_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/roadmap/future-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_12" id="__nav_7_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Social
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Social
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/social/crews/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crews (planned)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_13" id="__nav_7_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Content
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Content
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gdd/user-content/community-creations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community Creations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/status-2026-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status (November 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/repository-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/repo-structure-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repo Structure Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/account-identity-and-entitlements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account, Identity, and Entitlements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/backend_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/generated-chart-service-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generated Chart Service API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/playlists-and-curation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playlists and Curation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/athlete-score/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Athlete Score
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/themes-and-theme-kit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and Theme Kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/vr-and-webcam-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VR and Webcam Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/ugc-api-manager-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser API Manager (aerobeat-web-api)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/content-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Content Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/beatsaver-boxing-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Boxing v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/beatsaver-flow-v1-conversion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BeatSaver to Flow v1 Conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../archive/godot-era/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Godot-era archive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#terms-used-on-this-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms used on this page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-game-is-hosted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the game is hosted
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-00x-release-ships-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a 0.0.x release ships today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How a 0.0.x release ships today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-set-the-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Set the version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-make-every-sibling-clean-and-pushed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Make every sibling clean and pushed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-run-the-source-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Run the source checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-build-and-sign" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Build and sign
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-run-the-focused-checks-on-the-signed-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Run the focused checks on the signed build
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-freeze-the-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Freeze the snapshot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-publish-and-invalidate-the-cdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Publish and invalidate the CDN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-check-what-is-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Check what is live
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback today
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-release-fingerprint-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The release fingerprint check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The release fingerprint check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-older-raw-release-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The older raw release proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-pages-staging-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review pages (staging today)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-new-release-process-policy-from-010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The new release process (policy from 0.1.0)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The new release process (policy from 0.1.0)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#freezes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Freezes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gates-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gates, in order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#release-notes-tags-and-the-github-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release notes, tags and the GitHub Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-built-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not built yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="release-process">Release Process<a class="headerlink" href="#release-process" title="Permanent link">&para;</a></h1>
+<p>This page explains how an AeroBeat game build reaches the public site, how to check it and how to roll it back. Facts are as of 2026-12-01.</p>
+<p>There are two processes right now:</p>
+<ul>
+<li><strong>Today (0.0.x):</strong> a signed build is copied to the site by one deploy script. The live game is <strong>0.0.158</strong>. This is what actually runs, and what you use in an emergency.</li>
+<li><strong>New process (from 0.1.0):</strong> Derrick approved a release process on 2026-12-01. It adds semantic versions, candidate branches, fixed freezes, staging, a human gate and immutable kept releases. <strong>Most of its tooling is not built yet.</strong> A Release Lead is building it on branch <code>release-tooling</code>.</li>
+</ul>
+<p>Both are described below. Read <a href="../verification-standard/">Verification Standard</a> first if you are about to ship anything. It sets the end-to-end test and golden rules that every release gate depends on.</p>
+<h2 id="terms-used-on-this-page">Terms used on this page<a class="headerlink" href="#terms-used-on-this-page" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Assembly:</strong> the repo <code>aerobeat-web-assembly</code>. It composes the game from sibling packages (<code>aerobeat-web-renderer</code>, <code>aerobeat-web-gameplay</code> and others) and builds the page the athlete opens.</li>
+<li><strong>Linked sibling:</strong> a package the assembly depends on with a <code>file:../aerobeat-web-*</code> link in <code>package.json</code>. There are 14. The build uses whatever is checked out in each sibling folder, so their state matters.</li>
+<li><strong>Signed build:</strong> the output of <code>npm run build:friend-game</code>. A script records the SHA-256 of every file and the commit of every linked sibling in <code>friend-game-bundle-manifest.json</code>.</li>
+<li><strong>Build stamp:</strong> a string like <code>FRIEND-GAME-CPU-0.0.158-11cd43dc63635640d7453ea4</code>. It is the package version plus a hash of all source commits. It is compiled into the entry script, so you can read it from the live site.</li>
+<li><strong>Frozen snapshot:</strong> a copy of a signed build kept under <code>aerobeat-web-assembly/.tmp/cpu-r&lt;NNN&gt;-verified-&lt;commit&gt;/</code>. Snapshots are never edited. They are what gets deployed and what you roll back to.</li>
+<li><strong>Release fingerprint:</strong> a SHA-256 over the assembly's sources plus the exact commit and tree of each pinned sibling. It is computed by <code>scripts/release-fingerprint.js</code>.</li>
+<li><strong>Tuple:</strong> the planned file that pins every repo's commit and version for one release. Not built yet.</li>
+<li><strong>CDN:</strong> Amazon CloudFront, which serves the site from S3 storage.</li>
+</ul>
+<h2 id="where-the-game-is-hosted">Where the game is hosted<a class="headerlink" href="#where-the-game-is-hosted" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Live site:</strong> <a href="https://www.aerobeat-workouts.com">https://www.aerobeat-workouts.com</a>. The bare domain redirects to <code>www</code>.</li>
+<li><strong>Storage:</strong> a private S3 bucket named <code>aerobeat-site-&lt;AWS account&gt;</code>. Only CloudFront may read it.</li>
+<li><strong>CDN:</strong> one CloudFront distribution whose comment is <code>aerobeat-site</code>. It also serves <code>/legal/</code> and <code>/review/</code>.</li>
+<li><strong>Credentials:</strong> the AWS CLI profile <code>aerobeat</code> on the agent machine <strong>pico</strong>. All resources are tagged <code>project=aerobeat</code>. See <a href="../../architecture/security/">Security</a> for what that profile may change.</li>
+<li><strong>Owner of the site infrastructure:</strong> the bsgen/API Lead. The deploy script lives in <code>aerobeat-website/ops/deploy.sh</code>.</li>
+</ul>
+<p>The site root is the game build. <code>/legal/</code> holds the privacy policy and terms from <code>aerobeat-website/legal/</code>. <code>/review/</code> holds review pages; the game deploy never touches it.</p>
+<p>Before 2026-11-30 the public link was a Tailscale Funnel on pico, served by systemd user units (for example <code>aerobeat-r153-abprobe</code> on loopback port 4216) running <code>scripts/serve-friend-game.js</code>. Old README sections and plans still describe that path. As of 2026-12-01 the public game is the S3 and CloudFront site.</p>
+<p>To find the distribution ID when you need it:</p>
+<div class="highlight"><pre><span></span><code>aws<span class="w"> </span>--profile<span class="w"> </span>aerobeat<span class="w"> </span>cloudfront<span class="w"> </span>list-distributions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--query<span class="w"> </span><span class="s2">"DistributionList.Items[?Comment=='aerobeat-site'].Id | [0]"</span><span class="w"> </span>--output<span class="w"> </span>text
+</code></pre></div>
+<h2 id="how-a-00x-release-ships-today">How a 0.0.x release ships today<a class="headerlink" href="#how-a-00x-release-ships-today" title="Permanent link">&para;</a></h2>
+<p>This is the path that produced 0.0.158. Run it from <code>~/.dsh/projects/aerobeat/aerobeat-web-assembly</code> on <code>main</code> unless a step says otherwise.</p>
+<h3 id="1-set-the-version">1. Set the version<a class="headerlink" href="#1-set-the-version" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>version:patch
+</code></pre></div>
+<p>This bumps <code>package.json</code>, <code>package-lock.json</code> and the <code>aerobeat-release-proof</code> meta tag in <code>index.html</code>. Then change the exact version literal in <code>scripts/validate-shared-hash-provenance.js</code> (the line <code>assert.equal(packageJson.version, "0.0.158", ...)</code>). That test fails on purpose until the literal matches. Commit both changes.</p>
+<h3 id="2-make-every-sibling-clean-and-pushed">2. Make every sibling clean and pushed<a class="headerlink" href="#2-make-every-sibling-clean-and-pushed" title="Permanent link">&para;</a></h3>
+<p>The signing step refuses a dirty sibling. The fingerprint check also requires each pinned sibling to sit exactly on its pinned commit, and on <code>origin/main</code>. Commit and push sibling work first.</p>
+<h3 id="3-run-the-source-checks">3. Run the source checks<a class="headerlink" href="#3-run-the-source-checks" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>check<span class="w">        </span><span class="c1"># JSDoc types, import boundaries, component rules, console noise, CV doc coherence</span>
+npm<span class="w"> </span><span class="nb">test</span><span class="w">             </span><span class="c1"># check + test:unit (about fifty validators, including the fingerprint check)</span>
+npm<span class="w"> </span>run<span class="w"> </span>test:browser<span class="w"> </span><span class="c1"># long Chromium suite; run when the change touches rendering or play</span>
+</code></pre></div>
+<h3 id="4-build-and-sign">4. Build and sign<a class="headerlink" href="#4-build-and-sign" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>build:friend-game
+</code></pre></div>
+<p>This builds into <code>dist-friend-game/</code> and then runs <code>scripts/write-friend-game-bundle-manifest.js</code>. It fails if any of the 15 repos (assembly plus 14 siblings) is dirty, if any expected asset is missing, or if diagnostic pages, source maps or GPU experiments slipped in. It prints <code>Signed &lt;N&gt; files in dist-friend-game</code> (59 files for recent releases).</p>
+<h3 id="5-run-the-focused-checks-on-the-signed-build">5. Run the focused checks on the signed build<a class="headerlink" href="#5-run-the-focused-checks-on-the-signed-build" title="Permanent link">&para;</a></h3>
+<p>Run the end-to-end checks for what changed, against <code>dist-friend-game</code>. Examples from recent releases:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>test:bomb-core<span class="w">          </span><span class="c1"># 0.0.158</span>
+npm<span class="w"> </span>run<span class="w"> </span>test:disk-recording<span class="w">     </span><span class="c1"># 0.0.157</span>
+npm<span class="w"> </span>run<span class="w"> </span>test:movement-replay<span class="w">    </span><span class="c1"># signed Download Data -&gt; Test replay</span>
+</code></pre></div>
+<h3 id="6-freeze-the-snapshot">6. Freeze the snapshot<a class="headerlink" href="#6-freeze-the-snapshot" title="Permanent link">&para;</a></h3>
+<p>Copy the signed build to its permanent name and never touch it again. The naming used so far is <code>cpu-r&lt;patch&gt;-verified-&lt;short commit&gt;</code>:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>-a<span class="w"> </span>dist-friend-game<span class="w"> </span>.tmp/cpu-r158-verified-4ac9ba3
+</code></pre></div>
+<h3 id="7-publish-and-invalidate-the-cdn">7. Publish and invalidate the CDN<a class="headerlink" href="#7-publish-and-invalidate-the-cdn" title="Permanent link">&para;</a></h3>
+<p>Derrick approves each public publication. Then, from <code>~/.dsh/projects/aerobeat/aerobeat-website</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>ops/deploy.sh<span class="w"> </span>../aerobeat-web-assembly/.tmp/cpu-r158-verified-4ac9ba3
+</code></pre></div>
+<p>The script is safe to rerun. It:</p>
+<ol>
+<li>Copies the build plus <code>legal/</code> into a temporary folder.</li>
+<li>Syncs <code>assets/</code> to S3 with one-year immutable caching, and everything else with <code>no-cache</code>. Both syncs use <code>--delete</code>. The root sync excludes <code>review/*</code>.</li>
+<li>Fixes content types for <code>.wasm</code>, <code>.task</code> and <code>.glb</code> files.</li>
+<li>Ensures the certificate, CloudFront distribution, security-header policies and the <code>www</code> redirect exist.</li>
+<li><strong>Invalidates the CDN</strong> with <code>create-invalidation --paths "/*"</code> on the existing distribution.</li>
+<li>Sets the bucket policy and DNS records.</li>
+</ol>
+<p>If you only need to clear the cache (for example after a manual fix), run the invalidation alone:</p>
+<div class="highlight"><pre><span></span><code>aws<span class="w"> </span>--profile<span class="w"> </span>aerobeat<span class="w"> </span>cloudfront<span class="w"> </span>create-invalidation<span class="w"> </span>--distribution-id<span class="w"> </span>&lt;distribution-id&gt;<span class="w"> </span>--paths<span class="w"> </span><span class="s2">"/*"</span>
+</code></pre></div>
+<h3 id="8-check-what-is-live">8. Check what is live<a class="headerlink" href="#8-check-what-is-live" title="Permanent link">&para;</a></h3>
+<p>Confirm the live entry script carries the expected build stamp:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">ENTRY</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>https://www.aerobeat-workouts.com/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'assets/index-[^"]*\.js'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span>
+curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://www.aerobeat-workouts.com/</span><span class="nv">$ENTRY</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span>-m1<span class="w"> </span><span class="s1">'FRIEND-GAME-CPU-[0-9.]*-[0-9a-f]*'</span>
+</code></pre></div>
+<p>On 2026-12-01 this printed <code>FRIEND-GAME-CPU-0.0.158-11cd43dc63635640d7453ea4</code>. Past releases also compared the SHA-256 of the live HTML and entry script with the frozen snapshot files.</p>
+<p><strong>Do not trust the <code>aerobeat-release-proof</code> meta tag.</strong> On 2026-12-01 the live HTML said <code>0.0.153</code> while the game was 0.0.158. The build stamp is the reliable version. The new process removes that tag.</p>
+<h3 id="rollback-today">Rollback today<a class="headerlink" href="#rollback-today" title="Permanent link">&para;</a></h3>
+<p>Redeploy the previous frozen snapshot with the same command:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>ops/deploy.sh<span class="w"> </span>../aerobeat-web-assembly/.tmp/cpu-r157-verified-1b3596c
+</code></pre></div>
+<p>The previous release is only as safe as its snapshot folder. Do not delete <code>.tmp/cpu-r*-verified-*</code> folders. Because <code>deploy.sh</code> syncs with <code>--delete</code>, the old release's hashed assets are removed from S3 at each deploy; the snapshot on pico is the only copy.</p>
+<h2 id="the-release-fingerprint-check">The release fingerprint check<a class="headerlink" href="#the-release-fingerprint-check" title="Permanent link">&para;</a></h2>
+<p><code>scripts/release-fingerprint.js</code> pins 10 siblings by commit and tree: web-hash, web-vendor-beatsaver, web-content-authoring, web-content, web-audio, web-contracts, web-renderer, web-gameplay, web-input and web-ui. It hashes <code>index.html</code>, <code>package-lock.json</code>, <code>vite.config.js</code> and the <code>src/</code> and <code>assets/</code> folders of the assembly and of every linked package. It throws if a pinned sibling is on another commit or has uncommitted changes (one exception: an unstaged <code>.beads/interactions.jsonl</code>).</p>
+<p>Run the full check, which is also part of <code>npm test</code>:</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>scripts/validate-shared-hash-provenance.js
+</code></pre></div>
+<p>It also checks that each pinned commit equals the sibling's <code>origin/main</code> and public <code>main</code>, and that the version literal matches <code>package.json</code>.</p>
+<p>Print just the fingerprint:</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>--input-type<span class="o">=</span>module<span class="w"> </span>-e<span class="w"> </span><span class="s2">"const m = await import('./scripts/release-fingerprint.js'); console.log(m.computeReleaseFingerprint())"</span>
+</code></pre></div>
+<p>If it fails with <code>Release dependency provenance drifted for &lt;package&gt;</code>, the sibling moved past its pin. Either check out the pinned commit in that sibling (only if you own that work), or update the pin to the new commit and tree:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>-C<span class="w"> </span>../aerobeat-web-content-authoring<span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="w"> </span>HEAD^<span class="o">{</span>tree<span class="o">}</span>
+</code></pre></div>
+<p>As of 2026-12-01 the check fails in the canonical checkout: <code>aerobeat-web-content-authoring</code> is at <code>58ebd04</code>, but the pin is <code>8ad8488</code>. The <code>release-tooling</code> branch carries updated pins for content-authoring, content and gameplay.</p>
+<h3 id="the-older-raw-release-proof">The older raw release proof<a class="headerlink" href="#the-older-raw-release-proof" title="Permanent link">&para;</a></h3>
+<p><code>npm run build-release</code> (<code>scripts/build-release.js</code>) writes an unminified build to <code>release/raw/&lt;version&gt;/</code> with <code>aerobeat-release-proof.json</code>. The target folder is claimed once and never overwritten. Set the base path explicitly:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">AEROBEAT_BASE_PATH</span><span class="o">=</span>/<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build-release
+</code></pre></div>
+<p>This path was used up to raw <code>0.0.70</code>. Later public releases used the signed build above. <code>npm run submit-release-to-github</code> only writes a dry-run JSON for version <code>0.0.1</code>; it never created a GitHub Release. As of 2026-12-01 the assembly repo has no GitHub Releases.</p>
+<h2 id="review-pages-staging-today">Review pages (staging today)<a class="headerlink" href="#review-pages-staging-today" title="Permanent link">&para;</a></h2>
+<p>Review pages are published separately under <code>/review/</code>, which the game deploy leaves alone. Both scripts sync to S3 and then invalidate only their own paths.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">What</th>
+<th style="text-align: left;">Script (in <code>aerobeat-web-assembly</code>)</th>
+<th style="text-align: left;">URL</th>
+<th style="text-align: left;">Invalidated path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Theme demos, VR visual test, VR menu handoff</td>
+<td style="text-align: left;"><code>design/publish-review.sh</code></td>
+<td style="text-align: left;"><a href="https://www.aerobeat-workouts.com/review/">https://www.aerobeat-workouts.com/review/</a></td>
+<td style="text-align: left;"><code>/review/*</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Menu integration build (branch <code>menu-integration</code>)</td>
+<td style="text-align: left;"><code>scripts/build-integration-review.sh</code>, then <code>design/publish-integration.sh</code></td>
+<td style="text-align: left;"><a href="https://www.aerobeat-workouts.com/review/integration/">https://www.aerobeat-workouts.com/review/integration/</a></td>
+<td style="text-align: left;"><code>/review/integration/*</code></td>
+</tr>
+</tbody>
+</table>
+<p>The menu integration scripts exist only on the <code>menu-integration</code> branch. Read them in the separate checkout <code>aerobeat-web-assembly-menu-integration</code>.</p>
+<h2 id="the-new-release-process-policy-from-010">The new release process (policy from 0.1.0)<a class="headerlink" href="#the-new-release-process-policy-from-010" title="Permanent link">&para;</a></h2>
+<p>Derrick approved these rules on 2026-12-01. They are current policy. The tooling that enforces them is planned; see <a href="#what-is-not-built-yet">What is not built yet</a>.</p>
+<h3 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The <strong>product version</strong> is semantic: <code>MAJOR.MINOR.PATCH</code>. The first release under this process is <strong>0.1.0</strong>. The <code>0.0.x</code> counter is retired.</li>
+<li><strong>Minor</strong> bumps are for new features and visible changes, such as the new menu and themes, VR play, tiers or athlete score. They are frequent for now.</li>
+<li><strong>Patch</strong> bumps are for fixes only.</li>
+<li><strong>Major</strong> (1.0) is the public launch. That is Derrick's call.</li>
+<li>Each <strong>sibling package</strong> keeps its own semver. Its owning Lead bumps it when its bytes change.</li>
+<li>The <strong>release record</strong> pins every package's exact commit and version: <code>scripts/release-fingerprint.js</code> plus a tuple file. The release notes list them.</li>
+</ul>
+<h3 id="branches">Branches<a class="headerlink" href="#branches" title="Permanent link">&para;</a></h3>
+<ul>
+<li>There are no long-lived release branches. Work lands on topic branches.</li>
+<li>One <strong>Release Lead</strong> owns a candidate branch, <code>release/&lt;version&gt;</code>. Topic branches fast-forward into it. No merge commits.</li>
+<li>At freeze, <code>main</code> of each repo fast-forwards to the frozen tuple.</li>
+<li><code>menu-integration</code> becomes <code>main</code> through such a candidate, but only after Derrick approves the switch.</li>
+</ul>
+<h3 id="freezes">Freezes<a class="headerlink" href="#freezes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Freezes happen at <strong>fixed times</strong>. Proposed: 06:00, 14:00 and 22:00 ET, as in the Apex project.</li>
+<li>Freeze when a meaningful set of features is proven. Ship early when everything is proven; otherwise the work slips to the next freeze.</li>
+</ul>
+<h3 id="gates-in-order">Gates, in order<a class="headerlink" href="#gates-in-order" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Source tests.</strong> Each Lead's focused tests and repo checks (<code>npm run check</code>, <code>npm run test:unit</code>).</li>
+<li><strong>Candidate build.</strong> The Release Lead builds the candidate and runs every repo gate plus the release fingerprint check.</li>
+<li><strong>Local E2E and goldens.</strong> The full journeys run against the candidate build: menu, flat Play and Test, emulated VR, webcam with a fake camera, playlists from the API. Screenshots are compared with accepted goldens at 5% by default.</li>
+<li><strong>Staging publish and public E2E.</strong> The candidate is published under <code>/review/</code> on the same site. The same E2E runs against the public URL with the real API. The in-progress latest build may also be playable there at any time. AeroBeat is open source, so public access is fine.</li>
+<li><strong>Human gate.</strong> Derrick plays the staging build on Quest and desktop. He approves settled screenshots of key states.</li>
+<li><strong>Publish.</strong> Staging is promoted to the site root through the publish script, never by manual upload. The CDN is invalidated.</li>
+<li><strong>Post-publish check.</strong> A public E2E runs against the live URL. The version shown in the game must match the release.</li>
+</ol>
+<p>Three further rules feed the gates:</p>
+<ul>
+<li>Every feature or bug fix comes with one or more E2E tests on real AeroBeat. They run before the change reaches <code>main</code> and again in the release checks.</li>
+<li><strong>Regression fixtures:</strong> a common set of songs, maps, difficulties and modes is used in every release check.</li>
+<li><strong>Performance</strong> checks are release gates: frame time on emulated Quest 2, load time and memory.</li>
+</ul>
+<h3 id="release-notes-tags-and-the-github-release">Release notes, tags and the GitHub Release<a class="headerlink" href="#release-notes-tags-and-the-github-release" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Each release has notes: version, a plain "What's new", component versions and known issues.</li>
+<li>The tag <code>v&lt;version&gt;</code> goes on each repo's release commit. Beads are closed.</li>
+<li>Each release is also a <strong>GitHub Release</strong> on <code>aerobeat-web-assembly</code>. Its artifact is the static game build, so a future installer can consume it.</li>
+<li><code>aerobeat-workouts.com</code> keeps opening straight into the game. Website pages such as the policies sit beside it.</li>
+</ul>
+<h3 id="rollback">Rollback<a class="headerlink" href="#rollback" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A published release is never overwritten. Each release's build is kept as an immutable copy, for example <code>/releases/&lt;version&gt;/</code>.</li>
+<li>Fixes ship as the next patch.</li>
+<li>Rollback means re-promoting the previous kept release to the site root. That takes minutes.</li>
+</ul>
+<h3 id="roles">Roles<a class="headerlink" href="#roles" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Release Lead</strong> (a Task Lead): owns the candidate, the gates and publishing.</li>
+<li><strong>Feature Leads:</strong> own their source tests and their packages' versions.</li>
+<li><strong>Coordinator:</strong> schedules freezes and runs the human gate with Derrick.</li>
+</ul>
+<h2 id="what-is-not-built-yet">What is not built yet<a class="headerlink" href="#what-is-not-built-yet" title="Permanent link">&para;</a></h2>
+<p>As of 2026-12-01 the Release Lead's plan (<code>aerobeat-web-assembly-release-tooling/.plans/2026-12-01-release-tooling.md</code>, epic Bead <code>aerobeat-web-assembly-otnf</code>) lists this tooling. <strong>All of it is planned; none has landed on <code>main</code>.</strong> No release is published in that slice; 0.1.0 waits for Derrick to approve its contents.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Piece</th>
+<th style="text-align: left;">Planned file</th>
+<th style="text-align: left;">What it will do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Version scheme</td>
+<td style="text-align: left;"><code>scripts/release/version.js</code></td>
+<td style="text-align: left;">Version becomes <code>0.1.0</code>. Removes <code>version:patch</code>, the stale meta tag and the dry-run GitHub script. The build writes <code>version.json</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Candidate and tuple</td>
+<td style="text-align: left;"><code>scripts/release/tuple.js</code>, <code>releases/&lt;version&gt;/tuple.json</code></td>
+<td style="text-align: left;">Pins every linked sibling and theme package (repo, commit, version, clean or dirty). <code>verify</code> fails on drift. <code>freeze --apply</code> fast-forwards each repo's <code>main</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Regression fixtures</td>
+<td style="text-align: left;"><code>releases/fixtures.json</code></td>
+<td style="text-align: left;">Fixed BeatSaver maps pinned by version hash, covering Flow, Boxing, webcam, VR, short and long songs, plus the API daily playlist.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gates</td>
+<td style="text-align: left;"><code>scripts/release/gates.mjs --version=&lt;v&gt; [--url=&lt;deployed&gt;]</code></td>
+<td style="text-align: left;">Repo checks, E2E suites, golden diffs, performance. Writes <code>report.md</code> and <code>report.json</code> under <code>.tmp/release-gates/&lt;v&gt;/</code>. Exits 1 on a required failure.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Performance</td>
+<td style="text-align: left;"><code>scripts/release/perf-release.mjs</code>, <code>releases/perf-baseline.json</code></td>
+<td style="text-align: left;">Emulated Quest 2 frame time, load to menu-ready, JS heap after a song. Fails on more than 20% regression against the previous release. 0.1.0 sets the first baseline.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Publish</td>
+<td style="text-align: left;"><code>scripts/release/publish.sh &lt;stage\|release\|promote\|rollback\|verify&gt; &lt;version&gt;</code></td>
+<td style="text-align: left;">Stage to <code>/review/release/&lt;v&gt;/</code> and <code>/review/latest/</code>; GitHub Release <code>v&lt;v&gt;</code>; immutable <code>/releases/&lt;v&gt;/</code>; promote to root; rollback; live verify. Dry run unless <code>--apply</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Freeze checklist</td>
+<td style="text-align: left;"><code>docs/release-checklist.md</code></td>
+<td style="text-align: left;">The steps below.</td>
+</tr>
+</tbody>
+</table>
+<p>The planned freeze checklist:</p>
+<ol>
+<li>At freeze time, proven topic branches fast-forward into <code>release/&lt;v&gt;</code>.</li>
+<li><code>tuple.js write</code>, commit the tuple, <code>tuple.js verify</code>.</li>
+<li>Build the candidate and run <code>gates.mjs</code> locally. All required gates pass, or the release slips.</li>
+<li><code>publish.sh stage</code>, then the public E2E on staging.</li>
+<li>Derrick plays staging on Quest and desktop and approves.</li>
+<li><code>publish.sh release</code>, then <code>publish.sh promote</code>, then <code>publish.sh verify</code>.</li>
+<li><code>tuple.js freeze --apply</code>, tag the repos, close Beads.</li>
+</ol>
+<p>The release artifact for 0.1.0 is planned to be the <strong>menu integration build</strong> (<code>vite.integration.config.js</code>: the shared menu in front of the real game). It lives on branch <code>menu-integration</code> until Derrick approves the switch.</p>
+<p>Open dependencies recorded in that plan:</p>
+<ul>
+<li><code>ops/deploy.sh</code> must stop deleting <code>/releases/*</code>. Today its root sync uses <code>--delete</code> and excludes only <code>assets/*</code> and <code>review/*</code>.</li>
+<li>The root page's content security policy must match the <code>/review/</code> policy the build is tested under.</li>
+<li>Derrick must approve the contents of 0.1.0.</li>
+</ul>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../verification-standard/">Verification Standard</a>: the E2E and golden rules behind every gate.</li>
+<li><a href="../recovery-runbook/">Recovery Runbook</a>: what to do when the live site breaks.</li>
+<li><a href="../start-work/">Start Work</a>: how a Lead picks up AeroBeat work.</li>
+<li><a href="../../architecture/testing/">Testing Strategy</a> and <a href="../../architecture/status-2026-11/">Status, November 2026</a>.</li>
+</ul>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>aerobeat-web-assembly/.plans/2026-12-01-release-process.md</li>
+<li>aerobeat-web-assembly/.plans/2026-11-30-aerobeat-verification-standard.md</li>
+<li>aerobeat-web-assembly/.plans/skill-draft-aerobeat-delivery.md</li>
+<li>aerobeat-web-assembly/.plans/archive/2026-11-08-bomb-core-collision.md</li>
+<li>aerobeat-web-assembly/README.md</li>
+<li>aerobeat-web-assembly/package.json</li>
+<li>aerobeat-web-assembly/scripts/release-fingerprint.js</li>
+<li>aerobeat-web-assembly/scripts/validate-shared-hash-provenance.js</li>
+<li>aerobeat-web-assembly/scripts/write-friend-game-bundle-manifest.js</li>
+<li>aerobeat-web-assembly/scripts/build-release.js</li>
+<li>aerobeat-web-assembly/scripts/release-target-policy.js</li>
+<li>aerobeat-web-assembly/scripts/bump-patch-version.js</li>
+<li>aerobeat-web-assembly/scripts/submit-release-to-github.js</li>
+<li>aerobeat-web-assembly/design/publish-review.sh</li>
+<li>aerobeat-web-assembly-menu-integration/design/publish-integration.sh</li>
+<li>aerobeat-web-assembly-menu-integration/scripts/build-integration-review.sh</li>
+<li>aerobeat-web-assembly-release-tooling/.plans/2026-12-01-release-tooling.md</li>
+<li>aerobeat-web-assembly-release-tooling/scripts/release-fingerprint.js</li>
+<li>aerobeat-website/README.md</li>
+<li>aerobeat-website/ops/deploy.sh</li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

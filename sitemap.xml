@@ -13,6 +13,10 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://aerobeat-workouts.github.io/aerobeat-docs/architecture/athlete-score/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://aerobeat-workouts.github.io/aerobeat-docs/architecture/backend_api/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -41,6 +45,10 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://aerobeat-workouts.github.io/aerobeat-docs/architecture/playlists-and-curation/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://aerobeat-workouts.github.io/aerobeat-docs/architecture/repo-structure-reference/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -61,11 +69,19 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://aerobeat-workouts.github.io/aerobeat-docs/architecture/themes-and-theme-kit/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://aerobeat-workouts.github.io/aerobeat-docs/architecture/topology/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://aerobeat-workouts.github.io/aerobeat-docs/architecture/ugc-api-manager-topology/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://aerobeat-workouts.github.io/aerobeat-docs/architecture/vr-and-webcam-input/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
@@ -506,6 +522,22 @@
     </url>
     <url>
          <loc>https://aerobeat-workouts.github.io/aerobeat-docs/licensing/hardware/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://aerobeat-workouts.github.io/aerobeat-docs/operations/recovery-runbook/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://aerobeat-workouts.github.io/aerobeat-docs/operations/release-process/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://aerobeat-workouts.github.io/aerobeat-docs/operations/start-work/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://aerobeat-workouts.github.io/aerobeat-docs/operations/verification-standard/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
