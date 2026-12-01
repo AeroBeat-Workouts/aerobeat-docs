@@ -40,6 +40,8 @@ On each API request, the service checks the Cognito ID token locally against Cog
 
 ## Tiers
 
+> **Superseded (2026-12-01):** tiers v2 replaced the table below. Guests and free athletes play the daily playlist; paid athletes get a library (12 new songs a day), the playlist archive and For You. See [Generated Chart Service API: Tiers](generated-chart-service-api.md#tiers).
+
 | | Guest | Free | Paid | Admin |
 | :--- | :--- | :--- | :--- | :--- |
 | Play cached (already generated) charts | yes | yes | yes | yes |

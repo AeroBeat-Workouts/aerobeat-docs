@@ -12,6 +12,28 @@ consumes a trust decision from the existing identity system and nothing more.
 https://api.aerobeat-workouts.com (AWS us-east-1). The game at aerobeat-workouts.com
 calls it directly; CORS allows that origin and localhost:5173 for development.
 
+## What the game should do
+
+1. **On the home screen**, show today's daily playlist from `GET /v1/playlists/daily`.
+   It works for everyone, signed in or not.
+2. **For paid athletes**, also show the personal library (`GET /v1/library`), the
+   playlist archive (`GET /v1/playlists`) and the **For You** group
+   (`GET /v1/playlists/mine`). Show guests and free athletes these as locked, with a
+   Premium badge and a Subscribe button.
+3. **When a paid athlete chooses a song** from search, call `POST /v1/picks`. Show
+   "N new songs left today" from `GET /v1/picks/today`, and "Available tomorrow" at the
+   cap.
+4. **When a signed-in athlete starts a song from a playlist**, call `POST /v1/picks` with
+   `via: "daily"` or `via: "playlist"`. This adds it to their library and does not count
+   against the cap. Guests skip this step; they can download daily songs directly.
+5. **Download charts** with `GET /v1/maps/:provider/:mapId/package`. The athlete must be
+   entitled to the song (see [Package downloads](#get-v1mapsprovidermapidpackage)).
+6. **Record activity** with `POST /v1/activity`: one `playlist_play` event when a
+   playlist starts and one `song_play` event when a song finishes. Guests send nothing.
+
+Never hard-code caps or tier rules in the game. Read them from the API; every number is
+a server setting.
+
 ## What the service stores
 
 Converted charts, never songs. The server generates with bsgen, runs AeroBeat's own
@@ -105,10 +127,22 @@ audio and export AEROPKG1 before import.
 | Status | Body |
 | :--- | :--- |
 | `200` | Bundle JSON, `content-type: application/json`, `x-aerobeat-sha256` header (of the stored gzip) |
+| `403` | `forbidden_tier` — the athlete is not entitled to this song |
 | `404` | `provider_not_found` when nothing is cached for that map |
 | `410` | `taken_down` |
 
 The digest header lets a client verify the download without unzipping it first.
+
+A download needs an **entitlement**. Any one of these is enough:
+
+- the song is in today's daily playlist (anyone, including guests);
+- the song is in the athlete's library (they picked it before, with `POST /v1/picks`);
+- the athlete is paid and the song is in a released archive playlist;
+- the athlete is an admin.
+
+Otherwise the answer is `403 forbidden_tier`: pick the song first, or play it from a
+playlist. Send the token when the athlete is signed in; without one, only today's daily
+songs download.
 
 ### Signing in
 
@@ -143,43 +177,143 @@ athlete id or the athlete's email. Use it to give testers paid access.
 Stage the athlete's own audio (raw bytes as the body; optional `?title=&artist=`).
 Signed-in only, 64 MB maximum, must be a real audio file. Returns `201 {provider:
 "upload", mapId}`, where `mapId` is the file's SHA-256, so one file is one map. Then
-request charts with `POST /v1/requests` using that `mapId`. The service deletes the
+pick it with `POST /v1/picks` using that `mapId`. The service deletes the
 audio after generation; the athlete re-attaches the same file, checked by that hash.
 
-### `POST /v1/requests`
+### `POST /v1/picks`
 
-Request generation of a chart that is not cached.
+The athlete chooses a song. The game calls this whenever a signed-in athlete starts a
+song, from search or from a playlist. It adds the song to the athlete's library and
+queues generation if no chart is cached yet.
 
 Requires authentication. Body:
 
 ```json
-{ "provider": "beatsaver", "mapId": "5aa2", "recipe": { "stars": [2,3,4,5,6] } }
+{ "provider": "beatsaver", "mapId": "5aa2", "via": "playlist" }
 ```
+
+`via` is optional: `"daily"` when the song came from today's daily playlist,
+`"playlist"` when it came from any AeroBeat playlist (archive or For You). Leave it out
+for a song from search. An optional `recipe` (as in the lookup query) is still accepted.
+
+What counts against the daily cap:
+
+- **A first pick counts**, whether or not the chart is already cached. The cap is a
+  server setting: today 12 new songs a day for paid, none for free.
+- **Replays are free.** A song already in the library never counts again.
+- **AeroBeat playlist songs are free.** With `via: "daily"`, a song in today's daily
+  is free for every signed-in athlete. With `via: "playlist"`, a song in a released
+  archive playlist is free for paid athletes. Free athletes only get the daily.
 
 | Status | Body |
 | :--- | :--- |
-| `200` | `{state: "done", chartKey, skipped, packageSha256, stars}`: already cached |
-| `202` | `{state: "queued", jobId, chartKey}`, `Location: /v1/requests/:jobId` |
-| `400` | `invalid_request` |
-| `401` | `unauthenticated` |
-| `403` | `forbidden_tier` |
-| `429` | `quota_exhausted`, `rate_limited` |
+| `200` | `{state: "done", counted, chartKey, packageSha256, stars}`: chart is ready |
+| `202` | `{state: "queued", counted, jobId, chartKey}`, `Location: /v1/requests/:jobId` |
+| `400` | `invalid_request` (for example, no `mapId`) |
+| `401` | `unauthenticated` — guests play the daily without picking |
+| `403` | `forbidden_tier` — a free athlete picked a song outside today's daily |
+| `429` | `quota_exhausted` — the cap is reached; library and playlist songs still work. `rate_limited` for YouTube's hourly limit |
 | `500` | `generation_failed`, `internal` |
 | `503` | `compute_unavailable` |
 
-Generation runs on a worker, not inside the request; poll `GET /v1/requests/:jobId`.
-Only newly queued work counts against the athlete's daily allowance. Joining work
-another athlete already queued is free.
+`counted` says whether this call used one of today's picks. Generation runs on a
+worker, not inside the request; poll `GET /v1/requests/:jobId`. Paid picks queue ahead
+of free work.
 
-`skipped: true` means another request had already generated it and this call was served
-from cache. That is the common case for popular songs, and clients should treat it as
-success rather than a no-op.
+### `GET /v1/picks/today`
+
+Signed in. `{tier, cap, used, left}`: how many new songs the athlete may still pick
+today. The count resets at midnight UTC. Use it for "N new songs left today".
+
+### `GET /v1/library`
+
+Signed in. `{songs: [{song, addedAt, via}]}`: every song this athlete has added, where
+`song` is `provider:mapId` (BeatSaver ids lowercase) and `via` is `pick`, `daily` or
+`playlist`.
+
+### `POST /v1/requests`
+
+Now an alias of `POST /v1/picks`, with the same body, rules and responses. New code
+should call `/v1/picks`. `GET /v1/requests/:jobId` is unchanged.
 
 ### `GET /v1/requests/:jobId`
 
 `{jobId, state, attempts}` with `state` one of `queued`, `leased` (running), `done`
 (adds `chartKey`, `packageSha256`, `stars`) or `failed` (adds `error`). A failed job
 is re-queued by requesting the same song again. Unknown id: `404`.
+
+### Playlists
+
+AeroBeat makes its own playlists: one daily playlist of 3–4 songs (about 20 minutes),
+released each day at 05:00 UTC (midnight Eastern). Every released daily joins the
+archive. A playlist looks like this (athletes never see the review log):
+
+```json
+{ "id": "…", "title": "Vice City Nights", "theme": "…", "date": "2026-12-01",
+  "songs": [{ "provider": "beatsaver", "mapId": "5aa2", "title": "…", "bpm": 128, "seconds": 300 }] }
+```
+
+- **`GET /v1/playlists/daily`** (anyone, no sign-in): today's daily. If no playlist is
+  scheduled for today, the service serves the least recently released archive playlist
+  instead and adds `fallback: true`. Treat a fallback like any other daily. `404
+  provider_not_found` only when there is no playlist at all.
+- **`GET /v1/playlists`** (paid): `{playlists: […]}`, the archive, newest first.
+  Free and guest: `403 forbidden_tier`.
+- **`GET /v1/playlists/:id`** (paid, or anyone for today's daily): one released playlist.
+  `404` for an unknown or unreleased id; `403` for an archive playlist without paid.
+- **`GET /v1/playlists/mine`** (paid): the **For You** group.
+
+```json
+{ "name": "For You", "playlists": [
+  { "slot": "recommended", "title": "Recommended", "basis": "taste", "playlist": { "…": "…" } },
+  { "slot": "popular", "title": "Popular", "playlist": { "…": "…" } },
+  { "slot": "new_to_you", "title": "New To You", "playlist": null } ] }
+```
+
+All three come from the archive:
+
+- **Recommended:** the archive playlist that best matches the athlete's taste (tags,
+  artists and tempo of their library and played songs), skipping ones played in the last
+  14 days. With no taste yet, it uses the Popular pick and `basis` is
+  `popular-fallback`.
+- **Popular:** a pick from the 25 playlists most athletes played in the last 30 days.
+  It stays the same all day and changes daily.
+- **New To You:** the newest archive playlist the athlete has never played.
+
+Any slot may be `null` (for example, New To You once everything is played). Hide an
+empty slot.
+
+### `POST /v1/activity`
+
+Signed in. Records one thing the athlete did. Returns `201 {id}`. The game should send:
+
+- one `playlist_play` event when a playlist **starts**;
+- one `song_play` event when a song **finishes** (or the athlete quits it, with
+  `completed: false`).
+
+| Field | Type | Notes |
+| :--- | :--- | :--- |
+| `kind` | `song_play` or `playlist_play` | Required |
+| `song` | string `provider:mapId` | Required for `song_play` |
+| `playlist` | string, playlist id | Required for `playlist_play`; also send it on a `song_play` inside a playlist |
+| `durationSec` | number | Seconds actually played |
+| `completed` | boolean | Finished the song |
+| `mode` | `flow` or `boxing` | |
+| `input` | `webcam`, `vr`, `mouse`, `touch`, `gamepad` or `keyboard` | |
+| `difficulty` | string | For example `Hard` |
+| `score` | `{points, accuracy, combo}` | Numbers, all optional |
+| `calories` | number | Optional estimate |
+
+Unknown `kind`, `mode` or `input` is `400 invalid_request`. Other fields are optional;
+out-of-range numbers are dropped. These events feed Popular, Recommended and New To You,
+and later leaderboards, fitness tracking and rewards. `POST /v1/plays` is an older
+name for the same route.
+
+### `GET /v1/stats/popular`
+
+Paid. `{window: "30d", playlists: [{kind, id, athletes}], songs: […]}`: the top 25
+playlists and songs by unique athletes over 30 days. Rebuilt at most once a day. Only
+counts are shown, never who played.
 
 ### `GET /v1/maps/:provider/:mapId/audio`
 
@@ -219,6 +353,33 @@ a **tombstone**, so the map is never regenerated. Requests for it then return
 lifts the tombstone; the next request regenerates. Every takedown and restore is
 logged with actor, time, reason, and the charts removed.
 
+### Admin: settings, curation and stats
+
+Admin accounts only. The game never calls these.
+
+- **`GET /v1/admin/settings`**, **`PUT /v1/admin/settings`** `{changes: {…}, reason}`:
+  server knobs, changed without a code release. Examples:
+  `tiers.paid.dailyNewSongs` (12), `tiers.free.dailyNewSongs` (0), `daily.size` (4),
+  `daily.minMinutes`/`daily.maxMinutes` (15/25), `daily.releaseHourUtc` (5),
+  `daily.enabled`.
+- **`GET /v1/admin/playlists`**: every playlist with its status and review log.
+- **`POST /v1/admin/playlists`** `{id, title, theme, songs}`: save a draft.
+- **`POST /v1/admin/playlists/:id/check`**: mechanical checks (charts ready, audio
+  available, nothing explicit, no repeat within 12 weeks, length, no repeated artist,
+  tempo order). The report is stored on the playlist.
+- **`POST /v1/admin/playlists/:id/status`** `{to, reason?, evidence?, date?}`: move a
+  playlist through review: `draft` → `submitted` → `approved` → `scheduled`, with
+  `derrick_pending` between the last two while Derrick checks early batches, and
+  `changes_requested` or `rejected` (with a reason) to send it back. Submitting and approving need a
+  passing check by that actor; the approver must differ from the submitter and give
+  evidence; scheduling needs a free date.
+- **`GET /v1/admin/calendar`**: `{today, bufferDays}`, how many days ahead are scheduled.
+- **`GET /v1/admin/stats`**: 30-day totals by kind, mode and input, plus the top items.
+
+Curation calls send `x-aerobeat-actor: curator` or `reviewer`. The process (agent
+curator and reviewer, watchdog, a month ahead) is described in
+`aerobeat-vendor-aws/ops/curation/README.md`.
+
 ## Error taxonomy
 
 Every error response has this shape:
@@ -234,10 +395,10 @@ matching on codes.
 | Code | Status | Retryable | When |
 | :--- | :--- | :--- | :--- |
 | `invalid_request` | 400 | no | Malformed fields, unknown provider or mode, bad star ladder, unmatched route |
-| `unauthenticated` | 401 | no | Cold generation requested without a valid token |
-| `forbidden_tier` | 403 | no | Operation not included in the account tier (playlists, batch upload) |
-| `quota_exhausted` | 429 | no | Daily cold-generation allowance consumed |
-| `rate_limited` | 429 | yes | Burst limit exceeded, independent of quota |
+| `unauthenticated` | 401 | no | A signed-in route (picks, library, activity) called without a valid token |
+| `forbidden_tier` | 403 | no | Not included in the tier: free picking outside the daily, archive, For You, stats, or a package download without an entitlement |
+| `quota_exhausted` | 429 | no | Today's new-song picks are used up |
+| `rate_limited` | 429 | yes | Burst or hourly limit exceeded (YouTube), independent of the pick cap |
 | `provider_payload` | 422 | no | Provider archive readable but contents unusable |
 | `archive_invalid` | 422 | no | Archive unreadable, corrupt, or contains unsafe paths |
 | `unsupported_format` | 422 | no | Map or metadata version outside the supported set |
@@ -270,27 +431,31 @@ not.
 
 ## Tiers
 
-Tiers change queue priority and daily allowance, never the code path.
+- **Guests and free athletes** play the daily playlist. They cannot pick other songs.
+- **Paid athletes** (AeroBeat Premium) also get:
+    - a personal library, adding up to 12 new songs a day (a server setting);
+    - the full archive of AeroBeat playlists;
+    - the **For You** group: Recommended, Popular and New To You.
+- **Admins** have no cap and can use the admin routes.
 
-| Tier | Cached songs | Cold generation | Playlists | Batch upload |
+| | Guest | Free | Paid | Admin |
 | :--- | :--- | :--- | :--- | :--- |
-| Guest | yes | no — sign in to request | no | no |
-| Free | yes | small daily allowance, normal priority | no | single songs only |
-| Paid | yes | larger allowance, higher priority | yes | folder batch |
-| Admin | yes | unrestricted | yes | yes |
+| Today's daily playlist | yes | yes | yes | yes |
+| Pick songs into a library (`POST /v1/picks`) | no | daily songs only | 12 new songs a day | no cap |
+| Playlist archive | no | no | yes | yes |
+| For You (`/v1/playlists/mine`) | no | no | yes | yes |
+| Record activity, popular stats | no | activity only | yes | yes |
+| Queue priority | n/a | normal | higher | highest |
 
-Today's limits: free 3 new songs a day, paid 50 a day. YouTube songs are an experimental
-paid feature, limited to 10 per athlete per hour on top of a shared hourly limit; the
-live API does not offer YouTube yet (it needs a home-network relay).
-
-No signed-in tier is excluded from cold generation. Playlists and batch upload are
-paid-only because one request can consume a day's allowance in a single click, not
-because the songs are worth more.
+Replays and AeroBeat playlist songs never count against the cap. YouTube songs are an
+experimental paid feature, limited to 10 per athlete per hour on top of a shared hourly
+limit; the live API does not offer YouTube yet (it needs a home-network relay).
 
 ## Not yet implemented
 
 Live: everything above on https://api.aerobeat-workouts.com, sign-in (email and Google),
-tiers, Stripe billing, the ffmpeg.wasm browser encoder, uploads and job status.
-Not yet: a GPU worker on AWS (requests queue but are not generated yet), YouTube on the
-live API, playlist and batch endpoints, and the game's own UI for sign-in, billing and
-song requests (`aerobeat-web-api` is ready for it).
+tiers, Stripe billing, picks and library, playlists and For You, activity and stats,
+curation routes, the on-demand GPU worker, the ffmpeg.wasm browser encoder, uploads and
+job status. Not yet: YouTube on the live API, batch upload, and the game's own UI for
+sign-in, billing, picks, playlists and activity (`aerobeat-web-api` is the place for
+these calls).
