@@ -405,6 +405,22 @@ returns the new rating view with the id:
 The rating shape is under [Athlete rating](#athlete-rating). A `rating` field sent by the
 client is ignored; the server computes it.
 
+### `GET /v1/community`
+
+Community totals, open to anyone, refreshed hourly. Query: `window=7d` (default) or
+`30d`; optional `playlist=<id>`, `song=<provider:id>`, `region=<ISO country code>`.
+
+```json
+{"window":"7d","updatedAt":"…","global":{"athletes":120,"plays":980,"minutes":3400,"punches":410000},
+ "playlist":{"id":"daily-2026-12-02","athletes":42,"plays":160,"minutes":560,"punches":61000},
+ "song":{"id":"beatsaver:562b2","athletes":17,"plays":25,"minutes":80,"punches":9000},
+ "region":{"code":"US","athletes":70,"plays":600,"minutes":2100,"punches":250000}}
+```
+
+Totals come from `song_play` events: send `durationSec`, `punches` (Boxing) and `region`
+(the athlete's country, ISO 3166-1 alpha-2) so minutes and punches count. A
+`playlist_play` counts the athlete toward that playlist's weekly athletes.
+
 ### `GET /v1/stats/popular`
 
 Paid. `{window: "30d", playlists: [{kind, id, athletes}], songs: […]}`: the top 25
