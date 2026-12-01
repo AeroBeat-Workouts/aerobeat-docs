@@ -417,9 +417,9 @@ Community totals, open to anyone, refreshed hourly. Query: `window=7d` (default)
  "region":{"code":"US","athletes":70,"plays":600,"minutes":2100,"punches":250000}}
 ```
 
-Totals come from `song_play` events: send `durationSec`, `punches` (Boxing) and `region`
+Totals come from `song_play` events: send `durationSec`, `hits` (all judged hits, Flow and Boxing), `punches` (Boxing) and `region`
 (the athlete's country, ISO 3166-1 alpha-2) so minutes and punches count. A
-`playlist_play` counts the athlete toward that playlist's weekly athletes.
+`playlist_play` counts the athlete toward that playlist's weekly athletes. A country with fewer than 50 athletes in the window returns `{code, hidden: true}`. Athletes can opt out of country with `PUT /v1/me/prefs {"regionOptOut": true}`; their region is then never stored.
 
 ### `GET /v1/stats/popular`
 
