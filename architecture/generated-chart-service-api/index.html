@@ -2900,6 +2900,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#my-music" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My Music
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#inbox" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3940,6 +3951,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#my-music" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        My Music
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#inbox" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4731,6 +4753,216 @@ archive. A playlist looks like this (athletes never see the review log):</p>
   - The game shows "This playlist was removed after a copyright notice." and a "Play a similar playlist" button that opens <code>replacement</code>.
 - When today's daily was re-pointed after a removal, the daily carries <code>swapped: true</code>.
   - The game shows "Today's original playlist was removed after a copyright notice, so here's another favourite." under the title.</p>
+<h3 id="my-music">My Music<a class="headerlink" href="#my-music" title="Permanent link">&para;</a></h3>
+<p>A paid athlete's private song library, personal playlists, and sharing with friends. The
+design is in aerobeat-web-assembly <code>.plans/2026-12-02-my-music.md</code>; the code is
+<code>aerobeat-bsgen-service/src/domain/music.js</code>.</p>
+<p><strong>What a song is.</strong> The athlete adds a song by uploading an audio file or pasting a
+YouTube link. Either way the service stores a private copy for that athlete, and the song
+becomes <code>{provider: "upload", mapId: &lt;sha256 of the file&gt;}</code>. Charts are cached by that
+hash, so two athletes with the same file share one set of charts. Every new song uses one
+of today's new-song picks, like any other first pick.</p>
+<p>All routes need sign-in (<code>401 unauthenticated</code> otherwise). Adding songs and making
+playlists needs AeroBeat Premium (<code>403 forbidden_tier</code> for free).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Route</th>
+<th style="text-align: left;">Body</th>
+<th style="text-align: left;">Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>PUT /v1/me/rights</code></td>
+<td style="text-align: left;"><code>{accepted: true}</code></td>
+<td style="text-align: left;"><code>{rightsAcceptedAt}</code>: the account-level "I have the rights to what I upload" promise</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /v1/music</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>{tier, limits, usage: {songs, bytes}, rightsAcceptedAt, songs, playlists, sharedWithMe}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /v1/music/uploads</code></td>
+<td style="text-align: left;"><code>{sha256, bytes, ext, title?, artist?, attest: true}</code></td>
+<td style="text-align: left;"><code>201 {sha, uploadUrl, method: "PUT", headers, expiresIn: 3600, bytes}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /v1/music/uploads/:sha/complete</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">The song, usually <code>state: "generating"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /v1/music/youtube</code></td>
+<td style="text-align: left;"><code>{url, title?, artist?, attest: true}</code></td>
+<td style="text-align: left;"><code>202 {youtubeId, state: "fetching"}</code>, or <code>201</code> with the song if the audio is already fetched</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /v1/music/:sha/retry</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">The song, back to <code>generating</code> after a <code>failed</code> state. Uses no new daily pick</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE /v1/music/:sha</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>{removed}</code>. Deletes the copy and drops the song from the athlete's playlists. Also cancels a pending YouTube link by its video id</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /v1/music/playlists</code></td>
+<td style="text-align: left;"><code>{title, songs: [{provider, mapId}]}</code></td>
+<td style="text-align: left;"><code>201</code> playlist <code>{id, owner, title, songs, shares, createdAt, updatedAt}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PUT /v1/music/playlists/:id</code></td>
+<td style="text-align: left;"><code>{title?, songs?}</code></td>
+<td style="text-align: left;">The playlist</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE /v1/music/playlists/:id</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>{deleted}</code>; friends lose access</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PUT /v1/music/playlists/:id/shares</code></td>
+<td style="text-align: left;"><code>{friends: [athleteId]}</code></td>
+<td style="text-align: left;">The playlist. The list replaces the previous one; each new friend gets an inbox message</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /v1/music/shared/:owner/:id</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">A playlist a friend shared with this athlete</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Uploading a file.</strong> 1) <code>POST /v1/music/uploads</code> with the file's SHA-256, exact size and
+extension (<code>mp3</code>, <code>m4a</code>, <code>ogg</code>, <code>flac</code>, <code>wav</code>, <code>webm</code>). 2) <code>PUT</code> the raw bytes to
+<code>uploadUrl</code> with the returned headers. The URL only accepts that exact size and expires in
+an hour. 3) <code>POST …/uploads/:sha/complete</code>. The service checks the hash and that the file
+is real audio, then queues chart generation. A mismatch deletes the upload and returns
+<code>400 invalid_request</code>. An upload never completed frees its slot after an hour.</p>
+<p><strong>A song in the list</strong> looks like <code>{sha, song: "upload:&lt;sha&gt;", provider: "upload", mapId,
+title, artist, bytes, source: "file" | "youtube", youtubeId?, state, error?, addedAt,
+attestedAt}</code>. <code>state</code> is <code>generating</code>, <code>ready</code>, <code>failed</code>, <code>removed</code> (after a copyright
+notice, with <code>removed: {reason, noticeId, at}</code>) or <code>missing</code> (restored after a
+counter-notice; add the file again). A pending YouTube link appears as <code>{youtubeId, title,
+state: "fetching" | "failed", error?, addedAt}</code>. <code>GET /v1/music</code> refreshes these states,
+so the game polls it while songs are generating.</p>
+<p><strong>Playlists.</strong> A song may be one of the athlete's own uploads or any song already in
+their library (picked). Playlists can be shared only with friends, of any tier. A friend
+plays the owner's copy of each uploaded song, and doesn't need their own.</p>
+<p><strong>Playing the audio.</strong> <code>GET /v1/maps/upload/:sha/audio</code> redirects (<code>302</code>) to a short-lived
+URL for the athlete's own copy, or for a sharing friend's copy. Add <code>?as=url</code> to get
+<code>200 {url, expiresIn: 3600}</code> instead. Without a copy to play: <code>403 forbidden_tier</code>, or
+<code>410 taken_down</code> if the song was removed after a copyright notice. The charts download
+the usual way from <code>GET /v1/maps/upload/:sha/package</code>.</p>
+<p><strong>Limits</strong> are server settings (<code>/v1/admin/settings</code>), per tier where shown:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">Free</th>
+<th style="text-align: left;">Paid</th>
+<th style="text-align: left;">Admin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>music.&lt;tier&gt;.maxSongs</code></td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">500</td>
+<td style="text-align: left;">100,000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>music.&lt;tier&gt;.maxBytes</code> (library total)</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">3 GB</td>
+<td style="text-align: left;">1 TB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>music.&lt;tier&gt;.maxPlaylists</code></td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">50</td>
+<td style="text-align: left;">1,000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>music.&lt;tier&gt;.maxShareFriends</code> (per playlist)</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>music.maxPlaylistSongs</code></td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>music.maxFileBytes</code> (one file)</td>
+<td style="text-align: left;">64 MB</td>
+<td style="text-align: left;">64 MB</td>
+<td style="text-align: left;">64 MB</td>
+</tr>
+</tbody>
+</table>
+<p>YouTube links also count against the hourly YouTube limit (<code>429 rate_limited</code>).</p>
+<p><strong>Errors.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>400</code></td>
+<td style="text-align: left;"><code>invalid_request</code></td>
+<td style="text-align: left;">Bad hash, size, type or link; <code>attest</code> not <code>true</code>; the uploaded file does not match its hash or is not audio; sharing with someone who isn't a friend</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>403</code></td>
+<td style="text-align: left;"><code>forbidden_tier</code></td>
+<td style="text-align: left;">Free tier; or playing audio without a copy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>403</code></td>
+<td style="text-align: left;"><code>uploads_disabled</code></td>
+<td style="text-align: left;">The account has reached the copyright strike limit (see <a href="#admin-copyright-notices-dmca">DMCA</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>404</code></td>
+<td style="text-align: left;"><code>provider_not_found</code></td>
+<td style="text-align: left;">No such song, upload or playlist; <code>complete</code> before the file arrived</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>409</code></td>
+<td style="text-align: left;"><code>input_stale</code></td>
+<td style="text-align: left;">The song or YouTube link is already in the library</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>410</code></td>
+<td style="text-align: left;"><code>taken_down</code></td>
+<td style="text-align: left;">The file or video was removed after a copyright notice and can't be added again or played</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>422</code></td>
+<td style="text-align: left;"><code>audio_unavailable</code></td>
+<td style="text-align: left;"><code>retry</code> when the stored file is gone; remove and add it again</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>429</code></td>
+<td style="text-align: left;"><code>quota_exhausted</code></td>
+<td style="text-align: left;">Library full (songs or bytes), today's new-song picks used, too many playlists, songs or shared friends</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>429</code></td>
+<td style="text-align: left;"><code>rate_limited</code></td>
+<td style="text-align: left;">Too many YouTube links this hour</td>
+</tr>
+</tbody>
+</table>
 <h3 id="inbox">Inbox<a class="headerlink" href="#inbox" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong><code>GET /v1/inbox</code></strong> (signed in): returns <code>{items: [{id, kind, title, body, link?, at, read}], unread}</code>, newest first.</li>
@@ -5389,6 +5621,12 @@ matching on codes.</p>
 <td style="text-align: left;">A friends or notification route before the athlete answered the age step</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>uploads_disabled</code></td>
+<td style="text-align: left;">403</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">My Music: adding a song after the account reached the copyright strike limit</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>authorization_pending</code></td>
 <td style="text-align: left;">400</td>
 <td style="text-align: left;">yes</td>
@@ -5689,7 +5927,7 @@ providers wired), and inbound SMS keywords (STOP, HELP) are not connected.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 16:46:59 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 16:58:04 UTC">December 2, 2026</span>
   </span>
 
     
