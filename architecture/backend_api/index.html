@@ -1488,7 +1488,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../gdd/gameplay/view-modes/" class="md-nav__link">
+      <a href="../../gdd/gameplay/view-modes.md" class="md-nav__link">
         
   
   
@@ -2623,63 +2623,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#routes" class="md-nav__link">
+  <a href="#route-groups" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Routes
+        Route groups
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Routes">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#athlete" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Athlete
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#charts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Charts
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#billing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Billing
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#admin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Admin
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2688,6 +2638,17 @@
     <span class="md-ellipsis">
       
         Where the data lives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chart-generation-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chart generation workers
       
     </span>
   </a>
@@ -3177,63 +3138,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#routes" class="md-nav__link">
+  <a href="#route-groups" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Routes
+        Route groups
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Routes">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#athlete" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Athlete
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#charts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Charts
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#billing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Billing
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#admin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Admin
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -3242,6 +3153,17 @@
     <span class="md-ellipsis">
       
         Where the data lives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chart-generation-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chart generation workers
       
     </span>
   </a>
@@ -3280,132 +3202,93 @@
 
 
 <h1 id="backend-api">Backend API<a class="headerlink" href="#backend-api" title="Permanent link">&para;</a></h1>
-<p>AeroBeat has one backend API: <strong>https://api.aerobeat-workouts.com</strong>. <code>aerobeat-bsgen-service</code> implements it. It runs on AWS Lambda in <code>us-east-1</code>, with DynamoDB tables and an S3 bucket.</p>
-<p>This page lists every route group. The full contract for chart routes, payloads and error codes is in the <a href="../generated-chart-service-api/">Generated Chart Service API</a>.</p>
+<p>AeroBeat has one backend API: <strong>https://api.aerobeat-workouts.com</strong>. <code>aerobeat-bsgen-service</code> implements it. It runs on AWS Lambda in <code>us-east-1</code>, with DynamoDB tables and S3 storage.</p>
+<p>This page is a short map, as of 2026-12-01. The full contract (every route, payload, tier rule and error code) is the <a href="../generated-chart-service-api/">Generated Chart Service API</a>. When the two disagree, that page and the handler code (<code>aerobeat-bsgen-service/src/api/handler.js</code>) win.</p>
 <p>The Godot-era API design (guest handshakes, workout catalog, mod.io sync, creator uploads, cloud baking) was never built. It is kept in the <a href="../../archive/godot-era/architecture/backend_api/">archive</a>.</p>
 <h2 id="basics">Basics<a class="headerlink" href="#basics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Format:</strong> JSON over HTTPS.</li>
 <li><strong>Authentication:</strong> <code>Authorization: Bearer &lt;Cognito ID token&gt;</code>. Guests send no token.</li>
 <li><strong>CORS:</strong> allows <code>https://www.aerobeat-workouts.com</code>, <code>https://aerobeat-workouts.com</code> and <code>http://localhost:5173</code>.</li>
-<li><strong>Errors:</strong> every error is <code>{code, message, retryable}</code>. Clients branch on <code>code</code> and use <code>retryable</code> to decide whether to retry. The code list is in the <a href="../generated-chart-service-api/#error-taxonomy">chart service API</a>.</li>
-<li><strong>Browser client:</strong> the game should call the API through <code>aerobeat-web-api</code>, which attaches the token and turns errors into <code>AeroApiError</code>.</li>
+<li><strong>Errors:</strong> every error is <code>{code, message, retryable}</code>. Clients branch on <code>code</code> and use <code>retryable</code> to decide whether to retry. See <a href="../generated-chart-service-api/#error-taxonomy">Error taxonomy</a>.</li>
+<li><strong>Browser client:</strong> the game should call the API through <code>aerobeat-web-api</code>, which attaches the token and turns errors into <code>AeroApiError</code>. See <a href="../ugc-api-manager-topology/">Browser API Manager</a>.</li>
 </ul>
-<h2 id="routes">Routes<a class="headerlink" href="#routes" title="Permanent link">&para;</a></h2>
-<h3 id="athlete">Athlete<a class="headerlink" href="#athlete" title="Permanent link">&para;</a></h3>
+<h2 id="route-groups">Route groups<a class="headerlink" href="#route-groups" title="Permanent link">&para;</a></h2>
+<p>All of these are live.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Route</th>
+<th style="text-align: left;">Group</th>
+<th style="text-align: left;">Routes</th>
 <th style="text-align: left;">Who</th>
-<th style="text-align: left;">What</th>
+<th style="text-align: left;">Details</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>GET /v1/me</code></td>
+<td style="text-align: left;">Athlete</td>
+<td style="text-align: left;"><code>GET /v1/me</code>, <code>PUT /v1/me/prefs</code></td>
 <td style="text-align: left;">Signed in</td>
-<td style="text-align: left;">The signed-in athlete: <code>{athleteId, tier, email?}</code>. <code>401 unauthenticated</code> otherwise.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="charts">Charts<a class="headerlink" href="#charts" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Route</th>
-<th style="text-align: left;">Who</th>
-<th style="text-align: left;">What</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>GET /v1/maps/:provider/:mapId</code></td>
-<td style="text-align: left;">Anyone</td>
-<td style="text-align: left;">Is a chart cached? <code>200</code> hit or <code>404</code> miss. Never generates.</td>
+<td style="text-align: left;"><a href="../generated-chart-service-api/#get-v1me"><code>GET /v1/me</code></a></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>GET /v1/maps/:provider/:mapId/package</code></td>
-<td style="text-align: left;">Anyone</td>
-<td style="text-align: left;">Download the converted charts (no audio).</td>
+<td style="text-align: left;">Charts</td>
+<td style="text-align: left;"><code>GET /v1/maps/:provider/:mapId</code>, <code>…/package</code>, <code>…/audio</code></td>
+<td style="text-align: left;">Anyone; package downloads need an entitlement</td>
+<td style="text-align: left;"><a href="../generated-chart-service-api/#routes">Routes</a></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>GET /v1/maps/:provider/:mapId/audio</code></td>
-<td style="text-align: left;">Anyone</td>
-<td style="text-align: left;">Server-delivered audio for sources a browser cannot reach (YouTube). Kept at most 24 hours.</td>
+<td style="text-align: left;">Picks and library</td>
+<td style="text-align: left;"><code>POST /v1/picks</code>, <code>GET /v1/picks/today</code>, <code>GET /v1/library</code>, <code>POST /v1/uploads</code>, <code>GET /v1/requests/:jobId</code></td>
+<td style="text-align: left;">Signed in (job status: anyone with the id)</td>
+<td style="text-align: left;"><a href="../generated-chart-service-api/#post-v1picks"><code>POST /v1/picks</code></a></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>POST /v1/uploads</code></td>
-<td style="text-align: left;">Signed in</td>
-<td style="text-align: left;">Stage the athlete's own audio file (up to 64 MB). Returns a <code>mapId</code>.</td>
+<td style="text-align: left;">Playlists</td>
+<td style="text-align: left;"><code>GET /v1/playlists/daily</code>, <code>GET /v1/playlists</code>, <code>GET /v1/playlists/:id</code>, <code>GET /v1/playlists/mine</code></td>
+<td style="text-align: left;">Daily: anyone. Archive and For You: paid</td>
+<td style="text-align: left;"><a href="../generated-chart-service-api/#playlists">Playlists</a></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>POST /v1/requests</code></td>
-<td style="text-align: left;">Signed in</td>
-<td style="text-align: left;">Ask for a chart to be generated. Counts against the daily allowance. Returns <code>202</code> with a job id, or <code>200</code> if already cached.</td>
+<td style="text-align: left;">Activity and stats</td>
+<td style="text-align: left;"><code>POST /v1/activity</code>, <code>GET /v1/community</code>, <code>GET /v1/stats/popular</code></td>
+<td style="text-align: left;">Activity: signed in. Community totals: anyone. Popular stats: paid</td>
+<td style="text-align: left;"><a href="../generated-chart-service-api/#post-v1activity"><code>POST /v1/activity</code></a>, <a href="../generated-chart-service-api/#get-v1community"><code>GET /v1/community</code></a></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>GET /v1/requests/:jobId</code></td>
-<td style="text-align: left;">Anyone with the id</td>
-<td style="text-align: left;">Job status: <code>queued</code>, <code>leased</code>, <code>done</code> or <code>failed</code>.</td>
-</tr>
-</tbody>
-</table>
-<p>Providers are <code>beatsaver</code>, <code>upload</code> and <code>youtube</code>. YouTube is experimental and paid-only; the deployed API currently refuses it because AWS cannot reach YouTube yet.</p>
-<h3 id="billing">Billing<a class="headerlink" href="#billing" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Route</th>
-<th style="text-align: left;">Who</th>
-<th style="text-align: left;">What</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>POST /v1/billing/checkout</code></td>
-<td style="text-align: left;">Signed in</td>
-<td style="text-align: left;">Returns <code>{url}</code> for a Stripe-hosted payment page for AeroBeat Premium.</td>
+<td style="text-align: left;">Athlete rating</td>
+<td style="text-align: left;"><code>GET /v1/rating</code>, <code>POST /v1/rating/claim</code>, <code>GET /v1/rating/history</code></td>
+<td style="text-align: left;">Signed in; history is paid</td>
+<td style="text-align: left;"><a href="../generated-chart-service-api/#athlete-rating">Athlete rating</a></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>POST /v1/billing/portal</code></td>
-<td style="text-align: left;">Signed in</td>
-<td style="text-align: left;">Returns <code>{url}</code> for the Stripe billing portal (cancel, change card).</td>
+<td style="text-align: left;">Capture Data</td>
+<td style="text-align: left;"><code>POST /v1/captures</code>, <code>POST /v1/captures/:id/complete</code>, <code>GET /v1/captures</code>, <code>GET /v1/captures/:id</code></td>
+<td style="text-align: left;">Signed in, unless opted out</td>
+<td style="text-align: left;"><a href="../generated-chart-service-api/#capture-data">Capture Data</a></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>POST /v1/billing/webhook</code></td>
-<td style="text-align: left;">Stripe only</td>
-<td style="text-align: left;">Signed payment events. Sets the athlete to <code>paid</code> or <code>free</code>.</td>
+<td style="text-align: left;">Headset sign-in</td>
+<td style="text-align: left;"><code>POST /v1/auth/device</code>, <code>…/device/token</code>, <code>…/device/approve</code>, <code>POST /v1/auth/refresh</code></td>
+<td style="text-align: left;">A headset gets a code; the athlete approves it on <code>/link/</code> while signed in on a phone or computer</td>
+<td style="text-align: left;">Not yet on the contract page; the handler is the source</td>
 </tr>
-</tbody>
-</table>
-<h3 id="admin">Admin<a class="headerlink" href="#admin" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
 <tr>
-<th style="text-align: left;">Route</th>
-<th style="text-align: left;">Who</th>
-<th style="text-align: left;">What</th>
+<td style="text-align: left;">Billing</td>
+<td style="text-align: left;"><code>POST /v1/billing/checkout</code>, <code>…/portal</code>, <code>…/webhook</code></td>
+<td style="text-align: left;">Signed in; webhook is Stripe only</td>
+<td style="text-align: left;"><a href="../generated-chart-service-api/#billing">Billing</a></td>
 </tr>
-</thead>
-<tbody>
 <tr>
-<td style="text-align: left;"><code>POST /v1/admin/athletes/:athlete/tier</code></td>
 <td style="text-align: left;">Admin</td>
-<td style="text-align: left;">Set a tier. <code>:athlete</code> is an athlete id or email. Body <code>{tier, reason}</code>.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>DELETE /v1/admin/maps/:provider/:mapId</code></td>
-<td style="text-align: left;">Admin</td>
-<td style="text-align: left;">Take a map down and block regeneration. Body <code>{reason}</code>.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>POST /v1/admin/maps/:provider/:mapId/restore</code></td>
-<td style="text-align: left;">Admin</td>
-<td style="text-align: left;">Lift a takedown. Body <code>{reason}</code>.</td>
+<td style="text-align: left;">athlete tier and roles, map takedown and restore, settings, playlist curation, calendar, stats</td>
+<td style="text-align: left;">Admin tier</td>
+<td style="text-align: left;"><a href="../generated-chart-service-api/#admin-settings-curation-and-stats">Admin: settings, curation and stats</a></td>
 </tr>
 </tbody>
 </table>
+<p>Two older names still work: <code>POST /v1/requests</code> is an alias of <code>POST /v1/picks</code>, and <code>POST /v1/plays</code> is an alias of <code>POST /v1/activity</code>. New code should use the new names.</p>
+<p>Providers are <code>beatsaver</code>, <code>upload</code> and <code>youtube</code>. YouTube is experimental and paid-only. AWS cannot reach YouTube, so it needs a home-network relay; a relay was added to <code>aerobeat-vendor-aws</code> late on 2026-12-01. Treat YouTube as not available until the contract page says it is live.</p>
 <h2 id="where-the-data-lives">Where the data lives<a class="headerlink" href="#where-the-data-lives" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3417,7 +3300,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;">S3 <code>aerobeat-charts-&lt;account&gt;</code></td>
-<td style="text-align: left;">Converted charts, raw bsgen charts, short-lived YouTube audio (expires after 1 day). Private.</td>
+<td style="text-align: left;">Converted charts, raw bsgen charts, short-lived YouTube audio (expires after 1 day), Capture Data files. Private.</td>
 </tr>
 <tr>
 <td style="text-align: left;">DynamoDB <code>aerobeat-catalog</code></td>
@@ -3437,7 +3320,15 @@
 </tr>
 <tr>
 <td style="text-align: left;">DynamoDB <code>aerobeat-athletes</code></td>
-<td style="text-align: left;">AeroBeat's athlete records and tiers.</td>
+<td style="text-align: left;">AeroBeat's athlete records: tier, roles, preferences.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DynamoDB <code>aerobeat-meta</code></td>
+<td style="text-align: left;">Playlists, libraries, server settings, athlete ratings and other keyed records. See <a href="../playlists-and-curation/">Playlists and curation</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">DynamoDB <code>aerobeat-activity</code></td>
+<td style="text-align: left;">One row per athlete event: song plays, playlist plays, captures. Community totals are built from it.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Secrets Manager</td>
@@ -3445,12 +3336,21 @@
 </tr>
 </tbody>
 </table>
-<p>Everything is named <code>aerobeat-*</code> and tagged <code>project=aerobeat</code>. <code>aerobeat-vendor-aws/ops/deploy.sh</code> deploys or updates it.</p>
-<h2 id="not-built-yet">Not built yet<a class="headerlink" href="#not-built-yet" title="Permanent link">&para;</a></h2>
+<p>Everything is named <code>aerobeat-*</code> and tagged <code>project=aerobeat</code>. <code>aerobeat-vendor-aws/ops/deploy.sh</code> deploys or updates it. How to run and repair it is in the <a href="../../operations/recovery-runbook/">Recovery Runbook</a>.</p>
+<h2 id="chart-generation-workers">Chart generation workers<a class="headerlink" href="#chart-generation-workers" title="Permanent link">&para;</a></h2>
+<p>Generation never runs inside an API request. Workers take jobs from <code>aerobeat-queue</code>:</p>
 <ul>
-<li>GPU workers on AWS. Generation workers have run on home GPU machines; the AWS GPU quota was approved on 2026-11-30.</li>
-<li>Playlist and batch-upload endpoints.</li>
-<li>Score sync, leaderboards, profiles or any other progression data. Those stay in the browser today.</li>
+<li><strong>Sparks first.</strong> AeroBeat's home GPU machines (four DGX Sparks) make charts in a nightly window, including all backfill.</li>
+<li><strong>AWS GPU workers as overflow.</strong> The API starts an on-demand AWS GPU worker for athlete requests when work is queued. It stops itself when idle.</li>
+</ul>
+<p>See <a href="../../operations/recovery-runbook/#generation-backfill-and-spark-gpu-windows">Recovery Runbook: Generation backfill and Spark GPU windows</a>.</p>
+<h2 id="not-built-yet">Not built yet<a class="headerlink" href="#not-built-yet" title="Permanent link">&para;</a></h2>
+<p>As of 2026-12-01:</p>
+<ul>
+<li>YouTube songs on the live API (relay added, not yet confirmed live).</li>
+<li>Batch upload.</li>
+<li>Leaderboards. Plays and scores are recorded by <code>POST /v1/activity</code>, but nothing ranks athletes yet.</li>
+<li>Most of the game's own UI for these routes (sign-in, billing, picks, rating, capture).</li>
 </ul>
 
 
@@ -3472,7 +3372,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:45:16 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:22:18 UTC">December 2, 2026</span>
   </span>
 
     

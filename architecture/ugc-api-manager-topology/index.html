@@ -1488,7 +1488,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../gdd/gameplay/view-modes/" class="md-nav__link">
+      <a href="../../gdd/gameplay/view-modes.md" class="md-nav__link">
         
   
   
@@ -2824,6 +2824,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#where-the-game-uses-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the game uses it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#testing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3182,6 +3193,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#where-the-game-uses-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the game uses it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#testing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3225,12 +3247,13 @@
 
 <h1 id="browser-api-manager-aerobeat-web-api">Browser API Manager (<code>aerobeat-web-api</code>)<a class="headerlink" href="#browser-api-manager-aerobeat-web-api" title="Permanent link">&para;</a></h1>
 <p><code>aerobeat-web-api</code> is the one place the browser game talks to the AeroBeat API. It knows who the athlete is, what tier they have, and how to call the API with their sign-in token attached.</p>
-<p>It is built and tested as of 2026-11-30. The game does not use it yet.</p>
+<p>As of 2026-12-01 it is built and tested against the live API. The live game (0.0.158) does not use it yet. The menu integration build (branch <code>menu-integration</code>, review build only) does: see <a href="#where-the-game-uses-it">Where the game uses it</a>.</p>
+<p>The file name still says "ugc" for old links; the page title is the current name.</p>
 <h2 id="what-it-replaced">What it replaced<a class="headerlink" href="#what-it-replaced" title="Permanent link">&para;</a></h2>
 <p>The Godot prototype planned an <code>aerobeat-tool-api</code> singleton (<code>AeroApiManager</code>). That singleton would have wrapped a mod.io community catalog (<code>aerobeat-vendor-modio</code>) and platform-store purchases of "premium workouts". This page used to describe that plan under the title "UGC API Manager Topology".</p>
 <p>That plan was dropped:</p>
 <ul>
-<li>There is no mod.io catalog. Songs come from BeatSaver, local files and the chart generation service.</li>
+<li>There is no mod.io catalog. Songs come from BeatSaver, local files, the chart generation service and AeroBeat's own daily playlists.</li>
 <li>There are no per-workout purchases. Payment is one subscription, AeroBeat Premium.</li>
 <li>The Godot singleton is replaced by a browser package with the same job.</li>
 </ul>
@@ -3238,7 +3261,7 @@
 <h2 id="the-idea-that-carried-over">The idea that carried over<a class="headerlink" href="#the-idea-that-carried-over" title="Permanent link">&para;</a></h2>
 <p><strong>Product code talks to one AeroBeat-shaped manager. The manager talks to vendors through interfaces.</strong> No game package imports a Cognito or Stripe SDK. Swapping a vendor means changing one constructor argument.</p>
 <pre class="mermaid"><code>flowchart LR
-  G["Game (aerobeat-web-assembly)"] -. planned .-&gt; M["aerobeat-web-api"]
+  G["Game (menu integration build)"] --&gt; M["aerobeat-web-api"]
   M -- "SignInProvider interface" --&gt; C["aerobeat-web-vendor-cognito"]
   M -- "fetch with token" --&gt; API["api.aerobeat-workouts.com"]
   C --&gt; COG["Cognito hosted sign-in"]
@@ -3251,19 +3274,27 @@
 <span class="w">  </span><span class="nx">redirectUri</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="si">}</span><span class="sb">/auth/callback`</span><span class="p">,</span><span class="w"> </span><span class="nx">logoutUri</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="si">}</span><span class="sb">/`</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">});</span>
 
 <span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">ready</span><span class="p">();</span><span class="w">          </span><span class="c1">// finish a sign-in redirect if this page load is one; load the athlete</span>
-<span class="nx">api</span><span class="p">.</span><span class="nx">athlete</span><span class="p">;</span><span class="w">                </span><span class="c1">// {athleteId, email, tier: "free" | "paid" | "admin"} or null</span>
+<span class="nx">api</span><span class="p">.</span><span class="nx">athlete</span><span class="p">;</span><span class="w">                </span><span class="c1">// {athleteId, email, tier, roles, devMode, capture} or null</span>
 <span class="nx">api</span><span class="p">.</span><span class="nx">onChange</span><span class="p">((</span><span class="nx">a</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">render</span><span class="p">(</span><span class="nx">a</span><span class="p">));</span>
 <span class="nx">api</span><span class="p">.</span><span class="nx">signIn</span><span class="p">({</span><span class="w"> </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="s2">"Google"</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// or api.signIn() for email and password</span>
 <span class="nx">api</span><span class="p">.</span><span class="nx">signOut</span><span class="p">();</span>
 <span class="nx">api</span><span class="p">.</span><span class="nx">subscribe</span><span class="p">();</span><span class="w">            </span><span class="c1">// go to the Stripe payment page (URL comes from the API)</span>
 <span class="nx">api</span><span class="p">.</span><span class="nx">manageBilling</span><span class="p">();</span><span class="w">        </span><span class="c1">// go to the Stripe billing portal</span>
-<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">request</span><span class="p">(</span><span class="s2">"/v1/requests"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="s2">"beatsaver"</span><span class="p">,</span><span class="w"> </span><span class="nx">mapId</span><span class="o">:</span><span class="w"> </span><span class="s2">"3a5d4"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">postPlay</span><span class="p">({</span><span class="w"> </span><span class="nx">song</span><span class="p">,</span><span class="w"> </span><span class="nx">ratingKey</span><span class="p">,</span><span class="w"> </span><span class="nx">sections</span><span class="p">,</span><span class="w"> </span><span class="nx">durationSec</span><span class="p">,</span><span class="w"> </span><span class="nx">completed</span><span class="p">,</span><span class="w"> </span><span class="nx">punches</span><span class="p">,</span><span class="w"> </span><span class="nx">region</span><span class="w"> </span><span class="p">});</span><span class="w"> </span><span class="c1">// POST /v1/activity</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">getRating</span><span class="p">();</span><span class="w">      </span><span class="c1">// also claimGuestRating(ratings), getRatingHistory(90)</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">uploadCapture</span><span class="p">(</span><span class="nx">gz</span><span class="p">,</span><span class="w"> </span><span class="nx">meta</span><span class="p">);</span><span class="w">    </span><span class="c1">// also listCaptures(map), captureDownloadUrl(id), setCaptureOptOut(bool)</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">request</span><span class="p">(</span><span class="s2">"/v1/picks"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="s2">"beatsaver"</span><span class="p">,</span><span class="w"> </span><span class="nx">mapId</span><span class="o">:</span><span class="w"> </span><span class="s2">"3a5d4"</span><span class="p">,</span><span class="w"> </span><span class="nx">via</span><span class="o">:</span><span class="w"> </span><span class="s2">"daily"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
 <ul>
 <li><code>athlete</code> comes from <code>GET /v1/me</code>, so it reflects AeroBeat's own record, not the sign-in token.</li>
+<li><code>browserRegion()</code> guesses the athlete's country from the browser's language settings, for community totals. The game should not send it when the athlete opted out (<code>regionOptOut</code>).</li>
+<li>Signed out, <code>postPlay</code> and <code>getRating</code> send nothing and return <code>null</code>, because guests keep their rating in the browser.</li>
 <li><code>request()</code> attaches the token when signed in. API errors become <code>AeroApiError</code> with the published <code>code</code>, <code>status</code> and <code>retryable</code>.</li>
 <li>The default API base is <code>https://api.aerobeat-workouts.com</code>.</li>
 </ul>
+<p>There are no named helpers for picks, library, playlists, community totals or the <code>regionOptOut</code> preference yet. Call those routes through <code>request()</code>. Every route is in the <a href="../generated-chart-service-api/">Generated Chart Service API</a>.</p>
 <h2 id="the-sign-in-interface">The sign-in interface<a class="headerlink" href="#the-sign-in-interface" title="Permanent link">&para;</a></h2>
 <p><code>aerobeat-web-api</code> accepts any object with four methods:</p>
 <table>
@@ -3280,7 +3311,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>completeSignIn(url)</code></td>
-<td style="text-align: left;">Finish the redirect back to <code>/auth/callback</code>.</td>
+<td style="text-align: left;">Finish the redirect back from the sign-in page.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>getToken()</code></td>
@@ -3294,14 +3325,74 @@
 </table>
 <p><code>aerobeat-web-vendor-cognito</code> implements it with Cognito's hosted page and the authorization code flow with PKCE. No secret is stored in the browser.</p>
 <p>There is no browser payment vendor. Checkout and the billing portal are Stripe pages whose URLs come from the API.</p>
+<h2 id="where-the-game-uses-it">Where the game uses it<a class="headerlink" href="#where-the-game-uses-it" title="Permanent link">&para;</a></h2>
+<p>As of 2026-12-01, the <code>menu-integration</code> branch of <code>aerobeat-web-assembly</code> (checkout <code>aerobeat-web-assembly-menu-integration</code>, folder <code>src/integration/</code>) is the only game build that calls the API. It is published for review at <code>https://www.aerobeat-workouts.com/review/integration/</code>; it is not the live game.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">What</th>
+<th style="text-align: left;">API calls</th>
+<th style="text-align: left;">State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sign-in in Settings (<code>auth.js</code>)</td>
+<td style="text-align: left;"><code>aerobeat-web-api</code> with the Cognito provider; <code>GET /v1/me</code> for the tier</td>
+<td style="text-align: left;">Built on the branch</td>
+</tr>
+<tr>
+<td style="text-align: left;">VR headset sign-in (<code>device-sign-in.js</code>)</td>
+<td style="text-align: left;">A device code: the headset shows a code and QR code, and the athlete approves on <code>/link/</code> in a phone or computer browser</td>
+<td style="text-align: left;">Built on the branch, as an adapter in front of <code>aerobeat-web-api</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Daily playlist on the home screen (<code>api-content.js</code>)</td>
+<td style="text-align: left;"><code>GET /v1/playlists/daily</code>, no token needed</td>
+<td style="text-align: left;">Built on the branch</td>
+</tr>
+<tr>
+<td style="text-align: left;">Paid extras</td>
+<td style="text-align: left;"><code>GET /v1/playlists</code> (archive), <code>GET /v1/playlists/mine</code> (For You); locked for guests and free athletes</td>
+<td style="text-align: left;">Built on the branch</td>
+</tr>
+<tr>
+<td style="text-align: left;">Starting a playlist song</td>
+<td style="text-align: left;"><code>POST /v1/picks</code> with <code>via</code>, then <code>GET /v1/maps/:provider/:mapId/package</code></td>
+<td style="text-align: left;">Built on the branch</td>
+</tr>
+<tr>
+<td style="text-align: left;">Recording plays</td>
+<td style="text-align: left;"><code>POST /v1/activity</code> (<code>playlist_play</code>, <code>song_play</code>)</td>
+<td style="text-align: left;">Built on the branch, signed in only</td>
+</tr>
+<tr>
+<td style="text-align: left;">Privacy settings</td>
+<td style="text-align: left;"><code>PUT /v1/me/prefs</code> for <code>captureOptOut</code> and <code>regionOptOut</code></td>
+<td style="text-align: left;">Built on the branch</td>
+</tr>
+</tbody>
+</table>
+<p>Two parts do not go through <code>aerobeat-web-api</code> yet:</p>
+<ul>
+<li><strong>Content calls</strong> use a small client in <code>api-content.js</code>, which gets its token from the same sign-in.</li>
+<li><strong>VR device sign-in</strong> lives in the integration build, because <code>aerobeat-web-api</code> has no device flow or custom session token yet.</li>
+</ul>
+<p>Not wired yet: Subscribe and Manage billing buttons, the rating display, and the Capture Data recorder.</p>
 <h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>npm test</code> runs unit tests with fakes.</li>
 <li><code>npm run test:browser</code> runs real Chromium against the real hosted sign-in page and the live API, using a throwaway athlete. It needs the <code>aerobeat</code> AWS profile.</li>
+<li>Live scripts in <code>scripts/</code> check the rating, capture and device sign-in calls against the deployed API.</li>
 <li><code>npm run testpage</code> serves a manual sign-in page at <code>http://localhost:5173</code>.</li>
+<li>The integration build's own journeys are <code>npm run test:e2e-integration</code> and <code>npm run test:e2e-integration-api</code>. See <a href="../testing/">Testing Strategy</a>.</li>
 </ul>
 <h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">&para;</a></h2>
-<p>Wire <code>aerobeat-web-api</code> into <code>aerobeat-web-assembly</code>: a sign-in button, the athlete's tier, Subscribe and Manage billing, and requesting generated charts. That work belongs to the AeroBeat game integration and has not started.</p>
+<ul>
+<li>Move the integration build's content calls and device sign-in into <code>aerobeat-web-api</code> (named helpers for picks, library, playlists, community and prefs; a device flow in the provider).</li>
+<li>Add Subscribe and Manage billing to the game UI.</li>
+<li>Ship the menu integration build as the game, through the <a href="../../operations/release-process/">Release Process</a>. That needs Derrick's approval.</li>
+</ul>
 <p>See also: <a href="../account-identity-and-entitlements/">Account, Identity, and Entitlements</a> and <a href="../backend_api/">Backend API</a>.</p>
 
 
@@ -3323,7 +3414,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:45:16 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:22:18 UTC">December 2, 2026</span>
   </span>
 
     

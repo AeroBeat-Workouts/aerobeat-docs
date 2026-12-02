@@ -1488,7 +1488,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../gdd/gameplay/view-modes/" class="md-nav__link">
+      <a href="../../gdd/gameplay/view-modes.md" class="md-nav__link">
         
   
   
@@ -3291,13 +3291,14 @@
 
 <h1 id="account-identity-and-entitlements">Account, Identity, and Entitlements<a class="headerlink" href="#account-identity-and-entitlements" title="Permanent link">&para;</a></h1>
 <p>AeroBeat owns its athlete records. Sign-in and payment providers are plugged in behind AeroBeat interfaces. Neither of them decides who an athlete is on AeroBeat or what plan they have.</p>
-<p>This page describes what is built as of 2026-11-30. The earlier Godot-era strategy (mod.io catalog, platform-store purchases of "premium workouts", <code>aerobeat-tool-api</code>) was dropped; it is kept in the <a href="../../archive/godot-era/architecture/account-identity-and-entitlements/">archive</a>.</p>
+<p>This page describes what is built as of 2026-12-01. Exact routes and payloads are in the <a href="../generated-chart-service-api/">Generated Chart Service API</a>. The earlier Godot-era strategy (mod.io catalog, platform-store purchases of "premium workouts", <code>aerobeat-tool-api</code>) was dropped; it is kept in the <a href="../../archive/godot-era/architecture/account-identity-and-entitlements/">archive</a>.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Athlete:</strong> a person with an AeroBeat account.</li>
 <li><strong>Identity:</strong> a proven sign-in from a provider, written as <code>&lt;provider&gt;:&lt;id&gt;</code>, for example <code>cognito:&lt;sub&gt;</code>. One athlete can have several.</li>
 <li><strong>Tier:</strong> what an athlete may do. One of <code>free</code>, <code>paid</code> or <code>admin</code>. Someone who is not signed in is a <strong>guest</strong>.</li>
-<li><strong>Entitlement:</strong> a right that comes from the tier, such as the daily number of new charts.</li>
+<li><strong>Role:</strong> a capability flag separate from the tier: <code>admin</code> or <code>dev</code>. A <code>dev</code> role turns on the game's developer settings without paid or admin access.</li>
+<li><strong>Entitlement:</strong> a right that comes from the tier, such as the number of new songs a day.</li>
 </ul>
 <h2 id="who-owns-what">Who owns what<a class="headerlink" href="#who-owns-what" title="Permanent link">&para;</a></h2>
 <table>
@@ -3310,9 +3311,14 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Athlete id, tier, linked identities, email, billing reference</td>
+<td style="text-align: left;">Athlete id, tier, roles, preferences, linked identities, email, billing reference</td>
 <td style="text-align: left;">AeroBeat</td>
 <td style="text-align: left;">DynamoDB table <code>aerobeat-athletes</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Athlete rating (skill estimate per mode and input)</td>
+<td style="text-align: left;">AeroBeat</td>
+<td style="text-align: left;">DynamoDB table <code>aerobeat-meta</code>; see <a href="../athlete-score/">Athlete score</a></td>
 </tr>
 <tr>
 <td style="text-align: left;">Proving "this request comes from identity X"</td>
@@ -3327,17 +3333,17 @@
 <tr>
 <td style="text-align: left;">Deciding what a tier allows</td>
 <td style="text-align: left;">AeroBeat</td>
-<td style="text-align: left;"><code>aerobeat-bsgen-service/src/domain/admission.js</code></td>
+<td style="text-align: left;"><code>aerobeat-bsgen-service</code> (tier rules and server settings)</td>
 </tr>
 </tbody>
 </table>
 <p>Swapping either vendor keeps every athlete and their plan. The service code (<code>aerobeat-bsgen-service</code>) names no vendor. It talks to three interfaces in <code>src/seams/accounts.js</code>:</p>
 <ul>
 <li><strong><code>IdentityProvider</code>:</strong> turns a bearer token into a verified identity, or nothing.</li>
-<li><strong><code>AthleteStore</code>:</strong> finds or creates athletes, reads them, and sets tier and billing reference.</li>
+<li><strong><code>AthleteStore</code>:</strong> finds or creates athletes, reads them, and sets tier, roles, preferences and billing reference.</li>
 <li><strong><code>BillingProvider</code>:</strong> opens checkout and the billing portal, and verifies payment events. It reports whether an athlete is entitled to paid; it never sets a tier itself.</li>
 </ul>
-<p><code>aerobeat-vendor-aws/src/lambda.js</code> plugs Cognito, Stripe and the DynamoDB athlete store into those interfaces for the deployed API.</p>
+<p><code>aerobeat-vendor-aws/src/lambda.js</code> plugs Cognito, Stripe and the DynamoDB stores into those interfaces for the deployed API.</p>
 <h2 id="sign-in">Sign-in<a class="headerlink" href="#sign-in" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Provider:</strong> Amazon Cognito user pool <code>aerobeat-athletes</code>, app client <code>aerobeat-game</code>.</li>
@@ -3347,64 +3353,21 @@
 <li><strong>Email:</strong> Cognito's built-in sender for now. Sending from <code>@aerobeat-workouts.com</code> (Amazon SES) is planned before a public launch.</li>
 </ul>
 <p>On each API request, the service checks the Cognito ID token locally against Cognito's public keys. It maps the identity to an athlete. A first sign-in creates a new athlete on the <code>free</code> tier. The tier is then read from <code>aerobeat-athletes</code>, not from the token, so a tier change applies on the athlete's next request.</p>
+<p><code>GET /v1/me</code> returns the athlete's tier, roles, <code>devMode</code>, preferences and whether Capture Data is on. <code>PUT /v1/me/prefs</code> changes the athlete's own preferences: <code>captureOptOut</code> (stop Capture Data) and <code>regionOptOut</code> (never store their country).</p>
 <h2 id="tiers">Tiers<a class="headerlink" href="#tiers" title="Permanent link">&para;</a></h2>
-<blockquote>
-<p><strong>Superseded (2026-12-01):</strong> tiers v2 replaced the table below. Guests and free athletes play the daily playlist; paid athletes get a library (12 new songs a day), the playlist archive and For You. See <a href="../generated-chart-service-api/#tiers">Generated Chart Service API: Tiers</a>.</p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"></th>
-<th style="text-align: left;">Guest</th>
-<th style="text-align: left;">Free</th>
-<th style="text-align: left;">Paid</th>
-<th style="text-align: left;">Admin</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Play cached (already generated) charts</td>
-<td style="text-align: left;">yes</td>
-<td style="text-align: left;">yes</td>
-<td style="text-align: left;">yes</td>
-<td style="text-align: left;">yes</td>
-</tr>
-<tr>
-<td style="text-align: left;">New chart generations per day</td>
-<td style="text-align: left;">none</td>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">50</td>
-<td style="text-align: left;">unlimited</td>
-</tr>
-<tr>
-<td style="text-align: left;">Queue priority</td>
-<td style="text-align: left;">n/a</td>
-<td style="text-align: left;">normal</td>
-<td style="text-align: left;">higher</td>
-<td style="text-align: left;">highest</td>
-</tr>
-<tr>
-<td style="text-align: left;">YouTube songs (experimental)</td>
-<td style="text-align: left;">no</td>
-<td style="text-align: left;">no</td>
-<td style="text-align: left;">up to 10 per hour</td>
-<td style="text-align: left;">unlimited</td>
-</tr>
-<tr>
-<td style="text-align: left;">Playlists and batch upload (planned)</td>
-<td style="text-align: left;">no</td>
-<td style="text-align: left;">no</td>
-<td style="text-align: left;">yes</td>
-<td style="text-align: left;">yes</td>
-</tr>
-</tbody>
-</table>
-<p>Tiers change limits and priority. They never change which code runs. Numbers come from <code>src/domain/admission.js</code> and may change; the game should show limits from the API rather than hard-coding them.</p>
+<p>Tiers v2 has been live since 2026-12-01. In short:</p>
+<ul>
+<li><strong>Guests and free athletes</strong> play today's daily playlist.</li>
+<li><strong>Paid athletes</strong> (AeroBeat Premium) also get a personal library that grows by up to 12 new songs a day, the archive of past AeroBeat playlists, and the <strong>For You</strong> group (Recommended, Popular, New To You).</li>
+<li><strong>Admins</strong> have no cap and can use the admin routes.</li>
+</ul>
+<p>The full table, including activity, rating and Capture Data rights, is in <a href="../generated-chart-service-api/#tiers">Generated Chart Service API: Tiers</a>. How playlists are made is in <a href="../playlists-and-curation/">Playlists and curation</a>.</p>
+<p>Tiers change limits and priority. They never change which code runs. Every number is a server setting that an admin can change without a release, so the game must read limits from the API rather than hard-code them.</p>
 <p>BeatSaver import and play in the browser need no account at all.</p>
 <h2 id="payment">Payment<a class="headerlink" href="#payment" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Seller:</strong> Gambit Games LLC. AeroBeat is a product of that company.</li>
-<li><strong>Product:</strong> "AeroBeat Premium", $5 per month, no trial. Renews until cancelled.</li>
+<li><strong>Product:</strong> "AeroBeat Premium", $5 per month, no trial. Renews until cancelled. Promotion codes are accepted.</li>
 <li><strong>Provider:</strong> Stripe, in live mode. Keys live in AWS Secrets Manager.</li>
 </ul>
 <p>How it works:</p>
@@ -3418,25 +3381,32 @@
 <h2 id="admin">Admin<a class="headerlink" href="#admin" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Derrick's account is <code>admin</code>.</li>
-<li>An admin can set any athlete's tier with <code>POST /v1/admin/athletes/:athlete/tier</code>, by athlete id or email, with a required reason.</li>
+<li>An admin can set any athlete's tier (<code>POST /v1/admin/athletes/:athlete/tier</code>) or roles (<code>POST /v1/admin/athletes/:athlete/roles</code>), by athlete id or email, with a required reason.</li>
+<li>Admin routes are gated by the <code>admin</code> <strong>tier</strong>, not the <code>admin</code> role.</li>
 <li>A separate admin bearer token, stored in Secrets Manager, still works for operations scripts.</li>
 </ul>
 <h2 id="in-the-browser">In the browser<a class="headerlink" href="#in-the-browser" title="Permanent link">&para;</a></h2>
 <p><code>aerobeat-web-api</code> is the game's single manager for identity, entitlements and API calls. It replaces the Godot-era idea of an <code>aerobeat-tool-api</code> / <code>AeroApiManager</code> singleton. See <a href="../ugc-api-manager-topology/">Browser API Manager</a>.</p>
-<p>The game does not show sign-in, Subscribe or Manage billing yet. Those buttons are the next integration step.</p>
+<p>As of 2026-12-01 the game does not show sign-in, Subscribe or Manage billing yet. The menu integration build calls the playlist API, but sign-in is not wired into it.</p>
 <h2 id="data-and-privacy">Data and privacy<a class="headerlink" href="#data-and-privacy" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Camera video and pose data never leave the device.</li>
-<li>The server stores the athlete's email, tier, linked identities, Stripe customer reference and usage counts.</li>
-<li>Song library, settings and scores stay in the browser.</li>
+<li>Camera video and images never leave the device.</li>
+<li>The server stores the athlete's email, tier, roles, preferences, linked identities, Stripe customer reference and usage counts.</li>
+<li>For signed-in athletes it also stores play activity (songs played, scores, mode and input), the athlete rating, and the songs in their library.</li>
+<li>A play may carry the athlete's country, used for community totals by country (<code>GET /v1/community</code>). A country with fewer than 50 athletes in the window is hidden. With <code>regionOptOut</code> the country is never stored.</li>
+<li><strong>Capture Data</strong> (recorded head and hand positions in VR, or body landmarks from the camera; never video) is on for signed-in athletes unless they opt out. The API and storage are live; the game recorder is planned. Files are meant to expire after 90 days. See <a href="../athlete-score/#capture-data-motion-capture-per-run">Athlete score</a>.</li>
+<li>Guests send nothing; their settings, scores and rating stay in the browser.</li>
 <li>The <a href="https://www.aerobeat-workouts.com/legal/privacy/">privacy policy</a> and <a href="https://www.aerobeat-workouts.com/legal/terms/">terms</a> describe this for athletes.</li>
 </ul>
 <h2 id="not-built-yet">Not built yet<a class="headerlink" href="#not-built-yet" title="Permanent link">&para;</a></h2>
+<p>As of 2026-12-01:</p>
 <ul>
 <li>Game UI for sign-in, Subscribe and Manage billing.</li>
+<li>The game's Capture Data recorder and opt-out switch (the API side is live).</li>
+<li>Keeping each athlete's best run per song beyond 90 days.</li>
 <li>Account deletion beyond an email request.</li>
 <li>More sign-in providers (Apple, Discord), if wanted.</li>
-<li>Progression systems that would hang off the athlete record (Workout Points, profile, streaks). These remain design ideas in the Game Design section.</li>
+<li>Progression systems beyond the athlete rating (Workout Points, profile, streaks). These remain design ideas in the Game Design section.</li>
 </ul>
 
 
@@ -3458,7 +3428,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 14:07:01 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:22:18 UTC">December 2, 2026</span>
   </span>
 
     

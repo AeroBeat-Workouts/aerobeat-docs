@@ -1488,7 +1488,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../gdd/gameplay/view-modes/" class="md-nav__link">
+      <a href="../../gdd/gameplay/view-modes.md" class="md-nav__link">
         
   
   
@@ -2920,10 +2920,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-camera-and-body-data-stay-in-the-browser" class="md-nav__link">
+  <a href="#1-camera-and-body-data-stay-under-the-athletes-control" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Camera and body data stay in the browser
+        1. Camera and body data stay under the athlete's control
       
     </span>
   </a>
@@ -2953,10 +2953,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-accounts-and-payment" class="md-nav__link">
+  <a href="#4-public-review-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Accounts and payment
+        4. Public review pages
       
     </span>
   </a>
@@ -2964,10 +2964,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-the-api" class="md-nav__link">
+  <a href="#5-accounts-and-payment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. The API
+        5. Accounts and payment
       
     </span>
   </a>
@@ -2975,10 +2975,38 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-aws-footprint" class="md-nav__link">
+  <a href="#6-the-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. AWS footprint
+        6. The API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. The API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#curation-actor-headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curation actor headers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-aws-footprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. AWS footprint
       
     </span>
   </a>
@@ -3149,10 +3177,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-camera-and-body-data-stay-in-the-browser" class="md-nav__link">
+  <a href="#1-camera-and-body-data-stay-under-the-athletes-control" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Camera and body data stay in the browser
+        1. Camera and body data stay under the athlete's control
       
     </span>
   </a>
@@ -3182,10 +3210,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-accounts-and-payment" class="md-nav__link">
+  <a href="#4-public-review-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Accounts and payment
+        4. Public review pages
       
     </span>
   </a>
@@ -3193,10 +3221,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-the-api" class="md-nav__link">
+  <a href="#5-accounts-and-payment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. The API
+        5. Accounts and payment
       
     </span>
   </a>
@@ -3204,10 +3232,38 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-aws-footprint" class="md-nav__link">
+  <a href="#6-the-api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. AWS footprint
+        6. The API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. The API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#curation-actor-headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curation actor headers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-aws-footprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. AWS footprint
       
     </span>
   </a>
@@ -3246,14 +3302,20 @@
 
 
 <h1 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h1>
-<p>AeroBeat's security rests on four rules. Camera data never leaves the device. Untrusted song data is checked before use. Accounts and payments go through providers that handle secrets for us. The AWS footprint is small and fenced off.</p>
-<p>This page describes what is in place as of 2026-11-30. The Godot-era security plan (signed bakes, cloud validation sandboxes, mod.io curation, device fingerprinting) was not built; it is kept in the <a href="../../archive/godot-era/architecture/security/">archive</a>.</p>
-<h2 id="1-camera-and-body-data-stay-in-the-browser">1. Camera and body data stay in the browser<a class="headerlink" href="#1-camera-and-body-data-stay-in-the-browser" title="Permanent link">&para;</a></h2>
+<p>AeroBeat's security rests on four rules. Camera video never leaves the device. Untrusted song data is checked before use. Accounts and payments go through providers that handle secrets for us. The AWS footprint is small and fenced off.</p>
+<p>This page describes what is in place as of 2026-12-01. The Godot-era security plan (signed bakes, cloud validation sandboxes, mod.io curation, device fingerprinting) was not built; it is kept in the <a href="../../archive/godot-era/architecture/security/">archive</a>.</p>
+<h2 id="1-camera-and-body-data-stay-under-the-athletes-control">1. Camera and body data stay under the athlete's control<a class="headerlink" href="#1-camera-and-body-data-stay-under-the-athletes-control" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The camera stream, video frames and pose data are processed only in the browser. MediaPipe runs locally in a Web Worker.</li>
-<li>Nothing from the camera is uploaded: no video, images or pose coordinates.</li>
+<li>The camera stream and video frames are processed only in the browser. MediaPipe runs locally in a Web Worker.</li>
+<li>No video or images are ever uploaded.</li>
 <li>Public game snapshots, events and iframe messages carry only bounded plain data, such as scores and counts. They never carry frames, pixels, media streams or raw pose coordinates.</li>
 <li>Movement recordings for replay are stored in browser storage and are only exported when the athlete clicks <strong>Download Data</strong>.</li>
+<li><strong>Capture Data</strong> is the one exception for movement, and it carries no video. It is the recorded movement of a play: head and hand positions in VR, or body landmarks computed from the camera. It is on for signed-in athletes unless they turn it off (<code>captureOptOut</code>); guests are never captured. As of 2026-12-01 the API and storage are live, but the game recorder is <strong>planned</strong>, so no real captures exist yet. Details: <a href="../athlete-score/#capture-data-motion-capture-per-run">Athlete score: Capture Data</a>.<ul>
+<li>Files go straight between the game and a <strong>private</strong> S3 bucket through short-lived presigned links (one upload or download, valid for one hour). The API never carries the bytes.</li>
+<li>Each athlete can list and download only their own captures.</li>
+<li>Files are meant to be deleted after <strong>90 days</strong> by an S3 lifecycle rule. As of 2026-12-01 that rule was applied by hand and a redeploy may remove it; check the bucket after each deploy (see <a href="../generated-chart-service-api/#capture-data">Generated Chart Service API: Capture Data</a>).</li>
+</ul>
+</li>
 </ul>
 <h2 id="2-untrusted-song-data-is-checked-before-use">2. Untrusted song data is checked before use<a class="headerlink" href="#2-untrusted-song-data-is-checked-before-use" title="Permanent link">&para;</a></h2>
 <p>Beat Saber maps from BeatSaver or local ZIP files are untrusted input.</p>
@@ -3263,7 +3325,7 @@
 <li><code>aerobeat-web-content</code> rechecks package, chart and audio hashes before any package plays. It rejects unknown fields, accessors and oversized data instead of trying to clean them up.</li>
 <li>Older package versions are not silently rewritten. They must be reimported.</li>
 </ul>
-<p>The chart service applies the same rule. Every generated package must pass AeroBeat's real intake and converter before it is stored or served.</p>
+<p>The chart service applies the same rule. Every generated package must pass AeroBeat's real intake and converter, and a chart sanity check, before it is stored or served.</p>
 <h2 id="3-embedding-the-game">3. Embedding the game<a class="headerlink" href="#3-embedding-the-game" title="Permanent link">&para;</a></h2>
 <p><code>&lt;aero-game&gt;</code> can run inside a cross-origin iframe.</p>
 <ul>
@@ -3273,36 +3335,53 @@
 <li>The game asks for the camera and fullscreen only after a user action inside the game.</li>
 </ul>
 <p>The public site is served from a private S3 bucket through CloudFront. It sends a Content Security Policy and a strict referrer policy.</p>
-<h2 id="4-accounts-and-payment">4. Accounts and payment<a class="headerlink" href="#4-accounts-and-payment" title="Permanent link">&para;</a></h2>
+<h2 id="4-public-review-pages">4. Public review pages<a class="headerlink" href="#4-public-review-pages" title="Permanent link">&para;</a></h2>
+<p>Review and staging builds are published under <code>https://www.aerobeat-workouts.com/review/</code>. <strong>They are public on purpose.</strong> Derrick decided this on 2026-12-01: AeroBeat is open source, and Derrick must be able to open review links on his Quest headset, which cannot reach the private agent network.</p>
+<ul>
+<li>Review pages hold only unreleased game builds and design demos. They contain no secrets and no athlete data.</li>
+<li>They call the same public API as the live game, with the same tier rules.</li>
+<li>The game deploy never touches <code>/review/</code>, and review publishes invalidate only their own paths.</li>
+<li>Review pages are tested under their own Content Security Policy. Making the site root's policy match it is an open item in the <a href="../../operations/release-process/#what-is-not-built-yet">Release Process</a>.</li>
+</ul>
+<h2 id="5-accounts-and-payment">5. Accounts and payment<a class="headerlink" href="#5-accounts-and-payment" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Sign-in</strong> uses Amazon Cognito's hosted page with the authorization code flow and PKCE. The browser holds no client secret.</li>
-<li><strong>Tokens</strong> are checked by the API on every request, locally against Cognito's public keys. Tiers come from AeroBeat's own <code>aerobeat-athletes</code> table, not from anything the browser sends.</li>
-<li><strong>Athletes cannot raise their own tier.</strong> Only an admin route or a verified Stripe event changes a tier. A payment event never demotes an admin.</li>
+<li><strong>Tokens</strong> are checked by the API on every request, locally against Cognito's public keys. Tiers and roles come from AeroBeat's own <code>aerobeat-athletes</code> table, not from anything the browser sends.</li>
+<li><strong>Athletes cannot raise their own tier or roles.</strong> Only an admin route or a verified Stripe event changes a tier. A payment event never demotes an admin.</li>
 <li><strong>Payments</strong> happen on Stripe-hosted pages. AeroBeat never sees card numbers. Webhooks are verified by signature with a 5-minute window.</li>
 <li><strong>Secrets</strong> (Stripe keys, admin token) live in AWS Secrets Manager. They are never in a repo or in the browser.</li>
 </ul>
-<h2 id="5-the-api">5. The API<a class="headerlink" href="#5-the-api" title="Permanent link">&para;</a></h2>
+<h2 id="6-the-api">6. The API<a class="headerlink" href="#6-the-api" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Rate limits:</strong> API Gateway allows 20 requests per second with bursts of 50.</li>
-<li><strong>Allowances:</strong> new chart generations are counted per athlete per day. YouTube requests are capped per athlete and overall per hour. Guests cannot trigger generation.</li>
+<li><strong>Allowances:</strong> new songs are counted per athlete per day. YouTube requests are capped per athlete and overall per hour. Guests cannot pick songs or trigger generation.</li>
+<li><strong>Entitlements on downloads:</strong> a chart package downloads only when the athlete is entitled to that song (today's daily, their library, the archive for paid athletes, or admin). Otherwise the answer is <code>403</code>.</li>
 <li><strong>CORS:</strong> only the game's own origins and <code>localhost:5173</code> for development.</li>
 <li><strong>Takedowns:</strong> an admin can remove a map and block it from being regenerated. Every takedown and restore is logged with who, when and why.</li>
 <li><strong>Error messages</strong> use a fixed list of codes and never echo internal details.</li>
+<li><strong>Activity privacy:</strong> plays and scores are stored per athlete. Anything shown to others (popular playlists, community totals) is counts only, never who played. A country with fewer than 50 athletes in the window is hidden, and athletes can stop their country being stored (<code>regionOptOut</code>).</li>
 </ul>
-<h2 id="6-aws-footprint">6. AWS footprint<a class="headerlink" href="#6-aws-footprint" title="Permanent link">&para;</a></h2>
+<h3 id="curation-actor-headers">Curation actor headers<a class="headerlink" href="#curation-actor-headers" title="Permanent link">&para;</a></h3>
+<p>Playlist curation uses the admin routes with the shared admin token. Each call also sends <code>x-aerobeat-actor: curator</code> or <code>x-aerobeat-actor: reviewer</code>; without it the actor is <code>admin</code>. The server logs the actor on every status change and refuses an approval by the same actor that submitted the playlist.</p>
+<p>This header is <strong>self-declared</strong>. It keeps honest agents apart and gives an audit trail. It does not authenticate them: anyone holding the admin token can claim either name. See <a href="../playlists-and-curation/">Playlists and curation</a>.</p>
+<h2 id="7-aws-footprint">7. AWS footprint<a class="headerlink" href="#7-aws-footprint" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Every resource is named <code>aerobeat-*</code> and tagged <code>project=aerobeat</code>.</li>
 <li>The Lambda role can reach only AeroBeat's own tables, bucket and secrets.</li>
-<li>The agents that operate AWS use a policy that only allows changes to AeroBeat-tagged resources.</li>
+<li>The agents that operate AWS use a policy that only allows changes to AeroBeat-tagged resources. GPU worker machines use a narrower identity that can only read and write the chart bucket and the <code>aerobeat-*</code> tables.</li>
 <li>Request logs are kept for 14 days.</li>
 <li>Song audio is deleted after generation. Audio sent back to an athlete (YouTube) expires within 24 hours.</li>
 </ul>
 <h2 id="known-gaps">Known gaps<a class="headerlink" href="#known-gaps" title="Permanent link">&para;</a></h2>
+<p>As of 2026-12-01:</p>
 <ul>
 <li>The legal pages were written by an agent and have not been reviewed by a lawyer.</li>
 <li>Sign-in emails come from Cognito's shared sender until Amazon SES is set up.</li>
 <li>Account deletion is by email request; there is no self-service button.</li>
-<li>There is no server-side check that a submitted score is genuine. Scores are local only today, so this does not matter yet. It will matter if leaderboards are added.</li>
+<li><strong>Scores are not verified.</strong> <code>POST /v1/activity</code> records plays and scores that the game reports, and the server updates the athlete rating from them. Nothing checks that a submitted play really happened. Today scores only affect the athlete's own rating and anonymous totals. This will matter if leaderboards or rewards are added.</li>
+<li><strong>Curation actors are not authenticated</strong> (see <a href="#curation-actor-headers">Curation actor headers</a>).</li>
+<li><strong>The 90-day Capture Data rule</strong> can be removed by a redeploy until the deploy script sets it.</li>
+<li><strong>Keeping the best run per song</strong> beyond 90 days is promised in the privacy policy but not built; today every capture expires at 90 days.</li>
 </ul>
 
 
@@ -3324,7 +3403,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:46:01 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:22:18 UTC">December 2, 2026</span>
   </span>
 
     
