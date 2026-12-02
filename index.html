@@ -3364,10 +3364,11 @@
 <li><strong>Camera play:</strong> body tracking runs in the browser with MediaPipe. Video never leaves the device.</li>
 <li><strong>Songs:</strong> import any Beat Saber map from BeatSaver or a local ZIP. The game converts it to Flow and Boxing charts in the browser.</li>
 <li><strong>Generated charts:</strong> a service at <code>api.aerobeat-workouts.com</code> can make charts for songs with no map. The live game does not call it yet.</li>
-<li><strong>Daily playlists:</strong> a free daily playlist of 3–4 songs for everyone. The server side is live; the game reads it only in the menu integration build so far.</li>
-<li><strong>Accounts:</strong> sign-in with email or Google, and an optional paid tier, "AeroBeat Premium" ($5/month). Built on the server; not yet in the game's menus.</li>
+<li><strong>Daily playlists:</strong> a free daily playlist of 3–4 songs, now read by the released game's 3D menu, with a BeatSaver fallback for guests.</li>
+<li><strong>Accounts:</strong> sign-in with email or Google is in stable 0.1.1. An optional paid tier, "AeroBeat Premium" ($5/month), includes theme selection; this is not a claim that in-game billing controls have shipped.</li>
+<li><strong>Released menu and play:</strong> the shared 3D menu, Frutiger Aero and Frutiger Aqua themes, VR gameplay and adaptive difficulty shipped with 0.1.0 and remain in stable 0.1.1. Release tests use emulated headsets; physical Quest acceptance is not implied.</li>
 </ul>
-<p><strong>Built, not yet live:</strong> a 3D menu with swappable themes (Frutiger Aero and Frutiger Aqua) in front of the real game, viewable at <a href="https://www.aerobeat-workouts.com/review/integration/">/review/integration/</a>; VR gameplay on Quest; and the athlete score that picks chart difficulty for you. All three are in the release 0.1.0 candidate. As of 2026-12-02, 0.1.0 has not passed its release checks and is not published; see <a href="operations/release-process/#release-010">Release process</a>.</p>
+<p><strong>Review is separate from stable.</strong> <a href="https://www.aerobeat-workouts.com/review/integration/">/review/integration/</a> serves newer source <code>963ad1d</code>, with several feature checks and golden approvals still pending. It is not a published 0.1.2 or the stable root. See <a href="operations/release-process/">Release process</a>.</p>
 <h2 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h2>
 <h3 id="technical-architecture"><a href="architecture/overview/">Technical Architecture</a><a class="headerlink" href="#technical-architecture" title="Permanent link">&para;</a></h3>
 <p>How the browser game, the chart service and the account system are built. Start with the <a href="architecture/overview/">overview</a> and the <a href="architecture/repository-map/">repository map</a>.</p>
@@ -3383,7 +3384,7 @@
 <p>AeroBeat started as a Godot desktop prototype. That work stopped. Its research and decisions are kept in the archive.</p>
 <hr />
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
-<p>AeroBeat is in public playtesting. The current public game is version 0.0.158. The next release, 0.1.0, will be the first under the new <a href="operations/release-process/">release process</a>. Features change often; the <a href="architecture/status-2026-11/">status page</a> is the best summary of what is real today.</p>
+<p>AeroBeat is in public playtesting. As of <strong>2026-12-02, 15:40 ET</strong>, <strong>0.1.1 is the stable game at root and the latest release</strong> (build <code>44f69ea</code>). Both 0.1.0 and 0.1.1 are published GitHub Releases with kept playable copies. Public version checks were made at 15:38–15:39 ET. The newer integration review is not a release; see <a href="releases/changelog/">Release notes</a>, the <a href="operations/release-process/">release process</a> and the <a href="architecture/status-2026-11/">status page</a>.</p>
 
 
 
@@ -3404,7 +3405,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 12:30:28 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 20:46:21 UTC">December 2, 2026</span>
   </span>
 
     

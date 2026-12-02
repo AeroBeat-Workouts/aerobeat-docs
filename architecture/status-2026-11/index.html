@@ -350,10 +350,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-built-but-not-yet-live-in-the-game" class="md-nav__link">
+  <a href="#released-features-and-newer-review-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is built but not yet live in the game
+        Released features and newer review work
       
     </span>
   </a>
@@ -2623,10 +2623,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-built-but-not-yet-live-in-the-game" class="md-nav__link">
+  <a href="#released-features-and-newer-review-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is built but not yet live in the game
+        Released features and newer review work
       
     </span>
   </a>
@@ -3406,10 +3406,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-built-but-not-yet-live-in-the-game" class="md-nav__link">
+  <a href="#released-features-and-newer-review-work" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is built but not yet live in the game
+        Released features and newer review work
       
     </span>
   </a>
@@ -3492,7 +3492,7 @@
 
 
 <h1 id="aerobeat-status-december-2026">AeroBeat status, December 2026<a class="headerlink" href="#aerobeat-status-december-2026" title="Permanent link">&para;</a></h1>
-<p>This page is a one-page map of what AeroBeat is today, who owns each part, and what is coming. It is written for someone arriving cold. Facts are as of 2026-12-02 (07:30 ET).</p>
+<p>This page is a one-page map of what AeroBeat is today, who owns each part, and what is coming. It is written for someone arriving cold. Release facts are as of 2026-12-02 (15:40 ET); public HTTP/version checks were made at 15:38–15:39 ET. Other sections retain the morning architecture snapshot.</p>
 <p>(The file keeps its November name so old links still work.)</p>
 <h2 id="the-short-version">The short version<a class="headerlink" href="#the-short-version" title="Permanent link">&para;</a></h2>
 <p>AeroBeat is a <strong>browser fitness rhythm game</strong>. You stand in front of a webcam and punch or slice targets in time with music. There is nothing to install.</p>
@@ -3512,7 +3512,7 @@
 <li><strong>Song package:</strong> the file AeroBeat stores for one song: its charts, plus the audio. The export format is called <code>AEROPKG1</code>.</li>
 <li><strong>bsgen:</strong> an AI model that generates Beat Saber maps from audio. AeroBeat then converts those maps into its own charts.</li>
 <li><strong>Theme:</strong> a swappable look for the new 3D menu (sky, ground, glass buttons, small toys). Each theme is its own repo.</li>
-<li><strong>Athlete score:</strong> a 0–100 skill number. The game uses the athlete's rating to pick chart difficulty, so there is no difficulty menu. This is built, not yet released.</li>
+<li><strong>Athlete score:</strong> a 0–100 skill number. The game uses the athlete's rating to pick chart difficulty, so there is no difficulty menu. Adaptive difficulty shipped with 0.1.0 and is in stable 0.1.1.</li>
 <li><strong>Vendor repo:</strong> a repo that wraps one outside provider (AWS, Cognito, Stripe, YouTube, BeatSaver, MediaPipe) behind an AeroBeat interface. Product code talks to the interface, never to the provider.</li>
 <li><strong>Coordinator / Task Lead:</strong> AeroBeat work is done by agent sessions. One Coordinator assigns work; each Task Lead ("Lead") owns one bounded area. See <a href="../../operations/start-work/">How to start work</a>.</li>
 </ul>
@@ -3527,9 +3527,9 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">The game, version 0.0.158</td>
+<td style="text-align: left;">Stable game, version 0.1.1</td>
 <td style="text-align: left;">www.aerobeat-workouts.com (S3 + CloudFront)</td>
-<td style="text-align: left;">Live. Webcam play, BeatSaver import, local library, Test mode. Still uses its old flat menu.</td>
+<td style="text-align: left;">Live. Shared 3D menu, two themes (paid picker), daily playlists, Library, webcam/VR play, adaptive difficulty and sign-in. Root and <code>/review/latest/</code> report build <code>44f69ea</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Legal pages</td>
@@ -3554,7 +3554,7 @@
 <tr>
 <td style="text-align: left;">Athlete score API</td>
 <td style="text-align: left;">Same API: <code>/v1/rating</code>, <code>song_play</code> v2 fields, Capture Data routes</td>
-<td style="text-align: left;">Live and checked end to end. <strong>The live game (0.0.158) does not use it.</strong> The built game does (below). See <a href="../athlete-score/">Athlete score</a>.</td>
+<td style="text-align: left;">Live and used by the released game. Adaptive difficulty shipped with 0.1.0. See <a href="../athlete-score/">Athlete score</a>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Sign-in</td>
@@ -3578,17 +3578,16 @@
 </tr>
 </tbody>
 </table>
-<h2 id="what-is-built-but-not-yet-live-in-the-game">What is built but not yet live in the game<a class="headerlink" href="#what-is-built-but-not-yet-live-in-the-game" title="Permanent link">&para;</a></h2>
+<h2 id="released-features-and-newer-review-work">Released features and newer review work<a class="headerlink" href="#released-features-and-newer-review-work" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>The new 3D menu and themes, inside the real game.</strong> Branch <code>menu-integration</code> of <code>aerobeat-web-assembly</code> puts the 3D menu in front of the real game. It loads the daily playlist from the API, offers webcam wrist pointing and VR as menu inputs, and hands off from the VR menu to a song in one VR session. It is published for review at <a href="https://www.aerobeat-workouts.com/review/integration/">https://www.aerobeat-workouts.com/review/integration/</a>. It is not on <code>main</code> and not live. It is the content of the 0.1.0 release candidate (below). Making it <code>main</code> is Derrick's decision.</li>
-<li><strong>Four menu themes:</strong> <strong>Frutiger Aero</strong> (<code>frutiger-aero</code>, now with the approved V4d panorama and a moving monorail train) and <strong>Frutiger Aqua</strong> (<code>frutiger-aqua</code>, renamed from Helvetica Aqua on 2026-12-01) are in the menu integration build. <strong>Winter Holidays</strong> (<code>winter-holidays</code>, the first theme-kit pilot, with its generated panorama since 2026-12-01) and <strong>New Year's</strong> (<code>new-years</code>, the second pilot) are built in their own repos but not in any game build. The <strong>theme kit</strong> plan (approved 2026-12-01) aims for four new themes a week from January. See <a href="../themes-and-theme-kit/">Themes and theme kit</a>.</li>
-<li><strong>VR gameplay.</strong> Playing with Quest controllers or tracked hands, plus camera-free "Play in VR", is merged on <code>main</code> of <code>aerobeat-web-assembly</code>. It is <strong>not released</strong>: the live 0.0.158 build has no VR gameplay. It runs on review pages and has been tested on an emulated Quest 3 and in Derrick's Quest 2 playtests. See <a href="../vr-and-webcam-input/">VR and webcam input</a>.</li>
-<li><strong>Athlete score in the game.</strong> Built on <code>main</code> of <code>aerobeat-web-assembly</code> since 2026-12-01 (<code>5f8faeb</code>): the Difficulty select is gone, the game picks the starting chart from the athlete's rating and switches charts mid-song. Emulated-VR and fake-webcam E2E journeys cover it. Not released: it reaches athletes with 0.1.0. The level indicator, end-of-song card and home badge are still planned. Automated tests now force a chart with a test-only hook (<code>forcedDifficultyPackageId</code>), never shown to athletes.</li>
-<li><strong>Sign-in in the game.</strong> Built on the <code>menu-integration</code> branch: sign-in in 2D and by a short code or QR code in VR. It is in the 0.1.0 candidate. The live game has no sign-in button, and no build has Subscribe or Manage billing yet.</li>
+<li><strong>The shared 3D menu is released.</strong> 0.1.0 brought daily API playlists, Library, webcam wrist pointing, VR menu control and the continuous VR menu-to-song handoff. Stable 0.1.1 includes those features. Frutiger Aqua and Frutiger Aero are the two released themes; their picker is paid-only. Theme-kit pilots and later art changes are separate work, not implied by this release. See <a href="../themes-and-theme-kit/">Themes and theme kit</a>.</li>
+<li><strong>VR gameplay and adaptive difficulty are released.</strong> The rating picks the starting chart and can switch charts mid-song. 0.1.1 adds a separate VR Boxing chart without knee strikes. Release verification used emulated headsets and fake webcams; it is not physical Quest acceptance for this release. See <a href="../vr-and-webcam-input/">VR and webcam input</a> and <a href="../athlete-score/">Athlete score</a>.</li>
+<li><strong>Sign-in is in stable 0.1.1.</strong> The release-path callback problem disclosed in 0.1.0 is fixed. The Release Lead records root integration 135/135 and performance PASS; the bsgen/API Lead records genuine sign-in 4/4 at root and 4/4 at immutable 0.1.1. These are owner-reported checks, not a new docs browser run.</li>
+<li><strong>Newer integration review is not stable.</strong> <a href="https://www.aerobeat-workouts.com/review/integration/">https://www.aerobeat-workouts.com/review/integration/</a> now serves bundle <code>integration-DFFb80pa.js</code>, identified by the menu integration Lead as source <code>963ad1d</code>. Its 15:36 ET checkpoint reports core 121/121 and My Music 53/53, but only 11/15 acceptance rows complete. Friends/onboarding/birthday, SMS, DMCA and developer-panel behavior remain pending; its screenshots remain candidate goldens. Hosted-flat and other later review changes must not be attributed to immutable 0.1.1. The release notes still list flat scene changes as a known issue.</li>
 </ul>
 <h2 id="what-is-planned-or-limited">What is planned or limited<a class="headerlink" href="#what-is-planned-or-limited" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Release 0.1.0: frozen as a candidate, not released.</strong> Derrick approved a release process on 2026-12-01 (semantic versions, candidate branches, staging, a human gate, GitHub Releases). Its tooling is built. The Coordinator approved 0.1.0's contents, and the candidate branch <code>release/0.1.0</code> holds the menu integration build with 18 pinned packages and player notes. As of 07:30 ET on 2026-12-02 it has not passed its release gates, nothing is staged or published (<code>/review/latest/</code> and <code>/releases/0.1.0/</code> answer 403), and there is no GitHub Release or <code>v0.1.0</code> tag. When released, 0.1.0 will be playable at <code>/releases/0.1.0/</code>; the site root keeps 0.0.158 until a separate stable decision. See <a href="../../operations/release-process/#release-010">Release process</a>.</li>
+<li><strong>Next release work is not yet shipped.</strong> GitHub lists published 0.1.0 (10:22 ET) and 0.1.1 (11:46 ET), each with a build ZIP and tuple. Root and latest are stable 0.1.1 (<code>44f69ea</code>); both immutable copies and both staging paths answer 200. 0.1.0 (<code>c6109d5</code>) and legacy 0.0.158 are rollback copies. The menu integration plan targets 0.1.2 at 22:00 ET, not an already-published version. Releasing and stable promotion remain separate operations; Derrick's 10:50 ET standing approval permits promotion of fully gated releases during rapid iteration. See <a href="../../operations/release-process/">Release process</a>.</li>
 <li><strong>Paid playlist features in the game.</strong> The API already serves the archive, the For You group and the 12-songs-a-day library for paid athletes. The game does not show them yet.</li>
 <li><strong>GPU workers.</strong> Generation runs on AeroBeat's home GPU machines (four DGX Sparks) first, in a nightly window, with AWS GPU workers as overflow for athlete requests (decided 2026-11-30). Bulk backfill of popular maps is on hold until a map-format audit finishes.</li>
 <li><strong>YouTube songs.</strong> Experimental and paid-only. YouTube blocks downloads from data-centre networks, so the deployed API currently answers "YouTube songs are not available yet". A home-network downloader exists; a relay to it is not built.</li>
@@ -3735,7 +3734,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 12:30:28 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 20:46:21 UTC">December 2, 2026</span>
   </span>
 
     

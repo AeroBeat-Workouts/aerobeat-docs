@@ -830,6 +830,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Rebuild and republish the game">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#legacy-00x-rebuild-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy 0.0.x rebuild procedure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3463,6 +3480,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Rebuild and republish the game">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#legacy-00x-rebuild-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy 0.0.x rebuild procedure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3834,7 +3868,10 @@
 </ul>
 <p>If pico's AWS key is lost, only Derrick can make a new one. The steps are in <code>aerobeat-bsgen-service/docs/aws-access-setup.md</code>. Never paste the key into chat.</p>
 <h2 id="rebuild-and-republish-the-game">Rebuild and republish the game<a class="headerlink" href="#rebuild-and-republish-the-game" title="Permanent link">&para;</a></h2>
-<p>The public game is the "friend game" build: a signed static snapshot of <code>aerobeat-web-assembly</code>. It is <strong>not</strong> the output of <code>npm run build-release</code>, which makes an unminified raw proof artifact.</p>
+<p>Recover a published semver release from its kept <code>/releases/&lt;version&gt;/</code> build or GitHub Release artifact. Do not rebuild today's <code>main</code> and assume it matches a published release. The release tuple pins the assembly and its sibling packages; follow the <a href="../release-process/">release process</a> to reproduce a candidate and rerun its gates.</p>
+<p>Publishing a release to <code>/review/latest/</code> is separate from promoting it to the public root. Stable promotion and rollback both need Derrick and the Coordinator's approval. Keep immutable releases unchanged.</p>
+<h3 id="legacy-00x-rebuild-procedure">Legacy 0.0.x rebuild procedure<a class="headerlink" href="#legacy-00x-rebuild-procedure" title="Permanent link">&para;</a></h3>
+<p>The older public game used the "friend game" build: a signed static snapshot of <code>aerobeat-web-assembly</code>. It is <strong>not</strong> the output of <code>npm run build-release</code>, which makes an unminified raw proof artifact. The following commands describe that historical path, not permission to deploy a new root build.</p>
 <ol>
 <li>
 <p>In <code>aerobeat-web-assembly</code> on <code>main</code>, with the sibling repos checked out at their pinned commits, run the repo checks:</p>
@@ -3869,7 +3906,7 @@ npm<span class="w"> </span>run<span class="w"> </span>test:friend-game-static
 <li>invalidates the whole CloudFront cache (<code>/*</code>).</li>
 </ul>
 <p>The script is idempotent. Rerunning it also recreates the bucket, certificate, distribution, redirect function and DNS records if any of them are missing.</p>
-<p>The planned release process (versions from 0.1.0, release branches, staging under <code>/review/</code>, GitHub Releases) is on the <a href="../release-process/">release process</a> page. As of 2026-12-01 it is approved but not yet built.</p>
+<p>As of 2026-12-02, semver release tooling is built. Use the <a href="../release-process/">release process</a> for the current release state, candidate gates, staging and publishing commands. The legacy root-deploy command above is not the semver release command.</p>
 <h2 id="redeploy-the-api">Redeploy the API<a class="headerlink" href="#redeploy-the-api" title="Permanent link">&para;</a></h2>
 <p>Run from pico, in <code>aerobeat-vendor-aws</code>, with <code>aerobeat-bsgen-service</code> checked out next to it:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>aerobeat-vendor-aws
@@ -3891,12 +3928,15 @@ npm<span class="w"> </span>install
 <p>Two other values must match between the API and the workers: <code>STABLE_VERSION</code> (bsgen 1.5.3) and <code>STABLE_WEIGHTS</code> (the model weights hash). Both are defaults in <code>ops/deploy.sh</code>.</p>
 <h2 id="roll-back-a-release">Roll back a release<a class="headerlink" href="#roll-back-a-release" title="Permanent link">&para;</a></h2>
 <h3 id="game">Game<a class="headerlink" href="#game" title="Permanent link">&para;</a></h3>
-<p>As of 2026-12-01, rollback means republishing an older frozen build:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>aerobeat-website
-<span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>ops/deploy.sh<span class="w"> </span>../aerobeat-web-assembly/.tmp/cpu-r157-verified-1b3596c
+<p>Choose the last known-good <strong>kept</strong> release, confirm its version and artifact, and get stable-promotion approval from Derrick and the Coordinator. From the assembly checkout, preview the operation without changing the site:</p>
+<div class="highlight"><pre><span></span><code>scripts/release/publish.sh<span class="w"> </span>promote-stable<span class="w"> </span>&lt;previous-version&gt;
 </code></pre></div>
-<p>This works only while the older frozen folder still exists on pico. Frozen builds for 0.0.154 to 0.0.158 were present on 2026-12-01. The deploy syncs with <code>--delete</code>, so the bucket root becomes exactly the older build.</p>
-<p><strong>Planned, not built:</strong> the release process keeps every release as an immutable copy (for example <code>/releases/&lt;version&gt;/</code>) and rolls back by re-promoting the previous copy to the root path. See <a href="../release-process/">Release process</a>.</p>
+<p>Only after approval, apply it and verify the public version and journeys:</p>
+<div class="highlight"><pre><span></span><code>scripts/release/publish.sh<span class="w"> </span>promote-stable<span class="w"> </span>&lt;previous-version&gt;<span class="w"> </span>--apply<span class="w"> </span>--stable-approved
+scripts/release/publish.sh<span class="w"> </span>verify-stable<span class="w"> </span>&lt;previous-version&gt;<span class="w"> </span>--apply
+</code></pre></div>
+<p>The script reads the kept <code>/releases/&lt;previous-version&gt;/</code> build and deploys it through the website owner. It does not overwrite the immutable release. A historical 0.0.x snapshot may be used only if its frozen folder still exists and its deployment is separately approved; do not assume pico's temporary folders survived a fleet loss.</p>
+<p>See <a href="../release-process/">Release process</a> for the release/stable distinction. Never rerun <code>release</code> over an existing published version to perform a rollback.</p>
 <h3 id="api">API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h3>
 <p>There is no Lambda version history to switch to. The deploy updates the function code in place and does not publish Lambda versions. To roll back:</p>
 <ol>
@@ -4103,7 +4143,7 @@ ops/spark-backfill.sh<span class="w"> </span>stop
 <h2 id="known-gaps">Known gaps<a class="headerlink" href="#known-gaps" title="Permanent link">&para;</a></h2>
 <p>As of 2026-12-01, these are not documented or not built in the sources:</p>
 <ul>
-<li><strong>No immutable release copies.</strong> Rollback depends on old frozen builds in <code>aerobeat-web-assembly/.tmp/</code> on pico. If pico's disk is lost, an older release must be rebuilt from its source commits.</li>
+<li><strong>Legacy snapshots may be lost.</strong> Semver tooling now keeps immutable releases; confirm the chosen version actually exists before rollback. Older 0.0.x temporary snapshots are not a substitute for kept releases, and may be unavailable after pico's disk is lost.</li>
 <li><strong>The freeze step is undocumented.</strong> Sources name the frozen folders but not the exact copy command or the full release check list for the current 0.0.x builds.</li>
 <li><strong>GitHub Releases are not wired.</strong> <code>scripts/submit-release-to-github.js</code> writes a dry-run file with a hard-coded version <code>0.0.1</code>.</li>
 <li><strong>No API rollback switch.</strong> Lambda versions and aliases are not used, so rollback is a redeploy of older code.</li>
@@ -4180,7 +4220,7 @@ ops/spark-backfill.sh<span class="w"> </span>stop
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:48:46 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 20:46:21 UTC">December 2, 2026</span>
   </span>
 
     
