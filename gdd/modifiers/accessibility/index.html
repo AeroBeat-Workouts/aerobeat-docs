@@ -25,7 +25,7 @@
     
     
       
-        <title>Accessibility - AeroBeat Documentation</title>
+        <title>Accessibility (mostly planned) - AeroBeat Documentation</title>
       
     
     
@@ -110,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Accessibility
+              Accessibility (mostly planned)
             
           </span>
         </div>
@@ -1024,7 +1024,7 @@
   <span class="md-ellipsis">
     
   
-    Boxing
+    Boxing Charts
   
 
     
@@ -1052,7 +1052,7 @@
   <span class="md-ellipsis">
     
   
-    Flow
+    Flow Charts
   
 
     
@@ -1247,7 +1247,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Art Direction
   
 
     
@@ -1490,14 +1490,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../gameplay/view-modes.md" class="md-nav__link">
+      <a href="../../gameplay/screens-and-devices/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    View Modes
+    Screens and Devices
   
 
     
@@ -1608,7 +1608,7 @@
   <span class="md-ellipsis">
     
   
-    Quests (planned)
+    Daily Quests (planned)
   
 
     
@@ -1691,7 +1691,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Input Strategy
   
 
     
@@ -1917,6 +1917,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accessibility (mostly planned)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1924,7 +1942,7 @@
   <span class="md-ellipsis">
     
   
-    Accessibility
+    Accessibility (mostly planned)
   
 
     
@@ -1933,6 +1951,47 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What exists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planned
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1953,7 +2012,7 @@
   <span class="md-ellipsis">
     
   
-    Difficulty
+    Difficulty (planned)
   
 
     
@@ -2036,7 +2095,7 @@
   <span class="md-ellipsis">
     
   
-    Stores & Arcades (future)
+    Stores & Arcades (planned)
   
 
     
@@ -2119,7 +2178,7 @@
   <span class="md-ellipsis">
     
   
-    Future Roadmap
+    Roadmap
   
 
     
@@ -2285,7 +2344,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Songs, Playlists & Themes
   
 
     
@@ -3030,6 +3089,36 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What exists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planned
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3048,23 +3137,44 @@
   
 
 
-<h1 id="accessibility-modifiers">♿ Accessibility Modifiers<a class="headerlink" href="#accessibility-modifiers" title="Permanent link">&para;</a></h1>
+<h1 id="accessibility-modifiers">Accessibility Modifiers<a class="headerlink" href="#accessibility-modifiers" title="Permanent link">&para;</a></h1>
 <div class="admonition note">
-<p class="admonition-title">Planned, not built</p>
-<p>These modifiers are design ideas; the game does not offer them as of November 2026. Today, Game Setup offers settings such as Boxing knee-strike chance, target heights, collider sizes and a spawn-distance override. See <a href="../../../architecture/status-2026-11/">AeroBeat status</a>.</p>
+<p class="admonition-title">Status (2026-12-01)</p>
+<p>Mostly planned. A <strong>modifier</strong> changes how a chart plays without changing the song. The live game (version 0.0.158) exposes only one of them in its menus: turning <strong>obstacles</strong> on or off. Its Game Setup also has tuning settings such as knee-strike chance, Boxing heights and hit-area sizes; see <a href="../../meta/preferences/">Athlete preferences</a>.</p>
 </div>
-<p>Before starting a workout, athletes can enable accessibility-focused modifiers to change gameplay.</p>
+<h2 id="what-exists">What exists<a class="headerlink" href="#what-exists" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Modifier</th>
+<th style="text-align: left;">State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>No obstacles:</strong> turns off walls to dodge; in Boxing it also removes squat and weave prompts</td>
+<td style="text-align: left;"><strong>Live</strong> (the Obstacles on/off setting)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>No squats:</strong> removes Boxing squat prompts</td>
+<td style="text-align: left;">Supported by the chart loader (<code>aerobeat-web-content</code>); not offered as a separate option (Obstacles off removes squats and weaves together)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>No weaves:</strong> removes Boxing weave-left and weave-right prompts</td>
+<td style="text-align: left;">Same as no squats</td>
+</tr>
+</tbody>
+</table>
+<h2 id="planned">Planned<a class="headerlink" href="#planned" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>No Squats:</strong> Disables <code>squat</code> prompts.</li>
-<li><strong>No Weaves:</strong> Disables Boxing <code>weave_left</code> and <code>weave_right</code> prompts.</li>
-<li><strong>No Arrows:</strong> Disables Flow arrow-direction validation while keeping timed cell-entry requirements.</li>
-<li><strong>No Obstacles:</strong> Disables Boxing movement prompts such as <code>squat</code> / <code>weave_*</code> and disables Flow obstacle windows.</li>
-<li><strong>No Bombs:</strong> Disables Flow bomb hazards.</li>
-<li><strong>No Guidance Objects:</strong> Hides Flow guidance-only arcs/sliders and similar visual helpers.</li>
-<li><strong>Zen Mode:</strong> Disables scoring pressure so the athlete can just enjoy the sounds and sights.</li>
-<li><strong>Hit Streak:</strong> Enables the <code>hit streak</code> counter to be visible during gameplay.</li>
-<li><strong>Practice Mode:</strong> Enables you to scrub a <code>timeline</code> while paused to jump to sections of the current song during a workout. <code>workout points</code> are not saved while enabled.</li>
+<li><strong>No arrows:</strong> Flow ignores swing direction but keeps timing.</li>
+<li><strong>No bombs:</strong> removes Flow bombs.</li>
+<li><strong>No guidance objects:</strong> hides Flow arcs and other visual-only helpers.</li>
+<li><strong>Zen mode:</strong> no scoring pressure; just play.</li>
+<li><strong>Hit streak:</strong> shows a hit-streak counter during play.</li>
+<li><strong>Practice mode:</strong> scrub the song timeline while paused. Practice runs earn no <a href="../../economy/currency/">Workout Points</a>.</li>
 </ul>
+<p>Modifiers that remove notes would not change the <a href="../../../architecture/athlete-score/">athlete score</a>; modifiers such as no obstacles still count, because they do not change hits.</p>
 
 
 
@@ -3085,7 +3195,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:49:25 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:35:20 UTC">December 2, 2026</span>
   </span>
 
     

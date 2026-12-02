@@ -1024,7 +1024,7 @@
   <span class="md-ellipsis">
     
   
-    Boxing
+    Boxing Charts
   
 
     
@@ -1052,7 +1052,7 @@
   <span class="md-ellipsis">
     
   
-    Flow
+    Flow Charts
   
 
     
@@ -1236,6 +1236,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-is-live-built-and-planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is live, built and planned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#product-pillars" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1274,6 +1285,17 @@
     <span class="md-ellipsis">
       
         Any song, honestly converted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-difficulty-menu-planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No difficulty menu (planned)
       
     </span>
   </a>
@@ -1399,7 +1421,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Art Direction
   
 
     
@@ -1642,14 +1664,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../gameplay/view-modes.md" class="md-nav__link">
+      <a href="../gameplay/screens-and-devices/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    View Modes
+    Screens and Devices
   
 
     
@@ -1760,7 +1782,7 @@
   <span class="md-ellipsis">
     
   
-    Quests (planned)
+    Daily Quests (planned)
   
 
     
@@ -1843,7 +1865,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Input Strategy
   
 
     
@@ -2065,7 +2087,7 @@
   <span class="md-ellipsis">
     
   
-    Accessibility
+    Accessibility (mostly planned)
   
 
     
@@ -2093,7 +2115,7 @@
   <span class="md-ellipsis">
     
   
-    Difficulty
+    Difficulty (planned)
   
 
     
@@ -2176,7 +2198,7 @@
   <span class="md-ellipsis">
     
   
-    Stores & Arcades (future)
+    Stores & Arcades (planned)
   
 
     
@@ -2259,7 +2281,7 @@
   <span class="md-ellipsis">
     
   
-    Future Roadmap
+    Roadmap
   
 
     
@@ -2425,7 +2447,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Songs, Playlists & Themes
   
 
     
@@ -3188,6 +3210,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-is-live-built-and-planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is live, built and planned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#product-pillars" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3226,6 +3259,17 @@
     <span class="md-ellipsis">
       
         Any song, honestly converted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-difficulty-menu-planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No difficulty menu (planned)
       
     </span>
   </a>
@@ -3302,38 +3346,53 @@
 
 
 <h1 id="aerobeat-concept-overview">AeroBeat: Concept Overview<a class="headerlink" href="#aerobeat-concept-overview" title="Permanent link">&para;</a></h1>
-<p>AeroBeat is a <strong>free browser fitness rhythm game</strong>. You play with your whole body in front of an ordinary webcam. You can play any song that has a Beat Saber map, and the chart service can make charts for songs that don't.</p>
+<p>AeroBeat is a <strong>free browser fitness rhythm game</strong>. You play with your whole body in front of an ordinary webcam. You can play any song that has a Beat Saber map. A chart service can also make charts for songs that have no map. A <strong>chart</strong> is the set of notes for one song at one difficulty in one mode.</p>
+<p>Facts on this page are as of 2026-12-01. For the full picture of what is live, see <a href="../../architecture/status-2026-11/">AeroBeat status</a>.</p>
 <h2 id="high-concept">High concept<a class="headerlink" href="#high-concept" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p><strong>A real workout to any song, from a browser tab and a camera you already own.</strong></p>
 </blockquote>
 <ol>
-<li><strong>No install, no hardware.</strong> A phone or laptop and its camera are enough. The game is a web page.</li>
+<li><strong>No install, no special hardware.</strong> A phone or laptop and its camera are enough. The game is a web page.</li>
 <li><strong>Two modes:</strong> <strong>Flow</strong> and <strong>Boxing</strong>.</li>
-<li><strong>Any song:</strong> import Beat Saber maps from BeatSaver. Generated charts cover songs with no map (built on the server, not yet in the game).</li>
-<li><strong>Free to play:</strong> the game is free. An optional paid tier, AeroBeat Premium, raises limits on generated charts.</li>
+<li><strong>A free workout every day:</strong> one curated daily playlist of 3–4 songs (about 20 minutes) for everyone, including guests.</li>
+<li><strong>Any song:</strong> import Beat Saber maps from BeatSaver or a local ZIP. Generated charts cover songs with no map.</li>
+<li><strong>Free to play, with an optional paid tier.</strong> AeroBeat Premium adds a song library (12 new songs a day), the archive of past daily playlists, and a personal "For You" group of playlists. See <a href="../../architecture/playlists-and-curation/">Playlists and curation</a>.</li>
 </ol>
+<h2 id="what-is-live-built-and-planned">What is live, built and planned<a class="headerlink" href="#what-is-live-built-and-planned" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Live today (game 0.0.158 on <a href="https://www.aerobeat-workouts.com">https://www.aerobeat-workouts.com</a>):</strong> webcam play in Flow and Boxing, BeatSaver and ZIP import, a local song library and Test mode, all behind a flat menu.</li>
+<li><strong>Live on the server only:</strong> daily playlists, generated charts, accounts and payment. The live game does not call them yet.</li>
+<li><strong>Built, not yet live:</strong><ul>
+<li>The 3D menu with swappable themes, which loads the daily playlist from the server. It is on the <code>menu-integration</code> branch and on the review site.</li>
+<li>VR play on Meta Quest. It is merged on <code>main</code> but not released.</li>
+</ul>
+</li>
+<li><strong>Planned:</strong> the game picking chart difficulty from an athlete score, sign-in and paid playlist features in the released game, and the first versioned release, 0.1.0. See the <a href="../roadmap/future-roadmap/">roadmap</a>.</li>
+</ul>
 <h2 id="product-pillars">Product pillars<a class="headerlink" href="#product-pillars" title="Permanent link">&para;</a></h2>
 <h3 id="accessibility-first-through-camera-play">Accessibility first through camera play<a class="headerlink" href="#accessibility-first-through-camera-play" title="Permanent link">&para;</a></h3>
-<p>Athletes start with hardware they already own. Body tracking runs in the browser, and video never leaves the device. Menus can also be used with mouse or touch, but gameplay is camera only.</p>
+<p>Athletes start with hardware they already own. Body tracking runs in the browser, and video never leaves the device. Menus also work with mouse or touch. Camera play stays the default. VR is an extra way to play for athletes who own a headset.</p>
 <h3 id="fitness-first-choreography">Fitness-first choreography<a class="headerlink" href="#fitness-first-choreography" title="Permanent link">&para;</a></h3>
 <p>Flow and Boxing were chosen because they read well on camera and give a real cardio workout. Flow is about continuous arm movement. Boxing is about strikes, guards and full-body dodges.</p>
 <h3 id="any-song-honestly-converted">Any song, honestly converted<a class="headerlink" href="#any-song-honestly-converted" title="Permanent link">&para;</a></h3>
 <p>Beat Saber maps are written for VR sabers. AeroBeat converts them into movements that work for a camera and a standing athlete. The conversion rules are public: <a href="../../architecture/beatsaver-flow-v1-conversion/">Flow</a> and <a href="../../architecture/beatsaver-boxing-v1-conversion/">Boxing</a>.</p>
+<h3 id="no-difficulty-menu-planned">No difficulty menu (planned)<a class="headerlink" href="#no-difficulty-menu-planned" title="Permanent link">&para;</a></h3>
+<p>The game will measure each athlete's skill as an <strong>athlete score</strong> and pick the chart difficulty for them, even switching charts mid-song. The rating code and API are built; the game does not use them yet. See <a href="../../architecture/athlete-score/">Athlete score</a>.</p>
 <h3 id="aerobeat-owns-its-accounts">AeroBeat owns its accounts<a class="headerlink" href="#aerobeat-owns-its-accounts" title="Permanent link">&para;</a></h3>
-<p>Sign-in and payment use outside providers (Cognito, Stripe), but the athlete record and tier belong to AeroBeat. Future progression features can build on that record. See <a href="../../architecture/account-identity-and-entitlements/">Account, Identity, and Entitlements</a>.</p>
+<p>Sign-in and payment use outside providers (Amazon Cognito, Stripe), but the athlete record and tier belong to AeroBeat. See <a href="../../architecture/account-identity-and-entitlements/">Account, Identity, and Entitlements</a>.</p>
 <h2 id="platforms">Platforms<a class="headerlink" href="#platforms" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Now:</strong> any modern browser on phone, tablet or computer, with a webcam.</li>
-<li><strong>Experimental:</strong> the new 3D menu can enter VR through WebXR. Gameplay is still designed for a flat screen and a camera.</li>
-<li><strong>Dropped:</strong> separate native PC, mobile and VR apps. The Godot desktop prototype is in the <a href="../../archive/godot-era/">archive</a>.</li>
+<li><strong>Live:</strong> any modern browser on phone, tablet or computer, with a webcam.</li>
+<li><strong>Built, not released:</strong> VR play in the Meta Quest browser through WebXR, with controllers or tracked hands and no camera. See <a href="../../architecture/vr-and-webcam-input/">VR and webcam input</a>.</li>
+<li><strong>Dropped:</strong> separate native PC, mobile and VR apps. The earlier Godot desktop prototype is kept in the <a href="../../archive/godot-era/">Godot-era archive</a> (historical).</li>
 </ul>
 <h2 id="out-of-scope">Out of scope<a class="headerlink" href="#out-of-scope" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Dance and Step modes.</li>
-<li>Controllers, keyboards, JoyCon and other non-camera gameplay input.</li>
+<li>Keyboards, JoyCon and other gamepads as gameplay input. Quest controllers are the only controllers, and only in VR.</li>
 <li>A mod.io catalog and per-workout purchases of "premium workouts".</li>
-<li>Hand-authored "workout packages" with coaching and bundled environments.</li>
+<li>Hand-authored workout bundles with coaching and bundled scenery.</li>
 </ul>
 <h2 id="ideas-for-later">Ideas for later<a class="headerlink" href="#ideas-for-later" title="Permanent link">&para;</a></h2>
 <p>These appear in the Game Design section as design ideas. None are built:</p>
@@ -3341,7 +3400,6 @@
 <li>Workout Points, streaks and goals (<a href="../gamification/overview/">Gamification</a>).</li>
 <li>Profile hub and Locker Room cosmetics (<a href="../meta/profile/">Profile</a>, <a href="../meta/locker_room/">Locker Room</a>).</li>
 <li>Crews and other social features (<a href="../social/crews/">Crews</a>).</li>
-<li>Playlists of songs.</li>
 </ul>
 
 
@@ -3363,7 +3421,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:49:25 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:35:20 UTC">December 2, 2026</span>
   </span>
 
     

@@ -1024,7 +1024,7 @@
   <span class="md-ellipsis">
     
   
-    Boxing
+    Boxing Charts
   
 
     
@@ -1052,7 +1052,7 @@
   <span class="md-ellipsis">
     
   
-    Flow
+    Flow Charts
   
 
     
@@ -1247,7 +1247,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Art Direction
   
 
     
@@ -1490,14 +1490,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../gameplay/view-modes.md" class="md-nav__link">
+      <a href="../../gameplay/screens-and-devices/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    View Modes
+    Screens and Devices
   
 
     
@@ -1608,7 +1608,7 @@
   <span class="md-ellipsis">
     
   
-    Quests (planned)
+    Daily Quests (planned)
   
 
     
@@ -1691,7 +1691,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Input Strategy
   
 
     
@@ -1913,7 +1913,7 @@
   <span class="md-ellipsis">
     
   
-    Accessibility
+    Accessibility (mostly planned)
   
 
     
@@ -1941,7 +1941,7 @@
   <span class="md-ellipsis">
     
   
-    Difficulty
+    Difficulty (planned)
   
 
     
@@ -2024,7 +2024,7 @@
   <span class="md-ellipsis">
     
   
-    Stores & Arcades (future)
+    Stores & Arcades (planned)
   
 
     
@@ -2107,7 +2107,7 @@
   <span class="md-ellipsis">
     
   
-    Future Roadmap
+    Roadmap
   
 
     
@@ -2494,7 +2494,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Songs, Playlists & Themes
   
 
     
@@ -3439,8 +3439,8 @@
 
 <h1 id="social-crews-guilds">Social Crews (Guilds)<a class="headerlink" href="#social-crews-guilds" title="Permanent link">&para;</a></h1>
 <div class="admonition note">
-<p class="admonition-title">Planned, not built</p>
-<p>This page is a design idea. None of it exists in the game as of November 2026. See <a href="../../../architecture/status-2026-11/">AeroBeat status</a> for what is real.</p>
+<p class="admonition-title">Status (2026-12-01)</p>
+<p>Planned, not built. The game has no crews, chat, friends, multiplayer or leaderboards. The only shared numbers today are anonymous <strong>community totals</strong> (weekly athletes, plays, minutes and punches, globally and per playlist, song or country). They are live in the API (<code>GET /v1/community</code>, see <a href="../../../architecture/generated-chart-service-api/">Generated Chart Service API</a>) but not shown in the game. See <a href="../../../architecture/status-2026-11/">AeroBeat status</a>.</p>
 </div>
 <p>Crews are the social backbone of AeroBeat. They allow athletes to form communities, compete on private leaderboards, and find workout partners.</p>
 <h2 id="1-philosophy">1. Philosophy<a class="headerlink" href="#1-philosophy" title="Permanent link">&para;</a></h2>
@@ -3459,7 +3459,7 @@
 <h3 id="b-identity">B. Identity<a class="headerlink" href="#b-identity" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Name:</strong> Unique string (e.g., "Neon Runners"). Max 24 chars.</li>
-<li><strong>Tag:</strong> Unique 3-4 character ticker (e.g., <code>[NEON]</code>). Displayed next to member names in lobbies.</li>
+<li><strong>Tag:</strong> Unique 3-4 character ticker (e.g., <code>[NEON]</code>). Displayed next to member names.</li>
 <li><strong>Banner:</strong> Customizable background color/pattern for the Crew page.</li>
 </ul>
 <h3 id="c-roles">C. Roles<a class="headerlink" href="#c-roles" title="Permanent link">&para;</a></h3>
@@ -3470,7 +3470,7 @@
 </ol>
 <h2 id="3-features">3. Features<a class="headerlink" href="#3-features" title="Permanent link">&para;</a></h2>
 <h3 id="a-private-leaderboards">A. Private Leaderboards<a class="headerlink" href="#a-private-leaderboards" title="Permanent link">&para;</a></h3>
-<p>Every song in the game gets a "Crew Filter" on the leaderboard. This allows members to compete specifically against their friends rather than the global top 10.</p>
+<p>Once song leaderboards exist (planned), each one gets a "Crew Filter". This allows members to compete specifically against their friends rather than the global top 10.</p>
 <h3 id="b-the-gym-hub">B. The Gym (Hub)<a class="headerlink" href="#b-the-gym-hub" title="Permanent link">&para;</a></h3>
 <p>A dedicated UI page for the Crew.</p>
 <ul>
@@ -3479,14 +3479,11 @@
 <li><strong>Activity Feed:</strong> "UserX just set a new PB on SongY!" Members can click a <strong>"Kudos"</strong> button to congratulate each other, fostering accountability.</li>
 </ul>
 <h3 id="c-connectivity">C. Connectivity<a class="headerlink" href="#c-connectivity" title="Permanent link">&para;</a></h3>
-<p>Finding friends in a sea of players can be hard.</p>
-<ul>
-<li><strong>Lobby Highlighting:</strong> Crew members appear with a distinct visual flair in the Lobby Browser, making it easy to find and join their sessions.</li>
-</ul>
+<p>AeroBeat has no multiplayer sessions or lobbies, so there is nothing to join yet. If shared sessions are ever built, crew members should stand out so friends can find each other.</p>
 <h3 id="d-capacity">D. Capacity<a class="headerlink" href="#d-capacity" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Level 1:</strong> 50 Members.</li>
-<li><strong>Expansion:</strong> Crews can level up by earning collective WP (Workout Points), unlocking higher caps (up to 500).</li>
+<li><strong>Expansion:</strong> Crews can level up by earning collective <a href="../../economy/currency/">Workout Points</a> (planned), unlocking higher caps (up to 500).</li>
 </ul>
 <h2 id="4-moderation-safety">4. Moderation &amp; Safety<a class="headerlink" href="#4-moderation-safety" title="Permanent link">&para;</a></h2>
 <p>To prevent toxicity, strict rules apply to Crew metadata.</p>
@@ -3542,7 +3539,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:49:25 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:35:20 UTC">December 2, 2026</span>
   </span>
 
     

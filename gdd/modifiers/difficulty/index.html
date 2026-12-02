@@ -25,7 +25,7 @@
     
     
       
-        <title>Difficulty - AeroBeat Documentation</title>
+        <title>Difficulty (planned) - AeroBeat Documentation</title>
       
     
     
@@ -110,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Difficulty
+              Difficulty (planned)
             
           </span>
         </div>
@@ -1024,7 +1024,7 @@
   <span class="md-ellipsis">
     
   
-    Boxing
+    Boxing Charts
   
 
     
@@ -1052,7 +1052,7 @@
   <span class="md-ellipsis">
     
   
-    Flow
+    Flow Charts
   
 
     
@@ -1247,7 +1247,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Art Direction
   
 
     
@@ -1490,14 +1490,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../gameplay/view-modes.md" class="md-nav__link">
+      <a href="../../gameplay/screens-and-devices/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    View Modes
+    Screens and Devices
   
 
     
@@ -1608,7 +1608,7 @@
   <span class="md-ellipsis">
     
   
-    Quests (planned)
+    Daily Quests (planned)
   
 
     
@@ -1691,7 +1691,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Input Strategy
   
 
     
@@ -1915,7 +1915,7 @@
   <span class="md-ellipsis">
     
   
-    Accessibility
+    Accessibility (mostly planned)
   
 
     
@@ -1952,7 +1952,7 @@
   <span class="md-ellipsis">
     
   
-    Difficulty
+    Difficulty (planned)
   
 
     
@@ -2036,7 +2036,7 @@
   <span class="md-ellipsis">
     
   
-    Stores & Arcades (future)
+    Stores & Arcades (planned)
   
 
     
@@ -2119,7 +2119,7 @@
   <span class="md-ellipsis">
     
   
-    Future Roadmap
+    Roadmap
   
 
     
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Songs, Playlists & Themes
   
 
     
@@ -3050,20 +3050,20 @@
 
 <h1 id="difficulty-modifiers">Difficulty Modifiers<a class="headerlink" href="#difficulty-modifiers" title="Permanent link">&para;</a></h1>
 <div class="admonition note">
-<p class="admonition-title">Planned, not built</p>
-<p>These modifiers are design ideas; the game does not offer them as of November 2026. Today, Game Setup offers settings such as Boxing knee-strike chance, target heights, collider sizes and a spawn-distance override. See <a href="../../../architecture/status-2026-11/">AeroBeat status</a>.</p>
+<p class="admonition-title">Status (2026-12-01)</p>
+<p>Planned, not built. None of these modifiers exist in the game. The live game (version 0.0.158) still has a difficulty select. The planned <a href="../../../architecture/athlete-score/">athlete score</a> removes that choice: the game will pick the chart that suits the athlete and can switch charts mid-song. Modifiers below would tune a run on top of that, not replace it.</p>
 </div>
-<p>These modifiers tune the challenge of the active gameplay features in this docs slice: <strong>Boxing</strong> and <strong>Flow</strong>.</p>
+<p>A <strong>difficulty modifier</strong> changes how hard a run feels without changing the chart. Ideas for <strong>Boxing</strong> and <strong>Flow</strong>:</p>
 <ul>
-<li><strong>Wide Timing Window:</strong> widens the hit window beyond the base difficulty timing.</li>
-<li><strong>Tight Timing Window:</strong> narrows the hit window below the base difficulty timing.</li>
-<li><strong>Ghost Targets:</strong> targets disappear as they approach the athlete.</li>
-<li><strong>Speed Up:</strong> targets and obstacles travel faster.</li>
-<li><strong>Slow Down:</strong> targets and obstacles travel slower.</li>
-<li><strong>Arcade Mode:</strong> adds a fail-state health system.</li>
-<li><strong>Hardcore Mode:</strong> mistakes can restart the song or run.</li>
+<li><strong>Wide timing window:</strong> a more forgiving hit window.</li>
+<li><strong>Tight timing window:</strong> a stricter hit window.</li>
+<li><strong>Ghost targets:</strong> targets fade out as they approach.</li>
+<li><strong>Speed up:</strong> targets and obstacles travel faster.</li>
+<li><strong>Slow down:</strong> targets and obstacles travel slower.</li>
+<li><strong>Arcade mode:</strong> a health bar; the run fails when it empties.</li>
+<li><strong>Hardcore mode:</strong> mistakes restart the song.</li>
 </ul>
-<p>Future gameplay features may eventually define additional modifier behavior, but Step and Dance are not active gameplay modes in this docs slice.</p>
+<p>Open question: how each modifier interacts with the athlete score. Any modifier that changes hit rate (timing windows, speed, ghost targets) would need to be excluded from rating updates or accounted for.</p>
 
 
 
@@ -3084,7 +3084,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 17:49:25 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:35:20 UTC">December 2, 2026</span>
   </span>
 
     
