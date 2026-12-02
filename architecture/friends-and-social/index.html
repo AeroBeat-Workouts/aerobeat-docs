@@ -3525,12 +3525,24 @@ see, the feed and reactions, notifications, the referral reward, community total
 <td style="text-align: left;">Built (server)</td>
 </tr>
 <tr>
+<td style="text-align: left;">Self-service delete of all friends data</td>
+<td style="text-align: left;">Built (server)</td>
+</tr>
+<tr>
 <td style="text-align: left;">Trend charts data (paid)</td>
 <td style="text-align: left;">Built (server)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Notification settings, SMS opt-in with consent proof, quiet hours, caps, email unsubscribe</td>
 <td style="text-align: left;">Built (server), <strong>sending switched off</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Friends and notification calls in the <code>aerobeat-web-api</code> client</td>
+<td style="text-align: left;">Built (client library), not yet called by the game</td>
+</tr>
+<tr>
+<td style="text-align: left;">Finished-playlist event from the game (needed for playlist bests)</td>
+<td style="text-align: left;">Planned: the server accepts it; the game sends only song events today</td>
 </tr>
 <tr>
 <td style="text-align: left;">Two-sided referral (friend's trial, inviter's credit, nightly job)</td>
@@ -3570,7 +3582,7 @@ see, the feed and reactions, notifications, the referral reward, community total
 </tr>
 <tr>
 <td style="text-align: left;">Privacy policy text for friends, age, SMS and referral</td>
-<td style="text-align: left;">Planned (see <a href="#privacy-and-opt-outs">Privacy</a>)</td>
+<td style="text-align: left;">Done: live, effective 2026-12-02 (see <a href="#privacy-and-opt-outs">Privacy</a>)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Health-app sync (Apple Health, Health Connect, Google Health API)</td>
@@ -3601,6 +3613,7 @@ the code differ, this page describes the code and lists the differences at the e
 <li>handle search is off (friend codes and invite links still work);</li>
 <li>athlete score sharing is off;</li>
 <li>SMS is not offered;</li>
+<li>email is sent only for friend requests, and the other email switches can't be turned on;</li>
 <li>they can invite friends but earn no referral reward.</li>
 </ul>
 </li>
@@ -3695,8 +3708,11 @@ be turned off.</p>
 <li><strong>No times.</strong> Friends never see a weekday or a clock time, only "today", "this week" or
   "earlier". The day changes at 05:00 UTC (midnight US Eastern), the same as the daily
   playlist; weeks start on Monday.</li>
-<li><strong>A best</strong> is the total points of one full play of a playlist. A play marked as partial
-  (skips or rewinds) does not count.</li>
+<li><strong>A best</strong> is the total points of one full play of a playlist. The game reports a finished
+  playlist with a second playlist event at the end (<code>completed: true</code>, the total points, and
+  <code>partial: true</code> if the athlete skipped or rewound). A partial play does not count. The
+  server is ready for this; the game does not send the finished event yet, so bests and the
+  news lines that use them stay empty for now.</li>
 <li><strong>Workout ids are opaque.</strong> Friends get a short hash, not the server's event id, which
   starts with the exact time of the play.</li>
 <li><strong>Never shared:</strong> movement data, calories, the hidden per-mode ratings, input type, email,
@@ -3741,7 +3757,8 @@ holds anything that can't go out yet.</p>
 <thead>
 <tr>
 <th style="text-align: left;">Event</th>
-<th style="text-align: left;">Email default</th>
+<th style="text-align: left;">Email default (adult)</th>
+<th style="text-align: left;">Email default (teen)</th>
 <th style="text-align: left;">SMS</th>
 </tr>
 </thead>
@@ -3749,30 +3766,37 @@ holds anything that can't go out yet.</p>
 <tr>
 <td style="text-align: left;">Friend request received</td>
 <td style="text-align: left;">on</td>
+<td style="text-align: left;">on</td>
 <td style="text-align: left;">yes, if opted in</td>
 </tr>
 <tr>
 <td style="text-align: left;">Request accepted</td>
 <td style="text-align: left;">on</td>
+<td style="text-align: left;">off, locked</td>
 <td style="text-align: left;">no</td>
 </tr>
 <tr>
 <td style="text-align: left;">Reactions daily digest</td>
 <td style="text-align: left;">off</td>
+<td style="text-align: left;">off, locked</td>
 <td style="text-align: left;">no</td>
 </tr>
 <tr>
 <td style="text-align: left;">Weekly digest</td>
 <td style="text-align: left;">off</td>
+<td style="text-align: left;">off, locked</td>
 <td style="text-align: left;">no</td>
 </tr>
 <tr>
 <td style="text-align: left;">Referral free month earned</td>
 <td style="text-align: left;">on</td>
+<td style="text-align: left;">off, locked</td>
 <td style="text-align: left;">yes, if opted in</td>
 </tr>
 </tbody>
 </table>
+<p><strong>One alert, one channel.</strong> When the athlete has SMS on, an alert that can go by SMS goes by
+SMS <strong>instead of</strong> email, not both.</p>
 <p>There is no web push. The in-game alert today is the count of pending friend requests
 (<code>GET /v1/notify/alerts</code>), for a dot on the account chip.</p>
 <p><strong>Email:</strong></p>
@@ -3791,8 +3815,9 @@ holds anything that can't go out yet.</p>
 <li>The opt-in counts only once the code is entered.</li>
 </ol>
 <p><strong>Proof of consent.</strong> On confirmation the service stores a consent record: the consent text
-and version, the time, the IP address and the method. Opt-out records are kept for 5 years.
-That covers the 4-year window for claims under the US Telephone Consumer Protection Act (TCPA).</p>
+and version, the time, the IP address and the method. The consent record and the opt-out
+record are both kept until 5 years after the opt-out, then expire. That covers the 4-year
+window for claims under the US Telephone Consumer Protection Act (TCPA).</p>
 <p><strong>Opting out.</strong> Turning SMS off in Settings, or replying STOP (also STOPALL, UNSUBSCRIBE,
 CANCEL, END or QUIT), opts the number out. HELP or INFO replies with the support contact.
 Changing the number needs a new opt-in. The keyword handling exists in the service but is not
@@ -3801,10 +3826,12 @@ yet connected to an SMS provider.</p>
 athlete's handle, only "you have a new friend request", so a stranger can't put words into a
 text.</p>
 <p><strong>Quiet hours.</strong> Texts go out only between 9 am and 8 pm in the athlete's time zone. Anything
-outside that window waits until 9 am. The time zone defaults to US Eastern and can be changed
-in notification settings.</p>
-<p><strong>Caps.</strong> At most 1 text a day and 3 in any 7 days per athlete. A text over the cap is
-dropped, not delayed.</p>
+outside that window waits until 9 am. The time zone comes from the browser: the game sends it
+when the athlete starts the SMS opt-in, and the opt-in is refused without it. There is no
+default zone. The athlete can change it in notification settings.</p>
+<p><strong>Caps.</strong> At most 1 text a day and 3 in any 7 days per athlete. An alert over the cap is not
+texted. It goes by email instead if that event's email switch is on; otherwise it shows only
+in the game.</p>
 <h2 id="referral-reward">Referral reward<a class="headerlink" href="#referral-reward" title="Permanent link">&para;</a></h2>
 <p><strong>State: built on the server.</strong> It is two-sided: the invited friend gets a free month, and so
 does the inviter.</p>
@@ -3931,49 +3958,49 @@ also total one playlist, one song or one country.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Account deletion.</strong> An admin can remove an athlete's social data
-(<code>DELETE /v1/admin/athletes/:subject/social</code>). This removes the profile, code and handle,
-both sides of every friendship and request, their blocks, their summary, and reactions given
-and received. SMS consent and opt-out records are kept as legal proof. There is no
-self-service delete button yet; the privacy policy asks athletes to email for deletion.</p>
-<p><strong>The privacy policy is behind the code.</strong> The live policy at
-<code>aerobeat-website/legal/privacy/</code> already covers country with plays, the 50-athlete floor and
-the country opt-out. It still says "we never show one person's activity to anyone else", and
-it has no section yet on friends, age bands, phone numbers and SMS consent, or referrals. The
-design plan (section 11) has draft wording. It must ship before the game turns friends on.</p>
+<p><strong>Deleting friends data.</strong> The athlete can delete all their friends data themselves
+(<code>DELETE /v1/friends/me</code>, also while Friends is off). This removes the profile's handle and
+code, both sides of every friendship and request, their blocks, their summary, and reactions
+given and received, and opts their phone number out of SMS. Only the age band stays, with
+Friends off, so a teen can't answer the age step again as an adult. The game has no button
+for it yet; the <code>aerobeat-web-api</code> client has the call.</p>
+<p>An admin can do the same (<code>DELETE /v1/admin/athletes/:subject/social</code>); the admin version
+removes the age band too. In both cases the SMS consent and opt-out records are kept as legal
+proof until they expire. Deleting the whole account is still done by email, as the privacy
+policy says.</p>
+<p><strong>The privacy policy is live.</strong> The policy at <code>aerobeat-website/legal/privacy/</code> (effective
+2026-12-02) covers what this page describes:</p>
+<ul>
+<li>the age question, keeping only the age band, and under-13 accounts being deleted at once;</li>
+<li>the Friends profile, what friends can see, removing, blocking, and deleting Friends data
+  in settings;</li>
+<li>the teen limits: no handle search, no score sharing, no SMS, email only for friend
+  requests;</li>
+<li>invites and free months, including the same-card check through Stripe;</li>
+<li>email and SMS alerts, quiet hours, the text caps, and keeping consent records 5 years
+  after opt-out.</li>
+</ul>
+<p>It no longer says "we never show one person's activity to anyone else". It now says only
+accepted friends see an athlete's activity.</p>
 <h2 id="where-the-plan-and-the-code-differ">Where the plan and the code differ<a class="headerlink" href="#where-the-plan-and-the-code-differ" title="Permanent link">&para;</a></h2>
-<p>As of 2026-12-01 (bsgen-service <code>cf146e3</code>):</p>
+<p>As of 2026-12-01 (bsgen-service <code>0b6c5a4</code>, friends plan in aerobeat-web-assembly <code>8610431</code>).
+The plan's section 12a lists the differences that were fixed or accepted. These remain:</p>
 <ol>
-<li><strong>Reactions:</strong> the plan lists four emoji; the code adds 🔥 (five).</li>
-<li><strong>Referral is two-sided:</strong> the plan gave only the inviter a free month. The code also gives
-   the friend a 30-day trial, so the inviter's credit comes about 60 days after the friend
-   subscribes, not 30.</li>
-<li><strong>Monthly referral cap:</strong> the plan says 3 a month; the code holds the 4th until next month
-   instead of refusing it.</li>
-<li><strong>Playlist bests need a finished <code>playlist_play</code>.</strong> The code only records a best from a
-   <code>playlist_play</code> with <code>completed: true</code> and points. The API contract tells the game to send
-   <code>playlist_play</code> when a playlist <strong>starts</strong>. The <code>partial</code> flag the plan relies on is not
-   accepted by the activity route yet (activity is still schema 2, not v3). Until the game
-   sends a finished playlist event, bests and the news lines that use them stay empty.</li>
-<li><strong>Teen email:</strong> the plan says teens get email only for friend requests. The code gives teens
-   the same email defaults as adults.</li>
-<li><strong>Weekly window:</strong> the plan says Monday–Sunday UTC; the code uses the 05:00 UTC day
-   boundary.</li>
-<li><strong>SMS over the cap:</strong> the plan sends it by email or in game instead; the code drops it.</li>
-<li><strong>Consent proof retention:</strong> the plan keeps consent records 5 years after opt-out. The code
-   keeps consent records with no expiry, and opt-out records for 5 years.</li>
-<li><strong>Time zone:</strong> the plan reads it from the browser; the code defaults to US Eastern until the
-   game sends one.</li>
-<li><strong><code>age_required</code>:</strong> the plan blocks every account route until age is answered; the code
-    blocks only friends and notification routes.</li>
-<li><strong>Handle at sign-up:</strong> the plan makes the handle a required step right after age. The code
-    creates the profile at the age step with no handle; the handle is set later.</li>
-<li><strong>Routes:</strong> <code>GET /v1/friends</code> returns the friend list only, and summaries are at
-    <code>GET /v1/friends/view</code>. The feed has no <code>?before=</code> paging (50 items). Trends return
-    minutes, songs and points, not athlete score. Community totals use
-    <code>?window=&amp;playlist=&amp;song=&amp;region=</code> and refresh hourly, not <code>?scope=</code> every 5 minutes.</li>
-<li><strong>Account deletion</strong> is admin-only so far; the plan describes it as part of deleting an
-    account.</li>
+<li><strong>Finished playlist event:</strong> the plan says the game sends a second <code>playlist_play</code> when a
+   playlist finishes. The server accepts it, but the game does not send it yet, so playlist
+   bests stay empty.</li>
+<li><strong>Trends:</strong> the plan's route list includes the athlete score; the code returns weekly
+   minutes, songs and points only.</li>
+<li><strong>Community totals:</strong> the plan's route list uses <code>?scope=</code> and a 5-minute cache. The code
+   uses <code>?window=&amp;playlist=&amp;song=&amp;region=</code> and refreshes hourly.</li>
+<li><strong>Notification settings route:</strong> the plan puts them in <code>GET/PUT /v1/friends/me</code>; the code
+   has them at <code>/v1/notify/me</code>.</li>
+<li><strong>Invite links after deletion:</strong> the plan deletes invites with the athlete's data. The code
+   leaves unexpired links in place (they last 7 days); requests through them are silently
+   dropped because the athlete's Friends is off.</li>
+<li><strong>Email footer:</strong> the plan includes the company's postal address in every email (US
+   CAN-SPAM rules). The code's email has only the company name. This must be fixed before
+   email sending is turned on.</li>
 </ol>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3985,6 +4012,7 @@ design plan (section 11) has draft wording. It must ship before the game turns f
 <li>aerobeat-bsgen-service/src/domain/notify.js</li>
 <li>aerobeat-bsgen-service/src/domain/referrals.js</li>
 <li>aerobeat-bsgen-service/src/domain/activity.js</li>
+<li>aerobeat-web-api/src/index.js</li>
 <li>aerobeat-vendor-aws/src/lambda.js</li>
 <li>aerobeat-vendor-aws/ops/deploy.sh</li>
 <li>aerobeat-vendor-aws/ops/e2e-friends.sh</li>
@@ -4010,7 +4038,7 @@ design plan (section 11) has draft wording. It must ship before the game turns f
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:36:53 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 02:02:43 UTC">December 2, 2026</span>
   </span>
 
     
