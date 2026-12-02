@@ -8,7 +8,7 @@ The service is owned by `aerobeat-bsgen-service`. It does **not** own sign-in. I
 consumes a trust decision from the existing identity system (Amazon Cognito), then keeps
 its own athlete records: tier, roles, preferences and athlete rating.
 
-This page is current as of 2026-12-01 (bsgen-service commit `b4ad303`, aerobeat-web-api
+This page is current as of 2026-12-01 (bsgen-service commit `cf146e3`, aerobeat-web-api
 commit `e77bb70`). The handler in `aerobeat-bsgen-service/src/api/handler.js` is the
 source of truth when this page and the code disagree.
 
@@ -43,6 +43,12 @@ calls it directly; CORS allows that origin and localhost:5173 for development.
 8. **Upload Capture Data** (the recorded movement of a play) with `POST /v1/captures`,
    unless `GET /v1/me` says `capture: false`. The athlete can turn it off with
    `PUT /v1/me/prefs`.
+9. **On a headset**, sign in with a device code (`POST /v1/auth/device`) instead of the
+   hosted sign-in page (see [Device-code sign-in](#device-code-sign-in-headsets)).
+10. **Before showing friends**, check `ageRequired` in `GET /v1/me`. If it is `true`, ask
+    for the birth month and year (`PUT /v1/me/age`). The friends, notification and referral
+    routes are under [Friends](#friends); the feature itself is described on
+    [Friends and Social](friends-and-social.md).
 
 Never hard-code caps or tier rules in the game. Read them from the API; every number is
 a server setting.
@@ -196,13 +202,57 @@ maps the sign-in to an AeroBeat athlete (created as `free` on first sign-in) and
 tier from its own athlete records (`aerobeat-athletes`), so tier changes apply on the next
 request. In the game, use `aerobeat-web-api`, which handles all of this.
 
+### Device-code sign-in (headsets)
+
+A VR headset has no comfortable way to type an email and password. Instead the headset shows
+a short code, and the athlete approves it on a phone or computer where they are already
+signed in. This follows the OAuth device flow (RFC 8628). Added 2026-12-01.
+
+1. **`POST /v1/auth/device`** (no sign-in, no body). Returns:
+
+    ```json
+    { "deviceCode": "…", "userCode": "BCDF-2345",
+      "verificationUri": "https://www.aerobeat-workouts.com/link/",
+      "verificationUriComplete": "https://www.aerobeat-workouts.com/link/?user_code=BCDF-2345",
+      "expiresIn": 600, "interval": 5 }
+    ```
+
+    Show `userCode` and a QR code of `verificationUriComplete`. Keep `deviceCode` secret on
+    the headset. The user code is 8 characters with no vowels and no 0/1/O/I.
+2. **The athlete approves** on the `/link/` page, which calls
+   **`POST /v1/auth/device/approve`** `{userCode}` with their normal sign-in token. Case,
+   spaces and dashes in the code don't matter. Returns `{approved: true}`. An unknown,
+   expired or already-used code is `400 invalid_request`. The admin token can't approve
+   (`401`).
+3. **The headset polls `POST /v1/auth/device/token`** `{deviceCode}` every `interval`
+   seconds:
+
+    | Status | Body |
+    | :--- | :--- |
+    | `400` | `authorization_pending` (retryable): not approved yet; keep polling |
+    | `429` | `slow_down` (retryable): polling faster than every 4 s; add 5 s to the interval |
+    | `400` | `expired_token`: the 10 minutes ran out; start again |
+    | `200` | `{idToken, refreshToken, expiresIn: 86400}`. One use: the device code is then gone |
+
+4. **Send `idToken` as `Authorization: Bearer <token>`** on every route, like a normal
+   sign-in token. It lasts 24 hours.
+5. **`POST /v1/auth/refresh`** `{refreshToken}` (no sign-in): returns a new
+   `{idToken, refreshToken, expiresIn}`. A refresh token lasts 90 days. A bad or expired
+   one is `401 unauthenticated`; sign in again.
+
+These are **AeroBeat session tokens**, signed by the service itself rather than the
+sign-in provider. They resolve to the same athlete record as the browser sign-in, so tier,
+roles and preferences apply the same way. They are not stored on the server, so a single
+token can't be revoked before it expires.
+
 ### `GET /v1/me`
 
 The signed-in athlete. `401 unauthenticated` when not signed in.
 
 ```json
 { "athleteId": "…", "email": "…", "tier": "paid", "roles": ["dev"], "devMode": true,
-  "prefs": { "captureOptOut": false }, "capture": true }
+  "prefs": { "captureOptOut": false }, "capture": true,
+  "ageRequired": false, "friends": { "…": "own friends profile, see GET /v1/friends/me" } }
 ```
 
 | Field | Meaning |
@@ -213,14 +263,17 @@ The signed-in athlete. `401 unauthenticated` when not signed in.
 | `prefs` | Settings the athlete controls (see `PUT /v1/me/prefs`) |
 | `capture` | Whether the game should record Capture Data. On for every signed-in athlete unless they opted out (decided by Derrick, 2026-12-01). Always `false` for the service's admin token |
 | `email` | Present when the sign-in provider supplied one |
+| `ageRequired` | `true` until the athlete has answered the age step (`PUT /v1/me/age`). Show that step before anything else |
+| `friends` | The athlete's own friends profile once the age is set, otherwise `null` |
 
 ### `PUT /v1/me/prefs`
 
-Signed in. Changes the athlete's own settings. The only known setting today is
-`captureOptOut` (boolean):
+Signed in. Changes the athlete's own settings. Two settings exist, both booleans:
+`captureOptOut` (stop recording Capture Data) and `regionOptOut` (never store the country
+with plays, see [community totals](#get-v1community)):
 
 ```json
-{ "captureOptOut": true }
+{ "captureOptOut": true, "regionOptOut": false }
 ```
 
 Returns `200 {prefs}` with the settings that were changed. Unknown or missing settings
@@ -245,7 +298,9 @@ without paid or admin access. Returns `{subject, roles, by, reason}`. Unknown at
 ### Billing
 
 - `POST /v1/billing/checkout` (signed in): `{url}` of the payment page for AeroBeat
-  Premium ($5/month). Promotion codes are accepted.
+  Premium ($5/month). Promotion codes are accepted. An athlete who joined through a
+  friend's invite and has never subscribed gets a free trial; the response then adds
+  `trialDays` (30). See [Referrals](#referrals).
 - `POST /v1/billing/portal` (signed in): `{url}` of the page to cancel or change card.
 - `POST /v1/billing/webhook`: payment provider events only (signature-verified). Sets
   the athlete to paid or free; never changes an admin.
@@ -383,6 +438,9 @@ Signed in. Records one thing the athlete did. Returns `201 {id}`. The game shoul
 | `difficulty` | string | For example `Hard` |
 | `score` | `{points, accuracy, combo}` | Numbers, all optional |
 | `calories` | number | Optional estimate |
+| `punches` | number, 0–100000 | Boxing punches landed (community totals) |
+| `hits` | number, 0–100000 | All judged hits, Flow and Boxing (community totals) |
+| `region` | two capital letters | The athlete's country, ISO 3166-1 alpha-2. Dropped when the athlete set `regionOptOut` |
 | `ratingKey` | `flow-webcam`, `flow-vr`, `boxing-webcam` or `boxing-vr` | v2. Which athlete rating this play updates |
 | `sections` | list of `{stars, notes, s}` | v2. Per-section results, at most 64 (extra ones are dropped). `stars` 0–10 is the section's chart difficulty, `notes` 0–10000 the notes judged, `s` 0–1 the weighted hit rate. A section missing any of the three is dropped |
 | `accuracy` | number, 0–100 | v2. Song accuracy in percent |
@@ -405,6 +463,12 @@ returns the new rating view with the id:
 The rating shape is under [Athlete rating](#athlete-rating). A `rating` field sent by the
 client is ignored; the server computes it.
 
+**Friends summary.** For an athlete who has answered the age step, every `song_play` and
+`playlist_play` also updates their friends summary (streak, week, recent workouts, bests).
+A **playlist best** is recorded only from a `playlist_play` with `completed: true` and
+`score.points`. Today the game sends `playlist_play` when a playlist starts, so no bests are
+recorded yet. A failure in this step never loses the play.
+
 ### `GET /v1/community`
 
 Community totals, open to anyone, refreshed hourly. Query: `window=7d` (default) or
@@ -420,6 +484,145 @@ Community totals, open to anyone, refreshed hourly. Query: `window=7d` (default)
 Totals come from `song_play` events: send `durationSec`, `hits` (all judged hits, Flow and Boxing), `punches` (Boxing) and `region`
 (the athlete's country, ISO 3166-1 alpha-2) so minutes and punches count. A
 `playlist_play` counts the athlete toward that playlist's weekly athletes. A country with fewer than 50 athletes in the window returns `{code, hidden: true}`. Athletes can opt out of country with `PUT /v1/me/prefs {"regionOptOut": true}`; their region is then never stored.
+
+### Friends
+
+Friends, feed, notifications and referrals. Added 2026-12-01; live on the API, not yet used
+by the game. What the feature does, and why, is on [Friends and Social](friends-and-social.md).
+
+**Auth rules for every route in this section:**
+
+- A signed-in athlete is required (Cognito or AeroBeat session token). The admin token gets
+  `401 unauthenticated`. The only exception is the email unsubscribe link.
+- Until the athlete answers the age step, these routes answer `403 age_required`.
+- Most routes also need Friends turned on; otherwise `400 invalid_request` ("turn Friends on
+  first").
+- Limits answer `429 rate_limited`. An unknown request, workout or referral is
+  `404 provider_not_found`.
+
+#### Age and own profile
+
+- **`PUT /v1/me/age`** `{month, year}`: once per account (a second call is `400`).
+    - 13 or over: `{band: "adult" | "teen", profile}`. The profile is created with Friends on,
+      every category shared, and a new friend code. Teens get handle search and score
+      sharing off and locked.
+    - Under 13: `{band: "under13", removed: true}`. The sign-in account and athlete record are
+      deleted; the game continues as a guest.
+- **`GET /v1/friends/me`**: the athlete's own profile.
+
+    ```json
+    { "enabled": true, "handle": "sam#4821", "code": "K7QM-2P", "searchable": true,
+      "share": { "workouts": true, "streak": true, "week": true, "bests": true, "score": true },
+      "ageBand": "adult", "locks": [], "handleChangeableAt": "…" }
+    ```
+
+    `handle` is `null` until chosen. A teen has `locks: ["searchable", "share.score"]`.
+- **`PUT /v1/friends/me`** with any of `{enabled, searchable, share: {…}, handle}`: returns
+  the profile. Unknown fields, a locked setting turned on, a blocked word, or a handle change
+  within 30 days is `400 invalid_request`. `handle` is the name only (3–16 letters, digits or
+  underscores); the service adds the number.
+- **`POST /v1/friends/code/rotate`**: a new friend code; the old one stops working. Returns
+  the profile.
+
+#### Friend graph
+
+- **`POST /v1/friends/requests`** with exactly one of `{code}`, `{handle: "sam#4821"}` or
+  `{invite: "<token>"}`. Returns `{sent: true}`, plus `already: true` if already friends or
+  `friends: true` if the other athlete had already asked you. The answer is the same when the
+  code is unknown, the athlete blocked you, or they have Friends off. Handle search by a teen
+  is `400`. Sending to your own code is `400`.
+- **`POST /v1/friends/requests/:athlete/accept`**: `{friends: true}`.
+  **`…/decline`**: `{declined: true}`.
+- **`GET /v1/friends`**: the lists, with handles only.
+
+    ```json
+    { "friends": [{ "athleteId": "…", "handle": "sam#4821", "active": true, "since": "…" }],
+      "incoming": [{ "athleteId": "…", "handle": "…", "active": true, "at": "…" }],
+      "outgoing": [], "blocked": ["<athleteId>"] }
+    ```
+
+- **`DELETE /v1/friends/:athlete`**: `{removed: true}`. Silent; both sides; reactions removed.
+- **`POST /v1/friends/:athlete/block`**: `{blocked: true}`. Removes the friendship, requests
+  and reactions. **`DELETE …/block`**: `{blocked: false}`.
+- **`POST /v1/friends/invites`**: `201 {token, url, expiresAt}`. The URL is
+  `https://www.aerobeat-workouts.com/f/<token>`; it lasts 7 days and 10 uses.
+- **`POST /v1/reports`** `{athlete, reason}`, where `reason` is `offensive_handle`,
+  `harassment` or `cheating`: `201 {reported: true}`. At most 20 a day.
+
+Limits (server settings `friends.*`): 100 friends, 20 pending outgoing, 30 requests a day,
+10 code or handle lookups a minute, 200 reactions a day.
+
+#### What friends see
+
+Times are never returned: only `when`, one of `"today"`, `"this week"` or `"earlier"`.
+Each friend's fields appear only when that friend shares the category.
+
+- **`GET /v1/friends/view`**: friend cards and the weekly card.
+
+    ```json
+    { "cards": [{ "athleteId": "…", "handle": "sam#4821", "streakDays": 12,
+                  "week": { "minutes": 64.5, "songs": 18 },
+                  "bests": { "daily-2026-12-01": { "points": 48200, "when": "today" } },
+                  "workouts": [{ "id": "q3Xk…", "playlist": "…", "minutes": 21.4, "points": 48200, "when": "today" }],
+                  "score": 54 }],
+      "week": { "total": 412, "rows": [{ "athleteId": "…", "handle": "…", "minutes": 80, "self": true },
+                                       { "athleteId": "…", "handle": "…", "minutes": 64.5 }] } }
+    ```
+
+    The weekly rows list you first, then friends by most recent play. They are never ranked
+    by minutes.
+- **`GET /v1/friends/feed`**: `{items: […]}`, up to 50, newest first, mixing your own and
+  friends' workouts (`id`, `playlist` or `song`, `minutes`, `points`, `when`). Your own items
+  have `self: true` and `reactions: [{handle, emoji}]`. A friend's items have `counts`
+  (emoji → number) and `mine` (your reaction or `null`).
+- **`PUT /v1/friends/feed/:athlete/:workoutId/reaction`** `{emoji}`, where `emoji` is
+  `thumbs_up`, `hundred`, `high_five`, `heart` or `fire`: `{reaction}`. One per friend per
+  workout; a new one replaces the old. **`DELETE`** the same path: `{reaction: null}`. Only
+  on a friend's shared workout, never your own.
+- **`GET /v1/friends/playlist/:id`**: `{playlist, mine: {points, when} | null, friends:
+  [{athleteId, handle, points, when}]}`, newest first.
+- **`GET /v1/friends/news`**: `{lines: […]}`, at most 5. Each line has a `kind`:
+  `group_week` (`minutes`), `friend_beat_your_best` or `you_beat_friend_best` (`handle`,
+  `playlist`, `title`), or `friend_streak` (`handle`, `days`). The game writes the words.
+- **`GET /v1/me/trends`** (paid or admin; others `403 forbidden_tier`):
+  `{weeks: [{week: "2026-W49", minutes, songs, points}]}`, up to 26 weeks, oldest first.
+
+#### Notifications
+
+Sending is **off** until email and SMS providers are ready (settings `notify.email.enabled`
+and `notify.sms.enabled`). Until then events are queued and held, never sent.
+
+- **`GET /v1/notify/me`**:
+
+    ```json
+    { "email": { "friend_request": true, "request_accepted": true, "reactions_digest": false,
+                 "weekly_digest": false, "referral_earned": true },
+      "sms": { "on": false, "available": true }, "tz": "America/New_York",
+      "consentText": "Text me AeroBeat friend alerts. …" }
+    ```
+
+    With SMS on, `sms` is `{on: true, phone: "***-***-1234"}`. For a teen, `available` is
+    `false` and `consentText` is `null`.
+- **`PUT /v1/notify/me`** `{email: {<event>: bool}, tz}`: change email switches and the
+  time zone (an IANA name such as `Europe/London`). Returns the settings.
+- **`POST /v1/notify/sms/start`** `{phone, consent: true}`: adults only, US mobile numbers
+  only. Show `consentText` next to an unticked box; `consent` must be `true`. Sends a 6-digit
+  code (15 minutes, at most 5 a day). Returns `{sent}`, plus `pending` while sending is off.
+- **`POST /v1/notify/sms/confirm`** `{code}`: `{on: true}`. Records the consent proof. Five
+  wrong tries end the attempt.
+- **`DELETE /v1/notify/sms`**: opt out, `{on: false}`.
+- **`GET /v1/notify/alerts`**: `{requests}`, the number of pending friend requests (for the
+  in-game dot).
+- **`GET /v1/notify/unsubscribe?a=&t=`**: no sign-in. The one-click link in every email;
+  turns off all email for that athlete. Returns `{unsubscribed: true}`; a bad link is `400`.
+
+#### Referrals
+
+- **`GET /v1/friends/referrals`**: `{referrals: [{state, at}], freeMonths}`. `state` is
+  `joined`, `paid`, `credited`, `void`, `no_reward` or `capped`; `freeMonths` counts
+  `credited`. Invitees are not named.
+- A referral is recorded automatically when a brand-new account sends a friend request with
+  an invite token or friend code. There is no separate call.
 
 ### `GET /v1/stats/popular`
 
@@ -614,6 +817,23 @@ Admin accounts only. The game never calls these.
 An admin can also read any playlist, released or not, with `GET /v1/playlists/:id`; the
 admin view includes the review log.
 
+### Admin: friends and referrals
+
+Admin accounts only. Each needs a `reason` unless noted.
+
+- **`GET /v1/admin/reports`**: `{reports: […]}`, newest first.
+  **`POST /v1/admin/reports/:id`** `{status: "open" | "actioned" | "dismissed"}` (no
+  reason): returns the report.
+- **`POST /v1/admin/athletes/:subject/handle-reset`** `{reason}`: resets the handle to
+  `athlete#<number>`. The old name stays reserved. `subject` is the athlete id.
+- **`DELETE /v1/admin/athletes/:subject/social`** `{reason}`: removes the athlete's friends
+  data (profile, code, handle, friendships, requests, blocks, summary, reactions). Returns
+  `{forgotten}`.
+- **`POST /v1/admin/referrals/run`**: runs the referral job now. It also runs nightly
+  (07:30 UTC), together with notification delivery. Returns
+  `{checked, credited, reversed, voided}`.
+- **`POST /v1/admin/referrals/:invitee/void`** `{reason}`: voids one referral and returns it.
+
 Curation calls send `x-aerobeat-actor: curator` or `reviewer`. The process (agent
 curator and reviewer, watchdog, a month ahead) is described in
 `aerobeat-vendor-aws/ops/curation/README.md`.
@@ -633,10 +853,14 @@ matching on codes.
 | Code | Status | Retryable | When |
 | :--- | :--- | :--- | :--- |
 | `invalid_request` | 400 | no | Malformed fields, unknown provider or mode, bad star ladder, unmatched route |
-| `unauthenticated` | 401 | no | A signed-in route (picks, library, activity, rating, captures, prefs) called without a valid token |
-| `forbidden_tier` | 403 | no | Not included in the tier: free picking outside the daily, archive, For You, stats, rating history, or a package download without an entitlement. Also a capture upload after the athlete opted out, and a non-admin on an admin route |
+| `unauthenticated` | 401 | no | A signed-in route (picks, library, activity, rating, captures, prefs, friends, notify) called without a valid token; also an expired refresh token |
+| `forbidden_tier` | 403 | no | Not included in the tier: free picking outside the daily, archive, For You, stats, rating history, trends, or a package download without an entitlement. Also a capture upload after the athlete opted out, and a non-admin on an admin route |
+| `age_required` | 403 | no | A friends or notification route before the athlete answered the age step |
+| `authorization_pending` | 400 | yes | Device sign-in: the code is not approved yet; keep polling |
+| `slow_down` | 429 | yes | Device sign-in: polling too fast; wait 5 s longer |
+| `expired_token` | 400 | no | Device sign-in: the device code expired or was already used |
 | `quota_exhausted` | 429 | no | Today's new-song picks are used up |
-| `rate_limited` | 429 | yes | Burst or hourly limit exceeded (YouTube), independent of the pick cap |
+| `rate_limited` | 429 | yes | Burst or hourly limit exceeded (YouTube), independent of the pick cap; also friends limits (lookups, requests, reactions, reports, SMS codes) |
 | `provider_payload` | 422 | no | Provider archive readable but contents unusable |
 | `archive_invalid` | 422 | no | Archive unreadable, corrupt, or contains unsafe paths |
 | `unsupported_format` | 422 | no | Map or metadata version outside the supported set |
@@ -686,6 +910,8 @@ not.
 | Athlete rating and score (`/v1/rating`, claim) | browser only | yes | yes | yes |
 | Rating history (`/v1/rating/history`) | no | no | yes | yes |
 | Capture Data (unless opted out) | no | yes | yes | yes |
+| Friends, feed, reactions, notifications | no | yes | yes | yes |
+| Trends (`/v1/me/trends`) | no | no | yes | yes |
 | Queue priority | n/a | normal | higher | highest |
 
 The `dev` **role** is separate from the tier. It turns on `devMode` (developer settings
@@ -704,7 +930,10 @@ tiers, roles and `devMode`, Stripe billing, picks and library, playlists and For
 activity and stats, curation routes, the on-demand GPU worker, the ffmpeg.wasm browser
 encoder, uploads and job status. Added 2026-12-01 and checked against the live API by
 `aerobeat-vendor-aws/ops/e2e-rating-capture.sh` (19/19): song_play v2 and the athlete
-rating routes, Capture Data and `captureOptOut`.
+rating routes, Capture Data and `captureOptOut`. Also added 2026-12-01 and live:
+device-code sign-in, community totals (with the country floor and `regionOptOut`), and the
+friends routes (age, profile, graph, summaries, feed, reactions, referrals, and notification
+settings with sending off), checked by `aerobeat-vendor-aws/ops/e2e-friends.sh`.
 
 Client library: `aerobeat-web-api` has `postPlay` (v2 fields), `getRating`,
 `claimGuestRating`, `getRatingHistory` and `RATING_KEYS` since 2026-12-01, with a live
@@ -712,7 +941,9 @@ check in `scripts/live-rating.mjs`. It has no Capture Data, prefs or roles metho
 call those routes through its generic `request`.
 
 Not yet: YouTube on the live API, batch upload, and parts of the game's own UI for
-sign-in, billing, picks, playlists, activity, rating and capture.
+sign-in, billing, picks, playlists, activity, rating and capture. Friends has no client
+methods in `aerobeat-web-api` and no game UI yet. Email and SMS are not sent (no providers
+wired), and inbound SMS keywords (STOP, HELP) are not connected.
 
 ## Sources
 
@@ -721,6 +952,12 @@ sign-in, billing, picks, playlists, activity, rating and capture.
 - aerobeat-bsgen-service/src/domain/rating.js
 - aerobeat-bsgen-service/src/domain/athlete-rating.js
 - aerobeat-bsgen-service/src/domain/accounts.js
+- aerobeat-bsgen-service/src/domain/device-auth.js
+- aerobeat-bsgen-service/src/domain/friends.js
+- aerobeat-bsgen-service/src/domain/friend-graph.js
+- aerobeat-bsgen-service/src/domain/friend-activity.js
+- aerobeat-bsgen-service/src/domain/notify.js
+- aerobeat-bsgen-service/src/domain/referrals.js
 - aerobeat-bsgen-service/src/domain/playlists.js
 - aerobeat-bsgen-service/src/domain/playlist-check.js
 - aerobeat-bsgen-service/src/domain/chart-sanity.js
@@ -735,6 +972,7 @@ sign-in, billing, picks, playlists, activity, rating and capture.
 - aerobeat-vendor-aws/src/lambda.js
 - aerobeat-vendor-aws/src/index.js
 - aerobeat-vendor-aws/ops/e2e-rating-capture.sh
+- aerobeat-vendor-aws/ops/e2e-friends.sh
 - aerobeat-vendor-aws/ops/converter-version
 - aerobeat-vendor-aws/ops/deploy.sh
 - aerobeat-vendor-aws/ops/guard-scheduled-packages.mjs

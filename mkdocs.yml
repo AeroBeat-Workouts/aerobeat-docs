@@ -105,6 +105,7 @@ nav:
     - Generated Chart Service API: architecture/generated-chart-service-api.md
     - Playlists and Curation: architecture/playlists-and-curation.md
     - Athlete Score: architecture/athlete-score.md
+    - Friends and Social: architecture/friends-and-social.md
     - Themes and Theme Kit: architecture/themes-and-theme-kit.md
     - VR and Webcam Input: architecture/vr-and-webcam-input.md
     - Browser API Manager (aerobeat-web-api): architecture/ugc-api-manager-topology.md
