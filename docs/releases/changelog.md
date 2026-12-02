@@ -1,49 +1,48 @@
 # Release Notes
 
-Facts on this page are as of 2026-12-02 (07:30 ET).
+Facts on this page are as of **2026-12-02, 15:40 ET**.
 
-## Where release notes live
+## Published releases
 
-AeroBeat's release notes will be published as **GitHub Releases** on the game repo, [AeroBeat-Workouts/aerobeat-web-assembly](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases). Each release will have a tag (`v<version>`), short player-facing notes, and the static game build attached as its artifact.
+Release notes and downloadable static game builds live in [GitHub Releases on AeroBeat-Workouts/aerobeat-web-assembly](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases). Both releases below are published, not drafts or prereleases. Each has a web ZIP and `tuple.json` attached.
 
-**There are no GitHub Releases yet**, and no `v0.1.*` tag. The first release will be **0.1.0**.
+| Version | Published (ET, 2026-12-02) | Current role |
+| :--- | :--- | :--- |
+| [0.1.1](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases/tag/v0.1.1) | 11:46:12 | Latest release and stable root; built commit `44f69ea`, tag target `0950299` |
+| [0.1.0](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases/tag/v0.1.0) | 10:22:00 | Kept release, formerly stable; built commit `c6109d5`, tag target `6c7a7d8` |
 
-## Versions so far
+Public checks at 15:38–15:39 ET found HTTP 200 at root, `/review/latest/`, both `/releases/<version>/` copies and both `/review/release/<version>/` staging copies. Root, latest and immutable 0.1.1 report product **0.1.1** and build `44f69ea` in `version.json`. Immutable 0.1.0 reports **0.1.0**, build `c6109d5`. Tags identify release records; deployed stamps identify built source.
 
-- **0.0.x (up to 0.0.158, live today):** the game at <https://www.aerobeat-workouts.com> was published straight to the website with a simple patch counter. These builds have no GitHub Releases and no formal notes. 0.0.158 stays at the site root until Derrick and the Coordinator promote a newer release to stable.
-- **0.1.0 (candidate, not released):** the first semantic version and the first release under the new process. It ships the **menu integration build**: the new 3D menu in front of the real game. The Coordinator approved its contents on 2026-12-01. A candidate branch, `release/0.1.0`, was cut that night and re-cut twice on the morning of 2026-12-02 (latest `523da77`, 07:20 ET), with a pinned list of 18 packages and player notes. It has **not** passed its release gates yet. Its release pages (`/review/latest/` and `/releases/0.1.0/`) are not published; both answer 403. Once released, it will be playable there and listed as a GitHub Release, but the site root will keep serving 0.0.158.
+## 0.1.1
 
-From 0.1.0 on, versions follow `MAJOR.MINOR.PATCH`.
+- Sign-in now works on release pages, on the computer and in VR, using a shared callback that returns to the requested page.
+- VR Boxing uses a separate chart without knee strikes and with more time between left and right punches.
 
-## 0.1.0 draft notes
+The Release Lead records root integration 135/135 and performance passing, plus the bsgen/API Lead's real sign-in journey 4/4 at root and 4/4 at immutable 0.1.1. These are reported release checks, not a new browser run by the docs gardener. See [Release process](../operations/release-process.md#release-011) for evidence and limits.
 
-These are the notes on the candidate branch (`releases/0.1.0/notes.md`), quoted as they stand. They can still change before release.
+### Known issues in 0.1.1
 
-**What's new**
+The published notes retain these limits:
 
-- A new 3D menu: pick a playlist or song from the home screen and play it, with a results screen when the run ends.
-- Two menu themes, Frutiger Aqua and Frutiger Aero. Switch in More → Settings; your choice is remembered.
-- Playlist of the day from AeroBeat, plus curated playlists from BeatSaver. Play runs the whole playlist, one song after another.
-- Your downloaded songs appear in Library and play from there.
-- Control the menu with mouse, touch, your webcam (raise your wrists) or a VR headset.
-- In VR, you go from the menu into a song and back without leaving VR.
-- Smoother VR play: fewer hitches when notes appear.
-- Difficulty now adapts to you automatically.
-- Paid athletes can pick their menu theme.
-- Sign in on the computer, or in VR with a short code or QR code.
-
-**Known issues**
-
-- VR has been tested on an emulated headset; please report anything odd on a real Quest.
-- "Play in this playlist's theme" is remembered per playlist, not once for you.
-- The menu still works with the mouse alone; webcam or VR will be required in a later version.
+- VR testing is emulated-headset evidence, not a claim of physical Quest acceptance for this release.
+- "Play in this playlist's theme" is remembered per playlist, not once per athlete.
+- Mouse-only menu control is still allowed; a webcam or VR requirement is deferred.
 - In 2D, songs still open in their own view rather than inside the menu's scene.
 - The first song can take a few seconds to download and prepare.
 
-Note: in the build, only paid and admin athletes can switch themes; guests and free athletes see the picker locked.
+## 0.1.0
 
-How a release is cut, checked and published, and the exact state of 0.1.0, are described in the [Release process](../operations/release-process.md#release-010). What is live today is on the [status page](../architecture/status-2026-11.md).
+The first semantic release introduced the 3D menu, Frutiger Aqua and Frutiger Aero themes, API daily playlists with BeatSaver fallback, playlist runs, downloaded-song Library, webcam wrist and VR menu control, a continuous VR menu-to-song session, smoother VR spawning, adaptive difficulty and sign-in entry points. Theme selection is paid-only.
+
+**Release-specific known issue:** sign-in worked only on the integration review page; guest play and BeatSaver fallback worked elsewhere. This was disclosed in 0.1.0's published notes and fixed by 0.1.1. The immutable 0.1.0 build is not patched in place. Other listed limits are the same as those above.
+
+## Staging and older builds
+
+- **Newer integration work is review-only.** `/review/integration/` serves bundle `integration-DFFb80pa.js`, identified by its owner as source `963ad1d`. Its 15:36 ET checkpoint reports core 121/121 and My Music 53/53, but only 11/15 acceptance rows complete. Several feature checks and human golden approvals remain pending. The plan targets 0.1.2 at 22:00 ET; GitHub lists no published 0.1.2 at this pass. Do not confuse that review page with root or latest.
+- **0.0.x through 0.0.158:** legacy direct website deployments, without GitHub Releases or formal release notes. 0.0.158 is no longer stable; it is retained as a rollback copy. Its kept page uses absolute assets and works only after promotion to root.
+
+Releasing and stable promotion are separate operations. Derrick's standing approval of 2026-12-02 10:50 ET permits fully gated releases to be promoted during rapid iteration; it does not promote unfinished review builds. See the [release process](../operations/release-process.md) and [status page](../architecture/status-2026-11.md).
 
 ## Older Godot builds
 
-The earlier Godot prototype published from a different repo, `aerobeat-assembly-community`. That work has stopped; see the [Godot-era archive](../archive/godot-era/README.md).
+The earlier Godot prototype published from `aerobeat-assembly-community`. That work has stopped; see the [Godot-era archive](../archive/godot-era/README.md).

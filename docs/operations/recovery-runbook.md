@@ -48,7 +48,13 @@ If pico's AWS key is lost, only Derrick can make a new one. The steps are in `ae
 
 ## Rebuild and republish the game
 
-The public game is the "friend game" build: a signed static snapshot of `aerobeat-web-assembly`. It is **not** the output of `npm run build-release`, which makes an unminified raw proof artifact.
+Recover a published semver release from its kept `/releases/<version>/` build or GitHub Release artifact. Do not rebuild today's `main` and assume it matches a published release. The release tuple pins the assembly and its sibling packages; follow the [release process](release-process.md) to reproduce a candidate and rerun its gates.
+
+Publishing a release to `/review/latest/` is separate from promoting it to the public root. Stable promotion and rollback both need Derrick and the Coordinator's approval. Keep immutable releases unchanged.
+
+### Legacy 0.0.x rebuild procedure
+
+The older public game used the "friend game" build: a signed static snapshot of `aerobeat-web-assembly`. It is **not** the output of `npm run build-release`, which makes an unminified raw proof artifact. The following commands describe that historical path, not permission to deploy a new root build.
 
 1. In `aerobeat-web-assembly` on `main`, with the sibling repos checked out at their pinned commits, run the repo checks:
 
@@ -84,7 +90,7 @@ What the deploy does:
 
 The script is idempotent. Rerunning it also recreates the bucket, certificate, distribution, redirect function and DNS records if any of them are missing.
 
-The planned release process (versions from 0.1.0, release branches, staging under `/review/`, GitHub Releases) is on the [release process](release-process.md) page. As of 2026-12-01 it is approved but not yet built.
+As of 2026-12-02, semver release tooling is built. Use the [release process](release-process.md) for the current release state, candidate gates, staging and publishing commands. The legacy root-deploy command above is not the semver release command.
 
 ## Redeploy the API
 
@@ -115,16 +121,22 @@ Two other values must match between the API and the workers: `STABLE_VERSION` (b
 
 ### Game
 
-As of 2026-12-01, rollback means republishing an older frozen build:
+Choose the last known-good **kept** release, confirm its version and artifact, and get stable-promotion approval from Derrick and the Coordinator. From the assembly checkout, preview the operation without changing the site:
 
 ```sh
-cd aerobeat-website
-AWS_PROFILE=aerobeat ops/deploy.sh ../aerobeat-web-assembly/.tmp/cpu-r157-verified-1b3596c
+scripts/release/publish.sh promote-stable <previous-version>
 ```
 
-This works only while the older frozen folder still exists on pico. Frozen builds for 0.0.154 to 0.0.158 were present on 2026-12-01. The deploy syncs with `--delete`, so the bucket root becomes exactly the older build.
+Only after approval, apply it and verify the public version and journeys:
 
-**Planned, not built:** the release process keeps every release as an immutable copy (for example `/releases/<version>/`) and rolls back by re-promoting the previous copy to the root path. See [Release process](release-process.md).
+```sh
+scripts/release/publish.sh promote-stable <previous-version> --apply --stable-approved
+scripts/release/publish.sh verify-stable <previous-version> --apply
+```
+
+The script reads the kept `/releases/<previous-version>/` build and deploys it through the website owner. It does not overwrite the immutable release. A historical 0.0.x snapshot may be used only if its frozen folder still exists and its deployment is separately approved; do not assume pico's temporary folders survived a fleet loss.
+
+See [Release process](release-process.md) for the release/stable distinction. Never rerun `release` over an existing published version to perform a rollback.
 
 ### API
 
@@ -291,7 +303,7 @@ The `e2e-*.sh` scripts run against production with test accounts and clean up af
 
 As of 2026-12-01, these are not documented or not built in the sources:
 
-- **No immutable release copies.** Rollback depends on old frozen builds in `aerobeat-web-assembly/.tmp/` on pico. If pico's disk is lost, an older release must be rebuilt from its source commits.
+- **Legacy snapshots may be lost.** Semver tooling now keeps immutable releases; confirm the chosen version actually exists before rollback. Older 0.0.x temporary snapshots are not a substitute for kept releases, and may be unavailable after pico's disk is lost.
 - **The freeze step is undocumented.** Sources name the frozen folders but not the exact copy command or the full release check list for the current 0.0.x builds.
 - **GitHub Releases are not wired.** `scripts/submit-release-to-github.js` writes a dry-run file with a hard-coded version `0.0.1`.
 - **No API rollback switch.** Lambda versions and aliases are not used, so rollback is a redeploy of older code.

@@ -14,10 +14,11 @@ New here? Read [AeroBeat status](architecture/status-2026-11.md) first. It is a 
 - **Camera play:** body tracking runs in the browser with MediaPipe. Video never leaves the device.
 - **Songs:** import any Beat Saber map from BeatSaver or a local ZIP. The game converts it to Flow and Boxing charts in the browser.
 - **Generated charts:** a service at `api.aerobeat-workouts.com` can make charts for songs with no map. The live game does not call it yet.
-- **Daily playlists:** a free daily playlist of 3–4 songs for everyone. The server side is live; the game reads it only in the menu integration build so far.
-- **Accounts:** sign-in with email or Google, and an optional paid tier, "AeroBeat Premium" ($5/month). Built on the server; not yet in the game's menus.
+- **Daily playlists:** a free daily playlist of 3–4 songs, now read by the released game's 3D menu, with a BeatSaver fallback for guests.
+- **Accounts:** sign-in with email or Google is in stable 0.1.1. An optional paid tier, "AeroBeat Premium" ($5/month), includes theme selection; this is not a claim that in-game billing controls have shipped.
+- **Released menu and play:** the shared 3D menu, Frutiger Aero and Frutiger Aqua themes, VR gameplay and adaptive difficulty shipped with 0.1.0 and remain in stable 0.1.1. Release tests use emulated headsets; physical Quest acceptance is not implied.
 
-**Built, not yet live:** a 3D menu with swappable themes (Frutiger Aero and Frutiger Aqua) in front of the real game, viewable at [/review/integration/](https://www.aerobeat-workouts.com/review/integration/); VR gameplay on Quest; and the athlete score that picks chart difficulty for you. All three are in the release 0.1.0 candidate. As of 2026-12-02, 0.1.0 has not passed its release checks and is not published; see [Release process](operations/release-process.md#release-010).
+**Review is separate from stable.** [/review/integration/](https://www.aerobeat-workouts.com/review/integration/) serves newer source `963ad1d`, with several feature checks and golden approvals still pending. It is not a published 0.1.2 or the stable root. See [Release process](operations/release-process.md).
 
 ## Documentation
 
@@ -49,4 +50,4 @@ AeroBeat started as a Godot desktop prototype. That work stopped. Its research a
 
 ## Status
 
-AeroBeat is in public playtesting. The current public game is version 0.0.158. The next release, 0.1.0, will be the first under the new [release process](operations/release-process.md). Features change often; the [status page](architecture/status-2026-11.md) is the best summary of what is real today.
+AeroBeat is in public playtesting. As of **2026-12-02, 15:40 ET**, **0.1.1 is the stable game at root and the latest release** (build `44f69ea`). Both 0.1.0 and 0.1.1 are published GitHub Releases with kept playable copies. Public version checks were made at 15:38–15:39 ET. The newer integration review is not a release; see [Release notes](releases/changelog.md), the [release process](operations/release-process.md) and the [status page](architecture/status-2026-11.md).
