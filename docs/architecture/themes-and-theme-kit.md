@@ -126,7 +126,7 @@ A theme's `src/index.js` default-exports one JavaScript object. The runtime call
 
 Version 1 used a camera-pinned `backdrop` slot. Version 2 replaced it with `environment`. A v1 theme is refused with a message naming `backdrop`.
 
-**`PANORAMA`** is not a contract slot. It is a constant in each theme's `src/index.js` that holds the panorama file path. The theme feeds it into `environment.sky`. Swapping a theme's sky means changing `PANORAMA` and re-measuring the sun and any landmarks the theme lines up with it. Winter Holidays sets `PANORAMA = null` and draws a procedural sky until its generated panorama lands.
+**`PANORAMA`** is not a contract slot. It is a constant in each theme's `src/index.js` that holds the panorama file path. The theme feeds it into `environment.sky`. Swapping a theme's sky means changing `PANORAMA` and re-measuring the sun and any landmarks the theme lines up with it. Winter Holidays now uses its generated panorama (a 4096×2048 WebP, theme commit `1a52177`); its procedural sky is kept only as a fallback if the panorama fails to load.
 
 **Planned:** menu contract version 3. It makes the theme report its `theme.json` id and generalises the verb hook. As of 2026-12-01 the contract is still v2.
 
@@ -399,7 +399,7 @@ Derrick's rule for this branch: never change scenes. Menu, gameplay and results 
 - **Frutiger Aero has fish.** The pipeline checklist (line 15, no animals) fails on them.
 - **Over budget:** Frutiger Aqua peaks at 82 draw calls against the 80 limit (budget meter, 2026-12-01).
 - **No real-GPU Quest 2 numbers** for any theme yet. VR panel-edge contrast falls to 2.2–2.7:1 on 8 of 12 panels in both panel themes (needs 3:1).
-- **Winter Holidays** differs from its plan brief (village square, decorated tree). It is a forest clearing; the village and tree are expected in the generated panorama. Its manifest already lists them.
+- **Winter Holidays** differs from its plan brief (village square, decorated tree). The 3D scene is a forest clearing; the village and tree are in the generated panorama, which landed in theme commit `1a52177`.
 - **Not tried on a real Quest** for the latest changes; IWER always grants `local-floor`, so the `local` fallback is untested.
 
 ## Sources

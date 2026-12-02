@@ -321,7 +321,7 @@ accepted friends see an athlete's activity.
 
 ## Where the plan and the code differ
 
-As of 2026-12-01 (bsgen-service `0b6c5a4`, friends plan in aerobeat-web-assembly `8610431`).
+As of 2026-12-01 (bsgen-service `4084f9a`, friends plan in aerobeat-web-assembly `8610431`).
 The plan's section 12a lists the differences that were fixed or accepted. These remain:
 
 1. **Finished playlist event:** the plan says the game sends a second `playlist_play` when a
@@ -333,12 +333,9 @@ The plan's section 12a lists the differences that were fixed or accepted. These 
    uses `?window=&playlist=&song=&region=` and refreshes hourly.
 4. **Notification settings route:** the plan puts them in `GET/PUT /v1/friends/me`; the code
    has them at `/v1/notify/me`.
-5. **Invite links after deletion:** the plan deletes invites with the athlete's data. The code
-   leaves unexpired links in place (they last 7 days); requests through them are silently
-   dropped because the athlete's Friends is off.
-6. **Email footer:** the plan includes the company's postal address in every email (US
-   CAN-SPAM rules). The code's email has only the company name. This must be fixed before
-   email sending is turned on.
+Fixed in bsgen-service `4084f9a`: self-service delete now removes unexpired invite links, and
+email will not send until the setting `notify.postalAddress` (the company's postal address,
+required by US CAN-SPAM rules) is filled in for the footer.
 
 ## Sources
 
