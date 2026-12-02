@@ -966,10 +966,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#freezes" class="md-nav__link">
+  <a href="#freezes-and-candidates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Freezes
+        Freezes and candidates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#released-is-not-stable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Released is not stable
       
     </span>
   </a>
@@ -1026,10 +1037,71 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-not-built-yet" class="md-nav__link">
+  <a href="#release-tooling-status" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is not built yet
+        Release tooling status
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Release tooling status">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#freeze-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Freeze checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#open-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-010-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 0.1.0 proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ticket-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ticket board
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contradictions-found-on-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contradictions found on 2026-12-01
       
     </span>
   </a>
@@ -3043,6 +3115,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../architecture/menu-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menu Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../architecture/themes-and-theme-kit/" class="md-nav__link">
         
   
@@ -3615,10 +3715,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#freezes" class="md-nav__link">
+  <a href="#freezes-and-candidates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Freezes
+        Freezes and candidates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#released-is-not-stable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Released is not stable
       
     </span>
   </a>
@@ -3675,10 +3786,71 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-not-built-yet" class="md-nav__link">
+  <a href="#release-tooling-status" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is not built yet
+        Release tooling status
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Release tooling status">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#freeze-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Freeze checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#open-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-010-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 0.1.0 proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ticket-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ticket board
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contradictions-found-on-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contradictions found on 2026-12-01
       
     </span>
   </a>
@@ -3731,8 +3903,8 @@
 <p>This page explains how an AeroBeat game build reaches the public site, how to check it and how to roll it back. Facts are as of 2026-12-01.</p>
 <p>There are two processes right now:</p>
 <ul>
-<li><strong>Today (0.0.x):</strong> a signed build is copied to the site by one deploy script. The live game is <strong>0.0.158</strong>. This is what actually runs, and what you use in an emergency.</li>
-<li><strong>New process (from 0.1.0):</strong> Derrick approved a release process on 2026-12-01. It adds semantic versions, candidate branches, fixed freezes, staging, a human gate and immutable kept releases. <strong>Most of its tooling is not built yet.</strong> A Release Lead is building it on branch <code>release-tooling</code>.</li>
+<li><strong>Today (0.0.x):</strong> a signed build is copied to the site by one deploy script. The live game at the site root is <strong>0.0.158</strong>. This is what actually runs, and what you use in an emergency.</li>
+<li><strong>New process (from 0.1.0):</strong> Derrick approved a release process on 2026-12-01. It adds semantic versions, candidate branches, fixed freezes, staging, a human gate and immutable kept releases. Its first slice of tooling landed on <code>aerobeat-web-assembly</code> <code>main</code> on the evening of 2026-12-01 (see <a href="#release-tooling-status">Release tooling status</a>). <strong>No release has been published with it yet.</strong> The first, 0.1.0, is described in <a href="#the-010-proposal">The 0.1.0 proposal</a>.</li>
 </ul>
 <p>Both are described below. Read <a href="../verification-standard/">Verification Standard</a> first if you are about to ship anything. It sets the end-to-end test and golden rules that every release gate depends on.</p>
 <h2 id="terms-used-on-this-page">Terms used on this page<a class="headerlink" href="#terms-used-on-this-page" title="Permanent link">&para;</a></h2>
@@ -3743,7 +3915,8 @@
 <li><strong>Build stamp:</strong> a string like <code>FRIEND-GAME-CPU-0.0.158-11cd43dc63635640d7453ea4</code>. It is the package version plus a hash of all source commits. It is compiled into the entry script, so you can read it from the live site.</li>
 <li><strong>Frozen snapshot:</strong> a copy of a signed build kept under <code>aerobeat-web-assembly/.tmp/cpu-r&lt;NNN&gt;-verified-&lt;commit&gt;/</code>. Snapshots are never edited. They are what gets deployed and what you roll back to.</li>
 <li><strong>Release fingerprint:</strong> a SHA-256 over the assembly's sources plus the exact commit and tree of each pinned sibling. It is computed by <code>scripts/release-fingerprint.js</code>.</li>
-<li><strong>Tuple:</strong> the planned file that pins every repo's commit and version for one release. Not built yet.</li>
+<li><strong>Tuple:</strong> the file <code>releases/&lt;version&gt;/tuple.json</code> that pins every repo's commit and version for one release. Written by <code>scripts/release/tuple.js</code>.</li>
+<li><strong>Released vs stable:</strong> a <em>released</em> version is published to <code>/review/latest/</code>, <code>/releases/&lt;version&gt;/</code> and a GitHub Release. The <em>stable</em> version is the one at the site root. They are separate decisions (see Decision 12 below).</li>
 <li><strong>CDN:</strong> Amazon CloudFront, which serves the site from S3 storage.</li>
 </ul>
 <h2 id="where-the-game-is-hosted">Where the game is hosted<a class="headerlink" href="#where-the-game-is-hosted" title="Permanent link">&para;</a></h2>
@@ -3762,6 +3935,7 @@
 </code></pre></div>
 <h2 id="how-a-00x-release-ships-today">How a 0.0.x release ships today<a class="headerlink" href="#how-a-00x-release-ships-today" title="Permanent link">&para;</a></h2>
 <p>This is the path that produced 0.0.158. Run it from <code>~/.dsh/projects/aerobeat/aerobeat-web-assembly</code> on <code>main</code> unless a step says otherwise.</p>
+<p><strong>Note (2026-12-01 evening):</strong> the release tooling merge changed <code>main</code>. Its version is now <code>0.1.0</code>, and <code>npm run version:patch</code> and the <code>aerobeat-release-proof</code> meta tag are gone. Step 1 below therefore only works on a commit from before that merge, such as the 0.0.158 release commit. Use this section to understand or redeploy the kept 0.0.x snapshots, not to cut a new 0.0.x release.</p>
 <h3 id="1-set-the-version">1. Set the version<a class="headerlink" href="#1-set-the-version" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>version:patch
 </code></pre></div>
@@ -3794,7 +3968,7 @@ npm<span class="w"> </span>run<span class="w"> </span>test:movement-replay<span 
 <p>The script is safe to rerun. It:</p>
 <ol>
 <li>Copies the build plus <code>legal/</code> into a temporary folder.</li>
-<li>Syncs <code>assets/</code> to S3 with one-year immutable caching, and everything else with <code>no-cache</code>. Both syncs use <code>--delete</code>. The root sync excludes <code>review/*</code>.</li>
+<li>Syncs <code>assets/</code> to S3 with one-year immutable caching, and everything else with <code>no-cache</code>. Both syncs use <code>--delete</code>. The root sync excludes <code>review/*</code> and, since 2026-12-01, <code>releases/*</code>.</li>
 <li>Fixes content types for <code>.wasm</code>, <code>.task</code> and <code>.glb</code> files.</li>
 <li>Ensures the certificate, CloudFront distribution, security-header policies and the <code>www</code> redirect exist.</li>
 <li><strong>Invalidates the CDN</strong> with <code>create-invalidation --paths "/*"</code> on the existing distribution.</li>
@@ -3814,7 +3988,7 @@ curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://
 <p>Redeploy the previous frozen snapshot with the same command:</p>
 <div class="highlight"><pre><span></span><code><span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>ops/deploy.sh<span class="w"> </span>../aerobeat-web-assembly/.tmp/cpu-r157-verified-1b3596c
 </code></pre></div>
-<p>The previous release is only as safe as its snapshot folder. Do not delete <code>.tmp/cpu-r*-verified-*</code> folders. Because <code>deploy.sh</code> syncs with <code>--delete</code>, the old release's hashed assets are removed from S3 at each deploy; the snapshot on pico is the only copy.</p>
+<p>The previous release is only as safe as its snapshot folder. Do not delete <code>.tmp/cpu-r*-verified-*</code> folders. Because <code>deploy.sh</code> syncs with <code>--delete</code>, the old release's hashed assets are removed from S3 at each deploy; the snapshot on pico is the only copy. A second copy of 0.0.158 is kept at <code>/releases/0.0.158/</code> on the site (see <a href="#rollback">Rollback</a>).</p>
 <h2 id="the-release-fingerprint-check">The release fingerprint check<a class="headerlink" href="#the-release-fingerprint-check" title="Permanent link">&para;</a></h2>
 <p><code>scripts/release-fingerprint.js</code> pins 10 siblings by commit and tree: web-hash, web-vendor-beatsaver, web-content-authoring, web-content, web-audio, web-contracts, web-renderer, web-gameplay, web-input and web-ui. It hashes <code>index.html</code>, <code>package-lock.json</code>, <code>vite.config.js</code> and the <code>src/</code> and <code>assets/</code> folders of the assembly and of every linked package. It throws if a pinned sibling is on another commit or has uncommitted changes (one exception: an unstaged <code>.beads/interactions.jsonl</code>).</p>
 <p>Run the full check, which is also part of <code>npm test</code>:</p>
@@ -3827,12 +4001,12 @@ curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://
 <p>If it fails with <code>Release dependency provenance drifted for &lt;package&gt;</code>, the sibling moved past its pin. Either check out the pinned commit in that sibling (only if you own that work), or update the pin to the new commit and tree:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>-C<span class="w"> </span>../aerobeat-web-content-authoring<span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="w"> </span>HEAD^<span class="o">{</span>tree<span class="o">}</span>
 </code></pre></div>
-<p>As of 2026-12-01 the check fails in the canonical checkout: <code>aerobeat-web-content-authoring</code> is at <code>58ebd04</code>, but the pin is <code>8ad8488</code>. The <code>release-tooling</code> branch carries updated pins for content-authoring, content and gameplay.</p>
+<p>Earlier on 2026-12-01 the check failed in the canonical checkout because <code>aerobeat-web-content-authoring</code> had moved past its pin. The release tooling adds <code>tuple.js pin</code>, which re-pins this file to a release's tuple; <code>main</code> was re-pinned with it that evening.</p>
 <h3 id="the-older-raw-release-proof">The older raw release proof<a class="headerlink" href="#the-older-raw-release-proof" title="Permanent link">&para;</a></h3>
 <p><code>npm run build-release</code> (<code>scripts/build-release.js</code>) writes an unminified build to <code>release/raw/&lt;version&gt;/</code> with <code>aerobeat-release-proof.json</code>. The target folder is claimed once and never overwritten. Set the base path explicitly:</p>
 <div class="highlight"><pre><span></span><code><span class="nv">AEROBEAT_BASE_PATH</span><span class="o">=</span>/<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build-release
 </code></pre></div>
-<p>This path was used up to raw <code>0.0.70</code>. Later public releases used the signed build above. <code>npm run submit-release-to-github</code> only writes a dry-run JSON for version <code>0.0.1</code>; it never created a GitHub Release. As of 2026-12-01 the assembly repo has no GitHub Releases.</p>
+<p>This path was used up to raw <code>0.0.70</code>. Later public releases used the signed build above. <code>npm run submit-release-to-github</code> only wrote a dry-run JSON for version <code>0.0.1</code>; it never created a GitHub Release, and the release tooling removed it on 2026-12-01. As of 2026-12-01 the assembly repo has no GitHub Releases.</p>
 <h2 id="review-pages-staging-today">Review pages (staging today)<a class="headerlink" href="#review-pages-staging-today" title="Permanent link">&para;</a></h2>
 <p>Review pages are published separately under <code>/review/</code>, which the game deploy leaves alone. Both scripts sync to S3 and then invalidate only their own paths.</p>
 <table>
@@ -3861,15 +4035,15 @@ curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://
 </table>
 <p>The menu integration scripts exist only on the <code>menu-integration</code> branch. Read them in the separate checkout <code>aerobeat-web-assembly-menu-integration</code>.</p>
 <h2 id="the-new-release-process-policy-from-010">The new release process (policy from 0.1.0)<a class="headerlink" href="#the-new-release-process-policy-from-010" title="Permanent link">&para;</a></h2>
-<p>Derrick approved these rules on 2026-12-01. They are current policy. The tooling that enforces them is planned; see <a href="#what-is-not-built-yet">What is not built yet</a>.</p>
+<p>Derrick approved these rules on 2026-12-01. They are current policy. Decisions 8–12 were added later the same day (about 16:52 ET) and change parts of the original draft; where they differ, they win. The tooling is described in <a href="#release-tooling-status">Release tooling status</a>.</p>
 <h3 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The <strong>product version</strong> is semantic: <code>MAJOR.MINOR.PATCH</code>. The first release under this process is <strong>0.1.0</strong>. The <code>0.0.x</code> counter is retired.</li>
-<li><strong>Minor</strong> bumps are for new features and visible changes, such as the new menu and themes, VR play, tiers or athlete score. They are frequent for now.</li>
+<li><strong>Minor</strong> bumps are for new features and visible changes, such as the new menu and themes, VR play, tiers or athlete score. They are frequent for now. <strong>The Coordinator decides when to bump the minor version</strong> (Decision 9).</li>
 <li><strong>Patch</strong> bumps are for fixes only.</li>
 <li><strong>Major</strong> (1.0) is the public launch. That is Derrick's call.</li>
 <li>Each <strong>sibling package</strong> keeps its own semver. Its owning Lead bumps it when its bytes change.</li>
-<li>The <strong>release record</strong> pins every package's exact commit and version: <code>scripts/release-fingerprint.js</code> plus a tuple file. The release notes list them.</li>
+<li>The <strong>release record</strong> pins every package's exact commit and version: <code>scripts/release-fingerprint.js</code> plus the tuple file. The release notes list them.</li>
 </ul>
 <h3 id="branches">Branches<a class="headerlink" href="#branches" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3878,20 +4052,28 @@ curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://
 <li>At freeze, <code>main</code> of each repo fast-forwards to the frozen tuple.</li>
 <li><code>menu-integration</code> becomes <code>main</code> through such a candidate, but only after Derrick approves the switch.</li>
 </ul>
-<h3 id="freezes">Freezes<a class="headerlink" href="#freezes" title="Permanent link">&para;</a></h3>
+<h3 id="freezes-and-candidates">Freezes and candidates<a class="headerlink" href="#freezes-and-candidates" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Freezes happen at <strong>fixed times</strong>. Proposed: 06:00, 14:00 and 22:00 ET, as in the Apex project.</li>
-<li>Freeze when a meaningful set of features is proven. Ship early when everything is proven; otherwise the work slips to the next freeze.</li>
+<li>Freezes happen at <strong>fixed times</strong>. Proposed: 06:00, 14:00 and 22:00 ET, as in the Apex project. Derrick has not yet confirmed the times.</li>
+<li><strong>Candidates are built ahead of each freeze</strong> (Decision 8). A candidate holds only proven work: its regression E2E passes, and every feature or bug fix in it passes its own E2E. Anything unfinished, unproven or untested moves to the next patch window.</li>
+<li>If a candidate fails a gate, the release slips to the next freeze. It is not patched in place.</li>
+<li>A release may be delayed, or two releases combined, when a prioritised fix needs it.</li>
 </ul>
+<h3 id="released-is-not-stable">Released is not stable<a class="headerlink" href="#released-is-not-stable" title="Permanent link">&para;</a></h3>
+<p>Decision 12 splits publishing into two separate decisions:</p>
+<ul>
+<li><strong>Released.</strong> Releases (minor and patch) ship on schedule to <code>/review/latest/</code>, to an immutable copy at <code>/releases/&lt;version&gt;/</code>, and as a GitHub Release. Anyone can play a released version at those paths.</li>
+<li><strong>Stable.</strong> The version at the site root, <a href="https://www.aerobeat-workouts.com/">https://www.aerobeat-workouts.com/</a>, is the <strong>stable</strong> game. Derrick and the Coordinator decide together when a release becomes stable. It never happens automatically.</li>
+</ul>
+<p>Releasing a version does not change the stable home-page version.</p>
 <h3 id="gates-in-order">Gates, in order<a class="headerlink" href="#gates-in-order" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Source tests.</strong> Each Lead's focused tests and repo checks (<code>npm run check</code>, <code>npm run test:unit</code>).</li>
 <li><strong>Candidate build.</strong> The Release Lead builds the candidate and runs every repo gate plus the release fingerprint check.</li>
 <li><strong>Local E2E and goldens.</strong> The full journeys run against the candidate build: menu, flat Play and Test, emulated VR, webcam with a fake camera, playlists from the API. Screenshots are compared with accepted goldens at 5% by default.</li>
-<li><strong>Staging publish and public E2E.</strong> The candidate is published under <code>/review/</code> on the same site. The same E2E runs against the public URL with the real API. The in-progress latest build may also be playable there at any time. AeroBeat is open source, so public access is fine.</li>
-<li><strong>Human gate.</strong> Derrick plays the staging build on Quest and desktop. He approves settled screenshots of key states.</li>
-<li><strong>Publish.</strong> Staging is promoted to the site root through the publish script, never by manual upload. The CDN is invalidated.</li>
-<li><strong>Post-publish check.</strong> A public E2E runs against the live URL. The version shown in the game must match the release.</li>
+<li><strong>Staging publish and public E2E.</strong> The candidate is published under <code>/review/release/&lt;version&gt;/</code> on the same site. The same E2E runs against the public URL with the real API. AeroBeat is open source, so public access is fine.</li>
+<li><strong>Release.</strong> On schedule, the candidate is published to <code>/review/latest/</code>, <code>/releases/&lt;version&gt;/</code> and the GitHub Release, through the publish script, never by manual upload. A public E2E then runs on <code>/review/latest/</code>, and the version shown in the game must match.</li>
+<li><strong>Stable (separate).</strong> Derrick plays the release on Quest and desktop and approves. Only then is it promoted to the site root, followed by a public E2E there.</li>
 </ol>
 <p>Three further rules feed the gates:</p>
 <ul>
@@ -3901,93 +4083,159 @@ curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://
 </ul>
 <h3 id="release-notes-tags-and-the-github-release">Release notes, tags and the GitHub Release<a class="headerlink" href="#release-notes-tags-and-the-github-release" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Each release has notes: version, a plain "What's new", component versions and known issues.</li>
-<li>The tag <code>v&lt;version&gt;</code> goes on each repo's release commit. Beads are closed.</li>
+<li><strong>GitHub Release notes are brief, non-developer bullets</strong> (Decision 10): what changed ("What's new") and known issues. Component versions are added from the tuple in a collapsed block.</li>
+<li>The tag <code>v&lt;version&gt;</code> goes on the release commit. Beads are closed.</li>
 <li>Each release is also a <strong>GitHub Release</strong> on <code>aerobeat-web-assembly</code>. Its artifact is the static game build, so a future installer can consume it.</li>
 <li><code>aerobeat-workouts.com</code> keeps opening straight into the game. Website pages such as the policies sit beside it.</li>
 </ul>
 <h3 id="rollback">Rollback<a class="headerlink" href="#rollback" title="Permanent link">&para;</a></h3>
 <ul>
-<li>A published release is never overwritten. Each release's build is kept as an immutable copy, for example <code>/releases/&lt;version&gt;/</code>.</li>
+<li>A published release is never overwritten. Each release's build is kept as an immutable copy at <code>/releases/&lt;version&gt;/</code>.</li>
 <li>Fixes ship as the next patch.</li>
-<li>Rollback means re-promoting the previous kept release to the site root. That takes minutes.</li>
+<li>Rollback means promoting an older kept release to the site root again. That takes minutes.</li>
+<li><code>/releases/0.0.158/</code> holds a copy of the live root taken on 2026-12-01 at 17:07 ET. It is the rollback target for the first stable promotion. It uses absolute <code>/assets/</code> paths, so it only works once promoted to the root. Releases from 0.1.0 on use relative paths and also play in place under <code>/releases/&lt;version&gt;/</code>.</li>
+<li>Since <code>aerobeat-website</code> commit <code>64f5851</code> (2026-12-01), <code>ops/deploy.sh</code> keeps <code>/releases/*</code> on root syncs, so a root deploy no longer deletes kept releases.</li>
 </ul>
 <h3 id="roles">Roles<a class="headerlink" href="#roles" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Release Lead</strong> (a Task Lead): owns the candidate, the gates and publishing.</li>
-<li><strong>Feature Leads:</strong> own their source tests and their packages' versions.</li>
-<li><strong>Coordinator:</strong> schedules freezes and runs the human gate with Derrick.</li>
+<li><strong>Release Lead</strong> (a Task Lead): owns the candidate, the gates and publishing. Also lists release contents for the ticket board.</li>
+<li><strong>Feature Leads:</strong> own their source tests, the E2E for their change, and their packages' versions.</li>
+<li><strong>Coordinator:</strong> schedules freezes, decides minor bumps, runs the human gate with Derrick, and decides stable promotion with Derrick.</li>
+<li><strong>bsgen/API Lead:</strong> owns the site's S3 and CloudFront setup, security headers and <code>ops/deploy.sh</code>.</li>
+<li><strong>Ticket board Lead:</strong> runs the ticket board (below).</li>
 </ul>
-<h2 id="what-is-not-built-yet">What is not built yet<a class="headerlink" href="#what-is-not-built-yet" title="Permanent link">&para;</a></h2>
-<p>As of 2026-12-01 the Release Lead's plan (<code>aerobeat-web-assembly-release-tooling/.plans/2026-12-01-release-tooling.md</code>, epic Bead <code>aerobeat-web-assembly-otnf</code>) lists this tooling. <strong>All of it is planned; none has landed on <code>main</code>.</strong> No release is published in that slice; 0.1.0 waits for Derrick to approve its contents.</p>
+<h2 id="release-tooling-status">Release tooling status<a class="headerlink" href="#release-tooling-status" title="Permanent link">&para;</a></h2>
+<p>As of the evening of 2026-12-01, the first slice of tooling is merged into <code>aerobeat-web-assembly</code> <code>main</code>. Plan: <code>.plans/2026-12-01-release-tooling.md</code>, epic Bead <code>aerobeat-web-assembly-otnf</code>, owned by the Release Lead (session-4c3a4f76). It has been run locally but has not yet published a release.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Piece</th>
-<th style="text-align: left;">Planned file</th>
-<th style="text-align: left;">What it will do</th>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">State on <code>main</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">Version scheme</td>
 <td style="text-align: left;"><code>scripts/release/version.js</code></td>
-<td style="text-align: left;">Version becomes <code>0.1.0</code>. Removes <code>version:patch</code>, the stale meta tag and the dry-run GitHub script. The build writes <code>version.json</code>.</td>
+<td style="text-align: left;"><strong>Landed.</strong> <code>package.json</code> is <code>0.1.0</code>. <code>version:patch</code> and the stale meta tag are gone. The build writes <code>version.json</code>. Bump with <code>node scripts/release/version.js bump minor\|patch</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Candidate and tuple</td>
 <td style="text-align: left;"><code>scripts/release/tuple.js</code>, <code>releases/&lt;version&gt;/tuple.json</code></td>
-<td style="text-align: left;">Pins every linked sibling and theme package (repo, commit, version, clean or dirty). <code>verify</code> fails on drift. <code>freeze --apply</code> fast-forwards each repo's <code>main</code>.</td>
+<td style="text-align: left;"><strong>Landed.</strong> <code>candidate</code>, <code>write</code>, <code>pin</code> (re-pins <code>release-fingerprint.js</code> to the tuple), <code>verify</code> and <code>freeze</code>. Dry run unless <code>--apply</code>. No 0.1.0 tuple is committed yet.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Regression fixtures</td>
 <td style="text-align: left;"><code>releases/fixtures.json</code></td>
-<td style="text-align: left;">Fixed BeatSaver maps pinned by version hash, covering Flow, Boxing, webcam, VR, short and long songs, plus the API daily playlist.</td>
+<td style="text-align: left;"><strong>Landed.</strong> BeatSaver maps pinned by version hash. The short and long maps were replaced with <code>238a</code> and <code>16894</code> because the first choices were not in the AeroBeat API package cache.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Gates</td>
 <td style="text-align: left;"><code>scripts/release/gates.mjs --version=&lt;v&gt; [--url=&lt;deployed&gt;]</code></td>
-<td style="text-align: left;">Repo checks, E2E suites, golden diffs, performance. Writes <code>report.md</code> and <code>report.json</code> under <code>.tmp/release-gates/&lt;v&gt;/</code>. Exits 1 on a required failure.</td>
+<td style="text-align: left;"><strong>Landed.</strong> Repo checks, build, E2E suites on the fixtures (including the athlete score adaptive and struggle journeys), golden diffs at 5%, performance. Report under <code>.tmp/release-gates/&lt;v&gt;/</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Performance</td>
 <td style="text-align: left;"><code>scripts/release/perf-release.mjs</code>, <code>releases/perf-baseline.json</code></td>
-<td style="text-align: left;">Emulated Quest 2 frame time, load to menu-ready, JS heap after a song. Fails on more than 20% regression against the previous release. 0.1.0 sets the first baseline.</td>
+<td style="text-align: left;"><strong>Landed.</strong> The 0.1.0 baseline was recorded on 2026-12-01 with software rendering. The real gate is "no more than 20% worse than the last release". The absolute ceilings are generous (frame p95 250 ms) because a headless software renderer is not a Quest.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Publish</td>
-<td style="text-align: left;"><code>scripts/release/publish.sh &lt;stage\|release\|promote\|rollback\|verify&gt; &lt;version&gt;</code></td>
-<td style="text-align: left;">Stage to <code>/review/release/&lt;v&gt;/</code> and <code>/review/latest/</code>; GitHub Release <code>v&lt;v&gt;</code>; immutable <code>/releases/&lt;v&gt;/</code>; promote to root; rollback; live verify. Dry run unless <code>--apply</code>.</td>
+<td style="text-align: left;"><code>scripts/release/publish.sh</code></td>
+<td style="text-align: left;"><strong>Landed.</strong> Subcommands <code>stage</code> (to <code>/review/release/&lt;v&gt;/</code>), <code>release</code> (<code>/review/latest/</code> + <code>/releases/&lt;v&gt;/</code> + GitHub Release), <code>verify</code>, <code>promote-stable</code> (needs <code>--stable-approved</code>) and <code>verify-stable</code>. Rollback is <code>promote-stable</code> of an older version. Dry run unless <code>--apply</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Release notes</td>
+<td style="text-align: left;"><code>releases/0.1.0/notes.md</code>, <code>scripts/release/notes.js</code></td>
+<td style="text-align: left;"><strong>Draft</strong> for 0.1.0 (player-facing).</td>
 </tr>
 <tr>
 <td style="text-align: left;">Freeze checklist</td>
 <td style="text-align: left;"><code>docs/release-checklist.md</code></td>
-<td style="text-align: left;">The steps below.</td>
+<td style="text-align: left;"><strong>Landed.</strong> Summarised below.</td>
 </tr>
 </tbody>
 </table>
-<p>The planned freeze checklist:</p>
+<p>A local rehearsal on the <code>menu-integration</code> branch passed the build, fixtures, API playlist, API song, VR visual test and playlist review gates. The integration E2E passed 89 of 90 steps; the failures were in playlist advance and page load under machine load.</p>
+<h3 id="freeze-checklist">Freeze checklist<a class="headerlink" href="#freeze-checklist" title="Permanent link">&para;</a></h3>
 <ol>
-<li>At freeze time, proven topic branches fast-forward into <code>release/&lt;v&gt;</code>.</li>
-<li><code>tuple.js write</code>, commit the tuple, <code>tuple.js verify</code>.</li>
-<li>Build the candidate and run <code>gates.mjs</code> locally. All required gates pass, or the release slips.</li>
-<li><code>publish.sh stage</code>, then the public E2E on staging.</li>
-<li>Derrick plays staging on Quest and desktop and approves.</li>
-<li><code>publish.sh release</code>, then <code>publish.sh promote</code>, then <code>publish.sh verify</code>.</li>
-<li><code>tuple.js freeze --apply</code>, tag the repos, close Beads.</li>
+<li><strong>Cut the candidate.</strong> <code>tuple.js candidate --version=&lt;v&gt; --from=&lt;ref&gt; --apply</code> creates <code>release/&lt;v&gt;</code>. Proven topic branches fast-forward into it. List the release's Beads under <code>candidates</code> in the ticket board ledger.</li>
+<li><strong>Pin the tuple.</strong> <code>tuple.js write</code>, then <code>tuple.js pin --apply</code>, commit both, then <code>tuple.js verify</code>. Every sibling repo must be clean and at its pinned commit.</li>
+<li><strong>Write the notes.</strong> <code>releases/&lt;v&gt;/notes.md</code>: short player bullets under "What's new" and "Known issues". Bugs labelled <code>known-issue</code> go under Known issues.</li>
+<li><strong>Local gates.</strong> <code>gates.mjs --version=&lt;v&gt;</code>. Every required gate must pass, or the release slips.</li>
+<li><strong>Stage.</strong> <code>publish.sh stage &lt;v&gt; --apply</code>, then the public gates against <code>/review/release/&lt;v&gt;/</code>.</li>
+<li><strong>Release (on schedule).</strong> <code>publish.sh release &lt;v&gt; --apply</code>, then <code>publish.sh verify &lt;v&gt; --apply</code>.</li>
+<li><strong>Freeze mains.</strong> <code>tuple.js freeze --apply</code> fast-forwards each repo's <code>main</code> and tags the assembly. Close the release Beads and move them from <code>candidates</code> to <code>released</code> in the ledger.</li>
 </ol>
-<p>The release artifact for 0.1.0 is planned to be the <strong>menu integration build</strong> (<code>vite.integration.config.js</code>: the shared menu in front of the real game). It lives on branch <code>menu-integration</code> until Derrick approves the switch.</p>
-<p>Open dependencies recorded in that plan:</p>
+<p>Stable is separate: after Derrick approves, <code>publish.sh promote-stable &lt;v&gt; --apply --stable-approved</code>, then <code>publish.sh verify-stable &lt;v&gt; --apply</code>.</p>
+<h3 id="open-dependencies">Open dependencies<a class="headerlink" href="#open-dependencies" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>ops/deploy.sh</code> must stop deleting <code>/releases/*</code>. Today its root sync uses <code>--delete</code> and excludes only <code>assets/*</code> and <code>review/*</code>.</li>
-<li>The root page's content security policy must match the <code>/review/</code> policy the build is tested under.</li>
-<li>Derrick must approve the contents of 0.1.0.</li>
+<li>The root page's content security policy must match the <code>/review/</code> policy the build is tested under, before any stable promotion.</li>
+<li>Sign-in on release paths: the hosted sign-in page can only return to registered pages. Release paths need the sign-in provider to carry a return path.</li>
+</ul>
+<h2 id="the-010-proposal">The 0.1.0 proposal<a class="headerlink" href="#the-010-proposal" title="Permanent link">&para;</a></h2>
+<p><strong>Status: PROPOSED (2026-12-01).</strong> Owner: the Release Lead (session-4c3a4f76). Source: <code>aerobeat-web-assembly/.plans/2026-12-01-release-0.1.0-proposal.md</code>. It needs Derrick's approval before the candidate is cut. See <a href="#contradictions-found-on-2026-12-01">Contradictions</a> for a later note that says the Coordinator approved it.</p>
+<p>0.1.0 is the first release under the new process. It is the <strong>menu integration build</strong>: the shared 3D menu in front of the real game. It targets:</p>
+<ul>
+<li><code>/review/latest/</code>,</li>
+<li><code>/releases/0.1.0/</code> (immutable),</li>
+<li>a GitHub Release <code>v0.1.0</code> on <code>aerobeat-web-assembly</code>.</li>
+</ul>
+<p><strong>The site root keeps serving today's game (0.0.15x)</strong> until Derrick and the Coordinator choose to promote 0.1.0 to stable.</p>
+<p>Proposed contents:</p>
+<ol>
+<li><strong>New menu front door</strong> (branch <code>menu-integration</code>): home with playlists and recommendations, previews, Library, More → Settings. Mouse, touch, webcam wrists and VR. One VR session from menu to song and back. See <a href="../../architecture/menu-design/">Menu Design</a> for what the menu does today.</li>
+<li><strong>API playlists:</strong> the playlist of the day from the AeroBeat API, API song packages for entitled athletes, BeatSaver fallback for guests.</li>
+<li><strong>Playlist runs:</strong> Play runs the whole playlist, with a results screen after each run.</li>
+<li><strong>VR fixes</strong> already on the renderer and gameplay <code>main</code>: hosted VR play inside the menu scene, spawn-hitch prewarm, camera-free Play in VR, Boxing in VR without knee strikes.</li>
+<li><strong>Both themes:</strong> frutiger-aqua (renamed from helvetica-aqua) and frutiger-aero 0.3.0, at their pinned release commits.</li>
+</ol>
+<p>Not in 0.1.0 (next minor), unless their Leads land and prove them before the freeze: athlete score and difficulty controller UI, the theme kit, the gameplay HUD proposal, the winter-holidays theme, and the boxing map research outcomes.</p>
+<p>What has to happen first:</p>
+<ul>
+<li><code>menu-integration</code> slice 2 finishes and is proven, with its E2E green on the built page.</li>
+<li>The theme rename (helvetica-aqua → frutiger-aqua) is in the integration build's dependencies and pins.</li>
+<li>Derrick accepts the integration goldens at the human gate. They are still candidates.</li>
+</ul>
+<p>Decisions the proposal asks for:</p>
+<ol>
+<li>Approve the contents (or add or remove items).</li>
+<li>Approve the freeze times 06:00 / 14:00 / 22:00 ET, and which freeze 0.1.0 targets.</li>
+<li>Keep a copy of today's live root as <code>/releases/0.0.158/</code> as a rollback target. Recommended: yes. (The copy has since been made.)</li>
+<li>Later and separately: when to promote 0.1.0 to stable.</li>
+</ol>
+<h2 id="ticket-board">Ticket board<a class="headerlink" href="#ticket-board" title="Permanent link">&para;</a></h2>
+<p>AeroBeat has no Jira. Work and known bugs are shown on a kanban board in <strong>GitHub Projects</strong> on the AeroBeat-Workouts org, over the Beads (Decision 11). Plan: <code>aerobeat-web-assembly/.plans/2026-12-01-ticket-board.md</code>, Bead <code>aerobeat-web-assembly-iyy8</code>. Owner: the ticket board Task Lead (session-1514811d).</p>
+<ul>
+<li><strong>Board:</strong> the org project "AeroBeat", <a href="https://github.com/orgs/AeroBeat-Workouts/projects/1">https://github.com/orgs/AeroBeat-Workouts/projects/1</a>, visible to org members.</li>
+<li><strong>Beads stay the source of truth.</strong> Each card is a GitHub issue in the owning repo, and its title ends with the Bead ID. The Bead's <code>external_ref</code> points back at the issue. <strong>Change the Bead, not the issue:</strong> the hourly sync overwrites issue edits.</li>
+<li><strong>Columns:</strong> Backlog, Ready, In progress, In review/QA, Release candidate, Done.</li>
+<li><strong>Fields:</strong> Release, Area, Ticket type (feature or bug; GitHub reserves "Type"), Owner Lead, Bead, plus GitHub's built-in Repository.</li>
+<li><strong>A ticket is Done only when it shipped in a live release that passed its E2E.</strong> "Live release" means released to <code>/review/latest/</code> and <code>/releases/&lt;version&gt;/</code> with a GitHub Release; it does not have to be stable. Merged code, or a closed Bead, sits in In review/QA until a release lists it.</li>
+<li><strong>Releases drive the last two columns.</strong> The Release Lead edits <code>aerobeat-web-assembly/scripts/ticket-board/releases.json</code>: <code>candidates</code> (version → Bead IDs, the Release candidate column), <code>released</code> (the Done column, issue closed) and <code>stable</code> (version → promotion date, a badge only).</li>
+<li><strong>Known bugs:</strong> filter the board by <code>"Ticket type":bug</code>. Bugs labelled <code>known-issue</code> go in the release notes.</li>
+<li><strong>Sync:</strong> <code>scripts/ticket-board/run-hourly.sh</code> runs <code>sync.py</code> once an hour from the ticket board Lead's session timer (pico has no cron).</li>
+<li><strong>First sync (2026-12-01):</strong> 249 cards across 6 repos (Ready 102, In progress 83, In review/QA 44, Backlog 20; 63 bugs). A second run made no changes. Archived repos are skipped. The theme repos, <code>aerobeat-web-api</code> and the bsgen service repos have no Beads yet, so they have no cards.</li>
+</ul>
+<h2 id="contradictions-found-on-2026-12-01">Contradictions found on 2026-12-01<a class="headerlink" href="#contradictions-found-on-2026-12-01" title="Permanent link">&para;</a></h2>
+<p>These are differences between the source plans and the code as of 20:40 ET. They are listed so the owners can settle them; this page follows the newest decision where one is clear.</p>
+<ul>
+<li><strong>0.1.0 status.</strong> The proposal file says PROPOSED. The release tooling plan's 19:58 checkpoint says the Coordinator approved 0.1.0: <code>menu-integration</code> as of its 21:30 commit (proven work only), freeze at 22:00 ET, release to <code>/review/latest/</code>, <code>/releases/0.1.0/</code> and GitHub, and no stable promotion. The proposal file has not been updated to match.</li>
+<li><strong>Root promotion in the original draft.</strong> The draft gates (step 6, "promote staging to the live site at the root") conflict with Decision 12. This page follows Decision 12: releasing does not touch the root.</li>
+<li><strong>Fixed freezes.</strong> The draft said "no fixed daily schedule yet"; Decision 3 says fixed times. The times are still marked proposed.</li>
+<li><strong>Sign-in in 0.1.0.</strong> The draft notes (<code>releases/0.1.0/notes.md</code>) say "Sign-in is not in this version yet". The <code>menu-integration</code> branch, which 0.1.0 is cut from, now has sign-in in 2D and device-code sign-in in VR.</li>
+<li><strong>Adaptive difficulty.</strong> The proposal lists the athlete score and difficulty controller as <em>not</em> in 0.1.0. The notes (commit <code>5e6c14c</code>) say "Difficulty now adapts to you automatically". The adaptive difficulty commit (<code>5f8faeb</code>) is on <code>main</code> but not yet merged into <code>menu-integration</code>.</li>
+<li><strong>Theme switching in the notes.</strong> The notes say anyone can switch themes in Settings. The build locks the theme picker for guests and free athletes.</li>
+<li><strong>API playlists "in progress".</strong> The proposal calls them in progress; the menu integration plan records them done and published (94/94 E2E on the published build).</li>
+<li><strong>Stage target.</strong> The release tooling plan says <code>stage</code> publishes to <code>/review/release/&lt;v&gt;/</code> <strong>and</strong> <code>/review/latest/</code>. The script and the checklist publish <code>/review/latest/</code> only at <code>release</code>. This page follows the script.</li>
 </ul>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../verification-standard/">Verification Standard</a>: the E2E and golden rules behind every gate.</li>
 <li><a href="../recovery-runbook/">Recovery Runbook</a>: what to do when the live site breaks.</li>
 <li><a href="../start-work/">Start Work</a>: how a Lead picks up AeroBeat work.</li>
+<li><a href="../../architecture/menu-design/">Menu Design</a>: the agreed menu that 0.1.0 starts to ship.</li>
 <li><a href="../../architecture/testing/">Testing Strategy</a> and <a href="../../architecture/status-2026-11/">Status, November 2026</a>.</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
@@ -4008,7 +4256,16 @@ curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://
 <li>aerobeat-web-assembly/design/publish-review.sh</li>
 <li>aerobeat-web-assembly-menu-integration/design/publish-integration.sh</li>
 <li>aerobeat-web-assembly-menu-integration/scripts/build-integration-review.sh</li>
+<li>aerobeat-web-assembly/.plans/2026-12-01-release-tooling.md</li>
+<li>aerobeat-web-assembly/.plans/2026-12-01-release-0.1.0-proposal.md</li>
+<li>aerobeat-web-assembly/.plans/2026-12-01-ticket-board.md (origin/main)</li>
+<li>aerobeat-web-assembly/docs/release-checklist.md</li>
+<li>aerobeat-web-assembly/scripts/release/publish.sh</li>
+<li>aerobeat-web-assembly/releases/0.1.0/notes.md</li>
+<li>aerobeat-web-assembly/releases/perf-baseline.json</li>
+<li>aerobeat-web-assembly/scripts/ticket-board/BOARD_README.md and releases.json</li>
 <li>aerobeat-web-assembly-release-tooling/.plans/2026-12-01-release-tooling.md</li>
+<li>Git log of aerobeat-web-assembly, menu-integration and aerobeat-website, 2026-12-01 14:00–20:40 ET</li>
 <li>aerobeat-web-assembly-release-tooling/scripts/release-fingerprint.js</li>
 <li>aerobeat-website/README.md</li>
 <li>aerobeat-website/ops/deploy.sh</li>
@@ -4033,7 +4290,7 @@ curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"https://
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:48:32 UTC">December 2, 2026</span>
   </span>
 
     

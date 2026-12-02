@@ -3027,6 +3027,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../architecture/menu-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menu Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../architecture/themes-and-theme-kit/" class="md-nav__link">
         
   
@@ -3910,7 +3938,7 @@ npm<span class="w"> </span>install
 </ul>
 <h3 id="what-each-lead-needs">What each Lead needs<a class="headerlink" href="#what-each-lead-needs" title="Permanent link">&para;</a></h3>
 <ul>
-<li>A DSH session in workspace <code>/home/derrick/.dsh/projects/aerobeat</code> on pico, created by the AeroBeat Coordinator with the <code>task-lead</code> preset.</li>
+<li>A DSH session in workspace <code>~/.dsh/projects/aerobeat</code> on pico, created by the AeroBeat Coordinator with the <code>task-lead</code> preset.</li>
 <li>The AWS profile <code>aerobeat</code> (to read the admin token from Secrets Manager <code>aerobeat-admin-token</code>).</li>
 <li>On every admin call, the header <code>x-aerobeat-actor: curator</code> or <code>x-aerobeat-actor: reviewer</code>.</li>
 <li>Curator tools, run in <code>aerobeat-vendor-aws</code>:<ul>
@@ -3975,8 +4003,8 @@ ops/setup-gpu-worker.sh<span class="w"> </span>derrick@dgx-spark-b<span class="w
 <p>It is idempotent and touches no GPU. Set <code>GPU_CHECK=1</code> only inside a granted window to run a small GPU test.</p>
 <p>Then put the narrow worker key on the Spark as profile <code>aerobeat-spark-worker</code> in <code>~/.aws/credentials</code>. Derrick created the IAM user <code>aerobeat-spark-worker</code>; a lost key needs him.</p>
 <h3 id="start-watch-and-stop-a-backfill-night">Start, watch and stop a backfill night<a class="headerlink" href="#start-watch-and-stop-a-backfill-night" title="Permanent link">&para;</a></h3>
-<p>Run from pico, inside a granted window. The script changes to the projects folder itself, so the <code>--ids</code> path is relative to <code>/home/derrick/.dsh/projects/aerobeat</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/home/derrick/.dsh/projects/aerobeat/aerobeat-vendor-aws
+<p>Run from pico, inside a granted window. The script changes to the projects folder itself, so the <code>--ids</code> path is relative to <code>~/.dsh/projects/aerobeat</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/.dsh/projects/aerobeat/aerobeat-vendor-aws
 <span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>ops/spark-backfill.sh<span class="w"> </span>start<span class="w"> </span>--ids<span class="w"> </span>aerobeat-vendor-aws/ops/backfill-ids.txt
 ops/spark-backfill.sh<span class="w"> </span>status
 ops/spark-backfill.sh<span class="w"> </span>stop
@@ -4152,7 +4180,7 @@ ops/spark-backfill.sh<span class="w"> </span>stop
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:48:46 UTC">December 2, 2026</span>
   </span>
 
     

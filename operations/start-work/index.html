@@ -2866,6 +2866,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../architecture/menu-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menu Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../architecture/themes-and-theme-kit/" class="md-nav__link">
         
   
@@ -3455,7 +3483,8 @@ bd<span class="w"> </span>update<span class="w"> </span>&lt;id&gt;<span class="w
 bd<span class="w"> </span>create<span class="w"> </span><span class="s2">"&lt;title&gt;"</span><span class="w">                               </span><span class="c1"># record newly found work</span>
 bd<span class="w"> </span>close<span class="w"> </span>&lt;id&gt;<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"&lt;what was done&gt;"</span><span class="w"> </span>--json<span class="w">   </span><span class="c1"># close it</span>
 </code></pre></div>
-<p>Run <code>bd</code> inside the repo that owns the work. Most AeroBeat repos have a <code>.beads/</code> folder. Some do not (for example <code>gambit-bsgen</code>, <code>aerobeat-web-hash</code>); those record work in their plans.
+<p>Run <code>bd</code> inside the repo that owns the work. Most AeroBeat repos have a <code>.beads/</code> folder. Some do not (for example <code>gambit-bsgen</code>, <code>aerobeat-web-hash</code>); those record work in their plans.</p>
+<p>To see all AeroBeat work and known bugs in one place, use the <strong>ticket board</strong>, a GitHub Project on the AeroBeat-Workouts org that mirrors the Beads every hour. It is a view, not a second tracker: change the Bead, never the GitHub issue. A ticket reaches Done only when it ships in a live release that passed its E2E. Details: <a href="../release-process/#ticket-board">Ticket board</a>.
 6. <strong>Check git state:</strong> <code>git status --short</code> and <code>git branch --show-current</code>. Do not overwrite someone else's uncommitted changes.</p>
 </li>
 </ol>
@@ -3482,7 +3511,7 @@ bd<span class="w"> </span>close<span class="w"> </span>&lt;id&gt;<span class="w"
 </tr>
 <tr>
 <td style="text-align: left;"><code>release/&lt;version&gt;</code></td>
-<td style="text-align: left;">A release candidate, owned by the Release Lead. Topic branches fast-forward into it, with no merge commits. <strong>Planned:</strong> no release has used this yet; the first will be <code>0.1.0</code>.</td>
+<td style="text-align: left;">A release candidate, owned by the Release Lead. Topic branches fast-forward into it, with no merge commits. The tooling exists on <code>main</code> since 2026-12-01, but no release has been published with it yet; the first will be <code>0.1.0</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -3503,7 +3532,7 @@ bd<span class="w"> </span>close<span class="w"> </span>&lt;id&gt;<span class="w"
 <ul>
 <li>Every sibling repo must be checked out next to <code>aerobeat-web-assembly</code>, under the same parent folder.</li>
 <li>A change in a sibling repo is picked up by the game straight from that sibling's working tree. Run <code>npm install</code> in the repo you touch.</li>
-<li>On <code>main</code> (version 0.0.158) the game links 14 packages: web-audio, -content, -content-authoring, -contracts, -cv, -gameplay, -hash, -input, -renderer, -style, -ui, -vendor-beatsaver, -vendor-mediapipe and -video.</li>
+<li>On <code>main</code> the game links 14 packages: web-audio, -content, -content-authoring, -contracts, -cv, -gameplay, -hash, -input, -renderer, -style, -ui, -vendor-beatsaver, -vendor-mediapipe and -video.</li>
 <li>The <code>menu-integration</code> branch also links the theme repos (<code>file:../aerobeat-theme-frutiger-aero</code> and the aqua theme) the same way.</li>
 <li>A release pins each package's exact commit and version with <code>scripts/release-fingerprint.js</code>.</li>
 </ul>
@@ -3577,6 +3606,7 @@ npm<span class="w"> </span>run<span class="w"> </span>test:browser<span class="w
 <li>aerobeat-web-assembly-menu-integration/package.json</li>
 <li>aerobeat-web-assembly-menu-integration/.plans/2026-12-01-menu-integration.md</li>
 <li>aerobeat-web-assembly/.plans/2026-12-01-release-process.md</li>
+<li>aerobeat-web-assembly/.plans/2026-12-01-ticket-board.md</li>
 <li>aerobeat-web-assembly/.plans/2026-11-30-aerobeat-verification-standard.md</li>
 <li>aerobeat-web-assembly/.plans/2026-12-01-theme-kit.md</li>
 <li>aerobeat-web-assembly/.beads/README.md</li>
@@ -3605,7 +3635,7 @@ npm<span class="w"> </span>run<span class="w"> </span>test:browser<span class="w
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:48:32 UTC">December 2, 2026</span>
   </span>
 
     
