@@ -8,8 +8,8 @@ The service is owned by `aerobeat-bsgen-service`. It does **not** own sign-in. I
 consumes a trust decision from the existing identity system (Amazon Cognito), then keeps
 its own athlete records: tier, roles, preferences and athlete rating.
 
-This page is current as of 2026-12-01 (bsgen-service commit `cf146e3`, aerobeat-web-api
-commit `e77bb70`). The handler in `aerobeat-bsgen-service/src/api/handler.js` is the
+This page is current as of 2026-12-01 (bsgen-service commit `0b6c5a4`, aerobeat-web-api
+commit `3789129`). The handler in `aerobeat-bsgen-service/src/api/handler.js` is the
 source of truth when this page and the code disagree.
 
 ## Where it runs
@@ -34,7 +34,9 @@ calls it directly; CORS allows that origin and localhost:5173 for development.
 5. **Download charts** with `GET /v1/maps/:provider/:mapId/package`. The athlete must be
    entitled to the song (see [Package downloads](#get-v1mapsprovidermapidpackage)).
 6. **Record activity** with `POST /v1/activity`: one `playlist_play` event when a
-   playlist starts and one `song_play` event when a song finishes. Guests send nothing.
+   playlist starts, one `song_play` event when a song finishes, and a second
+   `playlist_play` (with `completed: true` and the total points) when a playlist finishes.
+   Guests send nothing.
    A `song_play` with the v2 rating fields (`ratingKey`, `sections`) also updates the
    athlete rating and returns it (see [Athlete rating](#athlete-rating)).
 7. **Show the athlete score** from `GET /v1/rating`. When a guest signs in, call
@@ -363,7 +365,8 @@ today. The count resets at midnight US Eastern (05:00 UTC), the same time the da
 ### `GET /v1/library`
 
 Signed in. `{songs: [{song, addedAt, via}]}`: every song this athlete has added, where
-`song` is `provider:mapId` (BeatSaver ids lowercase) and `via` is `pick`, `daily` or
+`song` is `provider:mapId` (BeatSaver ids lowercase; YouTube links reduced to the
+11-character video id) and `via` is `pick`, `daily` or
 `playlist`.
 
 ### `POST /v1/requests`
@@ -424,7 +427,10 @@ Signed in. Records one thing the athlete did. Returns `201 {id}`. The game shoul
 
 - one `playlist_play` event when a playlist **starts**;
 - one `song_play` event when a song **finishes** (or the athlete quits it, with
-  `completed: false`).
+  `completed: false`);
+- a second `playlist_play` event when the playlist **finishes**, with `completed: true`,
+  `durationSec`, the playlist's total `score.points`, and `partial: true` if the athlete
+  skipped or rewound.
 
 | Field | Type | Notes |
 | :--- | :--- | :--- |
@@ -432,7 +438,8 @@ Signed in. Records one thing the athlete did. Returns `201 {id}`. The game shoul
 | `song` | string `provider:mapId` | Required for `song_play` |
 | `playlist` | string, playlist id | Required for `playlist_play`; also send it on a `song_play` inside a playlist |
 | `durationSec` | number | Seconds actually played |
-| `completed` | boolean | Finished the song |
+| `completed` | boolean | Finished the song, or (on `playlist_play`) the playlist |
+| `partial` | boolean | v3. On a finished `playlist_play`: `true` when the athlete skipped or rewound. A partial play never sets a playlist best |
 | `mode` | `flow` or `boxing` | |
 | `input` | `webcam`, `vr`, `mouse`, `touch`, `gamepad` or `keyboard` | |
 | `difficulty` | string | For example `Hard` |
@@ -447,10 +454,10 @@ Signed in. Records one thing the athlete did. Returns `201 {id}`. The game shoul
 | `avgStars` | number, 0–10 | v2. Note-weighted average stars of the sections played |
 
 Unknown `kind`, `mode`, `input` or `ratingKey` is `400 invalid_request`. Other fields
-are optional; out-of-range numbers are dropped. Stored events carry `schema: 2` since
-2026-12-01. These events feed Popular, Recommended and New To You, and later
+are optional; out-of-range numbers are dropped. Stored events carry `schema: 3` since
+2026-12-01 (v3 added `partial`; v2 added the rating fields). These events feed Popular, Recommended and New To You, and later
 leaderboards, fitness tracking and rewards. `POST /v1/plays` is an older name for the
-same route; `aerobeat-web-api`'s `postPlay` still uses it.
+same route; `aerobeat-web-api`'s `postPlay` now uses `/v1/activity`.
 
 **Rated plays.** When a `song_play` has a `ratingKey` and at least one valid section,
 the server updates that athlete rating, stores the before/after values on the event, and
@@ -465,9 +472,10 @@ client is ignored; the server computes it.
 
 **Friends summary.** For an athlete who has answered the age step, every `song_play` and
 `playlist_play` also updates their friends summary (streak, week, recent workouts, bests).
-A **playlist best** is recorded only from a `playlist_play` with `completed: true` and
-`score.points`. Today the game sends `playlist_play` when a playlist starts, so no bests are
-recorded yet. A failure in this step never loses the play.
+A **playlist best** is recorded only from a finished `playlist_play` (`completed: true`,
+`score.points` above 0, and `partial` not `true`). A partial finish still shows in the feed
+but sets no best; the start event shows nowhere. The game does not send the finish event
+yet, so no bests are recorded so far. A failure in this step never loses the play.
 
 ### `GET /v1/community`
 
@@ -523,6 +531,12 @@ by the game. What the feature does, and why, is on [Friends and Social](friends-
   underscores); the service adds the number.
 - **`POST /v1/friends/code/rotate`**: a new friend code; the old one stops working. Returns
   the profile.
+- **`DELETE /v1/friends/me`**: the athlete deletes all their friends data: handle, code, both
+  sides of every friendship and request, their blocks, summary, and reactions given and
+  received. It also opts their phone number out of SMS. Works while Friends is off. Returns
+  `{deleted: true}`. Only the age band stays, with Friends off and default settings, so the
+  age step can't be answered again (`PUT /v1/me/age` stays `400`) and `ageRequired` stays
+  `false`.
 
 #### Friend graph
 
@@ -597,24 +611,35 @@ and `notify.sms.enabled`). Until then events are queued and held, never sent.
     ```json
     { "email": { "friend_request": true, "request_accepted": true, "reactions_digest": false,
                  "weekly_digest": false, "referral_earned": true },
-      "sms": { "on": false, "available": true }, "tz": "America/New_York",
+      "sms": { "on": false, "available": true }, "tz": null,
       "consentText": "Text me AeroBeat friend alerts. …" }
     ```
 
-    With SMS on, `sms` is `{on: true, phone: "***-***-1234"}`. For a teen, `available` is
-    `false` and `consentText` is `null`.
+    With SMS on, `sms` is `{on: true, phone: "***-***-1234"}`. `tz` is `null` until the game
+    sends the browser's time zone; there is no default. For a teen, `available` is `false`,
+    `consentText` is `null`, and the email defaults are `friend_request: true` with every
+    other event `false`.
 - **`PUT /v1/notify/me`** `{email: {<event>: bool}, tz}`: change email switches and the
-  time zone (an IANA name such as `Europe/London`). Returns the settings.
-- **`POST /v1/notify/sms/start`** `{phone, consent: true}`: adults only, US mobile numbers
-  only. Show `consentText` next to an unticked box; `consent` must be `true`. Sends a 6-digit
-  code (15 minutes, at most 5 a day). Returns `{sent}`, plus `pending` while sending is off.
+  time zone (an IANA name such as `Europe/London`). Returns the settings. A teen turning on
+  any email other than `friend_request` is `400 invalid_request`.
+- **`POST /v1/notify/sms/start`** `{phone, consent: true, tz}`: adults only, US mobile
+  numbers only. Show `consentText` next to an unticked box; `consent` must be `true`. `tz` is
+  the browser's time zone (`Intl.DateTimeFormat().resolvedOptions().timeZone`); it is
+  required unless one is already saved, and is saved for quiet hours. Sends a 6-digit code
+  (15 minutes, at most 5 a day). Returns `{sent}`, plus `pending` while sending is off.
 - **`POST /v1/notify/sms/confirm`** `{code}`: `{on: true}`. Records the consent proof. Five
   wrong tries end the attempt.
-- **`DELETE /v1/notify/sms`**: opt out, `{on: false}`.
+- **`DELETE /v1/notify/sms`**: opt out, `{on: false}`. The consent proof and the opt-out
+  record are kept for 5 years after this, then expire.
 - **`GET /v1/notify/alerts`**: `{requests}`, the number of pending friend requests (for the
   in-game dot).
 - **`GET /v1/notify/unsubscribe?a=&t=`**: no sign-in. The one-click link in every email;
   turns off all email for that athlete. Returns `{unsubscribed: true}`; a bad link is `400`.
+
+Delivery rules: an alert that can go by SMS (friend request, free month earned) goes by SMS
+**instead of** email when the athlete has SMS on. Over the text cap (1 a day, 3 a week) it
+falls back to email if that event's email switch is on; otherwise it is dropped and shows
+only in the game.
 
 #### Referrals
 
@@ -746,7 +771,9 @@ browser fetches BeatSaver audio directly and the service never sends it.
 
 `mapId` may be a form the source understands. For YouTube that includes full URLs such
 as `watch?v=` and `youtu.be/` links. The service normalizes it, so one video is one
-cache entry and one takedown target.
+cache entry and one takedown target. Since 2026-12-01 the same rule applies to the song keys
+used for picks, the library and package or audio entitlement, so a song picked by its full
+YouTube link is recognised when the game later asks for it by video id.
 
 ### Versions
 
@@ -827,8 +854,9 @@ Admin accounts only. Each needs a `reason` unless noted.
 - **`POST /v1/admin/athletes/:subject/handle-reset`** `{reason}`: resets the handle to
   `athlete#<number>`. The old name stays reserved. `subject` is the athlete id.
 - **`DELETE /v1/admin/athletes/:subject/social`** `{reason}`: removes the athlete's friends
-  data (profile, code, handle, friendships, requests, blocks, summary, reactions). Returns
-  `{forgotten}`.
+  data (profile, code, handle, friendships, requests, blocks, summary, reactions) and opts
+  their phone out of SMS. Unlike the athlete's own `DELETE /v1/friends/me`, the age band is
+  removed too. Returns `{forgotten}`.
 - **`POST /v1/admin/referrals/run`**: runs the referral job now. It also runs nightly
   (07:30 UTC), together with notification delivery. Returns
   `{checked, credited, reversed, voided}`.
@@ -932,18 +960,20 @@ encoder, uploads and job status. Added 2026-12-01 and checked against the live A
 `aerobeat-vendor-aws/ops/e2e-rating-capture.sh` (19/19): song_play v2 and the athlete
 rating routes, Capture Data and `captureOptOut`. Also added 2026-12-01 and live:
 device-code sign-in, community totals (with the country floor and `regionOptOut`), and the
-friends routes (age, profile, graph, summaries, feed, reactions, referrals, and notification
-settings with sending off), checked by `aerobeat-vendor-aws/ops/e2e-friends.sh`.
+friends routes (age, profile, graph, summaries, feed, reactions, referrals, self-service
+delete, activity v3, and notification settings with sending off), checked by
+`aerobeat-vendor-aws/ops/e2e-friends.sh` (66/66).
 
-Client library: `aerobeat-web-api` has `postPlay` (v2 fields), `getRating`,
-`claimGuestRating`, `getRatingHistory` and `RATING_KEYS` since 2026-12-01, with a live
-check in `scripts/live-rating.mjs`. It has no Capture Data, prefs or roles methods yet;
-call those routes through its generic `request`.
+Client library: `aerobeat-web-api` has `postPlay` (posts to `/v1/activity`, with the v2,
+`punches` and `region` fields), `getRating`, `claimGuestRating`, `getRatingHistory` and
+`RATING_KEYS`; Capture Data and `setCaptureOptOut`; and a `friends` and `notify` group
+covering the friends and notification routes, including `friends.deleteAll()` and an SMS
+start that sends the browser time zone.
 
 Not yet: YouTube on the live API, batch upload, and parts of the game's own UI for
-sign-in, billing, picks, playlists, activity, rating and capture. Friends has no client
-methods in `aerobeat-web-api` and no game UI yet. Email and SMS are not sent (no providers
-wired), and inbound SMS keywords (STOP, HELP) are not connected.
+sign-in, billing, picks, playlists, activity, rating and capture. The game has no friends
+UI yet and does not send the finished `playlist_play` event. Email and SMS are not sent (no
+providers wired), and inbound SMS keywords (STOP, HELP) are not connected.
 
 ## Sources
 

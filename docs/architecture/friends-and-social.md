@@ -22,8 +22,11 @@ Each part is marked with one of three states:
 | Age step, handle, friend code, share switches | Built (server) |
 | Friend requests, invites, remove, block, reports, admin moderation | Built (server) |
 | Summaries, weekly card, playlist bests, feed, reactions, news lines | Built (server) |
+| Self-service delete of all friends data | Built (server) |
 | Trend charts data (paid) | Built (server) |
 | Notification settings, SMS opt-in with consent proof, quiet hours, caps, email unsubscribe | Built (server), **sending switched off** |
+| Friends and notification calls in the `aerobeat-web-api` client | Built (client library), not yet called by the game |
+| Finished-playlist event from the game (needed for playlist bests) | Planned: the server accepts it; the game sends only song events today |
 | Two-sided referral (friend's trial, inviter's credit, nightly job) | Built (server) |
 | Community totals, 50-athlete country floor, country opt-out | Built (server) |
 | "Show my country" switch in Settings → Privacy | In game (menu integration work) |
@@ -33,7 +36,7 @@ Each part is marked with one of three states:
 | Email delivery (Amazon SES) and SMS delivery (toll-free number) | Planned: waiting for SES production access and number registration |
 | STOP/HELP handling from the SMS provider | Planned: the server logic exists, but nothing calls it yet |
 | Reactions and weekly email digests | Planned: the switches exist, nothing produces the digests |
-| Privacy policy text for friends, age, SMS and referral | Planned (see [Privacy](#privacy-and-opt-outs)) |
+| Privacy policy text for friends, age, SMS and referral | Done: live, effective 2026-12-02 (see [Privacy](#privacy-and-opt-outs)) |
 | Health-app sync (Apple Health, Health Connect, Google Health API) | Planned, deferred |
 | Community challenges | Future idea, not approved |
 
@@ -57,6 +60,7 @@ the code differ, this page describes the code and lists the differences at the e
     - handle search is off (friend codes and invite links still work);
     - athlete score sharing is off;
     - SMS is not offered;
+    - email is sent only for friend requests, and the other email switches can't be turned on;
     - they can invite friends but earn no referral reward.
 - A teen becomes an adult automatically at the stored month. The locks lift, but the defaults
   don't loosen on their own: the athlete turns handle search and score sharing on themselves.
@@ -115,8 +119,11 @@ Details:
 - **No times.** Friends never see a weekday or a clock time, only "today", "this week" or
   "earlier". The day changes at 05:00 UTC (midnight US Eastern), the same as the daily
   playlist; weeks start on Monday.
-- **A best** is the total points of one full play of a playlist. A play marked as partial
-  (skips or rewinds) does not count.
+- **A best** is the total points of one full play of a playlist. The game reports a finished
+  playlist with a second playlist event at the end (`completed: true`, the total points, and
+  `partial: true` if the athlete skipped or rewound). A partial play does not count. The
+  server is ready for this; the game does not send the finished event yet, so bests and the
+  news lines that use them stay empty for now.
 - **Workout ids are opaque.** Friends get a short hash, not the server's event id, which
   starts with the exact time of the play.
 - **Never shared:** movement data, calories, the hidden per-mode ratings, input type, email,
@@ -164,13 +171,16 @@ never sent. Two server settings (`notify.email.enabled`, `notify.sms.enabled`) s
 email has production access and the SMS number is registered. A nightly job runs delivery and
 holds anything that can't go out yet.
 
-| Event | Email default | SMS |
-| :--- | :--- | :--- |
-| Friend request received | on | yes, if opted in |
-| Request accepted | on | no |
-| Reactions daily digest | off | no |
-| Weekly digest | off | no |
-| Referral free month earned | on | yes, if opted in |
+| Event | Email default (adult) | Email default (teen) | SMS |
+| :--- | :--- | :--- | :--- |
+| Friend request received | on | on | yes, if opted in |
+| Request accepted | on | off, locked | no |
+| Reactions daily digest | off | off, locked | no |
+| Weekly digest | off | off, locked | no |
+| Referral free month earned | on | off, locked | yes, if opted in |
+
+**One alert, one channel.** When the athlete has SMS on, an alert that can go by SMS goes by
+SMS **instead of** email, not both.
 
 There is no web push. The in-game alert today is the count of pending friend requests
 (`GET /v1/notify/alerts`), for a dot on the account chip.
@@ -191,8 +201,9 @@ There is no web push. The in-game alert today is the count of pending friend req
 3. The opt-in counts only once the code is entered.
 
 **Proof of consent.** On confirmation the service stores a consent record: the consent text
-and version, the time, the IP address and the method. Opt-out records are kept for 5 years.
-That covers the 4-year window for claims under the US Telephone Consumer Protection Act (TCPA).
+and version, the time, the IP address and the method. The consent record and the opt-out
+record are both kept until 5 years after the opt-out, then expire. That covers the 4-year
+window for claims under the US Telephone Consumer Protection Act (TCPA).
 
 **Opting out.** Turning SMS off in Settings, or replying STOP (also STOPALL, UNSUBSCRIBE,
 CANCEL, END or QUIT), opts the number out. HELP or INFO replies with the support contact.
@@ -204,11 +215,13 @@ athlete's handle, only "you have a new friend request", so a stranger can't put 
 text.
 
 **Quiet hours.** Texts go out only between 9 am and 8 pm in the athlete's time zone. Anything
-outside that window waits until 9 am. The time zone defaults to US Eastern and can be changed
-in notification settings.
+outside that window waits until 9 am. The time zone comes from the browser: the game sends it
+when the athlete starts the SMS opt-in, and the opt-in is refused without it. There is no
+default zone. The athlete can change it in notification settings.
 
-**Caps.** At most 1 text a day and 3 in any 7 days per athlete. A text over the cap is
-dropped, not delayed.
+**Caps.** At most 1 text a day and 3 in any 7 days per athlete. An alert over the cap is not
+texted. It goes by email instead if that event's email switch is on; otherwise it shows only
+in the game.
 
 ## Referral reward
 
@@ -279,52 +292,53 @@ also total one playlist, one song or one country.
 | Country in community totals | "Show my country" (`regionOptOut`) |
 | Movement data | The existing Capture Data opt-out (not shared with friends either way) |
 
-**Account deletion.** An admin can remove an athlete's social data
-(`DELETE /v1/admin/athletes/:subject/social`). This removes the profile, code and handle,
-both sides of every friendship and request, their blocks, their summary, and reactions given
-and received. SMS consent and opt-out records are kept as legal proof. There is no
-self-service delete button yet; the privacy policy asks athletes to email for deletion.
+**Deleting friends data.** The athlete can delete all their friends data themselves
+(`DELETE /v1/friends/me`, also while Friends is off). This removes the profile's handle and
+code, both sides of every friendship and request, their blocks, their summary, and reactions
+given and received, and opts their phone number out of SMS. Only the age band stays, with
+Friends off, so a teen can't answer the age step again as an adult. The game has no button
+for it yet; the `aerobeat-web-api` client has the call.
 
-**The privacy policy is behind the code.** The live policy at
-`aerobeat-website/legal/privacy/` already covers country with plays, the 50-athlete floor and
-the country opt-out. It still says "we never show one person's activity to anyone else", and
-it has no section yet on friends, age bands, phone numbers and SMS consent, or referrals. The
-design plan (section 11) has draft wording. It must ship before the game turns friends on.
+An admin can do the same (`DELETE /v1/admin/athletes/:subject/social`); the admin version
+removes the age band too. In both cases the SMS consent and opt-out records are kept as legal
+proof until they expire. Deleting the whole account is still done by email, as the privacy
+policy says.
+
+**The privacy policy is live.** The policy at `aerobeat-website/legal/privacy/` (effective
+2026-12-02) covers what this page describes:
+
+- the age question, keeping only the age band, and under-13 accounts being deleted at once;
+- the Friends profile, what friends can see, removing, blocking, and deleting Friends data
+  in settings;
+- the teen limits: no handle search, no score sharing, no SMS, email only for friend
+  requests;
+- invites and free months, including the same-card check through Stripe;
+- email and SMS alerts, quiet hours, the text caps, and keeping consent records 5 years
+  after opt-out.
+
+It no longer says "we never show one person's activity to anyone else". It now says only
+accepted friends see an athlete's activity.
 
 ## Where the plan and the code differ
 
-As of 2026-12-01 (bsgen-service `cf146e3`):
+As of 2026-12-01 (bsgen-service `0b6c5a4`, friends plan in aerobeat-web-assembly `8610431`).
+The plan's section 12a lists the differences that were fixed or accepted. These remain:
 
-1. **Reactions:** the plan lists four emoji; the code adds 🔥 (five).
-2. **Referral is two-sided:** the plan gave only the inviter a free month. The code also gives
-   the friend a 30-day trial, so the inviter's credit comes about 60 days after the friend
-   subscribes, not 30.
-3. **Monthly referral cap:** the plan says 3 a month; the code holds the 4th until next month
-   instead of refusing it.
-4. **Playlist bests need a finished `playlist_play`.** The code only records a best from a
-   `playlist_play` with `completed: true` and points. The API contract tells the game to send
-   `playlist_play` when a playlist **starts**. The `partial` flag the plan relies on is not
-   accepted by the activity route yet (activity is still schema 2, not v3). Until the game
-   sends a finished playlist event, bests and the news lines that use them stay empty.
-5. **Teen email:** the plan says teens get email only for friend requests. The code gives teens
-   the same email defaults as adults.
-6. **Weekly window:** the plan says Monday–Sunday UTC; the code uses the 05:00 UTC day
-   boundary.
-7. **SMS over the cap:** the plan sends it by email or in game instead; the code drops it.
-8. **Consent proof retention:** the plan keeps consent records 5 years after opt-out. The code
-   keeps consent records with no expiry, and opt-out records for 5 years.
-9. **Time zone:** the plan reads it from the browser; the code defaults to US Eastern until the
-   game sends one.
-10. **`age_required`:** the plan blocks every account route until age is answered; the code
-    blocks only friends and notification routes.
-11. **Handle at sign-up:** the plan makes the handle a required step right after age. The code
-    creates the profile at the age step with no handle; the handle is set later.
-12. **Routes:** `GET /v1/friends` returns the friend list only, and summaries are at
-    `GET /v1/friends/view`. The feed has no `?before=` paging (50 items). Trends return
-    minutes, songs and points, not athlete score. Community totals use
-    `?window=&playlist=&song=&region=` and refresh hourly, not `?scope=` every 5 minutes.
-13. **Account deletion** is admin-only so far; the plan describes it as part of deleting an
-    account.
+1. **Finished playlist event:** the plan says the game sends a second `playlist_play` when a
+   playlist finishes. The server accepts it, but the game does not send it yet, so playlist
+   bests stay empty.
+2. **Trends:** the plan's route list includes the athlete score; the code returns weekly
+   minutes, songs and points only.
+3. **Community totals:** the plan's route list uses `?scope=` and a 5-minute cache. The code
+   uses `?window=&playlist=&song=&region=` and refreshes hourly.
+4. **Notification settings route:** the plan puts them in `GET/PUT /v1/friends/me`; the code
+   has them at `/v1/notify/me`.
+5. **Invite links after deletion:** the plan deletes invites with the athlete's data. The code
+   leaves unexpired links in place (they last 7 days); requests through them are silently
+   dropped because the athlete's Friends is off.
+6. **Email footer:** the plan includes the company's postal address in every email (US
+   CAN-SPAM rules). The code's email has only the company name. This must be fixed before
+   email sending is turned on.
 
 ## Sources
 
@@ -336,6 +350,7 @@ As of 2026-12-01 (bsgen-service `cf146e3`):
 - aerobeat-bsgen-service/src/domain/notify.js
 - aerobeat-bsgen-service/src/domain/referrals.js
 - aerobeat-bsgen-service/src/domain/activity.js
+- aerobeat-web-api/src/index.js
 - aerobeat-vendor-aws/src/lambda.js
 - aerobeat-vendor-aws/ops/deploy.sh
 - aerobeat-vendor-aws/ops/e2e-friends.sh
