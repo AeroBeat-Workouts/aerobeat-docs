@@ -157,7 +157,7 @@ The API enforces the split: an actor can only approve what a different actor sub
 
 ### What each Lead needs
 
-- A DSH session in workspace `/home/derrick/.dsh/projects/aerobeat` on pico, created by the AeroBeat Coordinator with the `task-lead` preset.
+- A DSH session in workspace `~/.dsh/projects/aerobeat` on pico, created by the AeroBeat Coordinator with the `task-lead` preset.
 - The AWS profile `aerobeat` (to read the admin token from Secrets Manager `aerobeat-admin-token`).
 - On every admin call, the header `x-aerobeat-actor: curator` or `x-aerobeat-actor: reviewer`.
 - Curator tools, run in `aerobeat-vendor-aws`:
@@ -236,10 +236,10 @@ Then put the narrow worker key on the Spark as profile `aerobeat-spark-worker` i
 
 ### Start, watch and stop a backfill night
 
-Run from pico, inside a granted window. The script changes to the projects folder itself, so the `--ids` path is relative to `/home/derrick/.dsh/projects/aerobeat`:
+Run from pico, inside a granted window. The script changes to the projects folder itself, so the `--ids` path is relative to `~/.dsh/projects/aerobeat`:
 
 ```sh
-cd /home/derrick/.dsh/projects/aerobeat/aerobeat-vendor-aws
+cd ~/.dsh/projects/aerobeat/aerobeat-vendor-aws
 AWS_PROFILE=aerobeat ops/spark-backfill.sh start --ids aerobeat-vendor-aws/ops/backfill-ids.txt
 ops/spark-backfill.sh status
 ops/spark-backfill.sh stop
