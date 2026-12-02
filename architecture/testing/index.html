@@ -3347,7 +3347,7 @@
 
 <h1 id="testing-strategy">Testing Strategy<a class="headerlink" href="#testing-strategy" title="Permanent link">&para;</a></h1>
 <p>AeroBeat tests what an athlete would actually hit. A real browser runs the real build. Real Beat Saber maps go through the real converter. The service runs on real or emulated AWS stores. A green unit test is not enough to call something done.</p>
-<p>Facts on this page are as of 2026-12-01. The rules for what counts as proof are in the <a href="../../operations/verification-standard/">Verification Standard</a>; this page is the map of test levels and commands.</p>
+<p>Facts on this page are as of 2026-12-02. The rules for what counts as proof are in the <a href="../../operations/verification-standard/">Verification Standard</a>; this page is the map of test levels and commands.</p>
 <p>The Godot-era strategy (GUT, <code>.testbed/</code> projects, CI coverage gates) is retired. It is kept in the <a href="../../archive/godot-era/architecture/testing/">archive</a>.</p>
 <h2 id="the-verification-standard-in-short">The verification standard in short<a class="headerlink" href="#the-verification-standard-in-short" title="Permanent link">&para;</a></h2>
 <p>Derrick set these rules on 2026-11-30. Every Task Lead slice follows them.</p>
@@ -3454,21 +3454,22 @@ npm<span class="w"> </span>run<span class="w"> </span>test:browser<span class="w
 <tr>
 <td style="text-align: left;">Playlist review</td>
 <td style="text-align: left;"><code>node scripts/e2e-playlist-review.mjs --playlist=&lt;id&gt;</code></td>
-<td style="text-align: left;">Every song of a playlist, full length, in Flow and Boxing</td>
+<td style="text-align: left;">Every song of a playlist, full length, in Flow and Boxing. Each chart is forced with the test hook below</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Forcing a chart in tests.</strong> The game no longer has a Difficulty select: it picks the chart from the athlete's rating. Automated runs that need an exact chart set the test-only property <code>forcedDifficultyPackageId</code> on the <code>&lt;aero-game&gt;</code> element to a library package ID. Play then uses that chart with adaptive difficulty off. No menu control sets it, so athletes never see it. It is on <code>aerobeat-web-assembly</code> <code>main</code> since 2026-12-01 (<code>70f8db9</code>); the VR review E2E covers it with <code>--journey=forced</code>. A second hook that forces a chart by name (<code>?chart=Hard</code> or <code>setChartOverride()</code>) was committed on a local branch but is not on GitHub or <code>main</code> as of 2026-12-02.</p>
 <p><strong>Emulated VR</strong> uses IWER (Meta's Immersive Web Emulation Runtime), which fakes a Quest 3 headset, controllers and hands in Chromium. <strong>Fake webcam</strong> journeys give Chromium a fake camera instead of a real one. Both prove the journey works; neither replaces Derrick's headset or a real camera. See <a href="../vr-and-webcam-input/#testing">VR and Webcam Input</a>.</p>
 <h2 id="release-gates">Release gates<a class="headerlink" href="#release-gates" title="Permanent link">&para;</a></h2>
-<p>From release 0.1.0, a build passes these gates in order. Derrick approved them on 2026-12-01; most of the tooling that runs them is <strong>planned</strong>, not built yet.</p>
+<p>From release 0.1.0, a build passes these gates in order. Derrick approved them on 2026-12-01. The tooling that runs steps 1–4 and the release itself is built (<code>scripts/release/gates.mjs</code> and <code>publish.sh</code> in <code>aerobeat-web-assembly</code>). As of 2026-12-02 the 0.1.0 candidate has not yet passed them.</p>
 <ol>
 <li>Source tests in each repo.</li>
 <li>Candidate build, repo gates and the release fingerprint check.</li>
 <li>Local E2E journeys and golden diffs against the candidate.</li>
 <li>Staging publish under <code>/review/</code>, then the same E2E against the public URL with the real API.</li>
 <li>Human gate: Derrick plays staging on Quest and desktop and approves key screenshots.</li>
-<li>Publish to the site root, then invalidate the CDN.</li>
-<li>Post-publish E2E against the live URL.</li>
+<li>Release to <code>/review/latest/</code>, <code>/releases/&lt;version&gt;/</code> and a GitHub Release, then E2E against <code>/review/latest/</code>.</li>
+<li>Separately, and only when Derrick and the Coordinator decide: promote a release to the site root (stable), then E2E against the live URL.</li>
 </ol>
 <p>Every feature or fix brings one or more E2E tests. Performance checks are gates too (see <a href="../performance/">Performance</a>). Details: <a href="../../operations/release-process/#gates-in-order">Release Process</a>.</p>
 <h2 id="server">Server<a class="headerlink" href="#server" title="Permanent link">&para;</a></h2>
@@ -3489,10 +3490,8 @@ npm<span class="w"> </span>run<span class="w"> </span>test:browser<span class="w
 <li>After each deploy, live checks cover the free allowance, admin tier changes, signed Stripe events and refusal of forged events.</li>
 </ul>
 <h2 id="not-covered-yet">Not covered yet<a class="headerlink" href="#not-covered-yet" title="Permanent link">&para;</a></h2>
-<p>As of 2026-12-01:</p>
+<p>As of 2026-12-02:</p>
 <ul>
-<li>Shared regression fixtures (one common set of songs and modes for every release check). Planned.</li>
-<li>A single release gates script that runs every suite and collects golden diffs. Planned.</li>
 <li>Load and concurrency tests of the deployed API, and queue behaviour across tiers under load.</li>
 <li>Real-headset and real-phone proof is still by hand (Derrick's playtests).</li>
 </ul>
@@ -3516,7 +3515,7 @@ npm<span class="w"> </span>run<span class="w"> </span>test:browser<span class="w
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:22:18 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 12:30:28 UTC">December 2, 2026</span>
   </span>
 
     

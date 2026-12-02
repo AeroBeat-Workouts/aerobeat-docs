@@ -3493,7 +3493,7 @@
 <p>AeroBeat's social features are built for <strong>encouragement, not ranking</strong>. Friends see each
 other's workouts, streaks, weekly minutes and playlist bests, and cheer each other with emoji.
 There are no ranked boards, no position numbers and no global top-athletes list.</p>
-<p>This page describes the feature as of <strong>2026-12-01</strong>. It covers friend requests, what friends
+<p>This page describes the feature as of <strong>2026-12-02</strong>. It covers friend requests, what friends
 see, the feed and reactions, notifications, the referral reward, community totals, and privacy.</p>
 <h2 id="status-at-a-glance">Status at a glance<a class="headerlink" href="#status-at-a-glance" title="Permanent link">&para;</a></h2>
 <p>Each part is marked with one of three states:</p>
@@ -3542,7 +3542,7 @@ see, the feed and reactions, notifications, the referral reward, community total
 </tr>
 <tr>
 <td style="text-align: left;">Finished-playlist event from the game (needed for playlist bests)</td>
-<td style="text-align: left;">Planned: the server accepts it; the game sends only song events today</td>
+<td style="text-align: left;">Planned for game 0.1.1: the server accepts it; the game sends a playlist event only at the start</td>
 </tr>
 <tr>
 <td style="text-align: left;">Two-sided referral (friend's trial, inviter's credit, nightly job)</td>
@@ -3983,22 +3983,12 @@ policy says.</p>
 <p>It no longer says "we never show one person's activity to anyone else". It now says only
 accepted friends see an athlete's activity.</p>
 <h2 id="where-the-plan-and-the-code-differ">Where the plan and the code differ<a class="headerlink" href="#where-the-plan-and-the-code-differ" title="Permanent link">&para;</a></h2>
-<p>As of 2026-12-01 (bsgen-service <code>4084f9a</code>, friends plan in aerobeat-web-assembly <code>8610431</code>).
-The plan's section 12a lists the differences that were fixed or accepted. These remain:</p>
+<p>As of 2026-12-02 (bsgen-service <code>4084f9a</code>, friends plan in aerobeat-web-assembly <code>1cfb491</code>). The plan's route table now matches the code, including trends (weekly minutes, songs and points), community totals (<code>?window=&amp;playlist=&amp;song=&amp;region=</code>, refreshed hourly) and notification settings at <code>/v1/notify/me</code>. Section 12a of the plan lists what was fixed or accepted. One difference remains:</p>
 <ol>
-<li><strong>Finished playlist event:</strong> the plan says the game sends a second <code>playlist_play</code> when a
-   playlist finishes. The server accepts it, but the game does not send it yet, so playlist
-   bests stay empty.</li>
-<li><strong>Trends:</strong> the plan's route list includes the athlete score; the code returns weekly
-   minutes, songs and points only.</li>
-<li><strong>Community totals:</strong> the plan's route list uses <code>?scope=</code> and a 5-minute cache. The code
-   uses <code>?window=&amp;playlist=&amp;song=&amp;region=</code> and refreshes hourly.</li>
-<li><strong>Notification settings route:</strong> the plan puts them in <code>GET/PUT /v1/friends/me</code>; the code
-   has them at <code>/v1/notify/me</code>.
-Fixed in bsgen-service <code>4084f9a</code>: self-service delete now removes unexpired invite links, and
-email will not send until the setting <code>notify.postalAddress</code> (the company's postal address,
-required by US CAN-SPAM rules) is filled in for the footer.</li>
+<li><strong>Finished playlist event:</strong> the plan says the game sends a second <code>playlist_play</code>, with <code>completed: true</code>, when a playlist finishes. The server accepts it, but the game sends <code>playlist_play</code> only when a playlist starts, so playlist bests stay empty. It is queued for game release 0.1.1.</li>
 </ol>
+<p>Also outside the route table, plan section 9 still describes trend charts with the athlete score; the route returns minutes, songs and points only.</p>
+<p>Fixed in bsgen-service <code>4084f9a</code>: self-service delete now removes unexpired invite links, and email will not send until the setting <code>notify.postalAddress</code> (the company's postal address, required by US CAN-SPAM rules) is filled in for the footer. The plan now lists Derrick's set-up steps before email and SMS can be turned on: an Amazon SES domain identity with DKIM records, SES production access, the postal address setting, a registered toll-free SMS number, and then an agent wiring the providers and turning sending on.</p>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>aerobeat-web-assembly/.plans/2026-12-01-friends-design.md</li>
@@ -4035,7 +4025,7 @@ required by US CAN-SPAM rules) is filled in for the footer.</li>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 02:36:18 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 12:30:28 UTC">December 2, 2026</span>
   </span>
 
     

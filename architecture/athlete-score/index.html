@@ -3012,10 +3012,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#known-gaps-as-of-2026-12-01" class="md-nav__link">
+  <a href="#known-gaps-as-of-2026-12-02" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Known gaps (as of 2026-12-01)
+        Known gaps (as of 2026-12-02)
       
     </span>
   </a>
@@ -3782,10 +3782,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#known-gaps-as-of-2026-12-01" class="md-nav__link">
+  <a href="#known-gaps-as-of-2026-12-02" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Known gaps (as of 2026-12-01)
+        Known gaps (as of 2026-12-02)
       
     </span>
   </a>
@@ -3825,25 +3825,25 @@
 
 <h1 id="athlete-score-and-capture-data">Athlete Score and Capture Data<a class="headerlink" href="#athlete-score-and-capture-data" title="Permanent link">&para;</a></h1>
 <p>AeroBeat measures how skilled each athlete is. It uses that measure to pick the chart difficulty for them, so the game has no difficulty menu. This page explains the rating, the 0–100 <strong>athlete score</strong> shown to athletes, the API routes that store them, and <strong>Capture Data</strong>, which records an athlete's motion for each run.</p>
-<p>Facts are as of 2026-12-01. Each section says whether a part is <strong>live</strong> (deployed on <a href="https://api.aerobeat-workouts.com">https://api.aerobeat-workouts.com</a>), <strong>built</strong> (in a repo but not in the game yet) or <strong>planned</strong> (not built).</p>
+<p>Facts are as of 2026-12-02. Each section says whether a part is <strong>live</strong> (deployed on <a href="https://api.aerobeat-workouts.com">https://api.aerobeat-workouts.com</a>), <strong>built</strong> (in a repo, but not in the live game 0.0.158) or <strong>planned</strong> (not built). The built game wiring is in the 0.1.0 release candidate, which has not been released yet.</p>
 <h2 id="status-at-a-glance">Status at a glance<a class="headerlink" href="#status-at-a-glance" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Part</th>
-<th style="text-align: left;">State (2026-12-01)</th>
+<th style="text-align: left;">State (2026-12-02)</th>
 <th style="text-align: left;">Where</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">Rating math and difficulty controller</td>
-<td style="text-align: left;">Built, with simulated-athlete tests. Not wired into the game</td>
+<td style="text-align: left;">Built, with simulated-athlete tests. Used by the built game (below)</td>
 <td style="text-align: left;"><code>aerobeat-web-gameplay/src/athlete-rating.js</code> (commit <code>21bdbf8</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Mid-song chart switching (seams and live swap)</td>
-<td style="text-align: left;">Built. Not wired into the game</td>
+<td style="text-align: left;">Built. Used by the built game (below)</td>
 <td style="text-align: left;"><code>aerobeat-web-gameplay/src/chart-seam.js</code> (<code>e19f00d</code>), <code>aerobeat-web-content</code> (<code>7e43a13</code>)</td>
 </tr>
 <tr>
@@ -3867,8 +3867,18 @@
 <td style="text-align: left;"><code>aerobeat-website</code> (<code>dea8b1c</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;">Game wiring: no Difficulty select, level indicator, end-of-song card, home badge, guest storage, posting plays</td>
-<td style="text-align: left;">Planned (slice 3). A gameplay panel layout proposal exists</td>
+<td style="text-align: left;">Game wiring, slice 3a: no Difficulty select, the game picks the start chart and switches mid-song, guest ratings in the browser session, posting <code>song_play</code> for signed-in athletes</td>
+<td style="text-align: left;"><strong>Built</strong> on <code>main</code> (<code>5f8faeb</code>, <code>8e63ea3</code>, 2026-12-01) and in the 0.1.0 candidate. Not released. E2E: emulated VR (<code>--journey=adaptive</code>, <code>--journey=struggle</code>) and fake webcam (<code>--journey=adaptive-webcam</code>, branch <code>athlete-webcam-e2e</code>, not yet on <code>main</code>)</td>
+<td style="text-align: left;"><code>aerobeat-web-assembly</code>, <code>aerobeat-web-ui</code> (<code>efa45a6</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Level indicator in the gameplay panel, end-of-song card, home badge</td>
+<td style="text-align: left;">Planned. The themed panel awaits Derrick</td>
+<td style="text-align: left;"><code>aerobeat-web-assembly</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Test-only chart forcing for automated runs</td>
+<td style="text-align: left;"><code>forcedDifficultyPackageId</code> is <strong>built</strong> on <code>main</code> (<code>70f8db9</code>). A second hook, <code>?chart=</code> / <code>setChartOverride()</code> (<code>1b8e4cd</code>), was committed on a local branch that is not on GitHub; <strong>not landed</strong></td>
 <td style="text-align: left;"><code>aerobeat-web-assembly</code></td>
 </tr>
 <tr>
@@ -4217,9 +4227,10 @@ K = (0.15 + 0.6 · σ / 1.5), halved after 30 minutes of the session
 <li><strong>Live client check:</strong> <code>aerobeat-web-api/scripts/live-rating.mjs</code> (needs a dev account ID token in <code>AEROBEAT_TOKEN</code>).</li>
 <li><strong>Quick smoke test:</strong> <code>curl -s https://api.aerobeat-workouts.com/v1/rating</code> should return <code>401 {"code":"unauthenticated",…}</code>. A <code>404</code> means the rating routes are not deployed.</li>
 </ul>
-<h2 id="known-gaps-as-of-2026-12-01">Known gaps (as of 2026-12-01)<a class="headerlink" href="#known-gaps-as-of-2026-12-01" title="Permanent link">&para;</a></h2>
+<h2 id="known-gaps-as-of-2026-12-02">Known gaps (as of 2026-12-02)<a class="headerlink" href="#known-gaps-as-of-2026-12-02" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>The game does not use any of this yet.</strong> It still has a Difficulty select and sends no plays.</li>
+<li><strong>The live game (0.0.158) does not use any of this.</strong> It still has a Difficulty select and sends no plays. The built game (on <code>main</code> and in the 0.1.0 candidate) picks the chart itself and posts plays, but it is not released yet.</li>
+<li><strong>Automated tests can't pick a chart by clicking any more.</strong> They use the test-only hook <code>forcedDifficultyPackageId</code> on the <code>&lt;aero-game&gt;</code> element, which plays an exact chart with adaptive difficulty off. Athletes never see it.</li>
 <li><strong>The 90-day capture lifecycle rule and the bucket CORS rule for browser uploads are not in <code>aerobeat-vendor-aws/ops/deploy.sh</code>.</strong> That script sets the bucket lifecycle with a full replacement that only lists the 1-day <code>transient-audio/</code> rule. Re-running it could remove the 90-day <code>captures/</code> rule. Check the bucket lifecycle after any redeploy.</li>
 <li><strong>Best-run pinning and capture deletion on account deletion are not implemented</strong>, although the privacy policy and plan describe them.</li>
 <li><strong>The 10 MB upload cap is not enforced</strong> by the presigned URL; the server signs the PUT without a size condition.</li>
@@ -4267,7 +4278,7 @@ K = (0.15 + 0.6 · σ / 1.5), halved after 30 minutes of the session
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 12:30:28 UTC">December 2, 2026</span>
   </span>
 
     

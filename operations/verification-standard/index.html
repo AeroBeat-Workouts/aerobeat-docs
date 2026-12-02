@@ -804,10 +804,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#planned-additions" class="md-nav__link">
+  <a href="#forcing-a-chart-in-automated-runs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Planned additions
+        Forcing a chart in automated runs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-gate-tooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release gate tooling
       
     </span>
   </a>
@@ -3326,10 +3337,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#planned-additions" class="md-nav__link">
+  <a href="#forcing-a-chart-in-automated-runs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Planned additions
+        Forcing a chart in automated runs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-gate-tooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release gate tooling
       
     </span>
   </a>
@@ -3390,7 +3412,7 @@
 
 
 <h1 id="verification-standard">Verification Standard<a class="headerlink" href="#verification-standard" title="Permanent link">&para;</a></h1>
-<p>Every AeroBeat change that a person can see must be proven by an automated test that does what that person does, on the real build. Visual states must also be compared with approved screenshots. Derrick set this rule on 2026-11-30. It applies to every Task Lead slice. Facts on this page are as of 2026-12-01.</p>
+<p>Every AeroBeat change that a person can see must be proven by an automated test that does what that person does, on the real build. Visual states must also be compared with approved screenshots. Derrick set this rule on 2026-11-30. It applies to every Task Lead slice. Facts on this page are as of 2026-12-02.</p>
 <h2 id="why-this-rule-exists">Why this rule exists<a class="headerlink" href="#why-this-rule-exists" title="Permanent link">&para;</a></h2>
 <p>Twice, a page reported as "verified" failed for Derrick on first use:</p>
 <ol>
@@ -3516,7 +3538,7 @@
 <td style="text-align: left;">Playlist review</td>
 <td style="text-align: left;"><code>node scripts/e2e-playlist-review.mjs --playlist=&lt;id&gt;</code> or <code>--maps=&lt;ids&gt;</code></td>
 <td style="text-align: left;">the published game</td>
-<td style="text-align: left;">every song of a playlist, full length at real speed in Flow and Boxing</td>
+<td style="text-align: left;">every song of a playlist, full length at real speed in Flow and Boxing; each chart forced with <code>forcedDifficultyPackageId</code> (see below)</td>
 </tr>
 <tr>
 <td style="text-align: left;">VR performance</td>
@@ -3536,11 +3558,18 @@
 <p>Each suite prints PASS or FAIL per step and a final <code>ORACLE ... PASS|FAIL</code> line, and exits 1 on failure. Paste that output into the <code>[complete]</code> report.</p>
 <p>The older signed-build checks in <code>aerobeat-web-assembly/package.json</code> (<code>npm run test:browser</code>, <code>npm run test:bomb-core</code>, <code>npm run test:movement-replay</code> and others) also drive real journeys in Chromium. They use fixture cameras and poses. They do <strong>not</strong> compare goldens and do not prove physical phone or headset feel.</p>
 <p>The chart service has its own E2E repo, <code>aerobeat-e2e-testing</code>. <code>npm run test:e2e</code> pushes real BeatSaver archives through AeroBeat's real intake and converter. A JSON shape check once passed an archive that intake then rejected, so shape checks are not accepted there either. See <a href="../../architecture/testing/">Testing Strategy</a>.</p>
-<h2 id="planned-additions">Planned additions<a class="headerlink" href="#planned-additions" title="Permanent link">&para;</a></h2>
-<p>These are part of the approved release process but are <strong>not built yet</strong> as of 2026-12-01:</p>
+<h2 id="forcing-a-chart-in-automated-runs">Forcing a chart in automated runs<a class="headerlink" href="#forcing-a-chart-in-automated-runs" title="Permanent link">&para;</a></h2>
+<p>The game picks each song's chart from the athlete's rating, and the Difficulty select is gone. Automated journeys that need one exact chart use a <strong>test hook</strong>: a setting that only test scripts use and no menu control exposes.</p>
 <ul>
-<li><strong>Regression fixtures</strong> (<code>releases/fixtures.json</code>): one common set of songs, maps, difficulties and modes used in every release check.</li>
-<li><strong>A release gates script</strong> that runs every suite above against a candidate and collects golden diffs into one report.</li>
+<li><strong><code>forcedDifficultyPackageId</code></strong> (built, <code>aerobeat-web-assembly</code> <code>main</code> since <code>70f8db9</code>, 2026-12-01): set this property on the <code>&lt;aero-game&gt;</code> element to a library package ID. Play uses exactly that chart with adaptive difficulty off. The playlist review E2E uses it for every chart and checks the playing package (<code>db8605e</code>, 2026-12-02); on builds without the hook it falls back to the old library select. <code>node scripts/e2e-vr-visual-test.mjs --journey=forced</code> checks the hook itself.</li>
+<li><strong>Chart override by name</strong> (<code>?chart=Hard</code> or <code>element.setChartOverride('Hard')</code>): also forces the starting chart, never switches mid-song, and changes no rating and posts no play. It was committed as <code>1b8e4cd</code> with <code>--journey=chart-override</code>, but only on a local branch. As of 2026-12-02 it is not on GitHub or <code>main</code>: <strong>not landed</strong>.</li>
+</ul>
+<p>A run with a forced chart proves that chart plays. It does not prove adaptive difficulty; the <code>adaptive</code>, <code>struggle</code> and <code>adaptive-webcam</code> journeys do that.</p>
+<h2 id="release-gate-tooling">Release gate tooling<a class="headerlink" href="#release-gate-tooling" title="Permanent link">&para;</a></h2>
+<p>Built on <code>aerobeat-web-assembly</code> <code>main</code> since 2026-12-01 (see <a href="../release-process/#release-tooling-status">Release Process</a>):</p>
+<ul>
+<li><strong>Regression fixtures</strong> (<code>releases/fixtures.json</code>): one common set of BeatSaver maps, pinned by version hash, used in every release check.</li>
+<li><strong>A release gates script</strong> (<code>scripts/release/gates.mjs</code>) that runs the suites above against a candidate and collects golden diffs into one report.</li>
 <li><strong>Release performance gates</strong> on emulated Quest 2: frame time, load time and memory, compared with the previous release.</li>
 </ul>
 <h2 id="what-counts-as-evidence">What counts as evidence<a class="headerlink" href="#what-counts-as-evidence" title="Permanent link">&para;</a></h2>
@@ -3595,7 +3624,8 @@
 <li>aerobeat-web-assembly/.plans/skill-draft-aerobeat-delivery.md</li>
 <li>aerobeat-web-assembly/package.json</li>
 <li>aerobeat-web-assembly/scripts/e2e-vr-visual-test.mjs</li>
-<li>aerobeat-web-assembly/scripts/e2e-playlist-review.mjs</li>
+<li>aerobeat-web-assembly/scripts/e2e-playlist-review.mjs (origin/main <code>db8605e</code>)</li>
+<li>aerobeat-web-assembly/src/index.js (<code>forcedDifficultyPackageId</code>, commit <code>70f8db9</code>)</li>
 <li>aerobeat-web-assembly/scripts/perf-vr.mjs</li>
 <li>aerobeat-web-assembly/scripts/perf-vr-judge.mjs</li>
 <li>aerobeat-web-assembly/design/theme-demo/review-e2e.mjs</li>
@@ -3627,7 +3657,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 20:45:17 UTC">December 1, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 12:30:28 UTC">December 2, 2026</span>
   </span>
 
     

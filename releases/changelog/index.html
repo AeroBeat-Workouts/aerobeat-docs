@@ -838,6 +838,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#010-draft-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.0 draft notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#older-godot-builds" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3181,6 +3192,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#010-draft-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.0 draft notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#older-godot-builds" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3212,16 +3234,41 @@
 
 
 <h1 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
-<p>Facts on this page are as of 2026-12-01.</p>
+<p>Facts on this page are as of 2026-12-02 (07:30 ET).</p>
 <h2 id="where-release-notes-live">Where release notes live<a class="headerlink" href="#where-release-notes-live" title="Permanent link">&para;</a></h2>
-<p>AeroBeat's release notes will be published as <strong>GitHub Releases</strong> on the game repo, <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases">AeroBeat-Workouts/aerobeat-web-assembly</a>. Each release will have a tag (<code>v&lt;version&gt;</code>), human-readable notes, and the static game build attached as its artifact.</p>
-<p><strong>There are no GitHub Releases yet.</strong> The first one will be <strong>0.1.0</strong>, the first release under the new release process. It is planned to ship the menu integration build: the new 3D menu in front of the real game. Derrick must approve its contents before it is published.</p>
+<p>AeroBeat's release notes will be published as <strong>GitHub Releases</strong> on the game repo, <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases">AeroBeat-Workouts/aerobeat-web-assembly</a>. Each release will have a tag (<code>v&lt;version&gt;</code>), short player-facing notes, and the static game build attached as its artifact.</p>
+<p><strong>There are no GitHub Releases yet</strong>, and no <code>v0.1.*</code> tag. The first release will be <strong>0.1.0</strong>.</p>
 <h2 id="versions-so-far">Versions so far<a class="headerlink" href="#versions-so-far" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>0.0.x (up to 0.0.158, live today):</strong> the game at <a href="https://www.aerobeat-workouts.com">https://www.aerobeat-workouts.com</a> was published straight to the website with a simple patch counter. These builds have no GitHub Releases and no formal notes.</li>
-<li><strong>0.1.0 (planned):</strong> the first semantic version. From then on, versions follow <code>MAJOR.MINOR.PATCH</code>.</li>
+<li><strong>0.0.x (up to 0.0.158, live today):</strong> the game at <a href="https://www.aerobeat-workouts.com">https://www.aerobeat-workouts.com</a> was published straight to the website with a simple patch counter. These builds have no GitHub Releases and no formal notes. 0.0.158 stays at the site root until Derrick and the Coordinator promote a newer release to stable.</li>
+<li><strong>0.1.0 (candidate, not released):</strong> the first semantic version and the first release under the new process. It ships the <strong>menu integration build</strong>: the new 3D menu in front of the real game. The Coordinator approved its contents on 2026-12-01. A candidate branch, <code>release/0.1.0</code>, was cut that night and re-cut twice on the morning of 2026-12-02 (latest <code>523da77</code>, 07:20 ET), with a pinned list of 18 packages and player notes. It has <strong>not</strong> passed its release gates yet. Its release pages (<code>/review/latest/</code> and <code>/releases/0.1.0/</code>) are not published; both answer 403. Once released, it will be playable there and listed as a GitHub Release, but the site root will keep serving 0.0.158.</li>
 </ul>
-<p>How a release is cut, checked and published is described in the <a href="../../operations/release-process/">Release process</a>. What is live today is on the <a href="../../architecture/status-2026-11/">status page</a>.</p>
+<p>From 0.1.0 on, versions follow <code>MAJOR.MINOR.PATCH</code>.</p>
+<h2 id="010-draft-notes">0.1.0 draft notes<a class="headerlink" href="#010-draft-notes" title="Permanent link">&para;</a></h2>
+<p>These are the notes on the candidate branch (<code>releases/0.1.0/notes.md</code>), quoted as they stand. They can still change before release.</p>
+<p><strong>What's new</strong></p>
+<ul>
+<li>A new 3D menu: pick a playlist or song from the home screen and play it, with a results screen when the run ends.</li>
+<li>Two menu themes, Frutiger Aqua and Frutiger Aero. Switch in More → Settings; your choice is remembered.</li>
+<li>Playlist of the day from AeroBeat, plus curated playlists from BeatSaver. Play runs the whole playlist, one song after another.</li>
+<li>Your downloaded songs appear in Library and play from there.</li>
+<li>Control the menu with mouse, touch, your webcam (raise your wrists) or a VR headset.</li>
+<li>In VR, you go from the menu into a song and back without leaving VR.</li>
+<li>Smoother VR play: fewer hitches when notes appear.</li>
+<li>Difficulty now adapts to you automatically.</li>
+<li>Paid athletes can pick their menu theme.</li>
+<li>Sign in on the computer, or in VR with a short code or QR code.</li>
+</ul>
+<p><strong>Known issues</strong></p>
+<ul>
+<li>VR has been tested on an emulated headset; please report anything odd on a real Quest.</li>
+<li>"Play in this playlist's theme" is remembered per playlist, not once for you.</li>
+<li>The menu still works with the mouse alone; webcam or VR will be required in a later version.</li>
+<li>In 2D, songs still open in their own view rather than inside the menu's scene.</li>
+<li>The first song can take a few seconds to download and prepare.</li>
+</ul>
+<p>Note: in the build, only paid and admin athletes can switch themes; guests and free athletes see the picker locked.</p>
+<p>How a release is cut, checked and published, and the exact state of 0.1.0, are described in the <a href="../../operations/release-process/#release-010">Release process</a>. What is live today is on the <a href="../../architecture/status-2026-11/">status page</a>.</p>
 <h2 id="older-godot-builds">Older Godot builds<a class="headerlink" href="#older-godot-builds" title="Permanent link">&para;</a></h2>
 <p>The earlier Godot prototype published from a different repo, <code>aerobeat-assembly-community</code>. That work has stopped; see the <a href="../../archive/godot-era/">Godot-era archive</a>.</p>
 
@@ -3244,7 +3291,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:35:20 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 12:30:28 UTC">December 2, 2026</span>
   </span>
 
     

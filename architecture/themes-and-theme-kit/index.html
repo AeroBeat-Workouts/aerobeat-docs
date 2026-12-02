@@ -2780,10 +2780,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#where-things-stand-2026-12-01" class="md-nav__link">
+  <a href="#where-things-stand-2026-12-02" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Where things stand (2026-12-01)
+        Where things stand (2026-12-02)
       
     </span>
   </a>
@@ -3162,10 +3162,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#known-gaps-and-contradictions-2026-12-01" class="md-nav__link">
+  <a href="#known-gaps-and-contradictions-2026-12-02" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Known gaps and contradictions (2026-12-01)
+        Known gaps and contradictions (2026-12-02)
       
     </span>
   </a>
@@ -3532,10 +3532,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#where-things-stand-2026-12-01" class="md-nav__link">
+  <a href="#where-things-stand-2026-12-02" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Where things stand (2026-12-01)
+        Where things stand (2026-12-02)
       
     </span>
   </a>
@@ -3914,10 +3914,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#known-gaps-and-contradictions-2026-12-01" class="md-nav__link">
+  <a href="#known-gaps-and-contradictions-2026-12-02" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Known gaps and contradictions (2026-12-01)
+        Known gaps and contradictions (2026-12-02)
       
     </span>
   </a>
@@ -3957,8 +3957,8 @@
 
 <h1 id="menu-themes-and-the-theme-kit">Menu Themes and the Theme Kit<a class="headerlink" href="#menu-themes-and-the-theme-kit" title="Permanent link">&para;</a></h1>
 <p>AeroBeat's new menu is a 3D place you stand in, not a flat screen. A <strong>theme</strong> decides what that place looks like: the sky, the ground, the glass the buttons are made of, and the small toys around you. Every theme shares the same screens, buttons and input rules. A theme only changes looks and motion.</p>
-<p>This page explains the shared menu runtime, the two contracts a theme must meet, how to build a new theme, and the themes that exist. All facts are as of 2026-12-01 unless dated otherwise.</p>
-<h2 id="where-things-stand-2026-12-01">Where things stand (2026-12-01)<a class="headerlink" href="#where-things-stand-2026-12-01" title="Permanent link">&para;</a></h2>
+<p>This page explains the shared menu runtime, the two contracts a theme must meet, how to build a new theme, and the themes that exist. All facts are as of 2026-12-02 unless dated otherwise.</p>
+<h2 id="where-things-stand-2026-12-02">Where things stand (2026-12-02)<a class="headerlink" href="#where-things-stand-2026-12-02" title="Permanent link">&para;</a></h2>
 <p>The menu and its themes are real code, but the production game does not use them yet. Read this table before trusting any other line on this page.</p>
 <table>
 <thead>
@@ -3981,8 +3981,8 @@
 </tr>
 <tr>
 <td style="text-align: left;">Theme kit contract <code>aerobeat/theme_kit</code> v1 (<code>theme.json</code>)</td>
-<td style="text-align: left;"><code>aerobeat-web-contracts</code>, branch <code>theme-kit-schema</code> (local worktree <code>aerobeat-web-contracts-theme-kit</code>)</td>
-<td style="text-align: left;">Pushed on its branch. <strong>Not merged to <code>main</code>.</strong></td>
+<td style="text-align: left;"><code>aerobeat-web-contracts/src/theme-kit-contracts.js</code>, <code>main</code> (also branch <code>theme-kit-schema</code>)</td>
+<td style="text-align: left;">Merged on <code>main</code> (contracts <code>9dc36c1</code> is the commit pinned for 0.1.0).</td>
 </tr>
 <tr>
 <td style="text-align: left;">Theme pipeline tools (Quest 2 frame gate, budget meter, checklist runner)</td>
@@ -3992,7 +3992,7 @@
 <tr>
 <td style="text-align: left;">Menu inside the real game</td>
 <td style="text-align: left;"><code>aerobeat-web-assembly</code>, branch <code>menu-integration</code> (worktree <code>aerobeat-web-assembly-menu-integration</code>), entry <code>integration.html</code></td>
-<td style="text-align: left;">Pushed on its branch. Merging to <code>main</code> is a later decision for Derrick.</td>
+<td style="text-align: left;">Pushed on its branch. It is the content of the <strong>0.1.0 release candidate</strong> (branch <code>release/0.1.0</code>), which has not been released yet. Making it <code>main</code> is a later decision for Derrick.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Menu review pages (theme demos, picker, 360°/VR copies)</td>
@@ -4011,8 +4011,8 @@
 </tr>
 <tr>
 <td style="text-align: left;">Component gallery (reusable world-space parts Derrick approves one by one)</td>
-<td style="text-align: left;">worktree <code>aerobeat-web-assembly-theme-kit-components</code>, <code>design/components/</code></td>
-<td style="text-align: left;"><strong>Planned / in progress.</strong> Files are uncommitted.</td>
+<td style="text-align: left;"><code>aerobeat-web-assembly</code>, <code>design/components/</code></td>
+<td style="text-align: left;"><strong>In progress.</strong> On <code>main</code> and published at <code>/review/components/index.html</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Theme template repo <code>aerobeat-theme-template</code></td>
@@ -4021,8 +4021,8 @@
 </tr>
 <tr>
 <td style="text-align: left;">New Year's theme <code>aerobeat-theme-new-years</code></td>
-<td style="text-align: left;">n/a</td>
-<td style="text-align: left;"><strong>Planned</strong> (target: live about 2026-12-28).</td>
+<td style="text-align: left;"><code>aerobeat-theme-new-years</code>, <code>main</code></td>
+<td style="text-align: left;"><strong>Built</strong> (0.1.0, commit <code>56b37d7</code>, 2026-12-01), the second theme-kit pilot. Not in any game build or 0.1.0. Target: live about 2026-12-28.</td>
 </tr>
 </tbody>
 </table>
@@ -4185,7 +4185,7 @@
 </ul>
 <h2 id="contract-2-the-theme-kit-manifest-themejson-aerobeattheme_kit-v1">Contract 2: the theme kit manifest (<code>theme.json</code>, <code>aerobeat/theme_kit</code> v1)<a class="headerlink" href="#contract-2-the-theme-kit-manifest-themejson-aerobeattheme_kit-v1" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>Branch only.</strong> This contract lives on branch <code>theme-kit-schema</code> of <code>aerobeat-web-contracts</code>, file <code>src/theme-kit-contracts.js</code>. It is not on <code>main</code> as of 2026-12-01.</p>
+<p>This contract lives in <code>aerobeat-web-contracts</code>, file <code>src/theme-kit-contracts.js</code>. It was written on branch <code>theme-kit-schema</code> and is on <code>main</code> as of 2026-12-02.</p>
 </blockquote>
 <p>Each theme ships one plain JSON file, <code>theme.json</code>, next to its module. The client must decide whether it can run a theme before downloading it. Code cannot be inspected without loading it; JSON can. The client, the playlist service and the settings screen can all read it.</p>
 <p>Validator: <code>themeKitProblems(manifest)</code> lists every problem at once. <code>themeKitSupport(manifest, client)</code> decides whether a client runs the theme and which verbs are on. Rationale: <code>aerobeat-web-contracts/docs/decisions/theme-kit-contract.md</code> (on the branch).</p>
@@ -4428,16 +4428,16 @@
 <tbody>
 <tr>
 <td style="text-align: left;">Frutiger Aqua (<code>frutiger-aqua</code>), formerly Helvetica Aqua</td>
-<td style="text-align: left;">GitHub <code>AeroBeat-Workouts/aerobeat-theme-frutiger-aqua</code>; local folder still <code>aerobeat-theme-helvetica-aqua</code>; package <code>@aerobeat/theme-frutiger-aqua</code></td>
-<td style="text-align: left;">0.1.0, commit <code>b49b33f</code> (2026-12-01)</td>
+<td style="text-align: left;">GitHub <code>AeroBeat-Workouts/aerobeat-theme-frutiger-aqua</code>; local folder <code>aerobeat-theme-frutiger-aqua</code> (the old <code>aerobeat-theme-helvetica-aqua</code> folder also remains); package <code>@aerobeat/theme-frutiger-aqua</code></td>
+<td style="text-align: left;">0.1.0, commit <code>39234ac</code> (2026-12-01)</td>
 <td style="text-align: left;">bubbles</td>
-<td style="text-align: left;"><code>pop</code></td>
-<td style="text-align: left;">Fixture only (<code>test/fixtures/theme-kit/helvetica-aqua.json</code> on the contracts branch)</td>
+<td style="text-align: left;"><code>pop</code>, <code>spin</code> (declared)</td>
+<td style="text-align: left;">Yes: <code>theme.json</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">Frutiger Aero (<code>frutiger-aero</code>)</td>
 <td style="text-align: left;"><code>aerobeat-theme-frutiger-aero</code>, package <code>@aerobeat/theme-frutiger-aero</code></td>
-<td style="text-align: left;">0.3.0, commit <code>89d4242</code> (2026-12-01)</td>
+<td style="text-align: left;">0.3.0, commit <code>9b5f2a1</code> (2026-12-01)</td>
 <td style="text-align: left;">panels</td>
 <td style="text-align: left;"><code>pop</code></td>
 <td style="text-align: left;">Fixture only (<code>test/fixtures/theme-kit/frutiger-aero.json</code>)</td>
@@ -4445,10 +4445,18 @@
 <tr>
 <td style="text-align: left;">Winter Holidays (<code>winter-holidays</code>)</td>
 <td style="text-align: left;"><code>aerobeat-theme-winter-holidays</code>, package <code>@aerobeat/theme-winter-holidays</code></td>
-<td style="text-align: left;">0.1.0, commit <code>e143d19</code> (2026-12-01)</td>
+<td style="text-align: left;">0.1.0, commit <code>1a52177</code> (2026-12-01)</td>
 <td style="text-align: left;">panels</td>
 <td style="text-align: left;"><code>pop</code>, <code>draw</code></td>
 <td style="text-align: left;">Yes: <code>theme.json</code>, checked by <code>npm run check:kit</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">New Year's (<code>new-years</code>)</td>
+<td style="text-align: left;"><code>aerobeat-theme-new-years</code>, package <code>@aerobeat/theme-new-years</code></td>
+<td style="text-align: left;">0.1.0, commit <code>56b37d7</code> (2026-12-01)</td>
+<td style="text-align: left;">bubbles</td>
+<td style="text-align: left;"><code>pop</code>, <code>launch</code></td>
+<td style="text-align: left;">Yes: <code>theme.json</code></td>
 </tr>
 </tbody>
 </table>
@@ -4458,26 +4466,30 @@
 <li>Renamed on 2026-12-01 because Helvetica is a paid font name. The font is "Aqua Sans": TeX Gyre Heros renamed, GUST Font License. No Helvetica font ships.</li>
 <li>Sky: Poly Haven "Kloofendal 48d Partly Cloudy (Pure Sky)", CC0.</li>
 <li>In VR each target is scaled so its water line meets the real sea (y = 0) at the same angular size (<code>applyMode</code> in <code>src/index.js</code>).</li>
-<li>The <code>menu-integration</code> branch still pins the pre-rename commit <code>1293147</code> under the old id <code>helvetica-aqua</code>.</li>
+<li>The <code>menu-integration</code> branch and the 0.1.0 candidate pin commit <code>39234ac</code> under the new id <code>frutiger-aqua</code>.</li>
 </ul>
 <h3 id="frutiger-aero">Frutiger Aero<a class="headerlink" href="#frutiger-aero" title="Permanent link">&para;</a></h3>
 <p>A sunny 2000s "Vista wallpaper" shore: meadow, turquoise lagoon, glass tower, a cliff and waterfall to the west, and a monorail bridge to the east. The menu is frosted-glass panels, with a cobalt "gel" Play bar. Ambient soap bubbles pop.</p>
 <ul>
 <li>Version 0.2.0 (2026-11-30) replaced bubbles and pods with frosted panels and retired the terrarium orb and splat.</li>
 <li>Version 0.3.0 (2026-12-01) improved panel text contrast and the glass edge.</li>
-<li>Committed <code>PANORAMA</code> is candidate A (<code>assets/sky/frutiger-aero-360-A.jpg</code>). The working tree has uncommitted changes that switch to the V4 panorama and add a moving monorail train (<code>src/monorail.js</code>, <code>npm run test:train</code>). Treat V4 and the train as not landed until committed.</li>
-<li>The <code>menu-integration</code> branch pins commit <code>1c7a972</code> (version 0.2.0).</li>
+<li><strong>Panorama V4d</strong>, approved by Derrick (<code>assets/sky/frutiger-aero-360-V4d.jpg</code>, commit <code>5f2ec32</code>). It is V4 with the wrap seam redone, a cumulus sky above 22° and a stray "ghost" tower removed. The lagoon fish are gone: themes have no humans or animals.</li>
+<li><strong>A moving monorail train</strong> (<code>src/monorail.js</code>, <code>npm run test:train</code>, commits <code>1d0a2ec</code> and <code>5f2ec32</code>): a white three-car train crosses the painted bridge every half minute. It is a flat side-view picture (<code>assets/train/train.png</code>) that follows the measured deck, so it does not stretch or bend. With reduced motion it waits at the station.</li>
+<li><strong>Quest 2 fill cost</strong> (commit <code>3d6e5b8</code>): the emulated Quest 2 gate measured 15.1–15.5 ms p95 against the 13.9 ms budget, all GPU fill. The sky and the floor now use separate shaders, so floor pixels are no longer shaded twice, and the floor, water and glass panels only compute what they show. A local software-rendering proxy measured 37–49% less time per view. That is a ratio, not a Quest number; the real-GPU Quest 2 gate has not been re-run.</li>
+<li><strong>Goldens</strong> re-captured on V4d with the train and the cheaper floor (commit <code>9b5f2a1</code>): 22 states, flat and VR facing north, status <strong>candidate</strong> (not yet accepted by Derrick), software rendering. The assembly's three Frutiger Aero review goldens (<code>aero-flat-home</code>, <code>aero-vr-north</code>, <code>picker-frutiger-aero</code>) were re-recorded to match (<code>aerobeat-web-assembly</code> <code>ba52739</code>), also as candidates.</li>
+<li>The integration build now copies theme PNG files, because the train loads <code>assets/train/train.png</code> at run time. Without it the page failed to start in Frutiger Aero (<code>aerobeat-web-assembly</code> <code>d7c7be2</code>).</li>
+<li>The <code>menu-integration</code> branch and the 0.1.0 candidate pin commit <code>9b5f2a1</code> (version 0.3.0).</li>
 </ul>
 <h3 id="winter-holidays">Winter Holidays<a class="headerlink" href="#winter-holidays" title="Permanent link">&para;</a></h3>
 <p>The first theme-kit pilot. A snowy forest clearing at blue hour, with spruce trees, stars, a faint aurora in the north and light snowfall. Frutiger Aero's panel system recoloured deep blue, white and warm gold. Snowflake ornaments pop; the athlete can draw in the snow in front of them, and grooves fade over 60 s.</p>
 <ul>
 <li>Featured dates in <code>theme.json</code>: 2026-12-18 to 2027-01-01. Target "live" date about 2026-12-18.</li>
-<li><code>PANORAMA</code> is <code>null</code>: the sky is procedural until the generated panorama lands. Chimney smoke and window lights are TODO hooks waiting for it.</li>
+<li><code>PANORAMA</code> is the generated panorama <code>assets/sky/winter-holidays-360-4k.webp</code> (4096×2048 WebP, about 253 KB, commit <code>1a52177</code>). The procedural sky is only a fallback if it fails to load. Chimney smoke (24 puffs) and window twinkle (23 glows) are drawn over the panorama's chimneys and windows, each as one mesh and one draw call.</li>
 <li><code>draw</code> is feature-detected (<code>ctx.verbs.draw</code>). Without it, drawing is off.</li>
-<li><code>npm run check:kit</code> reads the contract from the sibling worktree <code>../aerobeat-web-contracts-theme-kit</code> until that contract merges.</li>
+<li><code>npm run check:kit</code> reads the contract from the sibling checkout <code>../aerobeat-web-contracts</code> (<code>main</code>).</li>
 <li><code>budget.measured.frameMsQuest2</code> is a placeholder (13.9 ms) until a real-GPU Quest 2 run.</li>
 <li>Measured on software rendering (2026-12-01): all 88 text lines pass WCAG AA; 22 candidate goldens; 38 draw calls; 12,556 triangles.</li>
-<li>Not yet published on the review site.</li>
+<li>Not yet published on the review site, and not in any game build.</li>
 </ul>
 <h2 id="how-to-create-a-new-theme">How to create a new theme<a class="headerlink" href="#how-to-create-a-new-theme" title="Permanent link">&para;</a></h2>
 <p>The authoritative guide is "How to create an AeroBeat menu theme" in <code>aerobeat-web-assembly/src/menu/README.md</code>. The copy recipe is <code>design/theme-pipeline/TEMPLATE.md</code> on branch <code>theme-kit-pipeline</code>. This is the short version.</p>
@@ -4615,15 +4627,15 @@ node<span class="w"> </span><span class="nv">$P</span>/checklist.mjs<span class=
 <li><strong>Quest 2 gate prints <code>cannot-measure</code>:</strong> no real GPU (for example a sandbox with no <code>/dev/dri</code>). Run from a session with GPU access. <code>--allow-software</code> numbers are never a result.</li>
 <li><strong>A theme rename broke a build:</strong> check pins in <code>scripts/release-fingerprint.js</code> and <code>package.json</code> <code>file:</code> dependencies; folder names and package names may differ (see Frutiger Aqua above).</li>
 </ul>
-<h2 id="known-gaps-and-contradictions-2026-12-01">Known gaps and contradictions (2026-12-01)<a class="headerlink" href="#known-gaps-and-contradictions-2026-12-01" title="Permanent link">&para;</a></h2>
+<h2 id="known-gaps-and-contradictions-2026-12-02">Known gaps and contradictions (2026-12-02)<a class="headerlink" href="#known-gaps-and-contradictions-2026-12-02" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Rename not finished everywhere.</strong> Frutiger Aqua's local folder, the integration branch's pin and import (<code>@aerobeat/theme-helvetica-aqua</code>), the kit fixture <code>helvetica-aqua.json</code>, and older docs still say Helvetica Aqua.</li>
+<li><strong>Rename not finished everywhere.</strong> The integration branch and 0.1.0 now import <code>@aerobeat/theme-frutiger-aqua</code>. The old local folder <code>aerobeat-theme-helvetica-aqua</code>, the kit fixture <code>helvetica-aqua.json</code> and older docs still say Helvetica Aqua.</li>
 <li><strong><code>spin</code> verb:</strong> in the contract registry and planned for Frutiger Aqua, but not in the runtime.</li>
 <li><strong>Menu contract v3:</strong> the theme kit plan says it moves to v3; the contract decision record says this slice leaves it at v2. It is v2 today.</li>
-<li><strong>Frutiger Aero panorama:</strong> its uncommitted sky README calls V4 approved; the committed code uses candidate A; the menu themes plan still lists the A–F pick as open.</li>
-<li><strong>Frutiger Aero has fish.</strong> The pipeline checklist (line 15, no animals) fails on them.</li>
+<li><strong>Frutiger Aero panorama:</strong> V4d is committed and approved in the theme repo; the menu themes plan may still list the A–F pick as open.</li>
+<li><strong>Frutiger Aero has no <code>theme.json</code></strong> kit manifest yet; the other three themes do.</li>
 <li><strong>Over budget:</strong> Frutiger Aqua peaks at 82 draw calls against the 80 limit (budget meter, 2026-12-01).</li>
-<li><strong>No real-GPU Quest 2 numbers</strong> for any theme yet. VR panel-edge contrast falls to 2.2–2.7:1 on 8 of 12 panels in both panel themes (needs 3:1).</li>
+<li><strong>No real-GPU Quest 2 numbers</strong> for any theme yet (Frutiger Aero's fill-cost work was measured on software rendering only). VR panel-edge contrast falls to 2.2–2.7:1 on 8 of 12 panels in both panel themes (needs 3:1).</li>
 <li><strong>Winter Holidays</strong> differs from its plan brief (village square, decorated tree). The 3D scene is a forest clearing; the village and tree are in the generated panorama, which landed in theme commit <code>1a52177</code>.</li>
 <li><strong>Not tried on a real Quest</strong> for the latest changes; IWER always grants <code>local-floor</code>, so the <code>local</code> fallback is untested.</li>
 </ul>
@@ -4672,7 +4684,7 @@ node<span class="w"> </span><span class="nv">$P</span>/checklist.mjs<span class=
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 02:36:18 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 12:30:28 UTC">December 2, 2026</span>
   </span>
 
     
