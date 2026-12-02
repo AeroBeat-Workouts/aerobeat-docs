@@ -407,6 +407,88 @@ archive. A playlist looks like this (athletes never see the review log):
 - When today's daily was re-pointed after a removal, the daily carries `swapped: true`.
   - The game shows "Today's original playlist was removed after a copyright notice, so here's another favourite." under the title.
 
+### My Music
+
+A paid athlete's private song library, personal playlists, and sharing with friends. The
+design is in aerobeat-web-assembly `.plans/2026-12-02-my-music.md`; the code is
+`aerobeat-bsgen-service/src/domain/music.js`.
+
+**What a song is.** The athlete adds a song by uploading an audio file or pasting a
+YouTube link. Either way the service stores a private copy for that athlete, and the song
+becomes `{provider: "upload", mapId: <sha256 of the file>}`. Charts are cached by that
+hash, so two athletes with the same file share one set of charts. Every new song uses one
+of today's new-song picks, like any other first pick.
+
+All routes need sign-in (`401 unauthenticated` otherwise). Adding songs and making
+playlists needs AeroBeat Premium (`403 forbidden_tier` for free).
+
+| Route | Body | Returns |
+| :--- | :--- | :--- |
+| `PUT /v1/me/rights` | `{accepted: true}` | `{rightsAcceptedAt}`: the account-level "I have the rights to what I upload" promise |
+| `GET /v1/music` | — | `{tier, limits, usage: {songs, bytes}, rightsAcceptedAt, songs, playlists, sharedWithMe}` |
+| `POST /v1/music/uploads` | `{sha256, bytes, ext, title?, artist?, attest: true}` | `201 {sha, uploadUrl, method: "PUT", headers, expiresIn: 3600, bytes}` |
+| `POST /v1/music/uploads/:sha/complete` | — | The song, usually `state: "generating"` |
+| `POST /v1/music/youtube` | `{url, title?, artist?, attest: true}` | `202 {youtubeId, state: "fetching"}`, or `201` with the song if the audio is already fetched |
+| `POST /v1/music/:sha/retry` | — | The song, back to `generating` after a `failed` state. Uses no new daily pick |
+| `DELETE /v1/music/:sha` | — | `{removed}`. Deletes the copy and drops the song from the athlete's playlists. Also cancels a pending YouTube link by its video id |
+| `POST /v1/music/playlists` | `{title, songs: [{provider, mapId}]}` | `201` playlist `{id, owner, title, songs, shares, createdAt, updatedAt}` |
+| `PUT /v1/music/playlists/:id` | `{title?, songs?}` | The playlist |
+| `DELETE /v1/music/playlists/:id` | — | `{deleted}`; friends lose access |
+| `PUT /v1/music/playlists/:id/shares` | `{friends: [athleteId]}` | The playlist. The list replaces the previous one; each new friend gets an inbox message |
+| `GET /v1/music/shared/:owner/:id` | — | A playlist a friend shared with this athlete |
+
+**Uploading a file.** 1) `POST /v1/music/uploads` with the file's SHA-256, exact size and
+extension (`mp3`, `m4a`, `ogg`, `flac`, `wav`, `webm`). 2) `PUT` the raw bytes to
+`uploadUrl` with the returned headers. The URL only accepts that exact size and expires in
+an hour. 3) `POST …/uploads/:sha/complete`. The service checks the hash and that the file
+is real audio, then queues chart generation. A mismatch deletes the upload and returns
+`400 invalid_request`. An upload never completed frees its slot after an hour.
+
+**A song in the list** looks like `{sha, song: "upload:<sha>", provider: "upload", mapId,
+title, artist, bytes, source: "file" | "youtube", youtubeId?, state, error?, addedAt,
+attestedAt}`. `state` is `generating`, `ready`, `failed`, `removed` (after a copyright
+notice, with `removed: {reason, noticeId, at}`) or `missing` (restored after a
+counter-notice; add the file again). A pending YouTube link appears as `{youtubeId, title,
+state: "fetching" | "failed", error?, addedAt}`. `GET /v1/music` refreshes these states,
+so the game polls it while songs are generating.
+
+**Playlists.** A song may be one of the athlete's own uploads or any song already in
+their library (picked). Playlists can be shared only with friends, of any tier. A friend
+plays the owner's copy of each uploaded song, and doesn't need their own.
+
+**Playing the audio.** `GET /v1/maps/upload/:sha/audio` redirects (`302`) to a short-lived
+URL for the athlete's own copy, or for a sharing friend's copy. Add `?as=url` to get
+`200 {url, expiresIn: 3600}` instead. Without a copy to play: `403 forbidden_tier`, or
+`410 taken_down` if the song was removed after a copyright notice. The charts download
+the usual way from `GET /v1/maps/upload/:sha/package`.
+
+**Limits** are server settings (`/v1/admin/settings`), per tier where shown:
+
+| Setting | Free | Paid | Admin |
+| :--- | :--- | :--- | :--- |
+| `music.<tier>.maxSongs` | 0 | 500 | 100,000 |
+| `music.<tier>.maxBytes` (library total) | 0 | 3 GB | 1 TB |
+| `music.<tier>.maxPlaylists` | 0 | 50 | 1,000 |
+| `music.<tier>.maxShareFriends` (per playlist) | 0 | 25 | 100 |
+| `music.maxPlaylistSongs` | 100 | 100 | 100 |
+| `music.maxFileBytes` (one file) | 64 MB | 64 MB | 64 MB |
+
+YouTube links also count against the hourly YouTube limit (`429 rate_limited`).
+
+**Errors.**
+
+| Status | Code | When |
+| :--- | :--- | :--- |
+| `400` | `invalid_request` | Bad hash, size, type or link; `attest` not `true`; the uploaded file does not match its hash or is not audio; sharing with someone who isn't a friend |
+| `403` | `forbidden_tier` | Free tier; or playing audio without a copy |
+| `403` | `uploads_disabled` | The account has reached the copyright strike limit (see [DMCA](#admin-copyright-notices-dmca)) |
+| `404` | `provider_not_found` | No such song, upload or playlist; `complete` before the file arrived |
+| `409` | `input_stale` | The song or YouTube link is already in the library |
+| `410` | `taken_down` | The file or video was removed after a copyright notice and can't be added again or played |
+| `422` | `audio_unavailable` | `retry` when the stored file is gone; remove and add it again |
+| `429` | `quota_exhausted` | Library full (songs or bytes), today's new-song picks used, too many playlists, songs or shared friends |
+| `429` | `rate_limited` | Too many YouTube links this hour |
+
 ### Inbox
 
 - **`GET /v1/inbox`** (signed in): returns `{items: [{id, kind, title, body, link?, at, read}], unread}`, newest first.
@@ -948,6 +1030,7 @@ matching on codes.
 | `unauthenticated` | 401 | no | A signed-in route (picks, library, activity, rating, captures, prefs, friends, notify) called without a valid token; also an expired refresh token |
 | `forbidden_tier` | 403 | no | Not included in the tier: free picking outside the daily, archive, For You, stats, rating history, trends, or a package download without an entitlement. Also a capture upload after the athlete opted out, and a non-admin on an admin route |
 | `age_required` | 403 | no | A friends or notification route before the athlete answered the age step |
+| `uploads_disabled` | 403 | no | My Music: adding a song after the account reached the copyright strike limit |
 | `authorization_pending` | 400 | yes | Device sign-in: the code is not approved yet; keep polling |
 | `slow_down` | 429 | yes | Device sign-in: polling too fast; wait 5 s longer |
 | `expired_token` | 400 | no | Device sign-in: the device code expired or was already used |
