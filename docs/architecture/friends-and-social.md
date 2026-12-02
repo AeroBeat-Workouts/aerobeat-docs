@@ -4,7 +4,7 @@ AeroBeat's social features are built for **encouragement, not ranking**. Friends
 other's workouts, streaks, weekly minutes and playlist bests, and cheer each other with emoji.
 There are no ranked boards, no position numbers and no global top-athletes list.
 
-This page describes the feature as of **2026-12-01**. It covers friend requests, what friends
+This page describes the feature as of **2026-12-02**. It covers friend requests, what friends
 see, the feed and reactions, notifications, the referral reward, community totals, and privacy.
 
 ## Status at a glance
@@ -26,7 +26,7 @@ Each part is marked with one of three states:
 | Trend charts data (paid) | Built (server) |
 | Notification settings, SMS opt-in with consent proof, quiet hours, caps, email unsubscribe | Built (server), **sending switched off** |
 | Friends and notification calls in the `aerobeat-web-api` client | Built (client library), not yet called by the game |
-| Finished-playlist event from the game (needed for playlist bests) | Planned: the server accepts it; the game sends only song events today |
+| Finished-playlist event from the game (needed for playlist bests) | Planned for game 0.1.1: the server accepts it; the game sends a playlist event only at the start |
 | Two-sided referral (friend's trial, inviter's credit, nightly job) | Built (server) |
 | Community totals, 50-athlete country floor, country opt-out | Built (server) |
 | "Show my country" switch in Settings → Privacy | In game (menu integration work) |
@@ -321,21 +321,13 @@ accepted friends see an athlete's activity.
 
 ## Where the plan and the code differ
 
-As of 2026-12-01 (bsgen-service `4084f9a`, friends plan in aerobeat-web-assembly `8610431`).
-The plan's section 12a lists the differences that were fixed or accepted. These remain:
+As of 2026-12-02 (bsgen-service `4084f9a`, friends plan in aerobeat-web-assembly `1cfb491`). The plan's route table now matches the code, including trends (weekly minutes, songs and points), community totals (`?window=&playlist=&song=&region=`, refreshed hourly) and notification settings at `/v1/notify/me`. Section 12a of the plan lists what was fixed or accepted. One difference remains:
 
-1. **Finished playlist event:** the plan says the game sends a second `playlist_play` when a
-   playlist finishes. The server accepts it, but the game does not send it yet, so playlist
-   bests stay empty.
-2. **Trends:** the plan's route list includes the athlete score; the code returns weekly
-   minutes, songs and points only.
-3. **Community totals:** the plan's route list uses `?scope=` and a 5-minute cache. The code
-   uses `?window=&playlist=&song=&region=` and refreshes hourly.
-4. **Notification settings route:** the plan puts them in `GET/PUT /v1/friends/me`; the code
-   has them at `/v1/notify/me`.
-Fixed in bsgen-service `4084f9a`: self-service delete now removes unexpired invite links, and
-email will not send until the setting `notify.postalAddress` (the company's postal address,
-required by US CAN-SPAM rules) is filled in for the footer.
+1. **Finished playlist event:** the plan says the game sends a second `playlist_play`, with `completed: true`, when a playlist finishes. The server accepts it, but the game sends `playlist_play` only when a playlist starts, so playlist bests stay empty. It is queued for game release 0.1.1.
+
+Also outside the route table, plan section 9 still describes trend charts with the athlete score; the route returns minutes, songs and points only.
+
+Fixed in bsgen-service `4084f9a`: self-service delete now removes unexpired invite links, and email will not send until the setting `notify.postalAddress` (the company's postal address, required by US CAN-SPAM rules) is filled in for the footer. The plan now lists Derrick's set-up steps before email and SMS can be turned on: an Amazon SES domain identity with DKIM records, SES production access, the postal address setting, a registered toll-free SMS number, and then an agent wiring the providers and turning sending on.
 
 ## Sources
 

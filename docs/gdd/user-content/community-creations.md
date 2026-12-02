@@ -44,7 +44,7 @@ Songs reached through a playlist are free to play. Details: [Playlists and curat
 
 A **theme** is a swappable 3D place for the menu: sky, ground, scenery and the look of the buttons. Each theme is its own repo.
 
-- **Built, not live:** three themes (Frutiger Aqua, Frutiger Aero, Winter Holidays) on the `menu-integration` branch. A playlist can carry a theme, and paid athletes can pick their own. Try them on the [review site](https://www.aerobeat-workouts.com/review/integration/).
+- **Built, not live:** two themes (Frutiger Aqua and Frutiger Aero) in the menu integration build, the 0.1.0 release candidate (not released as of 2026-12-02). Winter Holidays and New Year's are built in their own repos but not in any game build yet. A playlist can carry a theme, and paid athletes can pick their own. Try them on the [review site](https://www.aerobeat-workouts.com/review/integration/).
 - **Planned:** the **theme kit** (a manifest format, checks and reusable parts) aims for four new themes a week from January 2027. Themes are made by AeroBeat, not by athletes.
 
 Details: [Menu themes and the theme kit](../../architecture/themes-and-theme-kit.md) and [Art direction](../art/overview.md).

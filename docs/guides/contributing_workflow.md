@@ -76,14 +76,14 @@ Unit tests are not enough on their own. Any change a person can see or do needs 
 
 AeroBeat does not merge pull requests into `main`. `main` holds what is released, or about to be.
 
-**Policy from 0.1.0** (approved 2026-12-01; most of its tooling is not built yet):
+**Policy from 0.1.0** (approved 2026-12-01; its tooling is built on `main`):
 
 1. The Release Lead (the agent session that owns releases) keeps a candidate branch, `release/<version>`.
 2. At a freeze, proven topic branches **fast-forward** into the candidate. There are no merge commits, so rebase your branch onto the candidate if it has moved.
 3. The candidate must pass the release gates, a staging run under `/review/` and Derrick's approval.
 4. At freeze, each repo's `main` fast-forwards to the released commits.
 
-No release has used this yet. The first will be **0.1.0**.
+As of 2026-12-02 no release has been published this way. The first, **0.1.0**, has a candidate branch (`release/0.1.0`) that has not yet passed its gates.
 
 **How it works today (0.0.x):** releases up to the live 0.0.158 were cut from `main` of `aerobeat-web-assembly`, then built, signed and deployed by script. Derrick approves each publication. Details: [Release process](../operations/release-process.md#how-a-00x-release-ships-today).
 

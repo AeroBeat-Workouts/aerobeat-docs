@@ -2,7 +2,7 @@
 
 AeroBeat is a browser game. It ships as one web component, `<aero-game>`, built from small JavaScript packages. A separate service on AWS generates charts, serves daily playlists and handles accounts.
 
-This page describes the live game (version 0.0.158) and then what is built but not yet live. Facts are as of 2026-12-01. For a one-page map of what is live and who owns what, see [AeroBeat status](status-2026-11.md).
+This page describes the live game (version 0.0.158) and then what is built but not yet live. Facts are as of 2026-12-02. For a one-page map of what is live and who owns what, see [AeroBeat status](status-2026-11.md).
 
 ## At a glance
 
@@ -88,16 +88,16 @@ Details:
 
 ## Built, not yet live
 
-These parts are real code, but the live game (0.0.158) does not include them yet. Each will reach athletes through the release process; the first release under it is planned as **0.1.0**.
+These parts are real code, but the live game (0.0.158) does not include them yet. Each will reach athletes through the release process. The first release under it, **0.1.0**, is a candidate that has not been released as of 2026-12-02.
 
 | Part | Where it is | What it does | Read more |
 | :--- | :--- | :--- | :--- |
 | 3D menu in the real game | `aerobeat-web-assembly`, branch `menu-integration`; review build at [/review/integration/](https://www.aerobeat-workouts.com/review/integration/) | The 3D menu becomes the front door. It loads the daily playlist from the API, plays its songs in order, and accepts mouse, touch, webcam wrists and VR controllers. In VR, one session goes from menu to song. | [Themes and theme kit](themes-and-theme-kit.md) |
-| Menu themes | `aerobeat-theme-frutiger-aero`, `aerobeat-theme-frutiger-aqua`, `aerobeat-theme-winter-holidays` | Swappable looks for the menu. The theme kit plan aims for four new themes a week from January. | [Themes and theme kit](themes-and-theme-kit.md) |
+| Menu themes | `aerobeat-theme-frutiger-aero`, `aerobeat-theme-frutiger-aqua` (both in the menu integration build), `aerobeat-theme-winter-holidays`, `aerobeat-theme-new-years` (not in a game build yet) | Swappable looks for the menu. The theme kit plan aims for four new themes a week from January. | [Themes and theme kit](themes-and-theme-kit.md) |
 | VR gameplay | `aerobeat-web-assembly` `main` (not released) | Play Flow and Boxing on a Quest with controllers or tracked hands, without a camera. | [VR and webcam input](vr-and-webcam-input.md) |
-| Athlete score | Rating code in `aerobeat-web-gameplay`; API live | The game picks and switches charts from the athlete's rating, so there is no difficulty menu. Game wiring is the next slice. | [Athlete score](athlete-score.md) |
+| Athlete score | Rating code in `aerobeat-web-gameplay`; game wiring on `aerobeat-web-assembly` `main`; API live | The game picks and switches charts from the athlete's rating, so there is no difficulty menu. The level indicator and end-of-song card are still planned. | [Athlete score](athlete-score.md) |
 | Daily playlists in the game | Server live; game reads the daily on `menu-integration` only | A free daily playlist for everyone; archive, For You and a song library for paid athletes. | [Playlists and curation](playlists-and-curation.md) |
-| Sign-in and payment in the game | `aerobeat-web-api`, `aerobeat-web-vendor-cognito` | Sign-in button, Subscribe and Manage billing. | [Account, Identity, and Entitlements](account-identity-and-entitlements.md) |
+| Sign-in and payment in the game | `aerobeat-web-api`, `aerobeat-web-vendor-cognito`; sign-in on `menu-integration` | Sign-in in 2D and in VR is built. Subscribe and Manage billing are not built in the game. | [Account, Identity, and Entitlements](account-identity-and-entitlements.md) |
 
 How work is proven and shipped: [Verification standard](../operations/verification-standard.md) and [Release process](../operations/release-process.md).
 

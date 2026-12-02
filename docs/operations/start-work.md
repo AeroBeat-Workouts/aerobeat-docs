@@ -64,7 +64,7 @@ Do these in order before changing anything.
 | `main` | What is released, or about to be. Each repo's `main` fast-forwards to the frozen release at freeze time. |
 | Topic branches | Where work lands, for example `theme-kit-verbs` or `fix/flow-arrow-direction`. One topic per branch. |
 | `menu-integration` | The `aerobeat-web-assembly` branch that wires the new 3D menu and themes into the real game. Checked out separately at `aerobeat-web-assembly-menu-integration`. It becomes `main` only through a release candidate, and only when Derrick approves the switch. |
-| `release/<version>` | A release candidate, owned by the Release Lead. Topic branches fast-forward into it, with no merge commits. The tooling exists on `main` since 2026-12-01, but no release has been published with it yet; the first will be `0.1.0`. |
+| `release/<version>` | A release candidate, owned by the Release Lead. Topic branches fast-forward into it, with no merge commits. The tooling exists on `main` since 2026-12-01. As of 2026-12-02 the only one is `release/0.1.0`, a candidate that has not been released. |
 
 There are no long-lived release branches.
 

@@ -1,11 +1,11 @@
 # Release Process
 
-This page explains how an AeroBeat game build reaches the public site, how to check it and how to roll it back. Facts are as of 2026-12-01.
+This page explains how an AeroBeat game build reaches the public site, how to check it and how to roll it back. Facts are as of 2026-12-02 (07:30 ET).
 
 There are two processes right now:
 
 - **Today (0.0.x):** a signed build is copied to the site by one deploy script. The live game at the site root is **0.0.158**. This is what actually runs, and what you use in an emergency.
-- **New process (from 0.1.0):** Derrick approved a release process on 2026-12-01. It adds semantic versions, candidate branches, fixed freezes, staging, a human gate and immutable kept releases. Its first slice of tooling landed on `aerobeat-web-assembly` `main` on the evening of 2026-12-01 (see [Release tooling status](#release-tooling-status)). **No release has been published with it yet.** The first, 0.1.0, is described in [The 0.1.0 proposal](#the-010-proposal).
+- **New process (from 0.1.0):** Derrick approved a release process on 2026-12-01. It adds semantic versions, candidate branches, fixed freezes, staging, a human gate and immutable kept releases. Its first slice of tooling landed on `aerobeat-web-assembly` `main` on the evening of 2026-12-01 (see [Release tooling status](#release-tooling-status)). **No release has been published with it yet.** The first, 0.1.0, is a frozen candidate that has not passed its gates or been published; see [Release 0.1.0](#release-010).
 
 Both are described below. Read [Verification Standard](verification-standard.md) first if you are about to ship anything. It sets the end-to-end test and golden rules that every release gate depends on.
 
@@ -261,20 +261,25 @@ Three further rules feed the gates:
 
 ## Release tooling status
 
-As of the evening of 2026-12-01, the first slice of tooling is merged into `aerobeat-web-assembly` `main`. Plan: `.plans/2026-12-01-release-tooling.md`, epic Bead `aerobeat-web-assembly-otnf`, owned by the Release Lead (session-4c3a4f76). It has been run locally but has not yet published a release.
+As of 2026-12-02, the first slice of tooling is merged into `aerobeat-web-assembly` `main`. Plan: `.plans/2026-12-01-release-tooling.md`, epic Bead `aerobeat-web-assembly-otnf`, owned by the Release Lead (session-4c3a4f76). It has been run locally against the 0.1.0 candidate but has not yet published a release. The plan's progress log was last updated at the 19:58 ET checkpoint on 2026-12-01; it does not yet record the candidate cut or any gate result after that.
 
 | Piece | File | State on `main` |
 | :--- | :--- | :--- |
 | Version scheme | `scripts/release/version.js` | **Landed.** `package.json` is `0.1.0`. `version:patch` and the stale meta tag are gone. The build writes `version.json`. Bump with `node scripts/release/version.js bump minor\|patch`. |
-| Candidate and tuple | `scripts/release/tuple.js`, `releases/<version>/tuple.json` | **Landed.** `candidate`, `write`, `pin` (re-pins `release-fingerprint.js` to the tuple), `verify` and `freeze`. Dry run unless `--apply`. No 0.1.0 tuple is committed yet. |
+| Candidate and tuple | `scripts/release/tuple.js`, `releases/<version>/tuple.json` | **Landed.** `candidate`, `write`, `pin` (re-pins `release-fingerprint.js` to the tuple), `verify` and `freeze`. Dry run unless `--apply`. The 0.1.0 tuple is committed on branch `release/0.1.0`, not on `main`. |
 | Regression fixtures | `releases/fixtures.json` | **Landed.** BeatSaver maps pinned by version hash. The short and long maps were replaced with `238a` and `16894` because the first choices were not in the AeroBeat API package cache. |
 | Gates | `scripts/release/gates.mjs --version=<v> [--url=<deployed>]` | **Landed.** Repo checks, build, E2E suites on the fixtures (including the athlete score adaptive and struggle journeys), golden diffs at 5%, performance. Report under `.tmp/release-gates/<v>/`. |
 | Performance | `scripts/release/perf-release.mjs`, `releases/perf-baseline.json` | **Landed.** The 0.1.0 baseline was recorded on 2026-12-01 with software rendering. The real gate is "no more than 20% worse than the last release". The absolute ceilings are generous (frame p95 250 ms) because a headless software renderer is not a Quest. |
 | Publish | `scripts/release/publish.sh` | **Landed.** Subcommands `stage` (to `/review/release/<v>/`), `release` (`/review/latest/` + `/releases/<v>/` + GitHub Release), `verify`, `promote-stable` (needs `--stable-approved`) and `verify-stable`. Rollback is `promote-stable` of an older version. Dry run unless `--apply`. |
-| Release notes | `releases/0.1.0/notes.md`, `scripts/release/notes.js` | **Draft** for 0.1.0 (player-facing). |
+| Release notes | `releases/0.1.0/notes.md`, `scripts/release/notes.js` | **Written** for 0.1.0 on `release/0.1.0` (player-facing; see [Release 0.1.0](#release-010)). |
 | Freeze checklist | `docs/release-checklist.md` | **Landed.** Summarised below. |
 
-A local rehearsal on the `menu-integration` branch passed the build, fixtures, API playlist, API song, VR visual test and playlist review gates. The integration E2E passed 89 of 90 steps; the failures were in playlist advance and page load under machine load.
+A local rehearsal on the `menu-integration` branch (commit `8ddca59`, evening of 2026-12-01) passed the build, fixtures, API playlist, API song, VR visual test and playlist review gates. The integration E2E passed 89 of 90 steps. Gate runs against the actual 0.1.0 candidate are described under [Release 0.1.0](#release-010).
+
+**Test hooks the gates rely on.** The athlete score work removed the Difficulty select from the game, so automated runs can no longer pick a chart by clicking. Two test-only hooks replace it. Athletes never see either; no menu control sets them.
+
+- **`forcedDifficultyPackageId`** (on `main` since `70f8db9`, 2026-12-01): set it on the `<aero-game>` element to a library package ID, and Play uses exactly that chart with adaptive difficulty off. The playlist review E2E (`scripts/e2e-playlist-review.mjs`) uses it to force each chart and checks that the right package is playing (`main` `db8605e`, 2026-12-02). On older builds it falls back to the library select. The VR review E2E has a `--journey=forced` for it.
+- **Chart override** (`?chart=<difficulty>` or `element.setChartOverride('Hard')`): forces the starting chart by difficulty name, with no live switch, no rating change and no `song_play` posted. It was committed as `1b8e4cd` (2026-12-01 22:02 ET, Bead `aerobeat-web-assembly-3r8t.4`, E2E `--journey=chart-override`) on a local branch named `athlete-chart-override`. As of 2026-12-02 07:20 ET that branch no longer exists locally, it is not on GitHub, and the commit is not on `main`, `menu-integration` or `release/0.1.0`. Treat it as **not landed**.
 
 ### Freeze checklist
 
@@ -293,40 +298,95 @@ Stable is separate: after Derrick approves, `publish.sh promote-stable <v> --app
 - The root page's content security policy must match the `/review/` policy the build is tested under, before any stable promotion.
 - Sign-in on release paths: the hosted sign-in page can only return to registered pages. Release paths need the sign-in provider to carry a return path.
 
-## The 0.1.0 proposal
+## Release 0.1.0
 
-**Status: PROPOSED (2026-12-01).** Owner: the Release Lead (session-4c3a4f76). Source: `aerobeat-web-assembly/.plans/2026-12-01-release-0.1.0-proposal.md`. It needs Derrick's approval before the candidate is cut. See [Contradictions](#contradictions-found-on-2026-12-01) for a later note that says the Coordinator approved it.
+**State as of 2026-12-02 07:30 ET: frozen as a candidate, not released.** Nothing about 0.1.0 is public yet. The site root still serves 0.0.158.
 
-0.1.0 is the first release under the new process. It is the **menu integration build**: the shared 3D menu in front of the real game. It targets:
+| Step | State | Evidence |
+| :--- | :--- | :--- |
+| Contents approved | **Done** by the Coordinator, 2026-12-01 17:01 ET. Stable promotion still needs Derrick. | Proposal file on `main` (`7900758`) |
+| Candidate branch cut | **Done.** Branch `release/0.1.0` on GitHub. | First candidate `90a4cca` (2026-12-01 21:31 ET); re-cut as `11890c3` (07:07 ET) and `523da77` (07:20 ET) on 2026-12-02. The menu integration plan says the Release Lead re-cuts it for the **14:00 ET freeze** |
+| Tuple and notes written | **Done** on the candidate branch | `releases/0.1.0/tuple.json`, `releases/0.1.0/notes.md` |
+| Local gates | **Not passed.** Runs since 22:20 ET on 2026-12-01 each failed at least one required gate. A run on `11890c3` (07:07 ET) failed 4 of 117 integration steps. No gate run on the current head `523da77` had reported by 07:30 ET. | Reports under `aerobeat-web-assembly-release-tooling/.tmp/release-gates/0.1.0/` |
+| Staging (`/review/release/0.1.0/`) | **Not done.** The URL answers 403. | `curl` |
+| Release (`/review/latest/`, `/releases/0.1.0/`, GitHub Release `v0.1.0`) | **Not done.** Both URLs answer 403. No GitHub Release and no `v0.1.*` tag exist. | `gh release list -R AeroBeat-Workouts/aerobeat-web-assembly` prints nothing; `git ls-remote --tags` has no `v0.1` tag |
+| Stable (site root) | **Not planned for 0.1.0 yet.** The Coordinator's approval says no stable promotion. | Release tooling plan, 19:58 ET checkpoint |
+| Ticket board | **Not updated.** `scripts/ticket-board/releases.json` has empty `candidates`, `released` and `stable`. | `release/0.1.0` |
 
-- `/review/latest/`,
-- `/releases/0.1.0/` (immutable),
-- a GitHub Release `v0.1.0` on `aerobeat-web-assembly`.
+### What the candidate contains
 
-**The site root keeps serving today's game (0.0.15x)** until Derrick and the Coordinator choose to promote 0.1.0 to stable.
+0.1.0 is the **menu integration build**: the shared 3D menu in front of the real game. The candidate merges `menu-integration` (`7b54b1a` in the third cut, `523da77`) with `main` (`3190138`).
 
-Proposed contents:
+The tuple pins 18 component packages. The assembly commit it records is `5bf2c26` on `release/0.1.0`. The component pins have not changed since the first cut.
 
-1. **New menu front door** (branch `menu-integration`): home with playlists and recommendations, previews, Library, More → Settings. Mouse, touch, webcam wrists and VR. One VR session from menu to song and back. See [Menu Design](../architecture/menu-design.md) for what the menu does today.
-2. **API playlists:** the playlist of the day from the AeroBeat API, API song packages for entitled athletes, BeatSaver fallback for guests.
-3. **Playlist runs:** Play runs the whole playlist, with a results screen after each run.
-4. **VR fixes** already on the renderer and gameplay `main`: hosted VR play inside the menu scene, spawn-hitch prewarm, camera-free Play in VR, Boxing in VR without knee strikes.
-5. **Both themes:** frutiger-aqua (renamed from helvetica-aqua) and frutiger-aero 0.3.0, at their pinned release commits.
+| Package | Version | Commit |
+| :--- | :--- | :--- |
+| `@aerobeat/theme-frutiger-aero` | 0.3.0 | `9b5f2a1` |
+| `@aerobeat/theme-frutiger-aqua` | 0.1.0 | `39234ac` |
+| `@aerobeat/web-api` | 0.1.0 | `3789129` |
+| `@aerobeat/web-audio` | 0.0.0 | `c74fcb0` |
+| `@aerobeat/web-content` | 0.1.0 | `7e43a13` |
+| `@aerobeat/web-content-authoring` | 0.1.0 | `d56c0a0` |
+| `@aerobeat/web-contracts` | 0.1.0 | `9dc36c1` |
+| `@aerobeat/web-cv` | 0.0.0 | `c76057d` |
+| `@aerobeat/web-gameplay` | 0.1.0 | `8b371ab` |
+| `@aerobeat/web-hash` | 0.1.0 | `60de87b` |
+| `@aerobeat/web-input` | 0.1.0 | `77f52d3` |
+| `@aerobeat/web-renderer` | 0.0.0 | `c0a94f3` |
+| `@aerobeat/web-style` | 0.0.0 | `c6f11dc` |
+| `@aerobeat/web-ui` | 0.1.0 | `efa45a6` |
+| `@aerobeat/web-vendor-beatsaver` | 0.1.0 | `4c5d08d` |
+| `@aerobeat/web-vendor-cognito` | 0.1.0 | `646e858` |
+| `@aerobeat/web-vendor-mediapipe` | 0.0.0 | `8514747` |
+| `@aerobeat/web-video` | 0.0.0 | `eb48431` |
 
-Not in 0.1.0 (next minor), unless their Leads land and prove them before the freeze: athlete score and difficulty controller UI, the theme kit, the gameplay HUD proposal, the winter-holidays theme, and the boxing map research outcomes.
+The menu integration Lead's hand-off (2026-12-01 21:19 ET) lists what is in it: sign-in in 2D and by device code in VR; tier gating and the paid theme picker; Capture Data and Privacy settings; the game posting `song_play` for signed-in athletes; the API daily playlist with a BeatSaver fallback; playlist advance, flat and in one VR session; and the ShadowBoxr research item behind `?research=1`. Adaptive difficulty (the athlete score picking the chart) is in it too, because `main` is merged.
 
-What has to happen first:
+### Player notes (`releases/0.1.0/notes.md`)
 
-- `menu-integration` slice 2 finishes and is proven, with its E2E green on the built page.
-- The theme rename (helvetica-aqua → frutiger-aqua) is in the integration build's dependencies and pins.
-- Derrick accepts the integration goldens at the human gate. They are still candidates.
+What's new:
 
-Decisions the proposal asks for:
+- A new 3D menu: pick a playlist or song from the home screen and play it, with a results screen when the run ends.
+- Two menu themes, Frutiger Aqua and Frutiger Aero. Switch in More → Settings; your choice is remembered.
+- Playlist of the day from AeroBeat, plus curated playlists from BeatSaver. Play runs the whole playlist, one song after another.
+- Your downloaded songs appear in Library and play from there.
+- Control the menu with mouse, touch, your webcam (raise your wrists) or a VR headset.
+- In VR, you go from the menu into a song and back without leaving VR.
+- Smoother VR play: fewer hitches when notes appear.
+- Difficulty now adapts to you automatically.
+- Paid athletes can pick their menu theme.
+- Sign in on the computer, or in VR with a short code or QR code.
 
-1. Approve the contents (or add or remove items).
-2. Approve the freeze times 06:00 / 14:00 / 22:00 ET, and which freeze 0.1.0 targets.
-3. Keep a copy of today's live root as `/releases/0.0.158/` as a rollback target. Recommended: yes. (The copy has since been made.)
-4. Later and separately: when to promote 0.1.0 to stable.
+Known issues:
+
+- VR has been tested on an emulated headset; please report anything odd on a real Quest.
+- "Play in this playlist's theme" is remembered per playlist, not once for you.
+- The menu still works with the mouse alone; webcam or VR will be required in a later version.
+- In 2D, songs still open in their own view rather than inside the menu's scene.
+- The first song can take a few seconds to download and prepare.
+
+### Gate results so far (local, not published)
+
+- **Rehearsal on `menu-integration` `8ddca59`** (23:49 ET, 2026-12-01): VR visual test 119/119, playlist review short, long and API song all PASS, integration with the API 12/12 and 4/4. Integration E2E 89/90.
+- **Candidate `90a4cca`** (02:31 ET, 2026-12-02): integration E2E 125/129. It failed the webcam Play step (the menu camera stopped), two sign-in steps after switching to a free athlete, and one golden. Unit tests failed, and the tuple check found the assembly commit had drifted from the pin. A later checks-only run (02:42 ET) passed the tuple check, but unit tests failed again because npm could not write its cache (a read-only file system error in the run's sandbox, not a test failure). Commit `3190138` gives the gates a writable npm cache.
+- **Theme review on `8ddca59`** (01:20 ET): failed one golden, `aqua-vr-hero-water`, at 5.34% against the 5% limit.
+- **Second cut `11890c3`** (07:07 ET): `41fc636` fixes the two sign-in failures and makes the webcam journey press Play again if the wrists moved the screen. Its local integration E2E failed 4 of 117 steps: BeatSaver answered 429 (too many requests) on two steps; the home screen now shows the real daily playlist, "December Kickoff", where the test expected an older list; and the `home-frutiger-aero` golden differed by 63% because it still showed the old Frutiger Aero panorama.
+- **Third cut `523da77`** (07:20 ET): `7b54b1a` re-records that golden for the V4d panorama (as a candidate) and teaches the home journey about the live daily. No gate report on this cut had appeared by 07:30 ET.
+
+The menu integration Lead also notes that pico's disk is 99% full and that heavy E2E and builds should run on a DGX Spark instead.
+
+### What is left before 0.1.0 is released
+
+1. All required gates pass on one candidate commit.
+2. `publish.sh stage 0.1.0 --apply`, then the public E2E on `/review/release/0.1.0/`.
+3. `publish.sh release 0.1.0 --apply` (publishes `/review/latest/`, `/releases/0.1.0/` and the GitHub Release `v0.1.0`), then `publish.sh verify 0.1.0 --apply`.
+4. `tuple.js freeze --apply` (fast-forwards `main` in each repo and tags), close the Beads, and update the ticket board ledger.
+
+Stable promotion to the site root is a later, separate decision for Derrick and the Coordinator.
+
+### Already queued for 0.1.1
+
+The menu integration plan lists: flat Play inside the menu's scene (branch `menu-integration-hosted-flat`), the playlist-theme toggle stored per athlete, requiring webcam or VR, the finished-playlist activity event, age and handle onboarding, and showing community totals.
 
 ## Ticket board
 
@@ -342,18 +402,22 @@ AeroBeat has no Jira. Work and known bugs are shown on a kanban board in **GitHu
 - **Sync:** `scripts/ticket-board/run-hourly.sh` runs `sync.py` once an hour from the ticket board Lead's session timer (pico has no cron).
 - **First sync (2026-12-01):** 249 cards across 6 repos (Ready 102, In progress 83, In review/QA 44, Backlog 20; 63 bugs). A second run made no changes. Archived repos are skipped. The theme repos, `aerobeat-web-api` and the bsgen service repos have no Beads yet, so they have no cards.
 
-## Contradictions found on 2026-12-01
+## Contradictions found (2026-12-01 and 2026-12-02)
 
-These are differences between the source plans and the code as of 20:40 ET. They are listed so the owners can settle them; this page follows the newest decision where one is clear.
+These are differences between the source plans and the code. They are listed so the owners can settle them; this page follows the newest decision where one is clear.
 
-- **0.1.0 status.** The proposal file says PROPOSED. The release tooling plan's 19:58 checkpoint says the Coordinator approved 0.1.0: `menu-integration` as of its 21:30 commit (proven work only), freeze at 22:00 ET, release to `/review/latest/`, `/releases/0.1.0/` and GitHub, and no stable promotion. The proposal file has not been updated to match.
+- **0.1.0 proposal status line.** The proposal file now says "APPROVED by the Coordinator", but the same line still says "Needs Derrick's approval before the candidate is cut". The candidate has been cut.
+- **No merge commits.** The policy says topic branches fast-forward into `release/<version>` with no merge commits. `release/0.1.0` was built with merge commits (`36fe55d`, `4aee12a`, `5c14c51`, `5bf2c26`).
+- **Tuple assembly commit.** Each cut's tuple records the assembly at the merge just before the commit that writes the tuple (third cut: `5bf2c26`, written in `523da77`).
+- **Release tooling plan is behind.** Its progress log stops at the 19:58 ET checkpoint on 2026-12-01 and still says "resume at ~21:30". It does not record the candidate cut, the gate failures or the second cut.
 - **Root promotion in the original draft.** The draft gates (step 6, "promote staging to the live site at the root") conflict with Decision 12. This page follows Decision 12: releasing does not touch the root.
 - **Fixed freezes.** The draft said "no fixed daily schedule yet"; Decision 3 says fixed times. The times are still marked proposed.
-- **Sign-in in 0.1.0.** The draft notes (`releases/0.1.0/notes.md`) say "Sign-in is not in this version yet". The `menu-integration` branch, which 0.1.0 is cut from, now has sign-in in 2D and device-code sign-in in VR.
-- **Adaptive difficulty.** The proposal lists the athlete score and difficulty controller as *not* in 0.1.0. The notes (commit `5e6c14c`) say "Difficulty now adapts to you automatically". The adaptive difficulty commit (`5f8faeb`) is on `main` but not yet merged into `menu-integration`.
-- **Theme switching in the notes.** The notes say anyone can switch themes in Settings. The build locks the theme picker for guests and free athletes.
-- **API playlists "in progress".** The proposal calls them in progress; the menu integration plan records them done and published (94/94 E2E on the published build).
 - **Stage target.** The release tooling plan says `stage` publishes to `/review/release/<v>/` **and** `/review/latest/`. The script and the checklist publish `/review/latest/` only at `release`. This page follows the script.
+- **Live page stamp.** The site root's `index.html` still carries the meta tag `aerobeat-release-proof` with `0.0.153`, while its script's build stamp says 0.0.158. The build stamp is the right one.
+
+- **Theme switching in the notes.** One bullet says "Switch in More → Settings" with no limit; a later bullet says "Paid athletes can pick their menu theme". The build locks the picker for guests and free athletes.
+
+Resolved since 2026-12-01: the notes now mention sign-in; adaptive difficulty is in the candidate, so the notes and the build agree; the API playlists are done.
 
 ## Related pages
 
@@ -386,11 +450,14 @@ These are differences between the source plans and the code as of 20:40 ET. They
 - aerobeat-web-assembly/.plans/2026-12-01-ticket-board.md (origin/main)
 - aerobeat-web-assembly/docs/release-checklist.md
 - aerobeat-web-assembly/scripts/release/publish.sh
-- aerobeat-web-assembly/releases/0.1.0/notes.md
+- aerobeat-web-assembly/releases/0.1.0/notes.md and tuple.json (branch `release/0.1.0`, `523da77`)
+- aerobeat-web-assembly/.plans/2026-12-01-menu-integration.md (0.1.0 hand-off, `96d2564`)
+- aerobeat-web-assembly-release-tooling/.tmp/release-gates/0.1.0/ (local gate reports)
+- `gh release list -R AeroBeat-Workouts/aerobeat-web-assembly`, `git ls-remote --tags`, and `curl` of /review/latest/, /releases/0.1.0/ and /review/release/0.1.0/ on 2026-12-02 07:07–07:30 ET
 - aerobeat-web-assembly/releases/perf-baseline.json
 - aerobeat-web-assembly/scripts/ticket-board/BOARD_README.md and releases.json
 - aerobeat-web-assembly-release-tooling/.plans/2026-12-01-release-tooling.md
-- Git log of aerobeat-web-assembly, menu-integration and aerobeat-website, 2026-12-01 14:00–20:40 ET
+- Git log of aerobeat-web-assembly, menu-integration and aerobeat-website, 2026-12-01 14:00 ET to 2026-12-02 07:30 ET
 - aerobeat-web-assembly-release-tooling/scripts/release-fingerprint.js
 - aerobeat-website/README.md
 - aerobeat-website/ops/deploy.sh

@@ -47,13 +47,13 @@ Emulated headsets render only about 15 frames per second in a headless browser. 
 
 ## Release performance gates
 
-From release 0.1.0, performance is a release gate (approved 2026-12-01). The tooling is **planned, not built yet**:
+From release 0.1.0, performance is a release gate (approved 2026-12-01). The tooling is **built** (`scripts/release/perf-release.mjs` in `aerobeat-web-assembly`, on `main` since 2026-12-01). It measures:
 
 - frame time on an emulated **Quest 2**;
 - load time to a ready menu;
 - JavaScript memory after a song.
 
-Each is compared with the previous release; a regression of more than 20% fails. Release 0.1.0 set the first baseline on 2026-12-01 (`releases/perf-baseline.json`). See [Release Process](../operations/release-process.md#release-tooling-status) and [Verification Standard](../operations/verification-standard.md#planned-additions).
+Each is compared with the previous release; a regression of more than 20% fails. Release 0.1.0 set the first baseline on 2026-12-01 (`releases/perf-baseline.json`), with software rendering, so it is not a real Quest number. See [Release Process](../operations/release-process.md#release-tooling-status) and [Verification Standard](../operations/verification-standard.md#release-gate-tooling).
 
 ## What to measure
 

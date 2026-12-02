@@ -2,9 +2,9 @@
 
 AeroBeat's new menu is a 3D place you stand in, not a flat screen. A **theme** decides what that place looks like: the sky, the ground, the glass the buttons are made of, and the small toys around you. Every theme shares the same screens, buttons and input rules. A theme only changes looks and motion.
 
-This page explains the shared menu runtime, the two contracts a theme must meet, how to build a new theme, and the themes that exist. All facts are as of 2026-12-01 unless dated otherwise.
+This page explains the shared menu runtime, the two contracts a theme must meet, how to build a new theme, and the themes that exist. All facts are as of 2026-12-02 unless dated otherwise.
 
-## Where things stand (2026-12-01)
+## Where things stand (2026-12-02)
 
 The menu and its themes are real code, but the production game does not use them yet. Read this table before trusting any other line on this page.
 
@@ -12,15 +12,15 @@ The menu and its themes are real code, but the production game does not use them
 | :--- | :--- | :--- |
 | Shared menu runtime (`createMenu`, theme registry, verbs `pop`/`draw`/`launch`) | `aerobeat-web-assembly/src/menu/`, branch `main` | Merged on `main`. Not wired into the live game. |
 | Menu theme contract `aerobeat/menu_theme` v2 | `aerobeat-web-contracts/src/menu-theme-contracts.js`, `main` | Merged on `main`. |
-| Theme kit contract `aerobeat/theme_kit` v1 (`theme.json`) | `aerobeat-web-contracts`, branch `theme-kit-schema` (local worktree `aerobeat-web-contracts-theme-kit`) | Pushed on its branch. **Not merged to `main`.** |
+| Theme kit contract `aerobeat/theme_kit` v1 (`theme.json`) | `aerobeat-web-contracts/src/theme-kit-contracts.js`, `main` (also branch `theme-kit-schema`) | Merged on `main` (contracts `9dc36c1` is the commit pinned for 0.1.0). |
 | Theme pipeline tools (Quest 2 frame gate, budget meter, checklist runner) | `aerobeat-web-assembly`, branch `theme-kit-pipeline`, folder `design/theme-pipeline/` | Pushed on its branch. **Not merged to `main`.** |
-| Menu inside the real game | `aerobeat-web-assembly`, branch `menu-integration` (worktree `aerobeat-web-assembly-menu-integration`), entry `integration.html` | Pushed on its branch. Merging to `main` is a later decision for Derrick. |
+| Menu inside the real game | `aerobeat-web-assembly`, branch `menu-integration` (worktree `aerobeat-web-assembly-menu-integration`), entry `integration.html` | Pushed on its branch. It is the content of the **0.1.0 release candidate** (branch `release/0.1.0`), which has not been released yet. Making it `main` is a later decision for Derrick. |
 | Menu review pages (theme demos, picker, 360°/VR copies) | https://www.aerobeat-workouts.com/review/ (for example `/review/theme-demo/index.html`, `/review/theme-demo/aqua-360/index.html`, `/review/theme-demo/aero-360/index.html`) | **Live**, review only. |
 | Integration review build (real game behind the 3D menu) | https://www.aerobeat-workouts.com/review/integration/ (build `d8ade8b` of `menu-integration`) | **Live**, review only. |
 | Production game (version 0.0.158) | https://www.aerobeat-workouts.com/ | Live. Still uses its old DOM menu, with no 3D menu or themes. |
-| Component gallery (reusable world-space parts Derrick approves one by one) | worktree `aerobeat-web-assembly-theme-kit-components`, `design/components/` | **Planned / in progress.** Files are uncommitted. |
+| Component gallery (reusable world-space parts Derrick approves one by one) | `aerobeat-web-assembly`, `design/components/` | **In progress.** On `main` and published at `/review/components/index.html`. |
 | Theme template repo `aerobeat-theme-template` | n/a | **Planned.** Use the copy recipe below instead. |
-| New Year's theme `aerobeat-theme-new-years` | n/a | **Planned** (target: live about 2026-12-28). |
+| New Year's theme `aerobeat-theme-new-years` | `aerobeat-theme-new-years`, `main` | **Built** (0.1.0, commit `56b37d7`, 2026-12-01), the second theme-kit pilot. Not in any game build or 0.1.0. Target: live about 2026-12-28. |
 
 "Live" for a theme in December 2026 means: inside the real game if the menu integration work lands in time, otherwise on the published review site attached to its playlist.
 
@@ -141,7 +141,7 @@ Version 1 used a camera-pinned `backdrop` slot. Version 2 replaced it with `envi
 
 ## Contract 2: the theme kit manifest (`theme.json`, `aerobeat/theme_kit` v1)
 
-> **Branch only.** This contract lives on branch `theme-kit-schema` of `aerobeat-web-contracts`, file `src/theme-kit-contracts.js`. It is not on `main` as of 2026-12-01.
+> This contract lives in `aerobeat-web-contracts`, file `src/theme-kit-contracts.js`. It was written on branch `theme-kit-schema` and is on `main` as of 2026-12-02.
 
 Each theme ships one plain JSON file, `theme.json`, next to its module. The client must decide whether it can run a theme before downloading it. Code cannot be inspected without loading it; JSON can. The client, the playlist service and the settings screen can all read it.
 
@@ -233,9 +233,10 @@ Tests: `test/menu-verbs.test.js` (in `npm run test:unit`) and `node scripts/prob
 
 | Theme (`id`) | Repo / package | Version (committed) | Menu style | Verbs | Kit manifest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Frutiger Aqua (`frutiger-aqua`), formerly Helvetica Aqua | GitHub `AeroBeat-Workouts/aerobeat-theme-frutiger-aqua`; local folder still `aerobeat-theme-helvetica-aqua`; package `@aerobeat/theme-frutiger-aqua` | 0.1.0, commit `b49b33f` (2026-12-01) | bubbles | `pop` | Fixture only (`test/fixtures/theme-kit/helvetica-aqua.json` on the contracts branch) |
-| Frutiger Aero (`frutiger-aero`) | `aerobeat-theme-frutiger-aero`, package `@aerobeat/theme-frutiger-aero` | 0.3.0, commit `89d4242` (2026-12-01) | panels | `pop` | Fixture only (`test/fixtures/theme-kit/frutiger-aero.json`) |
-| Winter Holidays (`winter-holidays`) | `aerobeat-theme-winter-holidays`, package `@aerobeat/theme-winter-holidays` | 0.1.0, commit `e143d19` (2026-12-01) | panels | `pop`, `draw` | Yes: `theme.json`, checked by `npm run check:kit` |
+| Frutiger Aqua (`frutiger-aqua`), formerly Helvetica Aqua | GitHub `AeroBeat-Workouts/aerobeat-theme-frutiger-aqua`; local folder `aerobeat-theme-frutiger-aqua` (the old `aerobeat-theme-helvetica-aqua` folder also remains); package `@aerobeat/theme-frutiger-aqua` | 0.1.0, commit `39234ac` (2026-12-01) | bubbles | `pop`, `spin` (declared) | Yes: `theme.json` |
+| Frutiger Aero (`frutiger-aero`) | `aerobeat-theme-frutiger-aero`, package `@aerobeat/theme-frutiger-aero` | 0.3.0, commit `9b5f2a1` (2026-12-01) | panels | `pop` | Fixture only (`test/fixtures/theme-kit/frutiger-aero.json`) |
+| Winter Holidays (`winter-holidays`) | `aerobeat-theme-winter-holidays`, package `@aerobeat/theme-winter-holidays` | 0.1.0, commit `1a52177` (2026-12-01) | panels | `pop`, `draw` | Yes: `theme.json`, checked by `npm run check:kit` |
+| New Year's (`new-years`) | `aerobeat-theme-new-years`, package `@aerobeat/theme-new-years` | 0.1.0, commit `56b37d7` (2026-12-01) | bubbles | `pop`, `launch` | Yes: `theme.json` |
 
 ### Frutiger Aqua (formerly Helvetica Aqua)
 
@@ -244,7 +245,7 @@ A bright shallow sea under a cumulus sky, with clear glass targets. The hero is 
 - Renamed on 2026-12-01 because Helvetica is a paid font name. The font is "Aqua Sans": TeX Gyre Heros renamed, GUST Font License. No Helvetica font ships.
 - Sky: Poly Haven "Kloofendal 48d Partly Cloudy (Pure Sky)", CC0.
 - In VR each target is scaled so its water line meets the real sea (y = 0) at the same angular size (`applyMode` in `src/index.js`).
-- The `menu-integration` branch still pins the pre-rename commit `1293147` under the old id `helvetica-aqua`.
+- The `menu-integration` branch and the 0.1.0 candidate pin commit `39234ac` under the new id `frutiger-aqua`.
 
 ### Frutiger Aero
 
@@ -252,20 +253,24 @@ A sunny 2000s "Vista wallpaper" shore: meadow, turquoise lagoon, glass tower, a 
 
 - Version 0.2.0 (2026-11-30) replaced bubbles and pods with frosted panels and retired the terrarium orb and splat.
 - Version 0.3.0 (2026-12-01) improved panel text contrast and the glass edge.
-- Committed `PANORAMA` is candidate A (`assets/sky/frutiger-aero-360-A.jpg`). The working tree has uncommitted changes that switch to the V4 panorama and add a moving monorail train (`src/monorail.js`, `npm run test:train`). Treat V4 and the train as not landed until committed.
-- The `menu-integration` branch pins commit `1c7a972` (version 0.2.0).
+- **Panorama V4d**, approved by Derrick (`assets/sky/frutiger-aero-360-V4d.jpg`, commit `5f2ec32`). It is V4 with the wrap seam redone, a cumulus sky above 22° and a stray "ghost" tower removed. The lagoon fish are gone: themes have no humans or animals.
+- **A moving monorail train** (`src/monorail.js`, `npm run test:train`, commits `1d0a2ec` and `5f2ec32`): a white three-car train crosses the painted bridge every half minute. It is a flat side-view picture (`assets/train/train.png`) that follows the measured deck, so it does not stretch or bend. With reduced motion it waits at the station.
+- **Quest 2 fill cost** (commit `3d6e5b8`): the emulated Quest 2 gate measured 15.1–15.5 ms p95 against the 13.9 ms budget, all GPU fill. The sky and the floor now use separate shaders, so floor pixels are no longer shaded twice, and the floor, water and glass panels only compute what they show. A local software-rendering proxy measured 37–49% less time per view. That is a ratio, not a Quest number; the real-GPU Quest 2 gate has not been re-run.
+- **Goldens** re-captured on V4d with the train and the cheaper floor (commit `9b5f2a1`): 22 states, flat and VR facing north, status **candidate** (not yet accepted by Derrick), software rendering. The assembly's three Frutiger Aero review goldens (`aero-flat-home`, `aero-vr-north`, `picker-frutiger-aero`) were re-recorded to match (`aerobeat-web-assembly` `ba52739`), also as candidates.
+- The integration build now copies theme PNG files, because the train loads `assets/train/train.png` at run time. Without it the page failed to start in Frutiger Aero (`aerobeat-web-assembly` `d7c7be2`).
+- The `menu-integration` branch and the 0.1.0 candidate pin commit `9b5f2a1` (version 0.3.0).
 
 ### Winter Holidays
 
 The first theme-kit pilot. A snowy forest clearing at blue hour, with spruce trees, stars, a faint aurora in the north and light snowfall. Frutiger Aero's panel system recoloured deep blue, white and warm gold. Snowflake ornaments pop; the athlete can draw in the snow in front of them, and grooves fade over 60 s.
 
 - Featured dates in `theme.json`: 2026-12-18 to 2027-01-01. Target "live" date about 2026-12-18.
-- `PANORAMA` is `null`: the sky is procedural until the generated panorama lands. Chimney smoke and window lights are TODO hooks waiting for it.
+- `PANORAMA` is the generated panorama `assets/sky/winter-holidays-360-4k.webp` (4096×2048 WebP, about 253 KB, commit `1a52177`). The procedural sky is only a fallback if it fails to load. Chimney smoke (24 puffs) and window twinkle (23 glows) are drawn over the panorama's chimneys and windows, each as one mesh and one draw call.
 - `draw` is feature-detected (`ctx.verbs.draw`). Without it, drawing is off.
-- `npm run check:kit` reads the contract from the sibling worktree `../aerobeat-web-contracts-theme-kit` until that contract merges.
+- `npm run check:kit` reads the contract from the sibling checkout `../aerobeat-web-contracts` (`main`).
 - `budget.measured.frameMsQuest2` is a placeholder (13.9 ms) until a real-GPU Quest 2 run.
 - Measured on software rendering (2026-12-01): all 88 text lines pass WCAG AA; 22 candidate goldens; 38 draw calls; 12,556 triangles.
-- Not yet published on the review site.
+- Not yet published on the review site, and not in any game build.
 
 ## How to create a new theme
 
@@ -390,15 +395,15 @@ Derrick's rule for this branch: never change scenes. Menu, gameplay and results 
 - **Quest 2 gate prints `cannot-measure`:** no real GPU (for example a sandbox with no `/dev/dri`). Run from a session with GPU access. `--allow-software` numbers are never a result.
 - **A theme rename broke a build:** check pins in `scripts/release-fingerprint.js` and `package.json` `file:` dependencies; folder names and package names may differ (see Frutiger Aqua above).
 
-## Known gaps and contradictions (2026-12-01)
+## Known gaps and contradictions (2026-12-02)
 
-- **Rename not finished everywhere.** Frutiger Aqua's local folder, the integration branch's pin and import (`@aerobeat/theme-helvetica-aqua`), the kit fixture `helvetica-aqua.json`, and older docs still say Helvetica Aqua.
+- **Rename not finished everywhere.** The integration branch and 0.1.0 now import `@aerobeat/theme-frutiger-aqua`. The old local folder `aerobeat-theme-helvetica-aqua`, the kit fixture `helvetica-aqua.json` and older docs still say Helvetica Aqua.
 - **`spin` verb:** in the contract registry and planned for Frutiger Aqua, but not in the runtime.
 - **Menu contract v3:** the theme kit plan says it moves to v3; the contract decision record says this slice leaves it at v2. It is v2 today.
-- **Frutiger Aero panorama:** its uncommitted sky README calls V4 approved; the committed code uses candidate A; the menu themes plan still lists the A–F pick as open.
-- **Frutiger Aero has fish.** The pipeline checklist (line 15, no animals) fails on them.
+- **Frutiger Aero panorama:** V4d is committed and approved in the theme repo; the menu themes plan may still list the A–F pick as open.
+- **Frutiger Aero has no `theme.json`** kit manifest yet; the other three themes do.
 - **Over budget:** Frutiger Aqua peaks at 82 draw calls against the 80 limit (budget meter, 2026-12-01).
-- **No real-GPU Quest 2 numbers** for any theme yet. VR panel-edge contrast falls to 2.2–2.7:1 on 8 of 12 panels in both panel themes (needs 3:1).
+- **No real-GPU Quest 2 numbers** for any theme yet (Frutiger Aero's fill-cost work was measured on software rendering only). VR panel-edge contrast falls to 2.2–2.7:1 on 8 of 12 panels in both panel themes (needs 3:1).
 - **Winter Holidays** differs from its plan brief (village square, decorated tree). The 3D scene is a forest clearing; the village and tree are in the generated panorama, which landed in theme commit `1a52177`.
 - **Not tried on a real Quest** for the latest changes; IWER always grants `local-floor`, so the `local` fallback is untested.
 

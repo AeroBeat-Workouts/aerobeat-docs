@@ -28,6 +28,7 @@ Check new commits and plans since the last pass (`git log --since`), update page
 
 - 2026-12-01: first pass done (5c0a2d5 pages, then overview/status/repo-map/index refresh). Next: work down stale rows in `.plans/2026-12-01-docs-inventory.md`.
 - 2026-12-01 evening: all inventory stale rows fixed (91a9030, 450f963); friends and social page + API contract to bsgen cf146e3 (0f72fb8). Next: menu-design and release-0.1.0-proposal plans.
+- 2026-12-02 morning: 0.1.0 candidate (not released), overnight changes, 17 pages.
 
 ## Publication rule (Coordinator, 2026-12-01)
 

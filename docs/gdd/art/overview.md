@@ -7,7 +7,7 @@ Facts are as of 2026-12-01.
 ## What is live, built and planned
 
 - **Live today (game 0.0.158):** the game uses a flat menu styled by shared design tokens. It has no 3D menu or themes. Theme demos are public on the [review site](https://www.aerobeat-workouts.com/review/).
-- **Built, not yet live:** the 3D menu and three themes, inside the real game on the `menu-integration` branch. On that branch a playlist can carry its own theme, and paid athletes can pick their own theme in Settings. Its review build is at [/review/integration/](https://www.aerobeat-workouts.com/review/integration/).
+- **Built, not yet live:** the 3D menu inside the real game on the `menu-integration` branch, with two themes (Frutiger Aqua and Frutiger Aero). This build is the 0.1.0 release candidate, not released as of 2026-12-02. Two more themes, Winter Holidays and New Year's, are built in their own repos but not in any game build yet. On that branch a playlist can carry its own theme, and paid athletes can pick their own theme in Settings. Its review build is at [/review/integration/](https://www.aerobeat-workouts.com/review/integration/).
 - **Planned:** four new themes a week from January 2027, built with the **theme kit** (a shared manifest format, checks and reusable parts).
 
 The full technical story, including how to build a theme, is in [Menu themes and the theme kit](../../architecture/themes-and-theme-kit.md).

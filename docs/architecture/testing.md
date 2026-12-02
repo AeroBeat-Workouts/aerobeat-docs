@@ -2,7 +2,7 @@
 
 AeroBeat tests what an athlete would actually hit. A real browser runs the real build. Real Beat Saber maps go through the real converter. The service runs on real or emulated AWS stores. A green unit test is not enough to call something done.
 
-Facts on this page are as of 2026-12-01. The rules for what counts as proof are in the [Verification Standard](../operations/verification-standard.md); this page is the map of test levels and commands.
+Facts on this page are as of 2026-12-02. The rules for what counts as proof are in the [Verification Standard](../operations/verification-standard.md); this page is the map of test levels and commands.
 
 The Godot-era strategy (GUT, `.testbed/` projects, CI coverage gates) is retired. It is kept in the [archive](../archive/godot-era/architecture/testing.md).
 
@@ -61,21 +61,23 @@ These drive real journeys and write golden diffs. Run them one after another; th
 | Integration with the API (branch `menu-integration`) | `npm run test:e2e-integration-api` | Daily playlist from the real API, fallback, guest refusal |
 | VR review pages | `node scripts/e2e-vr-visual-test.mjs` | BeatSaver search and import, Test and Play in VR, tracked hands, Boxing punches, menu-to-song handoff |
 | Theme review site | `node design/theme-demo/review-e2e.mjs` | Flat and VR menus, theme picker, fake webcam |
-| Playlist review | `node scripts/e2e-playlist-review.mjs --playlist=<id>` | Every song of a playlist, full length, in Flow and Boxing |
+| Playlist review | `node scripts/e2e-playlist-review.mjs --playlist=<id>` | Every song of a playlist, full length, in Flow and Boxing. Each chart is forced with the test hook below |
+
+**Forcing a chart in tests.** The game no longer has a Difficulty select: it picks the chart from the athlete's rating. Automated runs that need an exact chart set the test-only property `forcedDifficultyPackageId` on the `<aero-game>` element to a library package ID. Play then uses that chart with adaptive difficulty off. No menu control sets it, so athletes never see it. It is on `aerobeat-web-assembly` `main` since 2026-12-01 (`70f8db9`); the VR review E2E covers it with `--journey=forced`. A second hook that forces a chart by name (`?chart=Hard` or `setChartOverride()`) was committed on a local branch but is not on GitHub or `main` as of 2026-12-02.
 
 **Emulated VR** uses IWER (Meta's Immersive Web Emulation Runtime), which fakes a Quest 3 headset, controllers and hands in Chromium. **Fake webcam** journeys give Chromium a fake camera instead of a real one. Both prove the journey works; neither replaces Derrick's headset or a real camera. See [VR and Webcam Input](vr-and-webcam-input.md#testing).
 
 ## Release gates
 
-From release 0.1.0, a build passes these gates in order. Derrick approved them on 2026-12-01; most of the tooling that runs them is **planned**, not built yet.
+From release 0.1.0, a build passes these gates in order. Derrick approved them on 2026-12-01. The tooling that runs steps 1–4 and the release itself is built (`scripts/release/gates.mjs` and `publish.sh` in `aerobeat-web-assembly`). As of 2026-12-02 the 0.1.0 candidate has not yet passed them.
 
 1. Source tests in each repo.
 2. Candidate build, repo gates and the release fingerprint check.
 3. Local E2E journeys and golden diffs against the candidate.
 4. Staging publish under `/review/`, then the same E2E against the public URL with the real API.
 5. Human gate: Derrick plays staging on Quest and desktop and approves key screenshots.
-6. Publish to the site root, then invalidate the CDN.
-7. Post-publish E2E against the live URL.
+6. Release to `/review/latest/`, `/releases/<version>/` and a GitHub Release, then E2E against `/review/latest/`.
+7. Separately, and only when Derrick and the Coordinator decide: promote a release to the site root (stable), then E2E against the live URL.
 
 Every feature or fix brings one or more E2E tests. Performance checks are gates too (see [Performance](performance.md)). Details: [Release Process](../operations/release-process.md#gates-in-order).
 
@@ -100,9 +102,7 @@ cd aerobeat-e2e-testing && npm test           # real BeatSaver archives through 
 
 ## Not covered yet
 
-As of 2026-12-01:
+As of 2026-12-02:
 
-- Shared regression fixtures (one common set of songs and modes for every release check). Planned.
-- A single release gates script that runs every suite and collects golden diffs. Planned.
 - Load and concurrency tests of the deployed API, and queue behaviour across tiers under load.
 - Real-headset and real-phone proof is still by hand (Derrick's playtests).

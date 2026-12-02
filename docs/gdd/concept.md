@@ -2,7 +2,7 @@
 
 AeroBeat is a **free browser fitness rhythm game**. You play with your whole body in front of an ordinary webcam. You can play any song that has a Beat Saber map. A chart service can also make charts for songs that have no map. A **chart** is the set of notes for one song at one difficulty in one mode.
 
-Facts on this page are as of 2026-12-01. For the full picture of what is live, see [AeroBeat status](../architecture/status-2026-11.md).
+Facts on this page are as of 2026-12-02. For the full picture of what is live, see [AeroBeat status](../architecture/status-2026-11.md).
 
 ## High concept
 
@@ -20,8 +20,10 @@ Facts on this page are as of 2026-12-01. For the full picture of what is live, s
 - **Live on the server only:** daily playlists, generated charts, accounts and payment. The live game does not call them yet.
 - **Built, not yet live:**
     - The 3D menu with swappable themes, which loads the daily playlist from the server. It is on the `menu-integration` branch and on the review site.
-    - VR play on Meta Quest. It is merged on `main` but not released.
-- **Planned:** the game picking chart difficulty from an athlete score, sign-in and paid playlist features in the released game, and the first versioned release, 0.1.0. See the [roadmap](roadmap/future-roadmap.md).
+    - VR play on Meta Quest.
+    - Sign-in in the game, and the game picking chart difficulty from an athlete score.
+    - All of these are in the first versioned release, 0.1.0. As of 2026-12-02 it is a candidate that has not passed its release checks and is not published.
+- **Planned:** paid playlist features in the game. See the [roadmap](roadmap/future-roadmap.md).
 
 ## Product pillars
 

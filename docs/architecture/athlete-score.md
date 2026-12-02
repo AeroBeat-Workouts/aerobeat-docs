@@ -2,19 +2,21 @@
 
 AeroBeat measures how skilled each athlete is. It uses that measure to pick the chart difficulty for them, so the game has no difficulty menu. This page explains the rating, the 0–100 **athlete score** shown to athletes, the API routes that store them, and **Capture Data**, which records an athlete's motion for each run.
 
-Facts are as of 2026-12-01. Each section says whether a part is **live** (deployed on <https://api.aerobeat-workouts.com>), **built** (in a repo but not in the game yet) or **planned** (not built).
+Facts are as of 2026-12-02. Each section says whether a part is **live** (deployed on <https://api.aerobeat-workouts.com>), **built** (in a repo, but not in the live game 0.0.158) or **planned** (not built). The built game wiring is in the 0.1.0 release candidate, which has not been released yet.
 
 ## Status at a glance
 
-| Part | State (2026-12-01) | Where |
+| Part | State (2026-12-02) | Where |
 | :--- | :--- | :--- |
-| Rating math and difficulty controller | Built, with simulated-athlete tests. Not wired into the game | `aerobeat-web-gameplay/src/athlete-rating.js` (commit `21bdbf8`) |
-| Mid-song chart switching (seams and live swap) | Built. Not wired into the game | `aerobeat-web-gameplay/src/chart-seam.js` (`e19f00d`), `aerobeat-web-content` (`7e43a13`) |
+| Rating math and difficulty controller | Built, with simulated-athlete tests. Used by the built game (below) | `aerobeat-web-gameplay/src/athlete-rating.js` (commit `21bdbf8`) |
+| Mid-song chart switching (seams and live swap) | Built. Used by the built game (below) | `aerobeat-web-gameplay/src/chart-seam.js` (`e19f00d`), `aerobeat-web-content` (`7e43a13`) |
 | `song_play` v2 fields, `GET /v1/rating`, guest claim, rating history | **Live**. Live end-to-end check passed | `aerobeat-bsgen-service` (`b4ad303`), `aerobeat-vendor-aws` (`36bb33a`) |
 | Capture Data API (presigned upload, list, download, opt-out) | **Live**. Live end-to-end check passed | Same commits |
 | Browser API client (`postPlay`, `getRating`, `claimGuestRating`, `getRatingHistory`) | Built, checked against the live API | `aerobeat-web-api` (`e251eb6`, `e77bb70`) |
 | Privacy policy text for the rating and Capture Data | **Live** on the website source | `aerobeat-website` (`dea8b1c`) |
-| Game wiring: no Difficulty select, level indicator, end-of-song card, home badge, guest storage, posting plays | Planned (slice 3). A gameplay panel layout proposal exists | `aerobeat-web-assembly` |
+| Game wiring, slice 3a: no Difficulty select, the game picks the start chart and switches mid-song, guest ratings in the browser session, posting `song_play` for signed-in athletes | **Built** on `main` (`5f8faeb`, `8e63ea3`, 2026-12-01) and in the 0.1.0 candidate. Not released. E2E: emulated VR (`--journey=adaptive`, `--journey=struggle`) and fake webcam (`--journey=adaptive-webcam`, branch `athlete-webcam-e2e`, not yet on `main`) | `aerobeat-web-assembly`, `aerobeat-web-ui` (`efa45a6`) |
+| Level indicator in the gameplay panel, end-of-song card, home badge | Planned. The themed panel awaits Derrick | `aerobeat-web-assembly` |
+| Test-only chart forcing for automated runs | `forcedDifficultyPackageId` is **built** on `main` (`70f8db9`). A second hook, `?chart=` / `setChartOverride()` (`1b8e4cd`), was committed on a local branch that is not on GitHub; **not landed** | `aerobeat-web-assembly` |
 | Dev mode overlay showing hidden ratings | Planned (slice 4b). The account side (`devMode` in `/v1/me`) is live | `aerobeat-web-assembly` |
 | Game motion recorder and uploader | Planned | VR gameplay work in `aerobeat-web-assembly` |
 | Replay viewer, ghost mode, keeping the best run per song | Planned | — |
@@ -280,9 +282,10 @@ Leaderboards are planned to rank song scores only within the same mode and input
 - **Live client check:** `aerobeat-web-api/scripts/live-rating.mjs` (needs a dev account ID token in `AEROBEAT_TOKEN`).
 - **Quick smoke test:** `curl -s https://api.aerobeat-workouts.com/v1/rating` should return `401 {"code":"unauthenticated",…}`. A `404` means the rating routes are not deployed.
 
-## Known gaps (as of 2026-12-01)
+## Known gaps (as of 2026-12-02)
 
-- **The game does not use any of this yet.** It still has a Difficulty select and sends no plays.
+- **The live game (0.0.158) does not use any of this.** It still has a Difficulty select and sends no plays. The built game (on `main` and in the 0.1.0 candidate) picks the chart itself and posts plays, but it is not released yet.
+- **Automated tests can't pick a chart by clicking any more.** They use the test-only hook `forcedDifficultyPackageId` on the `<aero-game>` element, which plays an exact chart with adaptive difficulty off. Athletes never see it.
 - **The 90-day capture lifecycle rule and the bucket CORS rule for browser uploads are not in `aerobeat-vendor-aws/ops/deploy.sh`.** That script sets the bucket lifecycle with a full replacement that only lists the 1-day `transient-audio/` rule. Re-running it could remove the 90-day `captures/` rule. Check the bucket lifecycle after any redeploy.
 - **Best-run pinning and capture deletion on account deletion are not implemented**, although the privacy policy and plan describe them.
 - **The 10 MB upload cap is not enforced** by the presigned URL; the server signs the PUT without a size condition.

@@ -1,6 +1,6 @@
 # Verification Standard
 
-Every AeroBeat change that a person can see must be proven by an automated test that does what that person does, on the real build. Visual states must also be compared with approved screenshots. Derrick set this rule on 2026-11-30. It applies to every Task Lead slice. Facts on this page are as of 2026-12-01.
+Every AeroBeat change that a person can see must be proven by an automated test that does what that person does, on the real build. Visual states must also be compared with approved screenshots. Derrick set this rule on 2026-11-30. It applies to every Task Lead slice. Facts on this page are as of 2026-12-02.
 
 ## Why this rule exists
 
@@ -76,7 +76,7 @@ Run them from the assembly checkout named in each row. They need Playwright's Ch
 | Integration with the API | `AEROBEAT_API_TOKEN=<token> node scripts/e2e-integration-api.mjs` (menu-integration checkout) | built page on `http://localhost:5173` | playlists from the real API, fallback, guest 403; the token is never printed |
 | VR review pages | `node scripts/e2e-vr-visual-test.mjs [--journey=<name>] [<url>\|--local]` | `https://www.aerobeat-workouts.com/review/vr-visual-test/index.html` | BeatSaver search and import, Test and Play in VR, tracked hands, real Boxing punches, menu handoff, goldens |
 | Theme review site | `node design/theme-demo/review-e2e.mjs [baseUrl]` | `https://www.aerobeat-workouts.com/review/` | index links, flat and VR menus, theme picker, fake webcam, goldens |
-| Playlist review | `node scripts/e2e-playlist-review.mjs --playlist=<id>` or `--maps=<ids>` | the published game | every song of a playlist, full length at real speed in Flow and Boxing |
+| Playlist review | `node scripts/e2e-playlist-review.mjs --playlist=<id>` or `--maps=<ids>` | the published game | every song of a playlist, full length at real speed in Flow and Boxing; each chart forced with `forcedDifficultyPackageId` (see below) |
 | VR performance | `node scripts/perf-vr.mjs [--mode=flow\|boxing] [--input=test\|xr] [--budget-p95-ms=N]` | real `<aero-game>` in emulated Quest 3, CPU throttled 4x | XR frame time p50/p95/p99, spawn hitches, JS heap |
 | VR judge cost | `npm run perf:vr-judge` | node, no browser | gameplay judge cost per frame; budget p95 8 ms |
 
@@ -88,12 +88,21 @@ The older signed-build checks in `aerobeat-web-assembly/package.json` (`npm run 
 
 The chart service has its own E2E repo, `aerobeat-e2e-testing`. `npm run test:e2e` pushes real BeatSaver archives through AeroBeat's real intake and converter. A JSON shape check once passed an archive that intake then rejected, so shape checks are not accepted there either. See [Testing Strategy](../architecture/testing.md).
 
-## Planned additions
+## Forcing a chart in automated runs
 
-These are part of the approved release process but are **not built yet** as of 2026-12-01:
+The game picks each song's chart from the athlete's rating, and the Difficulty select is gone. Automated journeys that need one exact chart use a **test hook**: a setting that only test scripts use and no menu control exposes.
 
-- **Regression fixtures** (`releases/fixtures.json`): one common set of songs, maps, difficulties and modes used in every release check.
-- **A release gates script** that runs every suite above against a candidate and collects golden diffs into one report.
+- **`forcedDifficultyPackageId`** (built, `aerobeat-web-assembly` `main` since `70f8db9`, 2026-12-01): set this property on the `<aero-game>` element to a library package ID. Play uses exactly that chart with adaptive difficulty off. The playlist review E2E uses it for every chart and checks the playing package (`db8605e`, 2026-12-02); on builds without the hook it falls back to the old library select. `node scripts/e2e-vr-visual-test.mjs --journey=forced` checks the hook itself.
+- **Chart override by name** (`?chart=Hard` or `element.setChartOverride('Hard')`): also forces the starting chart, never switches mid-song, and changes no rating and posts no play. It was committed as `1b8e4cd` with `--journey=chart-override`, but only on a local branch. As of 2026-12-02 it is not on GitHub or `main`: **not landed**.
+
+A run with a forced chart proves that chart plays. It does not prove adaptive difficulty; the `adaptive`, `struggle` and `adaptive-webcam` journeys do that.
+
+## Release gate tooling
+
+Built on `aerobeat-web-assembly` `main` since 2026-12-01 (see [Release Process](release-process.md#release-tooling-status)):
+
+- **Regression fixtures** (`releases/fixtures.json`): one common set of BeatSaver maps, pinned by version hash, used in every release check.
+- **A release gates script** (`scripts/release/gates.mjs`) that runs the suites above against a candidate and collects golden diffs into one report.
 - **Release performance gates** on emulated Quest 2: frame time, load time and memory, compared with the previous release.
 
 ## What counts as evidence
@@ -121,7 +130,8 @@ These are part of the approved release process but are **not built yet** as of 2
 - aerobeat-web-assembly/.plans/skill-draft-aerobeat-delivery.md
 - aerobeat-web-assembly/package.json
 - aerobeat-web-assembly/scripts/e2e-vr-visual-test.mjs
-- aerobeat-web-assembly/scripts/e2e-playlist-review.mjs
+- aerobeat-web-assembly/scripts/e2e-playlist-review.mjs (origin/main `db8605e`)
+- aerobeat-web-assembly/src/index.js (`forcedDifficultyPackageId`, commit `70f8db9`)
 - aerobeat-web-assembly/scripts/perf-vr.mjs
 - aerobeat-web-assembly/scripts/perf-vr-judge.mjs
 - aerobeat-web-assembly/design/theme-demo/review-e2e.mjs
