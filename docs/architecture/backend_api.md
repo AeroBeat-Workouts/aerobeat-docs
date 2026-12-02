@@ -1,8 +1,8 @@
 # Backend API
 
-AeroBeat has one backend API: **https://api.aerobeat-workouts.com**. `aerobeat-bsgen-service` implements it. It runs on AWS Lambda in `us-east-1`, with DynamoDB tables and an S3 bucket.
+AeroBeat has one backend API: **https://api.aerobeat-workouts.com**. `aerobeat-bsgen-service` implements it. It runs on AWS Lambda in `us-east-1`, with DynamoDB tables and S3 storage.
 
-This page lists every route group. The full contract for chart routes, payloads and error codes is in the [Generated Chart Service API](generated-chart-service-api.md).
+This page is a short map, as of 2026-12-01. The full contract (every route, payload, tier rule and error code) is the [Generated Chart Service API](generated-chart-service-api.md). When the two disagree, that page and the handler code (`aerobeat-bsgen-service/src/api/handler.js`) win.
 
 The Godot-era API design (guest handshakes, workout catalog, mod.io sync, creator uploads, cloud baking) was never built. It is kept in the [archive](../archive/godot-era/architecture/backend_api.md).
 
@@ -11,62 +11,60 @@ The Godot-era API design (guest handshakes, workout catalog, mod.io sync, creato
 - **Format:** JSON over HTTPS.
 - **Authentication:** `Authorization: Bearer <Cognito ID token>`. Guests send no token.
 - **CORS:** allows `https://www.aerobeat-workouts.com`, `https://aerobeat-workouts.com` and `http://localhost:5173`.
-- **Errors:** every error is `{code, message, retryable}`. Clients branch on `code` and use `retryable` to decide whether to retry. The code list is in the [chart service API](generated-chart-service-api.md#error-taxonomy).
-- **Browser client:** the game should call the API through `aerobeat-web-api`, which attaches the token and turns errors into `AeroApiError`.
+- **Errors:** every error is `{code, message, retryable}`. Clients branch on `code` and use `retryable` to decide whether to retry. See [Error taxonomy](generated-chart-service-api.md#error-taxonomy).
+- **Browser client:** the game should call the API through `aerobeat-web-api`, which attaches the token and turns errors into `AeroApiError`. See [Browser API Manager](ugc-api-manager-topology.md).
 
-## Routes
+## Route groups
 
-### Athlete
+All of these are live.
 
-| Route | Who | What |
-| :--- | :--- | :--- |
-| `GET /v1/me` | Signed in | The signed-in athlete: `{athleteId, tier, email?}`. `401 unauthenticated` otherwise. |
+| Group | Routes | Who | Details |
+| :--- | :--- | :--- | :--- |
+| Athlete | `GET /v1/me`, `PUT /v1/me/prefs` | Signed in | [`GET /v1/me`](generated-chart-service-api.md#get-v1me) |
+| Charts | `GET /v1/maps/:provider/:mapId`, `…/package`, `…/audio` | Anyone; package downloads need an entitlement | [Routes](generated-chart-service-api.md#routes) |
+| Picks and library | `POST /v1/picks`, `GET /v1/picks/today`, `GET /v1/library`, `POST /v1/uploads`, `GET /v1/requests/:jobId` | Signed in (job status: anyone with the id) | [`POST /v1/picks`](generated-chart-service-api.md#post-v1picks) |
+| Playlists | `GET /v1/playlists/daily`, `GET /v1/playlists`, `GET /v1/playlists/:id`, `GET /v1/playlists/mine` | Daily: anyone. Archive and For You: paid | [Playlists](generated-chart-service-api.md#playlists) |
+| Activity and stats | `POST /v1/activity`, `GET /v1/community`, `GET /v1/stats/popular` | Activity: signed in. Community totals: anyone. Popular stats: paid | [`POST /v1/activity`](generated-chart-service-api.md#post-v1activity), [`GET /v1/community`](generated-chart-service-api.md#get-v1community) |
+| Athlete rating | `GET /v1/rating`, `POST /v1/rating/claim`, `GET /v1/rating/history` | Signed in; history is paid | [Athlete rating](generated-chart-service-api.md#athlete-rating) |
+| Capture Data | `POST /v1/captures`, `POST /v1/captures/:id/complete`, `GET /v1/captures`, `GET /v1/captures/:id` | Signed in, unless opted out | [Capture Data](generated-chart-service-api.md#capture-data) |
+| Headset sign-in | `POST /v1/auth/device`, `…/device/token`, `…/device/approve`, `POST /v1/auth/refresh` | A headset gets a code; the athlete approves it on `/link/` while signed in on a phone or computer | Not yet on the contract page; the handler is the source |
+| Billing | `POST /v1/billing/checkout`, `…/portal`, `…/webhook` | Signed in; webhook is Stripe only | [Billing](generated-chart-service-api.md#billing) |
+| Admin | athlete tier and roles, map takedown and restore, settings, playlist curation, calendar, stats | Admin tier | [Admin: settings, curation and stats](generated-chart-service-api.md#admin-settings-curation-and-stats) |
 
-### Charts
+Two older names still work: `POST /v1/requests` is an alias of `POST /v1/picks`, and `POST /v1/plays` is an alias of `POST /v1/activity`. New code should use the new names.
 
-| Route | Who | What |
-| :--- | :--- | :--- |
-| `GET /v1/maps/:provider/:mapId` | Anyone | Is a chart cached? `200` hit or `404` miss. Never generates. |
-| `GET /v1/maps/:provider/:mapId/package` | Anyone | Download the converted charts (no audio). |
-| `GET /v1/maps/:provider/:mapId/audio` | Anyone | Server-delivered audio for sources a browser cannot reach (YouTube). Kept at most 24 hours. |
-| `POST /v1/uploads` | Signed in | Stage the athlete's own audio file (up to 64 MB). Returns a `mapId`. |
-| `POST /v1/requests` | Signed in | Ask for a chart to be generated. Counts against the daily allowance. Returns `202` with a job id, or `200` if already cached. |
-| `GET /v1/requests/:jobId` | Anyone with the id | Job status: `queued`, `leased`, `done` or `failed`. |
-
-Providers are `beatsaver`, `upload` and `youtube`. YouTube is experimental and paid-only; the deployed API currently refuses it because AWS cannot reach YouTube yet.
-
-### Billing
-
-| Route | Who | What |
-| :--- | :--- | :--- |
-| `POST /v1/billing/checkout` | Signed in | Returns `{url}` for a Stripe-hosted payment page for AeroBeat Premium. |
-| `POST /v1/billing/portal` | Signed in | Returns `{url}` for the Stripe billing portal (cancel, change card). |
-| `POST /v1/billing/webhook` | Stripe only | Signed payment events. Sets the athlete to `paid` or `free`. |
-
-### Admin
-
-| Route | Who | What |
-| :--- | :--- | :--- |
-| `POST /v1/admin/athletes/:athlete/tier` | Admin | Set a tier. `:athlete` is an athlete id or email. Body `{tier, reason}`. |
-| `DELETE /v1/admin/maps/:provider/:mapId` | Admin | Take a map down and block regeneration. Body `{reason}`. |
-| `POST /v1/admin/maps/:provider/:mapId/restore` | Admin | Lift a takedown. Body `{reason}`. |
+Providers are `beatsaver`, `upload` and `youtube`. YouTube is experimental and paid-only. AWS cannot reach YouTube, so it needs a home-network relay; a relay was added to `aerobeat-vendor-aws` late on 2026-12-01. Treat YouTube as not available until the contract page says it is live.
 
 ## Where the data lives
 
 | Store | Holds |
 | :--- | :--- |
-| S3 `aerobeat-charts-<account>` | Converted charts, raw bsgen charts, short-lived YouTube audio (expires after 1 day). Private. |
+| S3 `aerobeat-charts-<account>` | Converted charts, raw bsgen charts, short-lived YouTube audio (expires after 1 day), Capture Data files. Private. |
 | DynamoDB `aerobeat-catalog` | Index of generated charts. |
 | DynamoDB `aerobeat-queue` | Generation jobs with leases, so two workers never publish the same job. |
 | DynamoDB `aerobeat-usage` | Daily and hourly usage counts per athlete. |
 | DynamoDB `aerobeat-takedowns` | Takedown tombstones and their audit log. |
-| DynamoDB `aerobeat-athletes` | AeroBeat's athlete records and tiers. |
+| DynamoDB `aerobeat-athletes` | AeroBeat's athlete records: tier, roles, preferences. |
+| DynamoDB `aerobeat-meta` | Playlists, libraries, server settings, athlete ratings and other keyed records. See [Playlists and curation](playlists-and-curation.md). |
+| DynamoDB `aerobeat-activity` | One row per athlete event: song plays, playlist plays, captures. Community totals are built from it. |
 | Secrets Manager | Admin token, Stripe keys. |
 
-Everything is named `aerobeat-*` and tagged `project=aerobeat`. `aerobeat-vendor-aws/ops/deploy.sh` deploys or updates it.
+Everything is named `aerobeat-*` and tagged `project=aerobeat`. `aerobeat-vendor-aws/ops/deploy.sh` deploys or updates it. How to run and repair it is in the [Recovery Runbook](../operations/recovery-runbook.md).
+
+## Chart generation workers
+
+Generation never runs inside an API request. Workers take jobs from `aerobeat-queue`:
+
+- **Sparks first.** AeroBeat's home GPU machines (four DGX Sparks) make charts in a nightly window, including all backfill.
+- **AWS GPU workers as overflow.** The API starts an on-demand AWS GPU worker for athlete requests when work is queued. It stops itself when idle.
+
+See [Recovery Runbook: Generation backfill and Spark GPU windows](../operations/recovery-runbook.md#generation-backfill-and-spark-gpu-windows).
 
 ## Not built yet
 
-- GPU workers on AWS. Generation workers have run on home GPU machines; the AWS GPU quota was approved on 2026-11-30.
-- Playlist and batch-upload endpoints.
-- Score sync, leaderboards, profiles or any other progression data. Those stay in the browser today.
+As of 2026-12-01:
+
+- YouTube songs on the live API (relay added, not yet confirmed live).
+- Batch upload.
+- Leaderboards. Plays and scores are recorded by `POST /v1/activity`, but nothing ranks athletes yet.
+- Most of the game's own UI for these routes (sign-in, billing, picks, rating, capture).
