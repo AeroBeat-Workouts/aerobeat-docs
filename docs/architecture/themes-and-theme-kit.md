@@ -26,6 +26,8 @@ The menu and its themes are real code, but the production game does not use them
 
 See [Status, November 2026](status-2026-11.md) for the rest of the product.
 
+For the agreed menu screens and the rules every theme must leave room for (system strip, crowns, one scene), see [Menu Design](menu-design.md).
+
 ## Terms
 
 - **Athlete:** the player.

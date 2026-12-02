@@ -44,7 +44,7 @@ Review and staging builds are published under `https://www.aerobeat-workouts.com
 - Review pages hold only unreleased game builds and design demos. They contain no secrets and no athlete data.
 - They call the same public API as the live game, with the same tier rules.
 - The game deploy never touches `/review/`, and review publishes invalidate only their own paths.
-- Review pages are tested under their own Content Security Policy. Making the site root's policy match it is an open item in the [Release Process](../operations/release-process.md#what-is-not-built-yet).
+- Review pages are tested under their own Content Security Policy. Making the site root's policy match it is an open item in the [Release Process](../operations/release-process.md#open-dependencies).
 
 ## 5. Accounts and payment
 

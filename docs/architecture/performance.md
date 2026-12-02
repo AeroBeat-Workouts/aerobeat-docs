@@ -53,7 +53,7 @@ From release 0.1.0, performance is a release gate (approved 2026-12-01). The too
 - load time to a ready menu;
 - JavaScript memory after a song.
 
-Each is compared with the previous release; a regression of more than 20% fails. Release 0.1.0 will set the first baseline. See [Release Process](../operations/release-process.md#what-is-not-built-yet) and [Verification Standard](../operations/verification-standard.md#planned-additions).
+Each is compared with the previous release; a regression of more than 20% fails. Release 0.1.0 set the first baseline on 2026-12-01 (`releases/perf-baseline.json`). See [Release Process](../operations/release-process.md#release-tooling-status) and [Verification Standard](../operations/verification-standard.md#planned-additions).
 
 ## What to measure
 

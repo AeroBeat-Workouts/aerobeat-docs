@@ -53,6 +53,8 @@ Do these in order before changing anything.
     ```
 
     Run `bd` inside the repo that owns the work. Most AeroBeat repos have a `.beads/` folder. Some do not (for example `gambit-bsgen`, `aerobeat-web-hash`); those record work in their plans.
+
+    To see all AeroBeat work and known bugs in one place, use the **ticket board**, a GitHub Project on the AeroBeat-Workouts org that mirrors the Beads every hour. It is a view, not a second tracker: change the Bead, never the GitHub issue. A ticket reaches Done only when it ships in a live release that passed its E2E. Details: [Ticket board](release-process.md#ticket-board).
 6. **Check git state:** `git status --short` and `git branch --show-current`. Do not overwrite someone else's uncommitted changes.
 
 ## Branches and checkouts
@@ -62,7 +64,7 @@ Do these in order before changing anything.
 | `main` | What is released, or about to be. Each repo's `main` fast-forwards to the frozen release at freeze time. |
 | Topic branches | Where work lands, for example `theme-kit-verbs` or `fix/flow-arrow-direction`. One topic per branch. |
 | `menu-integration` | The `aerobeat-web-assembly` branch that wires the new 3D menu and themes into the real game. Checked out separately at `aerobeat-web-assembly-menu-integration`. It becomes `main` only through a release candidate, and only when Derrick approves the switch. |
-| `release/<version>` | A release candidate, owned by the Release Lead. Topic branches fast-forward into it, with no merge commits. **Planned:** no release has used this yet; the first will be `0.1.0`. |
+| `release/<version>` | A release candidate, owned by the Release Lead. Topic branches fast-forward into it, with no merge commits. The tooling exists on `main` since 2026-12-01, but no release has been published with it yet; the first will be `0.1.0`. |
 
 There are no long-lived release branches.
 
@@ -88,7 +90,7 @@ So:
 
 - Every sibling repo must be checked out next to `aerobeat-web-assembly`, under the same parent folder.
 - A change in a sibling repo is picked up by the game straight from that sibling's working tree. Run `npm install` in the repo you touch.
-- On `main` (version 0.0.158) the game links 14 packages: web-audio, -content, -content-authoring, -contracts, -cv, -gameplay, -hash, -input, -renderer, -style, -ui, -vendor-beatsaver, -vendor-mediapipe and -video.
+- On `main` the game links 14 packages: web-audio, -content, -content-authoring, -contracts, -cv, -gameplay, -hash, -input, -renderer, -style, -ui, -vendor-beatsaver, -vendor-mediapipe and -video.
 - The `menu-integration` branch also links the theme repos (`file:../aerobeat-theme-frutiger-aero` and the aqua theme) the same way.
 - A release pins each package's exact commit and version with `scripts/release-fingerprint.js`.
 
@@ -160,6 +162,7 @@ Keep durable state in the repo, not in chat:
 - aerobeat-web-assembly-menu-integration/package.json
 - aerobeat-web-assembly-menu-integration/.plans/2026-12-01-menu-integration.md
 - aerobeat-web-assembly/.plans/2026-12-01-release-process.md
+- aerobeat-web-assembly/.plans/2026-12-01-ticket-board.md
 - aerobeat-web-assembly/.plans/2026-11-30-aerobeat-verification-standard.md
 - aerobeat-web-assembly/.plans/2026-12-01-theme-kit.md
 - aerobeat-web-assembly/.beads/README.md
