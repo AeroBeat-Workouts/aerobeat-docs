@@ -1,105 +1,47 @@
 # Cosmetics
 
-!!! note "Planned, not built"
-    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../architecture/status-2026-11.md) for what is real.
+!!! note "Status (2026-12-01)"
+    Planned, not built. The live game (0.0.158) has no avatar and no cosmetics. Nothing on this page exists in code. See [AeroBeat status](../architecture/status-2026-11.md) for what is real.
 
+A **cosmetic** is an item that changes how something looks and nothing else: for example a hat, glasses or a small accessory on an avatar. This page records the rules any future cosmetic system must follow.
 
-This page is intentionally narrow.
+## What exists instead today
 
-AeroBeat cosmetics are currently documented as a **controlled customization lane**, not as a public mod-pack system.
+The closest real thing is **menu themes**. A theme changes the look of the new 3D menu (sky, ground, buttons) and never changes gameplay. Themes are built but not live; they run on review pages and the `menu-integration` branch. See [Themes and the theme kit](../architecture/themes-and-theme-kit.md).
 
-## Current truth
+## The one rule: cosmetics stay cosmetic
 
-Use cosmetics wording that stays inside these boundaries:
+A cosmetic must never:
 
-- cosmetics are presentation-only
-- cosmetics do not alter gameplay rules or judged motion
-- cosmetics are separate from workout-package authoring
-- cosmetics are separate from any old manifest-era mod-pack story
+- change how hits are judged or scored;
+- change what a chart contains;
+- change input or calibration;
+- run its own code inside the game;
+- hide notes, targets or anything the athlete needs to read.
 
-For adjacent current-truth context, see:
+## How cosmetics would be offered
 
-- [Account, Identity, and Entitlements](../architecture/account-identity-and-entitlements.md)
-- [UGC & Modding Architecture](../archive/godot-era/architecture/ugc_modding.md)
-- [Content Model](../architecture/content-model.md)
-- [Avatar Creation](../archive/godot-era/guides/avatar_creation.md)
+If cosmetics are built, they would be controlled by AeroBeat, not a public mod system:
 
-## What counts as a cosmetic
+- official items, unlocked by play or by a paid tier;
+- tied to the athlete's account (see [Account, Identity, and Entitlements](../architecture/account-identity-and-entitlements.md));
+- separate from songs and charts. A song package never carries cosmetics.
 
-Typical examples:
+There is no public upload, mod loader or cosmetic SDK.
 
-- hats
-- glasses
-- masks
-- backpacks
-- small wearable accessories
-- other non-gameplay avatar presentation items
+## Art guidance for later
 
-## Non-negotiable rule
+If art is made before a final format exists:
 
-**Cosmetics stay cosmetic.**
+- keep meshes light and silhouettes readable;
+- use few materials and modest texture sizes (the game must run on a Quest 2 and on phones);
+- build at real-world scale with a sensible pivot for attaching.
 
-A cosmetic should never:
+The exact file format, attachment points, store data and review steps will be written down only when the system is designed.
 
-- change hit logic
-- change chart semantics
-- change input validation
-- change authored workout compatibility
-- require arbitrary runtime scripting or code injection
-- hide or block critical workout readability
+## History
 
-## Product-direction wording
+The Godot prototype had a broader mod and avatar design. It is kept for history only and does not describe current plans:
 
-If another page mentions cosmetics, describe them as one or more of:
-
-- profile-driven customization
-- curated or official unlocks
-- progression or entitlement-linked presentation items
-- controlled avatar-expression features
-
-Do **not** describe them as:
-
-- freeform public manifest-based cosmetic packs
-- equal-status public mod SDK surfaces
-- package-local gameplay asset swaps as the main creator workflow
-
-## Prototype-safe authoring guidance
-
-Even before the final public contract exists, these constraints are still sensible:
-
-### Geometry
-
-- keep meshes lightweight
-- keep silhouettes readable
-- use stable pivots/origins for attachment
-- author at sane real-world scale
-
-### Materials
-
-- prefer simple performant materials
-- keep texture sizes modest
-- minimize material count and draw-call overhead
-
-### Attachment behavior
-
-- target stable avatar attachment points
-- expect per-avatar fit adjustments
-- avoid designs that depend on custom gameplay logic
-
-## What this page intentionally does not define
-
-This page is **not** the place for final public-contract details such as:
-
-- exact package shape
-- exact resource class names
-- exact socket or bone naming
-- uploader/validator UI requirements
-- store/economy metadata schema
-
-Those should only be documented when the owning runtime and package contracts are current enough to be trustworthy.
-
-## Bottom line
-
-Cosmetics are a controlled presentation system.
-
-They are **not** the public workout-package contract, and they are **not** evidence that AeroBeat currently ships a broad public mod-loader.
+- [UGC and modding architecture (historical)](../archive/godot-era/architecture/ugc_modding.md)
+- [Avatar creation (historical)](../archive/godot-era/guides/avatar_creation.md)

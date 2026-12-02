@@ -1,16 +1,16 @@
 # Difficulty Modifiers
 
-!!! note "Planned, not built"
-    These modifiers are design ideas; the game does not offer them as of November 2026. Today, Game Setup offers settings such as Boxing knee-strike chance, target heights, collider sizes and a spawn-distance override. See [AeroBeat status](../../architecture/status-2026-11.md).
+!!! note "Status (2026-12-01)"
+    Planned, not built. None of these modifiers exist in the game. The live game (version 0.0.158) still has a difficulty select. The planned [athlete score](../../architecture/athlete-score.md) removes that choice: the game will pick the chart that suits the athlete and can switch charts mid-song. Modifiers below would tune a run on top of that, not replace it.
 
-These modifiers tune the challenge of the active gameplay features in this docs slice: **Boxing** and **Flow**.
+A **difficulty modifier** changes how hard a run feels without changing the chart. Ideas for **Boxing** and **Flow**:
 
-- **Wide Timing Window:** widens the hit window beyond the base difficulty timing.
-- **Tight Timing Window:** narrows the hit window below the base difficulty timing.
-- **Ghost Targets:** targets disappear as they approach the athlete.
-- **Speed Up:** targets and obstacles travel faster.
-- **Slow Down:** targets and obstacles travel slower.
-- **Arcade Mode:** adds a fail-state health system.
-- **Hardcore Mode:** mistakes can restart the song or run.
+- **Wide timing window:** a more forgiving hit window.
+- **Tight timing window:** a stricter hit window.
+- **Ghost targets:** targets fade out as they approach.
+- **Speed up:** targets and obstacles travel faster.
+- **Slow down:** targets and obstacles travel slower.
+- **Arcade mode:** a health bar; the run fails when it empties.
+- **Hardcore mode:** mistakes restart the song.
 
-Future gameplay features may eventually define additional modifier behavior, but Step and Dance are not active gameplay modes in this docs slice.
+Open question: how each modifier interacts with the athlete score. Any modifier that changes hit rate (timing windows, speed, ghost targets) would need to be excluded from rating updates or accounted for.

@@ -27,6 +27,6 @@ Switching camera, mirroring or the camera's aspect ratio throws away the calibra
 
 - Separate audio or video latency calibration.
 - A seated mode with its own calibration.
-- Calibration for non-camera input. AeroBeat gameplay is camera only.
+- Calibration for non-camera input in the live game (0.0.158), which is camera only. VR play, built on `main` but not released, uses a one-second controller T-pose instead; see [VR and webcam input](../architecture/vr-and-webcam-input.md).
 
 The calibration rules in detail live in the `aerobeat-web-input` README.

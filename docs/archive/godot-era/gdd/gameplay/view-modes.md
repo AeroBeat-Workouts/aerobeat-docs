@@ -1,5 +1,8 @@
 # View Modes & Optimizations
 
+!!! warning "Historical (Godot era)"
+    This page was moved to the archive on 2026-12-01. Portal View and Track View were Godot-era presentation ideas; the web game does not use them. For how the game looks on each device today, see [Screens and devices](../../../../gdd/gameplay/screens-and-devices.md).
+
 AeroBeat still separates gameplay logic from runtime presentation, but current product wording should favor the browser camera game.
 
 ## Core views

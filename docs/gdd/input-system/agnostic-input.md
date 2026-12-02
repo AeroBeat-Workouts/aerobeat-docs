@@ -1,47 +1,33 @@
 # Input Strategy
 
-AeroBeat still uses a normalized input architecture, but the product messaging is now more specific than the older "input agnostic" framing.
+AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser (WebXR). Both feed the same judge, scoring and charts. Only the input path differs. The technical detail is in [VR and webcam input](../../architecture/vr-and-webcam-input.md).
 
-## Official v1 gameplay input
+## Where each input stands (2026-12-01)
 
-**Camera is the only official AeroBeat v1 gameplay input.**
+| Input | Gameplay | Menu |
+| :--- | :--- | :--- |
+| **Webcam** (MediaPipe pose tracking, on the device) | **Live** in game 0.0.158, on phones, tablets and computers | Wrist pointing: on the `menu-integration` branch only, not live |
+| **VR** (Quest controllers or tracked hands) | On `main` of `aerobeat-web-assembly`, **not released** | VR menu: on the `menu-integration` branch only, not live |
+| **Mouse and touch** | Not a gameplay input. Used for Test mode and setup | Live in the current flat menu; also on the `menu-integration` branch |
 
-That applies to the current Boxing and Flow product slice. The game should be documented, validated, and marketed around camera-driven gameplay first.
+- **Live** means in the public game at <https://www.aerobeat-workouts.com> (version 0.0.158).
+- **On `main`, not released** means merged code that runs on review pages but is not in a release yet. See [Release process](../../operations/release-process.md).
+- **`menu-integration` branch** means the new 3D menu in front of the real game. It is published for review only, at <https://www.aerobeat-workouts.com/review/integration/>.
 
-## Why the architecture still stays modular
+## Gameplay input
 
-Keeping an input-provider architecture is still useful because it lets the platform:
+- **Webcam** is the default and the only gameplay input in the live game. Camera video and pose data never leave the device.
+- **VR** is an extra mode. It needs HTTPS and a browser with immersive VR (Quest Browser or desktop Chromium). Webcam play stays the default.
+- Webcam and VR scores are kept apart.
 
-- isolate camera implementation details from gameplay logic
-- keep room for future accessibility and platform work
-- preserve future paths for mobile-native camera, XR, JoyCon, keyboard, gamepad, mouse, and touch experiments
+## Menu input
 
-That architectural flexibility should not be mistaken for current shipping parity.
+The new 3D menu accepts mouse, touch, webcam wrists and VR controllers or hands. Each input has its own select gesture (for example, both wrists held on one target for 520 ms). This menu is not in the live game yet.
 
-## Current input tiers
+## Out of scope
 
-### Tier 1: Official gameplay support
+Keyboards, gamepads and other controllers are not gameplay inputs. Quest controllers are the only controllers, and only in VR.
 
-- **Camera in the browser** on phones, tablets and computers, through MediaPipe Pose Landmarker running locally
+## Why the input layer stays separate
 
-### Tier 2: Future-input support worth preserving in docs
-
-These inputs may remain documented at the repo/API level because they are useful future work:
-
-- JoyCon
-- keyboard
-- gamepad
-- mouse
-- touch
-- XR
-
-For now, treat them as **future support**, testing hooks, accessibility experiments, or platform exploration rather than official v1 gameplay promises.
-
-## Navigation vs gameplay
-
-AeroBeat now draws a clearer line between menu navigation and gameplay input:
-
-- **Gameplay:** camera only for official v1
-- **Menu navigation:** mouse, touch, webcam wrist pointing, and VR controllers or hands in the new 3D menu
-
-That distinction lets the docs stay honest without pretending every pointer or controller path is a first-class workout experience today.
+Gameplay code never sees MediaPipe or WebXR directly. Each input produces the same two hand poses for the judge. This keeps the judge identical for both inputs and lets a new input join without changing gameplay rules.

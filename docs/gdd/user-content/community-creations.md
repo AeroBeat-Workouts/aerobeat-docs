@@ -1,60 +1,62 @@
 # Community Creations
 
-AeroBeat still aims to support community-facing content, but the current docs slice is explicit about the default **imported-player publishing model**.
+AeroBeat's songs come from the community of Beat Saber mappers, from an AI chart generator, and from AeroBeat's own curated playlists. This page explains each source and says what is **live** (in game 0.0.158 on <https://www.aerobeat-workouts.com>), **built** (in code, not yet live) or **planned**. Facts are as of 2026-12-01.
 
-## Durable content hierarchy
+## Terms
 
-- **Song Package** → one imported source song/root that may contain multiple playable slices
-- **Song** → reusable audio and timing source inside that package
-- **Chart** → one concrete playable feature+difficulty slice
-- **Set** → exact playable record linking one Song and one Chart
-- **Playlist** → future multi-song grouping above song packages
+- **Chart:** the notes for one song at one difficulty in one mode (Flow or Boxing).
+- **Song package:** what the game stores for one song: its charts plus the audio. It lives in the browser's own storage (IndexedDB) and can be exported as one `AEROPKG1` file.
+- **Map:** a Beat Saber level made by a community mapper and shared on [BeatSaver](https://beatsaver.com).
+- **bsgen:** an AI model that makes Beat Saber maps from audio, for songs nobody has mapped.
 
-## Community content types kept in this slice
+## Songs athletes bring (live)
 
-- **Song packages**
-- **Songs**
-- **Charts / Sets** for Boxing and Flow
-- **Playlists** as the future multi-song grouping concept
-- **Environments** as a sibling system outside default song packages
-- **Customization** as profile/account-level avatar + cosmetics work rather than package-local swaps
+- **BeatSaver import.** Search BeatSaver in the game and download a map.
+- **Local ZIP import.** Open a Beat Saber map ZIP from your device.
 
-## Default imported-player rules
+Either way, the browser converts each difficulty into one Flow chart and two Boxing charts (with and without knee strikes). The result is saved as a song package in the athlete's own browser. Nothing is uploaded. All difficulties from one map share one copy of the audio.
 
-The following rules are the current default direction:
+Conversion rules: [BeatSaver to Flow](../../architecture/beatsaver-flow-v1-conversion.md) and [BeatSaver to Boxing](../../architecture/beatsaver-boxing-v1-conversion.md).
 
-- one song package may contain **multiple charts/difficulties** for the same imported song root
-- each chart is still **one exact playable slice**
-- multi-song grouping should use **playlists**, not workout-package bundles
-- coaching is **not** part of the default imported-player package contract
-- environment choice is **outside** the default imported-player package contract
-- **all public-facing product truth** should stay aligned to the BeatSaver conversion direction
+## Generated charts (live on the server)
 
-## Building a playable song package
+For songs with no map, the chart service at `api.aerobeat-workouts.com` runs bsgen on a GPU worker, converts the result into Flow and Boxing charts, and stores the charts. It never keeps the audio; the browser adds its own copy.
 
-Creators/tools/importers assemble playable content by choosing:
+- **Live:** the service and its API. See [Generated Chart Service API](../../architecture/generated-chart-service-api.md).
+- **Built, not live:** the `menu-integration` branch downloads ready-made charts for playlist songs from the service.
+- **Not in any game build yet:** asking for a new song to be generated from inside the game.
 
-- gameplay feature: Boxing or Flow
-- exact chart difficulty
-- exact song + chart pairing through a set
-- optional future playlist sequencing above many song packages
+## Curated playlists
 
-## Athlete overrides
+AeroBeat makes its own playlists. Agent curators plan them a month ahead, and scripts and server rules check them.
 
-Athletes may still want profile-level preferences such as:
+| What | Who gets it | State |
+| :--- | :--- | :--- |
+| **Daily playlist:** 3–4 songs, about 20 minutes, new every day | Everyone, including guests | Live on the server. In the game on `menu-integration` only. The first real daily, "December Kickoff", releases 00:00 ET on 2026-12-02. |
+| **Archive** of past dailies | Paid athletes | Live on the server. Shown on `menu-integration` (locked for others). |
+| **For You:** Recommended, Popular and New To You playlists | Paid athletes | Live on the server. Shown on `menu-integration`. |
+| **Song library:** pick 12 new songs a day | Paid athletes | Live on the server. Not shown in any game build yet. |
+| Athletes suggesting or voting on songs | — | Planned, later. |
 
-- avatar identity
-- preferred environment style
-- accessibility and comfort settings
+Songs reached through a playlist are free to play. Details: [Playlists and curation](../../architecture/playlists-and-curation.md).
 
-Those account-level choices are different from the old package-local gameplay asset swap model.
+## Menu themes
 
-## What changed
+A **theme** is a swappable 3D place for the menu: sky, ground, scenery and the look of the buttons. Each theme is its own repo.
 
-Older docs taught workout packages, package-local coaching, and package-local environments much more aggressively as current truth. That is no longer the default imported-player story.
+- **Built, not live:** three themes (Frutiger Aqua, Frutiger Aero, Winter Holidays) on the `menu-integration` branch. A playlist can carry a theme, and paid athletes can pick their own. Try them on the [review site](https://www.aerobeat-workouts.com/review/integration/).
+- **Planned:** the **theme kit** (a manifest format, checks and reusable parts) aims for four new themes a week from January 2027. Themes are made by AeroBeat, not by athletes.
 
-Future customization direction should instead point toward:
+Details: [Menu themes and the theme kit](../../architecture/themes-and-theme-kit.md) and [Art direction](../art/overview.md).
 
-- controlled avatar customization
-- cosmetics unlocks
-- profile-driven progression using workout points
+## Community totals
+
+The API reports weekly community totals (athletes, plays, minutes and punches) at `GET /v1/community`. This is live on the server, but no game build shows it yet.
+
+## Not part of AeroBeat
+
+- Hand-authored workout bundles with coaching or bundled scenery.
+- Athlete-made gameplay skins or asset swaps.
+- A mod.io catalog or paid per-workout downloads.
+
+Avatars and cosmetics are planned ideas only; see [Locker Room](../meta/locker_room.md).

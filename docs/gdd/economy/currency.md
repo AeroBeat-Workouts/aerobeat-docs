@@ -1,68 +1,57 @@
 # Workout Points (WP) Economy
 
-!!! note "Planned, not built"
-    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../../architecture/status-2026-11.md) for what is real.
+!!! note "Status (2026-12-01)"
+    Planned, not built. The game has no Workout Points, wallet or shop. The live game is version 0.0.158. See [AeroBeat status](../../architecture/status-2026-11.md) for what is real today.
 
+**Workout Points (WP)** are a planned in-game currency. Athletes would earn them by working out and spend them on cosmetic unlocks in the [Locker Room](../meta/locker_room.md).
 
-This document details the "Workout Points" (WP) economy, the primary currency in AeroBeat used to unlock cosmetic items.
+## Goal
 
-## 1. Philosophy
+WP should reward consistency and effort (time played), not only skill.
 
-The goal of the WP economy is to incentivize consistency. We reward effort (Time + Difficulty) rather than just skill.
+## Earning WP
 
-## 2. Earning WP (The Faucet)
+WP would be counted at the end of every completed workout session.
 
-WP is calculated at the end of every completed Workout.
+`WP earned = 10 × minutes played × effort multiplier + accuracy bonus`
 
-### The Formula
+- **Base rate:** 10 WP per minute of active play, rounded down to whole minutes.
+- **Effort multiplier:** 1.0× to 2.0×, higher for harder charts.
+- **Accuracy bonus:** +50 WP if session accuracy is above 90%.
 
-`WP_Earned = (Base_Rate * Duration_Mins * Difficulty_Mult) + Accuracy_Bonus`
+!!! warning "Effort multiplier needs a redesign"
+    An earlier draft keyed the multiplier to a chosen difficulty (Easy 1.0×, Normal 1.2×, Hard 1.5×, Pro 2.0×). Under the planned [athlete score](../../architecture/athlete-score.md), athletes do not pick a difficulty. The game picks charts for them and can switch charts mid-song. A future multiplier would have to come from the chart stars actually played (Easy is 2 stars, ExpertPlus is 6), not from a menu choice.
 
-### Variables
+### Examples (with the old fixed multipliers)
 
-*   **Base Rate:** `10 WP` per minute of active gameplay.
-*   **Duration:** The total length of the completed Workout in minutes (rounded down).
-*   **Difficulty Multiplier:**
-    *   **Easy:** 1.0x
-    *   **Normal:** 1.2x
-    *   **Hard:** 1.5x
-    *   **Pro:** 2.0x
-*   **Accuracy Bonus:** `+50 WP` Flat Bonus if Session Accuracy > 90%.
-
-### Examples
-
-| Scenario | Duration | Difficulty | Accuracy | Calculation | Total WP |
+| Session | Minutes | Multiplier | Accuracy | Calculation | WP |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Quick Warmup** | 10 mins | Easy (1.0x) | 85% | `(10 * 10 * 1.0) + 0` | **100 WP** |
-| **Standard Workout** | 30 mins | Normal (1.2x) | 92% | `(10 * 30 * 1.2) + 50` | **410 WP** |
-| **Intense Session** | 45 mins | Hard (1.5x) | 95% | `(10 * 45 * 1.5) + 50` | **725 WP** |
+| Quick warm-up | 10 | 1.0× | 85% | 10 × 10 × 1.0 + 0 | 100 |
+| Standard workout | 30 | 1.2× | 92% | 10 × 30 × 1.2 + 50 | 410 |
+| Intense session | 45 | 1.5× | 95% | 10 × 45 × 1.5 + 50 | 725 |
 
-## 3. Spending WP (The Sink)
+## Spending WP
 
-WP is spent in the **Locker Room** to unlock official cosmetic items for the Avatar.
+WP would unlock official cosmetic items. Launch scope:
 
-V1 scope note:
+- WP is the only progression currency.
+- No premium currency, battle pass or large rotating shop.
+- A small curated set of official unlocks is enough.
+- Weekly rotations and consumable boosters are later options.
 
-- WP should ship as the **single launch progression currency**
-- AeroBeat does **not** need a broad live-ops shop, premium-currency exchange, or battle-pass economy in v1
-- a **small curated set of official unlocks** is enough for launch if content supply is ready
-- larger sinks such as weekly rotations or consumable boosters are future options, not launch requirements
-
-### Pricing Tiers
-
-| Tier | Cost | Est. Workout Time | Example Items |
+| Rarity | Cost | Rough play time | Example items |
 | :--- | :--- | :--- | :--- |
-| **Common** | 500 WP | ~30 mins | Basic colors, Wristbands. |
-| **Uncommon** | 2,500 WP | ~3 hours | Patterned textures, Sunglasses. |
-| **Rare** | 10,000 WP | ~2 weeks | Glowing materials, Neon gloves. |
-| **Legendary** | 50,000 WP | ~2 months | Particle effect auras, Complex models. |
+| Common | 500 WP | about 30 minutes | Basic colours, wristbands |
+| Uncommon | 2,500 WP | about 3 hours | Patterned textures, sunglasses |
+| Rare | 10,000 WP | about 2 weeks | Glowing materials, neon gloves |
+| Legendary | 50,000 WP | about 2 months | Particle auras, complex models |
 
-## 4. Risk Analysis & Mitigation
+## Risks
 
-| Risk | Impact | Mitigation Strategy |
+| Risk | Impact | Mitigation |
 | :--- | :--- | :--- |
-| **Local Save Editing** | Users edit `user_profile.tres` to give themselves infinite WP. | **Obfuscation.** Switch save format from text-based `.tres` to binary `.res` or encrypted JSON for the profile. While not hack-proof, it deters casual editing. |
-| **Economy Inflation** | Hardcore players accumulate millions of WP with nothing to buy. | **Consumable Sinks.** Introduce "Workout Boosters" (e.g., "Double XP for 30 mins") or "Visual Effects" (e.g., "Fire Trail for 1 song") that cost WP to use. |
-| **Content Drought** | Players unlock all cosmetics too quickly. | **Weekly Rotations.** Implement a "Featured Shop" logic in the client that only exposes a subset of items for purchase each week, even if the assets are local. |
-| **UGC Conflicts** | A modder releases a "Free" version of a "Legendary" paid skin. | **ID Namespacing.** Official items use `aerobeat.official.*`. UGC uses `aerobeat.ugc.*`. The Shop only lists Official items. UGC is always free/unlocked but separated in the UI. |
-| **"Pay-to-Win"** | Cosmetics obscure vision or change hitboxes. | **Strict Validation.** The `aerobeat-cosmetics` template must enforce bounding box limits. The game engine will force-unload cosmetics that exceed polycount or volume limits during gameplay. |
+| Cheating | An athlete edits local data to grant WP. | Keep the wallet on the server. The browser only shows a cached copy. |
+| Inflation | Heavy players pile up WP with nothing to buy. | Optional sinks later, such as short-lived visual effects. |
+| Content drought | Athletes unlock everything too fast. | A small weekly featured set. |
+| Community copies | A creator releases a free copy of a paid item. | Separate IDs for official and community items. The shop lists official items only. |
+| Pay-to-win | Cosmetics block the view or change hit areas. | Cosmetics never change colliders. Size and complexity limits apply during play. |

@@ -1,99 +1,62 @@
 # Athlete Profile Hub
 
-!!! note "Planned, not built"
-    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../../architecture/status-2026-11.md) for what is real.
+!!! note "Status (2026-12-01)"
+    Planned, not built. The live game (version 0.0.158) has no profile screen. Sign-in, tiers, activity records and the athlete score exist on the server, but the game does not show them yet. See [AeroBeat status](../../architecture/status-2026-11.md).
 
+The **profile hub** is a planned screen for identity, continuity and simple progress. It should be useful in the first week without pretending AeroBeat is a social network or an analytics suite.
 
-The Athlete Profile is the v1 home for **identity, continuity, and simple progress visibility**.
+It answers three questions:
 
-It should feel useful the first week without pretending AeroBeat already ships a full social platform or premium analytics suite.
+1. Who am I in AeroBeat?
+2. What have I done recently?
+3. Am I on track this week?
 
-See also:
+## What the server already has
 
-- [V1 Account and Retention Behavior](../../archive/godot-era/architecture/v1-account-retention-behavior.md)
-- [Gamification & Habit Building](../gamification/overview.md)
-- [Athlete Preferences & Overrides](preferences.md)
+- **Account and tier** (live): email or Google sign-in; guest, free, paid or admin. See [Account, identity and entitlements](../../architecture/account-identity-and-entitlements.md).
+- **Activity** (live): plays recorded through `/v1/activity`.
+- **Athlete score** (API live, game not wired): a 0–100 skill number and, for paid athletes, rating history. See [Athlete score](../../architecture/athlete-score.md).
+- **Community totals** (API live, not shown in the game): weekly athletes, plays, minutes and punches across all athletes. Only totals, never individuals.
 
-## V1 role
+## Planned contents
 
-The profile hub exists to answer three practical questions:
+**Identity card**
 
-1. **Who am I in AeroBeat?**
-2. **What have I done recently?**
-3. **Am I on track this week?**
+- display name and join date
+- athlete score
+- current [Workout Points](../economy/currency.md) balance and streak (once those exist)
 
-## V1 contents
+No public bio, follower counts or searchable profiles.
 
-### Identity card
+**Weekly progress**
 
-V1 should show:
+- weekly goal and progress, in plain words: `2 / 3 workout days`, `Weekly goal complete`, `4-week streak`
 
-- display name
-- join date
-- current avatar / equipped official cosmetics
-- current WP balance
-- current streak
+**Lifetime stats**
 
-V1 does **not** need public bio fields, social follow counts, or searchable profile pages.
+- workouts completed, active minutes, Boxing versus Flow mix
+- keep it small and trustworthy, not a giant dashboard
 
-### Weekly progress card
+**Recent history**
 
-V1 should show:
+- a short list: date, playlist or song, mode, duration
 
-- current weekly goal target
-- progress toward that goal
-- whether this week is already complete
-- current weekly-consistency streak
+**Links** to [preferences](preferences.md) and, later, the [Locker Room](locker_room.md).
 
-The progress state should be legible in plain language, such as:
+## Not in the first version
 
-- `2 / 3 workout days completed`
-- `Weekly goal complete`
-- `4-week streak`
-
-### Lifetime stats card
-
-V1 should keep the stat set narrow and trustworthy:
-
-- lifetime completed workouts
-- lifetime active minutes
-- lifetime WP earned
-- recent Boxing vs Flow mix if cheap to compute
-
-Avoid trying to impress with a giant dashboard.
-
-### Recent history
-
-V1 should show a recent activity list with entries like:
-
-- date/time
-- workout name
-- mode
-- duration
-- WP earned
-
-A short recent list is enough for launch. The point is continuity, not forensic analytics.
-
-### Preferences entry points
-
-The profile hub can link to preferences and the locker room, but it should not become a dumping ground for every settings category.
-
-## Explicit v1 exclusions
-
-Do **not** treat these as launch requirements:
-
-- paid-tier analytics panes
-- health-platform sync
-- CSV export
+- paid analytics panes, trend graphs, heatmaps
+- health-platform sync and CSV export
 - public profile sharing
-- coach heatmaps
-- year/month trend graphs
-- body metrics tracking
-
-Those may become useful later, but they are not part of the retained v1 contract.
+- body metrics
 
 ## UX notes
 
-- The profile should be reachable from the main menu and other obvious non-gameplay surfaces.
-- It should load quickly and degrade gracefully if cloud sync is delayed.
-- If the athlete is still a guest, the profile should make the benefits of account conversion obvious without blocking basic free use.
+- Reachable from the main menu.
+- Loads fast and copes with a slow network.
+- For guests, shows what signing in adds without blocking free play.
+
+## Related
+
+- [Gamification and habit building](../gamification/overview.md)
+- [V1 account and retention behaviour (historical, Godot era)](../../archive/godot-era/architecture/v1-account-retention-behavior.md)

@@ -1,23 +1,29 @@
 # Contributing Workflow
 
-This guide covers a code change to AeroBeat, from clone to merged change. AeroBeat is a set of JavaScript repos; there is no Godot editor step any more.
+This guide takes one code change to AeroBeat from a fresh clone to a finished, tested branch. AeroBeat is a set of JavaScript repos. Facts are as of 2026-12-01.
+
+Read these first. This page links to them instead of repeating them:
+
+- [How to start work](../operations/start-work.md): who decides what, plans, Beads (the task ledger) and how to report.
+- [Verification standard](../operations/verification-standard.md): what counts as proof that a change works.
+- [Release process](../operations/release-process.md): how a change reaches the public site.
 
 !!! info "Not a programmer?"
-    Choreography notes for [Boxing](choreography/boxing.md) and [Flow](choreography/flow.md) are in the guides section.
+    The [choreography guides](choreography/overview.md) explain how songs become Boxing and Flow charts.
 
 ## 1. Find the right repo
 
-Use the [Repository Map](../architecture/repository-map.md). Each repo has one job, and its README says what it does and does not own. Read the README before you change anything.
+Use the [Repository Map](../architecture/repository-map.md). Each repo has one job. Its `README.md` says what it owns and what it does not. Read it, and the repo's active plan in `.plans/`, before you change anything.
 
 ## 2. Clone side by side
 
-Web packages depend on each other through local `file:../aerobeat-web-<name>` links. Clone the repos you need into one folder:
+The game is built in `aerobeat-web-assembly`. It links its sibling packages with local `file:../aerobeat-web-<name>` dependencies, so every sibling must sit in the same parent folder:
 
 ```bash
 mkdir aerobeat && cd aerobeat
 git clone git@github.com:AeroBeat-Workouts/aerobeat-web-assembly.git
 git clone git@github.com:AeroBeat-Workouts/aerobeat-web-gameplay.git
-# ...and every other aerobeat-web-* repo listed in aerobeat-web-assembly/package.json
+# ...and every other repo linked in aerobeat-web-assembly/package.json
 ```
 
 Then install in each repo you touch:
@@ -26,25 +32,26 @@ Then install in each repo you touch:
 cd aerobeat-web-gameplay && npm install
 ```
 
-You need Node.js and npm. Browser tests need Playwright's Chromium (`npx playwright install chromium`).
+You need Node.js and npm. Browser tests need Playwright's Chromium: `npx playwright install chromium`.
 
 ## 3. Run the game locally
 
 ```bash
 cd aerobeat-web-assembly
 npm install
-npm run dev         # Vite dev server on 127.0.0.1, serving index.html with <aero-game>
+npm run dev    # Vite dev server on 127.0.0.1
 ```
 
 The camera needs a secure context, so use `localhost` or HTTPS.
 
-## 4. Make the change
+## 4. Work on a topic branch
 
-- Keep the change inside the repo that owns it. Do not reach into another package's files; import only its public exports.
+- Make a **topic branch** for one change, for example `fix/flow-arrow-direction`.
+- Keep the change inside the repo that owns it. Import other packages only through their public exports.
 - Keep JSDoc types complete. The checks reject `any`.
 - Update the repo README when behaviour or the public API changes.
 
-## 5. Test
+## 5. Test and prove it
 
 In the repo you changed:
 
@@ -54,12 +61,30 @@ npm test              # check + unit tests
 npm run test:browser  # if the repo has browser tests
 ```
 
-If you changed a package the game uses, also run `npm test` in `aerobeat-web-assembly`. For server work, see [Testing Strategy](../architecture/testing.md).
+If you changed a package the game uses, also run `npm test` in `aerobeat-web-assembly`.
 
-## 6. Commit and open a pull request
+Unit tests are not enough on their own. Any change a person can see or do needs an **end-to-end (E2E) test**: an automated browser test that does what the person does, on the real build. Visual changes also need screenshots compared with approved reference screenshots ("goldens"). The rules and the existing E2E suites are in the [Verification standard](../operations/verification-standard.md). For server work, see [Testing Strategy](../architecture/testing.md).
 
-- Use a short branch name such as `fix/flow-arrow-direction`.
+## 6. Commit and hand off
+
 - Write a commit message that says what changed and why.
-- Open a pull request against `main`. Describe what you tested, and include a screenshot for visual changes.
+- Stage the files you changed by name. Do not use `git add -A` in a shared checkout.
+- Push your topic branch.
+- Report what you tested: the E2E test file, the command and its output, plus golden diffs for visual work. Agent sessions report to the Coordinator as described in [How to start work](../operations/start-work.md#how-to-report).
 
-The earlier Godot workflow (`setup_dev.py`, `.testbed/` projects, GodotEnv) is in the [archive](../archive/godot-era/guides/contributing_workflow.md).
+## How your branch reaches the game
+
+AeroBeat does not merge pull requests into `main`. `main` holds what is released, or about to be.
+
+**Policy from 0.1.0** (approved 2026-12-01; most of its tooling is not built yet):
+
+1. The Release Lead (the agent session that owns releases) keeps a candidate branch, `release/<version>`.
+2. At a freeze, proven topic branches **fast-forward** into the candidate. There are no merge commits, so rebase your branch onto the candidate if it has moved.
+3. The candidate must pass the release gates, a staging run under `/review/` and Derrick's approval.
+4. At freeze, each repo's `main` fast-forwards to the released commits.
+
+No release has used this yet. The first will be **0.1.0**.
+
+**How it works today (0.0.x):** releases up to the live 0.0.158 were cut from `main` of `aerobeat-web-assembly`, then built, signed and deployed by script. Derrick approves each publication. Details: [Release process](../operations/release-process.md#how-a-00x-release-ships-today).
+
+The old Godot workflow is kept for history only in the [Godot-era archive](../archive/godot-era/guides/contributing_workflow.md).

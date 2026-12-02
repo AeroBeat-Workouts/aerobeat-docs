@@ -65,6 +65,7 @@ They record research and decisions that may still be useful: the GodotEnv depend
 ### Game design
 
 - [Supporter Perks & Benefits](gdd/economy/supporter_perks.md)
+- [View Modes & Optimizations](gdd/gameplay/view-modes.md) (Portal View and Track View; moved here on 2026-12-01)
 - [Community Edition](gdd/releases/community.md)
 - [Policing Content](gdd/user-content/policing-content.md)
 

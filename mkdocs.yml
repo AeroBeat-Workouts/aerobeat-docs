@@ -59,40 +59,40 @@ nav:
     - Creator Quickstart: guides/modding_quickstart.md
     - Choreography:
       - Overview: guides/choreography/overview.md
-      - Boxing: guides/choreography/boxing.md
-      - Flow: guides/choreography/flow.md
+      - Boxing Charts: guides/choreography/boxing.md
+      - Flow Charts: guides/choreography/flow.md
     - Cosmetics (planned): guides/cosmetics.md
   - Game Design:
     - Overview: gdd/concept.md
     - Art:
-      - Overview: gdd/art/overview.md
+      - Art Direction: gdd/art/overview.md
     - Economy:
       - Workout Points (planned): gdd/economy/currency.md
     - Glossary: gdd/glossary/terms.md
     - Gameplay:
       - Boxing: gdd/gameplay/boxing.md
       - Flow: gdd/gameplay/flow.md
-      - View Modes: gdd/gameplay/view-modes.md
+      - Screens and Devices: gdd/gameplay/screens-and-devices.md
     - Gamification:
       - Overview (planned): gdd/gamification/overview.md
-      - Quests (planned): gdd/gamification/quests.md
+      - Daily Quests (planned): gdd/gamification/quests.md
     - Input System:
-      - Overview: gdd/input-system/agnostic-input.md
+      - Input Strategy: gdd/input-system/agnostic-input.md
     - Meta:
       - Profile Hub (planned): gdd/meta/profile.md
       - Preferences: gdd/meta/preferences.md
       - Locker Room (planned): gdd/meta/locker_room.md
     - Modifiers:
-      - Accessibility: gdd/modifiers/accessibility.md
-      - Difficulty: gdd/modifiers/difficulty.md
+      - Accessibility (mostly planned): gdd/modifiers/accessibility.md
+      - Difficulty (planned): gdd/modifiers/difficulty.md
     - Releases:
-      - Stores & Arcades (future): gdd/releases/digital-stores-and-arcades.md
+      - Stores & Arcades (planned): gdd/releases/digital-stores-and-arcades.md
     - Roadmap:
-      - Future Roadmap: gdd/roadmap/future-roadmap.md
+      - Roadmap: gdd/roadmap/future-roadmap.md
     - Social:
       - Crews (planned): gdd/social/crews.md
     - User Content:
-      - Overview: gdd/user-content/overview.md
+      - Songs, Playlists & Themes: gdd/user-content/overview.md
       - Community Creations: gdd/user-content/community-creations.md
   - Architecture:
     - Status (November 2026): architecture/status-2026-11.md

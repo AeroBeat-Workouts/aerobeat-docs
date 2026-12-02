@@ -1,7 +1,7 @@
 # Social Crews (Guilds)
 
-!!! note "Planned, not built"
-    This page is a design idea. None of it exists in the game as of November 2026. See [AeroBeat status](../../architecture/status-2026-11.md) for what is real.
+!!! note "Status (2026-12-01)"
+    Planned, not built. The game has no crews, chat, friends, multiplayer or leaderboards. The only shared numbers today are anonymous **community totals** (weekly athletes, plays, minutes and punches, globally and per playlist, song or country). They are live in the API (`GET /v1/community`, see [Generated Chart Service API](../../architecture/generated-chart-service-api.md)) but not shown in the game. See [AeroBeat status](../../architecture/status-2026-11.md).
 
 
 Crews are the social backbone of AeroBeat. They allow athletes to form communities, compete on private leaderboards, and find workout partners.
@@ -23,7 +23,7 @@ Crews are the social backbone of AeroBeat. They allow athletes to form communiti
 ### B. Identity
 
 *   **Name:** Unique string (e.g., "Neon Runners"). Max 24 chars.
-*   **Tag:** Unique 3-4 character ticker (e.g., `[NEON]`). Displayed next to member names in lobbies.
+*   **Tag:** Unique 3-4 character ticker (e.g., `[NEON]`). Displayed next to member names.
 *   **Banner:** Customizable background color/pattern for the Crew page.
 
 ### C. Roles
@@ -35,7 +35,7 @@ Crews are the social backbone of AeroBeat. They allow athletes to form communiti
 
 ### A. Private Leaderboards
 
-Every song in the game gets a "Crew Filter" on the leaderboard. This allows members to compete specifically against their friends rather than the global top 10.
+Once song leaderboards exist (planned), each one gets a "Crew Filter". This allows members to compete specifically against their friends rather than the global top 10.
 
 ### B. The Gym (Hub)
 
@@ -47,14 +47,12 @@ A dedicated UI page for the Crew.
 
 ### C. Connectivity
 
-Finding friends in a sea of players can be hard.
-
-*   **Lobby Highlighting:** Crew members appear with a distinct visual flair in the Lobby Browser, making it easy to find and join their sessions.
+AeroBeat has no multiplayer sessions or lobbies, so there is nothing to join yet. If shared sessions are ever built, crew members should stand out so friends can find each other.
 
 ### D. Capacity
 
 *   **Level 1:** 50 Members.
-*   **Expansion:** Crews can level up by earning collective WP (Workout Points), unlocking higher caps (up to 500).
+*   **Expansion:** Crews can level up by earning collective [Workout Points](../economy/currency.md) (planned), unlocking higher caps (up to 500).
 
 ## 4. Moderation & Safety
 

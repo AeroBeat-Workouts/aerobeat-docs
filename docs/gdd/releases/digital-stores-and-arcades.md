@@ -1,26 +1,26 @@
-# Digital Stores & Arcade Editions
+# Digital Stores and Arcade Editions
 
-These release paths remain valid planning spaces, but they are **not** the first shipping priority.
+!!! note "Status (2026-12-01)"
+    Planned, not scheduled. AeroBeat ships only as a browser game today. No store, native app or arcade build exists or is planned yet.
 
-## Current sequencing
+## Where AeroBeat ships today
 
-- the browser game at www.aerobeat-workouts.com comes first
-- native or store builds are not planned today
-- VR and deeper arcade variants come later
+- **Browser game, live:** <https://www.aerobeat-workouts.com>, version 0.0.158. Nothing to install. Webcam play on phones, tablets and computers.
+- **VR, built but not released:** VR gameplay with Quest controllers or tracked hands is merged on `main` of `aerobeat-web-assembly`. It runs in the headset's browser (WebXR), so it needs no store build either. See [VR and webcam input](../../architecture/vr-and-webcam-input.md).
 
-## Commercial release direction
+## A path to installers later
 
-If AeroBeat later targets digital storefronts or arcades, those editions may diverge from the community build in licensing, content curation, and distribution requirements.
+From release **0.1.0**, each release is also published as a **GitHub Release** on `aerobeat-web-assembly`. Its artifact is the static game build. A future installer or store package could be built from that artifact instead of a separate build. See [Release process](../../operations/release-process.md).
 
-Important wording note: app-store and mobile UGC constraints are real considerations, but the docs should keep them **soft** for now. They are planning pressures, not yet absolute blockers.
+## How a store or arcade edition might differ
 
-## Likely differences from the community edition
+A store or arcade edition may differ from the browser game in:
 
-- more curated content pipelines
-- tighter commercial licensing for music and brand collaborations
-- platform-specific UX and packaging decisions
-- more controlled moderation/distribution surfaces
+- content curation (for example, only curated playlists)
+- music and brand licensing
+- packaging and platform-specific controls
+- moderation and distribution rules
 
-## Product framing
+App-store and mobile rules on user-made content are real pressures, but they are planning concerns, not settled blockers.
 
-This page should be read as future release planning, not a promise of simultaneous storefront parity.
+Read this page as future planning, not a promise of store releases.

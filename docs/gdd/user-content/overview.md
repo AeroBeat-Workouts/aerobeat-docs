@@ -1,36 +1,19 @@
-# User Content Overview
+# Songs, Playlists and Themes
 
-AeroBeat separates gameplay logic from authored/imported content so community contributions and imported catalog material can stay inspectable and tool-friendly.
+This section explains where AeroBeat's content comes from. There are three kinds:
 
-## What the default imported path currently owns
+- **Songs athletes bring:** Beat Saber maps imported from BeatSaver or a local ZIP, converted into AeroBeat charts in the browser. Live today.
+- **Curated playlists:** one free daily playlist for everyone, plus an archive and a song library for paid athletes. Live on the server; in the game on the `menu-integration` branch only.
+- **Menu themes:** swappable 3D places for the menu. Built, not yet live.
 
-- song packages
-- songs
-- charts
-- sets
-- future playlists above song packages
+A **chart** is the set of notes for one song at one difficulty in one mode (Flow or Boxing). A **song package** is what the game stores for one song: its charts and audio.
 
-## What the default imported path does not assume
+Facts are as of 2026-12-01. Live means game 0.0.158 on <https://www.aerobeat-workouts.com>.
 
-This docs pass removes the older workout-package-heavy model from default current truth.
+Details, with what is live, built and planned for each kind: [Community Creations](community-creations.md).
 
-That means imported content should no longer be described as normally carrying:
+Related pages:
 
-- one-difficulty workout-package boundaries
-- package-local coaching by default
-- package-local environment ownership by default
-- package-local gameplay asset swap bundles
-
-## Environment direction
-
-Environment choice still matters, but for the default imported-player path it is treated as player/system state outside the song package.
-
-## Customization direction going forward
-
-Customization still matters, but the more likely product path is:
-
-- account-level avatar identity
-- cosmetics
-- progression and unlocks via workout points
-
-That direction is more controlled and store-friendly than the older freeform package-local asset model.
+- [Playlists and curation](../../architecture/playlists-and-curation.md): how daily playlists are made and served.
+- [Menu themes and the theme kit](../../architecture/themes-and-theme-kit.md): how themes work and how to build one.
+- [Content model](../../architecture/content-model.md): the song package format.

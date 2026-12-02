@@ -10,12 +10,11 @@ Flow is the second official AeroBeat v1 gameplay feature.
 4. A clean slice is Great. A near miss that keeps the combo is Almost.
 5. Successful reads maintain combo and support a smooth full-body workout rhythm.
 
-## Scope notes for this slice
+## Scope notes
 
-- official gameplay input is **camera only**
-- Flow remains an active retained feature
-- the old portal/placement authored model is not current product truth
-- broader device/input permutations can stay future-facing, not official v1 parity claims
+- In the live game (0.0.158), gameplay input is **camera only**.
+- VR play with Quest controllers or tracked hands is built on `main` but not released (as of 2026-12-01). See [VR and webcam input](../../architecture/vr-and-webcam-input.md).
+- Notes come from converted Beat Saber maps on a fixed 4×3 grid; there is no hand-placed target model.
 
 ## Mechanics emphasis
 
