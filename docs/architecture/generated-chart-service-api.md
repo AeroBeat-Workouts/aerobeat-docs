@@ -449,8 +449,10 @@ title, artist, bytes, source: "file" | "youtube", youtubeId?, state, error?, add
 attestedAt}`. `state` is `generating`, `ready`, `failed`, `removed` (after a copyright
 notice, with `removed: {reason, noticeId, at}`) or `missing` (restored after a
 counter-notice; add the file again). A pending YouTube link appears as `{youtubeId, title,
-state: "fetching" | "failed", error?, addedAt}`. `GET /v1/music` refreshes these states,
-so the game polls it while songs are generating.
+state: "fetching" | "failed", error?, addedAt}`. A link's size is known only once the
+audio is fetched; if it is over `music.maxFileBytes` or the library's free space, the link
+ends `failed` with the reason in `error`, nothing is stored, and it uses no slot.
+`GET /v1/music` refreshes these states, so the game polls it while songs are generating.
 
 **Playlists.** A song may be one of the athlete's own uploads or any song already in
 their library (picked). Playlists can be shared only with friends, of any tier. A friend
