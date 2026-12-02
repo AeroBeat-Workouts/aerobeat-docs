@@ -401,6 +401,19 @@ archive. A playlist looks like this (athletes never see the review log):
   `404` for an unknown or unreleased id; `403` for an archive playlist without paid.
 - **`GET /v1/playlists/mine`** (paid): the **For You** group.
 
+**Removed after a copyright notice.**
+- In the archive and from `GET /v1/playlists/:id`, a removed playlist comes back as a card: `{id, title, date, songs: [], removed: {reason: "copyright", at}, replacement: {id, title} | null}`.
+  - The game shows "This playlist was removed after a copyright notice." and a "Play a similar playlist" button that opens `replacement`.
+- When today's daily was re-pointed after a removal, the daily carries `swapped: true`.
+  - The game shows "Today's original playlist was removed after a copyright notice, so here's another favourite." under the title.
+
+### Inbox
+
+- **`GET /v1/inbox`** (signed in): returns `{items: [{id, kind, title, body, link?, at, read}], unread}`, newest first.
+  - `kind` is `dmca_removed`, `dmca_restored` or `playlist_shared`.
+  - Copyright messages name the claimant (a name or a company), never their contact details. They never name other athletes.
+- **`POST /v1/inbox/:id/read`** marks one message read.
+
 ```json
 { "name": "For You", "playlists": [
   { "slot": "recommended", "title": "Recommended", "basis": "taste", "playlist": { "…": "…" } },
@@ -790,6 +803,57 @@ a **tombstone**, so the map is never regenerated. Requests for it then return
 `410 taken_down`. `POST /v1/admin/maps/:provider/:mapId/restore` (also with a reason)
 lifts the tombstone; the next request regenerates. Every takedown and restore is
 logged with actor, time, reason, and the charts removed.
+
+### Admin: copyright notices (DMCA)
+
+Admin accounts only. The design is in aerobeat-web-assembly `.plans/2026-12-02-dmca-tombstone.md`.
+
+**Record a notice.** `POST /v1/admin/dmca/notices` with body:
+
+```json
+{"claimant": {"name": "…", "contact": "…"}, "work": "…", "items": [{"kind": "song", "key": "beatsaver:<id> | youtube:<id> | upload:<sha256>"} | {"kind": "playlist", "id": "…"}]}
+```
+
+The notice starts in status `received`. The other routes, all under `/v1/admin/dmca`:
+
+| Route | What it does |
+|---|---|
+| `GET notices` | Lists notices. |
+| `GET notices/:id` | Shows one notice. |
+| `GET notices/:id/plan` | Dry run for a recorded notice. Writes nothing. |
+| `POST plan` with a notice body | Dry run for an unrecorded notice. Writes nothing. |
+| `POST notices/:id/action` | Acts on the notice (see below). |
+| `POST notices/:id/reject {reason}` | Closes a notice that fails §512(c)(3). |
+| `POST notices/:id/counter {from, statement?}` | Records a counter-notice (see below). |
+| `POST notices/:id/lawsuit {note?}` | Records the claimant's court action. The restore is cancelled and the strike stays. |
+| `POST run` | The nightly restore job. It also runs on the nightly schedule. |
+| `GET strikes/:athlete` | Returns `{allowed, strikes, limit, items}`. |
+
+**What the dry run reports:**
+- the songs to tombstone and the objects to delete;
+- the playlists to remove, each with its replacement;
+- each calendar day and its new playlist (`unreplacedDays` lists days with no replacement);
+- the people to notify and the strikes to add.
+
+**What `action` does:**
+1. Tombstones each song. Its charts and stored library audio are deleted. Regeneration and re-upload of the same file return `410 taken_down`.
+2. Removes every AeroBeat playlist that contains the song, or that the notice names.
+3. Re-points today and every future calendar day that used a removed playlist. The new playlist is the least recently released archive playlist with no tombstoned song. Playlists on the calendar in the last 14 days are used only as a last resort.
+4. Gives every uploader of the file a strike. Three active strikes in 365 days turn uploads off (`uploads_disabled`).
+5. Sends inbox messages to uploaders and to friends sharing a playlist with the song. Uploaders also get an email, held until email sending is on.
+
+**What `counter` does:**
+- pauses the strike;
+- queues a copy for the claimant;
+- sets `restoreAfter` to 10 business days and `restoreBy` to 14.
+
+The nightly job then restores the material unless a lawsuit was recorded. A restore lifts the tombstone, removes the strike, returns playlists to the archive (past calendar days are not changed back) and clears the library flag. The athlete adds the file again to play it.
+
+Settings: `dmca.strikeLimit`, `dmca.strikeWindowDays`, `dmca.counterBusinessDays`, `dmca.counterBusinessDaysMax`, `dmca.replacementGapDays`.
+
+Rehearsal: `aerobeat-vendor-aws/ops/dmca-rehearsal.mjs`.
+- `--notice f.json` (the default mode) is a dry run, safe on production.
+- `--rehearse` runs the whole flow live on throwaway accounts and playlists, then cleans up.
 
 ### Admin: settings, curation and stats
 
