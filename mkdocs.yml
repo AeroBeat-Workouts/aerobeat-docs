@@ -104,6 +104,7 @@ nav:
     - Backend API: architecture/backend_api.md
     - Generated Chart Service API: architecture/generated-chart-service-api.md
     - Playlists and Curation: architecture/playlists-and-curation.md
+    - My Music: architecture/my-music.md
     - Athlete Score: architecture/athlete-score.md
     - Friends and Social: architecture/friends-and-social.md
     - Menu Design: architecture/menu-design.md

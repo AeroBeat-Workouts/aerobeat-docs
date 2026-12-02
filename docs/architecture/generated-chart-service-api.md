@@ -607,7 +607,7 @@ by the game. What the feature does, and why, is on [Friends and Social](friends-
 
 #### Age and own profile
 
-- **`PUT /v1/me/age`** `{month, year}`: once per account (a second call is `400`).
+- **`PUT /v1/me/age`** `{month, year}`: sets or corrects the age band; repeat corrections are accepted (bsgen `d7a422a`). Existing identities and choices are retained. Teen restrictions are reapplied, and active or pending SMS is stopped for non-adults. Becoming adult does not opt anyone into sharing or messages.
     - 13 or over: `{band: "adult" | "teen", profile}`. The profile is created with Friends on,
       every category shared, and a new friend code. Teens get handle search and score
       sharing off and locked.
@@ -631,9 +631,8 @@ by the game. What the feature does, and why, is on [Friends and Social](friends-
 - **`DELETE /v1/friends/me`**: the athlete deletes all their friends data: handle, code, both
   sides of every friendship and request, their blocks, summary, and reactions given and
   received. It also opts their phone number out of SMS. Works while Friends is off. Returns
-  `{deleted: true}`. Only the age band stays, with Friends off and default settings, so the
-  age step can't be answered again (`PUT /v1/me/age` stays `400`) and `ageRequired` stays
-  `false`.
+  `{deleted: true}`. Only the age band stays, with Friends off and default settings;
+  `ageRequired` stays `false`. Age corrections are still accepted without re-enabling Friends.
 
 #### Friend graph
 
