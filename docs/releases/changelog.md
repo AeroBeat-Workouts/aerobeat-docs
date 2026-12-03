@@ -1,48 +1,60 @@
 # Release Notes
 
-Facts on this page are as of **2026-12-02, 15:40 ET**.
+Facts checked **2026-12-03, 15:39 ET**, for the daily pass since December 2 at 15:40 ET. HTTP/version checks are fresh; browser results below are attributed to their owners, not rerun by the docs gardener.
 
 ## Published releases
 
-Release notes and downloadable static game builds live in [GitHub Releases on AeroBeat-Workouts/aerobeat-web-assembly](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases). Both releases below are published, not drafts or prereleases. Each has a web ZIP and `tuple.json` attached.
+Release notes and static game builds live in [GitHub Releases](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases). All three releases are non-draft, non-prerelease and have a web ZIP and `tuple.json` attached. No 0.1.3 release is listed.
 
-| Version | Published (ET, 2026-12-02) | Current role |
+| Version | Published (ET) | Current role |
 | :--- | :--- | :--- |
-| [0.1.1](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases/tag/v0.1.1) | 11:46:12 | Latest release and stable root; built commit `44f69ea`, tag target `0950299` |
-| [0.1.0](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases/tag/v0.1.0) | 10:22:00 | Kept release, formerly stable; built commit `c6109d5`, tag target `6c7a7d8` |
+| [0.1.2](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases/tag/v0.1.2) | Dec 2, 22:00:30 | Latest and stable root; frozen build `7846600` |
+| [0.1.1](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases/tag/v0.1.1) | Dec 2, 11:46:12 | Kept rollback release; built `44f69ea`, tag target `0950299` |
+| [0.1.0](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/releases/tag/v0.1.0) | Dec 2, 10:22:00 | Kept release; built `c6109d5`, tag target `6c7a7d8` |
 
-Public checks at 15:38–15:39 ET found HTTP 200 at root, `/review/latest/`, both `/releases/<version>/` copies and both `/review/release/<version>/` staging copies. Root, latest and immutable 0.1.1 report product **0.1.1** and build `44f69ea` in `version.json`. Immutable 0.1.0 reports **0.1.0**, build `c6109d5`. Tags identify release records; deployed stamps identify built source.
+Root, `/review/latest/`, `/releases/0.1.2/` and `/review/release/0.1.2/` returned HTTP 200 and report product **0.1.2**, full build commit `78466004896aa5b2e85f691d6e5749bd26d7a7a6`. Root/latest/immutable load `integration-BPSfkvfe.js`. The older immutable copies also returned 200 with their original commits. In `version.json`, `product` is the game version; `version: 1` is the metadata schema version.
+
+## 0.1.2
+
+Published notes describe:
+
+- Updated Friends setup and birthday controls, optional SMS consent and policy links.
+- Playback of uploaded music and music shared by friends.
+- Improved removed-song handling and playable replacements.
+- Theme colours carried into gameplay and the track floor.
+- Account-controlled developer diagnostics during play.
+
+**Stable acceptance has an explicit human exception.** After the initial root failure and rollback, the Release Lead promoted the unchanged kept build on December 3 at 08:06 ET. Final root checks passed 163 functional steps, eight screenshot comparisons and every non-load performance metric. Startup load **11954 ms still failed the original 5829 ms reference**. Derrick's 07:58 ET decision accepted only that metric using separate morning medians of 8384 ms for 0.1.2 versus 8656 ms for 0.1.1. It was not a native gate pass or a retroactive change to the frozen runner. Final genuine sign-in passed **8/8**, four each at root and immutable 0.1.2. See [Release process](../operations/release-process.md#release-012).
+
+Known issues retained in the published notes:
+
+- Friend privacy on/off and sharing-category controls are not in this release.
+- Email and SMS notification sending remain disabled.
+- Chart-generation changes affect newly generated or reprocessed songs, not all stored songs automatically.
+- The developer panel is verified in flat play; its published VR display is not verified.
 
 ## 0.1.1
 
-- Sign-in now works on release pages, on the computer and in VR, using a shared callback that returns to the requested page.
-- VR Boxing uses a separate chart without knee strikes and with more time between left and right punches.
+- Fixed sign-in return paths on release pages, including VR/browser handoff.
+- Added a separate VR Boxing chart without knee strikes and with more time between opposite-hand punches.
 
-The Release Lead records root integration 135/135 and performance passing, plus the bsgen/API Lead's real sign-in journey 4/4 at root and 4/4 at immutable 0.1.1. These are reported release checks, not a new browser run by the docs gardener. See [Release process](../operations/release-process.md#release-011) for evidence and limits.
-
-### Known issues in 0.1.1
-
-The published notes retain these limits:
-
-- VR testing is emulated-headset evidence, not a claim of physical Quest acceptance for this release.
-- "Play in this playlist's theme" is remembered per playlist, not once per athlete.
-- Mouse-only menu control is still allowed; a webcam or VR requirement is deferred.
-- In 2D, songs still open in their own view rather than inside the menu's scene.
-- The first song can take a few seconds to download and prepare.
+Owner-reported root integration passed 135/135, performance passed, and real sign-in passed 4/4 at root and 4/4 at immutable 0.1.1. Published limitations included flat scene changes, first-song preparation delay, per-playlist theme-toggle memory and mouse-only menu access. Later builds do not patch this immutable copy.
 
 ## 0.1.0
 
-The first semantic release introduced the 3D menu, Frutiger Aqua and Frutiger Aero themes, API daily playlists with BeatSaver fallback, playlist runs, downloaded-song Library, webcam wrist and VR menu control, a continuous VR menu-to-song session, smoother VR spawning, adaptive difficulty and sign-in entry points. Theme selection is paid-only.
+The first semantic release introduced the shared 3D menu, Frutiger Aqua and Frutiger Aero, daily API playlists with BeatSaver fallback, playlist runs, local Library, webcam wrist and VR menu control, continuous VR menu-to-song handoff and adaptive difficulty. Theme selection is paid-only.
 
-**Release-specific known issue:** sign-in worked only on the integration review page; guest play and BeatSaver fallback worked elsewhere. This was disclosed in 0.1.0's published notes and fixed by 0.1.1. The immutable 0.1.0 build is not patched in place. Other listed limits are the same as those above.
+Sign-in worked only on integration review; this disclosed release-specific issue was fixed in 0.1.1, not rewritten into immutable 0.1.0.
 
-## Staging and older builds
+## Review and future work
 
-- **Newer integration work is review-only.** `/review/integration/` serves bundle `integration-DFFb80pa.js`, identified by its owner as source `963ad1d`. Its 15:36 ET checkpoint reports core 121/121 and My Music 53/53, but only 11/15 acceptance rows complete. Several feature checks and human golden approvals remain pending. The plan targets 0.1.2 at 22:00 ET; GitHub lists no published 0.1.2 at this pass. Do not confuse that review page with root or latest.
-- **0.0.x through 0.0.158:** legacy direct website deployments, without GitHub Releases or formal release notes. 0.0.158 is no longer stable; it is retained as a rollback copy. Its kept page uses absolute assets and works only after promotion to root.
+- **Public integration review is separate from both stable and current source.** At this check `/review/integration/` returned 200 with `integration-B1XsFaTu.js` (the integration owner's older `3f2cd84` publication); its `version.json` returned 403.
+- **0.1.3 is source/local-built work, not published.** The integration plan's December 3 15:37 checkpoint identifies `a232899e` / `integration-DyYTJXit.js`. Round5's first menu slice, Friends privacy/birthday, fixed difficulty and the complete notice reader are in the approved pickup scope. Natural flat between-song behavior passed 142/142, and the Settings version line passed flat 33/33 plus IWER 35/35. Combined account, fidelity, remaining native flows and exact-public-build proof remain incomplete; these are not whole-release passes.
+- **Safe Harbor direction is adopted; execution design awaits approval.** Continue approved 0.1.3 work. Replacement discovery Home and Boxing-to-Pro are a later coupled transition, not shipped changes or a promised 0.1.4 cut. Existing scheduled dailies continue serving. See [current status](../architecture/status-2026-11.md).
+- **0.0.x through 0.0.158** were direct website deployments without GitHub Releases. The retained 0.0.158 page uses absolute assets and only works after promotion to root.
 
-Releasing and stable promotion are separate operations. Derrick's standing approval of 2026-12-02 10:50 ET permits fully gated releases to be promoted during rapid iteration; it does not promote unfinished review builds. See the [release process](../operations/release-process.md) and [status page](../architecture/status-2026-11.md).
+Publishing and stable promotion remain separate operations. Standing promotion approval does not authorize unfinished builds; the 0.1.2 load exception required Derrick's separate decision.
 
 ## Older Godot builds
 
-The earlier Godot prototype published from `aerobeat-assembly-community`. That work has stopped; see the [Godot-era archive](../archive/godot-era/README.md).
+The earlier Godot prototype published from `aerobeat-assembly-community`. That work stopped; see the [Godot-era archive](../archive/godot-era/README.md).

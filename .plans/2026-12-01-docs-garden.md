@@ -2,7 +2,14 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-02 15:52 ET
+## RESUME — updated 2026-12-03 15:51 ET
+
+- **December 3 daily pass:** curation-stop/recovery, current-versus-future entitlements and copyright lifecycle pushed as `1d02b01`. Release/menu/status/changelog refresh and Aqua supplier note are ready for commit; strict integrated build exited 0. Independently checked root/latest/immutable 0.1.2 version files: HTTP 200, product 0.1.2. Release Lead's explicit load-only exception remains an exception, not a native PASS. 0.1.3 is local/incomplete, not released. New Home/Boxing Pro transition design awaits approval; no automatic curation restart, date moves, deletion or shared-store deployment authorized.
+- **Current work:** workers `24656965-3e0e-4e9d-b267-1e408ccc2887` and `7dfc1da9-88fa-410c-b997-4c2459bf74a3` finished, no jobs outstanding. Next: commit/push remaining owned pages, verify Publish Docs/Pages and public content, report major change to Coordinator. Beads still fails with remote schema mismatch/missing `is_blocked`; no ledger repair attempted. Preserve existing three untracked files. Next daily source cutoff: 2026-12-03 15:40 ET.
+
+### December 2 checkpoint (completed publication)
+
+Publish Docs/Pages and public My Music HTTP 200 were verified December 2 at 15:57 ET; the pending checks below are historical.
 
 - **Latest checkpoint (supersedes dated snapshots below):** afternoon docs `5646287` records published 0.1.0 and stable 0.1.1; independent public version checks returned HTTP 200 and expected versions for root/latest and both immutable releases. Build/version/tag differences are documented, not treated as interchangeable. My Music guide, age correction API contract and friends/notification updates pushed as `187ca65`; strict build exited 0. Publish Docs passed for `5646287`; `187ca65` was still running at 15:51. No active children or background jobs; tracked docs tree clean at that time. Preserve the three pre-existing untracked files.
 - **Next concrete check:** verify Publish Docs and public My Music page for `187ca65`; then next daily pass inspects changes since 2026-12-02 15:40 ET. Release 0.1.2 review work is not a published-release claim. Timer `schedule-1` remains the daily schedule; old wait `schedule-3` has been consumed.

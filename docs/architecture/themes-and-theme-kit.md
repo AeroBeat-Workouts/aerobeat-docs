@@ -4,9 +4,13 @@ AeroBeat's new menu is a 3D place you stand in, not a flat screen. A **theme** d
 
 This page explains the shared menu runtime, the two contracts a theme must meet, how to build a new theme, and the themes that exist. All facts are as of 2026-12-02 unless dated otherwise.
 
-## Where things stand (2026-12-02)
+## Where things stand
 
-The menu and its themes are real code, but the production game does not use them yet. Read this table before trusting any other line on this page.
+**December 3 update:** stable 0.1.2 uses the shared 3D menu and its shipped themes. The next shared-kit migration is separate from that released menu; source code in a supplier or local 0.1.3 build is not proof of public acceptance. See [Release process](../operations/release-process.md) for deployed versions and [Menu design](menu-design.md) for current kit/adoption boundaries.
+
+Frutiger Aqua `184f9d5` added `src/parts.js`, an optional `theme.parts` token supplier and `create(ctx)` factory. It supplies the approved glass/pill/bubble/ring appearance and flat content plates; the shared kit owns layout, native input and content replacement. Supplier disposal must preserve caller roots, textures and the runtime quad. `b6c09ce` preserves progress from current part flags. Its source checks use a null graphics device, so browser rendering and approved-reference fidelity remain the assembly owner's checks, not a claim made by this page.
+
+The following component snapshot is dated December 2; do not use its historical branch/pin details as a current release tuple.
 
 | Piece | Where it lives | State |
 | :--- | :--- | :--- |

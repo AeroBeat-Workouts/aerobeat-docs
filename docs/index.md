@@ -15,10 +15,12 @@ New here? Read [AeroBeat status](architecture/status-2026-11.md) first. It is a 
 - **Songs:** import any Beat Saber map from BeatSaver or a local ZIP. The game converts it to Flow and Boxing charts in the browser.
 - **Generated charts:** a service at `api.aerobeat-workouts.com` can make charts for songs with no map. The live game does not call it yet.
 - **Daily playlists:** a free daily playlist of 3–4 songs, now read by the released game's 3D menu, with a BeatSaver fallback for guests.
-- **Accounts:** sign-in with email or Google is in stable 0.1.1. An optional paid tier, "AeroBeat Premium" ($5/month), includes theme selection; this is not a claim that in-game billing controls have shipped.
-- **Released menu and play:** the shared 3D menu, Frutiger Aero and Frutiger Aqua themes, VR gameplay and adaptive difficulty shipped with 0.1.0 and remain in stable 0.1.1. Release tests use emulated headsets; physical Quest acceptance is not implied.
+- **Accounts:** sign-in with email or Google is in stable 0.1.2. An optional paid tier, "AeroBeat Premium" ($5/month), includes theme selection; this is not a claim that in-game billing controls have shipped.
+- **Released menu and play:** the shared 3D menu, Frutiger Aero and Frutiger Aqua themes, VR gameplay and adaptive difficulty shipped with 0.1.0 and remain in stable 0.1.2. Release tests use emulated headsets; physical Quest acceptance is not implied.
 
-**Review is separate from stable.** [/review/integration/](https://www.aerobeat-workouts.com/review/integration/) serves newer source `963ad1d`, with several feature checks and golden approvals still pending. It is not a published 0.1.2 or the stable root. See [Release process](operations/release-process.md).
+**Review and current source are separate from stable.** [/review/integration/](https://www.aerobeat-workouts.com/review/integration/) still serves the older `integration-B1XsFaTu.js` bundle. The current 0.1.3 menu artifact is local-built, not published, and still needs combined account, fidelity and public checks. See [Menu design](architecture/menu-design.md) and [Release process](operations/release-process.md).
+
+**Product direction is changing, not already shipped.** Safe Harbor direction is adopted: no new company-curated playlists; existing scheduled dailies keep serving. Replacement discovery Home and Boxing-to-Pro must arrive together in a separately approved transition. Execution design is still awaiting approval; current released features and theme entitlements remain in place.
 
 ## Documentation
 
@@ -50,4 +52,4 @@ AeroBeat started as a Godot desktop prototype. That work stopped. Its research a
 
 ## Status
 
-AeroBeat is in public playtesting. As of **2026-12-02, 15:40 ET**, **0.1.1 is the stable game at root and the latest release** (build `44f69ea`). Both 0.1.0 and 0.1.1 are published GitHub Releases with kept playable copies. Public version checks were made at 15:38–15:39 ET. The newer integration review is not a release; see [Release notes](releases/changelog.md), the [release process](operations/release-process.md) and the [status page](architecture/status-2026-11.md).
+AeroBeat is in public playtesting. At the **2026-12-03 daily pass**, public checks at 15:39 ET show **0.1.2 at root, latest and its kept copy** (build `7846600`). GitHub lists 0.1.0, 0.1.1 and 0.1.2, not 0.1.3. The Release Lead records 163 root functional passes, eight screenshot comparisons and final genuine sign-in 8/8; startup load still failed its original reference and was accepted separately by Derrick. These are attributed browser results, not a fresh docs browser run. See [Release notes](releases/changelog.md), [release process](operations/release-process.md) and [status](architecture/status-2026-11.md).
