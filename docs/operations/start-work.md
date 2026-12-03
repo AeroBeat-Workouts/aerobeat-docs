@@ -4,6 +4,14 @@ This page tells an agent or developer how to pick up AeroBeat work from a cold s
 
 If you only read one thing: **read the owning repo's README and active plan, check its Beads, work on a topic branch, prove your change with an end-to-end test on the real build, and report the test command and its output.**
 
+## December 3 restart boundary
+
+**Do not restart company playlist curation.** Derrick stopped new curation and canceled the undeployed shared song store. Existing scheduled originals continue serving unchanged; no replacement, date move, deletion or archive date is authorized. Old timers, reviewer passes and historical approvals do not lift the stop.
+
+Before playlist, Home or entitlement work, read the [adopted transition plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-execution.md), its [qualified pitch](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-pitch.md), and the final local handoff `~/.dsh/projects/aerobeat/.curator-work/RESUME.md`. Its historical next steps are canceled. Do not recreate Curator/Reviewer sessions, replay draft scripts or merge held song-store branches as recovery.
+
+Approved 0.1.3 work continues separately. Replacement Home, free upload/public-catalog gates and Pro Boxing are not shipped by adopting the direction; Boxing must change in the same approved release as the new Home. A bounded automatic For You composer has its own newer implementation plan, not authority to resume editorial curation or deploy the entire transition. See [current entitlements](../architecture/account-identity-and-entitlements.md#tiers) and [curation recovery](recovery-runbook.md#curation-is-stopped-preserve-serving-playlists). The product direction makes no legal eligibility guarantee.
+
 ## Terms used on this page
 
 - **DSH:** the agent orchestration runtime that runs AeroBeat's agent sessions.
@@ -23,8 +31,8 @@ AeroBeat work is split between one human and several kinds of agent session.
 | **Coordinator** | Pico, session `session-43415b9f-d800-4133-977e-393b093a76a8` | Assigns Task Leads, answers routine questions, reconciles dependencies between Leads, schedules freezes and owns the human gate with Derrick. Does not implement. |
 | **Task Lead** | One session per assignment | Owns one bounded assignment (for example menu themes, menu integration, VR gameplay, athlete score, theme kit). Implements and validates it, using ordinary worker subagents. Reports to the Coordinator. |
 | **Release Lead** | A Task Lead | Owns the release candidate branch, the release gates and publishing. See [Release process](release-process.md). |
-| **Curator Lead** | A Task Lead | Plans themed playlists from real-world events, picks songs, runs the check scripts and submits playlists for review. |
-| **Reviewer Lead** | A separate Task Lead | Adversarial on purpose. Re-runs the playlist checks, plays each playlist end to end in the real game, then approves or sends it back. It cannot edit playlists. |
+| **Former Curator Lead** | Curation stopped December 3 | Final handoff only; do not restart theme planning, refill, submission or scheduling. |
+| **Former Reviewer Lead** | Curation stopped December 3 | Retain historical evidence; pending candidates are not authorized for publication. |
 | **Docs gardener Lead** | A Task Lead | Keeps this documentation site current: adds new pages, marks or prunes stale ones. Plan: `aerobeat-docs/.plans/2026-12-01-docs-garden.md`. |
 
 Rules that follow from this split:
@@ -32,7 +40,7 @@ Rules that follow from this split:
 - A Task Lead owns **one** assignment. It does not take over another Lead's area. If it needs a change in another Lead's files (for example `src/menu/` belongs to the menu themes Lead), it asks that Lead or offers a patch for their review.
 - Completion, blockers and questions go to the Coordinator, using the Coordinator session ID given in the assignment.
 - The Coordinator's answer counts as approval for routine decisions. These still need Derrick: credentials, paid or public actions, `sudo`, and undoing a human stop.
-- Curation playlists move through `draft` → `submitted` → `approved` → `scheduled`. The approver must be a different actor from the submitter. Derrick checks early batches himself. Details: [Playlists and curation](../architecture/playlists-and-curation.md).
+- Historical curation status APIs still exist, but no new curation or pending-candidate publication is authorized. Distinct reviewer evidence is not permission to lift the December 3 stop. Details: [Playlists and curation](../architecture/playlists-and-curation.md).
 
 ## Start-of-session checklist
 
@@ -54,7 +62,7 @@ Do these in order before changing anything.
 
     Run `bd` inside the repo that owns the work. Most AeroBeat repos have a `.beads/` folder. Some do not (for example `gambit-bsgen`, `aerobeat-web-hash`); those record work in their plans.
 
-    To see all AeroBeat work and known bugs in one place, use the **ticket board**, a GitHub Project on the AeroBeat-Workouts org that mirrors the Beads every hour. It is a view, not a second tracker: change the Bead, never the GitHub issue. A ticket reaches Done only when it ships in a live release that passed its E2E. Details: [Ticket board](release-process.md#ticket-board).
+    To see all AeroBeat work and known bugs in one place, use the **ticket board**, a GitHub Project on the AeroBeat-Workouts org that mirrors the Beads every hour. It is a view, not a second tracker: change the Bead, never the GitHub issue. A ticket reaches Done only when it ships in a live release that passed its E2E. See the [Release process](release-process.md) for the current release-ledger workflow.
 6. **Check git state:** `git status --short` and `git branch --show-current`. Do not overwrite someone else's uncommitted changes.
 
 ## Branches and checkouts

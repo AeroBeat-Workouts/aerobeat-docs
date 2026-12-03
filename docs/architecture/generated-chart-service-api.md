@@ -447,8 +447,8 @@ is real audio, then queues chart generation. A mismatch deletes the upload and r
 **A song in the list** looks like `{sha, song: "upload:<sha>", provider: "upload", mapId,
 title, artist, bytes, source: "file" | "youtube", youtubeId?, state, error?, addedAt,
 attestedAt}`. `state` is `generating`, `ready`, `failed`, `removed` (after a copyright
-notice, with `removed: {reason, noticeId, at}`) or `missing` (restored after a
-counter-notice; add the file again). A pending YouTube link appears as `{youtubeId, title,
+notice, with `removed: {reason, noticeId, at}`) or `missing` (historical bytes are unavailable).
+Current valid counter-notice restoration returns retained audio without another upload; it cannot recreate bytes deleted under the older implementation. A pending YouTube link appears as `{youtubeId, title,
 state: "fetching" | "failed", error?, addedAt}`. A link's size is known only once the
 audio is fetched; if it is over `music.maxFileBytes` or the library's free space, the link
 ends `failed` with the reason in `error`, nothing is stored, and it uses no slot.
@@ -889,7 +889,13 @@ logged with actor, time, reason, and the charts removed.
 
 ### Admin: copyright notices (DMCA)
 
-Admin accounts only. The design is in aerobeat-web-assembly `.plans/2026-12-02-dmca-tombstone.md`.
+Except for the public intake and locator routes below, these routes require an admin account. This describes service source as of 2026-12-03 (`a157c3d`), not a legal compliance certificate or proof that every route has been exercised live. The owning plan is assembly `.plans/2026-12-02-dmca-tombstone.md`.
+
+**Public intake:** `POST /v1/dmca/notices` accepts `claimant:{name,email,address,phone}`, `work`, `locations`, `signature` and `statements:{goodFaith:true,accuracyAuthority:true}`. Optional `context:{playlistId,playlistSource,songKeys}` provides locator hints, not reviewed material mappings. The response is only `{id,status:"received"}`; receipt is not a takedown. Full contact details and affirmed wording stay in the protected record. The desktop copyright-help form uses this route without requiring an account.
+
+`GET /v1/dmca/playlists/:id` returns only already-released playlist/song identifiers, titles and artists for legal identification. It returns no audio, charts, private content or operator fields. Manual location entry remains available when lookup fails.
+
+**Human review:** the protected, contact-free `GET /v1/admin/dmca/review-queue` lists received notices oldest first, including unresolved or suspicious ones. Derrick is the designated agent and reviews within two business days, using the UTC U.S. federal business calendar. A 24-elapsed-hour internal flag is not a weekend staffing promise. Incoming-mail watchdog coverage remains conditional on the human-owned forwarding rule being configured and verified; queue alerts do not action notices.
 
 **Record a notice.** `POST /v1/admin/dmca/notices` with body:
 
@@ -907,10 +913,15 @@ The notice starts in status `received`. The other routes, all under `/v1/admin/d
 | `POST plan` with a notice body | Dry run for an unrecorded notice. Writes nothing. |
 | `POST notices/:id/action` | Acts on the notice (see below). |
 | `POST notices/:id/reject {reason}` | Closes a notice that fails §512(c)(3). |
-| `POST notices/:id/counter {from, statement?}` | Records a counter-notice (see below). |
-| `POST notices/:id/lawsuit {note?}` | Records the claimant's court action. The restore is cancelled and the strike stays. |
-| `POST run` | The nightly restore job. It also runs on the nightly schedule. |
-| `GET strikes/:athlete` | Returns `{allowed, strikes, limit, items}`. |
+| `PATCH notices/:id {items}` | Maps unresolved public locations to song/playlist IDs while received; does not remove anything. |
+| `POST notices/:id/counter` | Records a complete valid counter-notice (see below). |
+| `POST notices/:id/lawsuit {note?}` | Records court action and blocks automatic put-back. |
+| `POST notices/:id/restore` | Applies normal timing, validation and court checks to this notice only. |
+| `POST run` | Runs due restores across notices; not a substitute for a single-case test. |
+| `GET strikes/:athlete` | Inspects copyright standing. |
+| `POST strikes/:athlete {noticeId,decision,reason}` | Human decision: `confirmed` or `reversed`. |
+| `GET accounts/:athlete` | Inspects account standing and audit. |
+| `POST accounts/:athlete {decision,reason}` | Separate reviewed `terminate` or `reinstate` decision. |
 
 **What the dry run reports:**
 - the songs to tombstone and the objects to delete;
@@ -919,20 +930,18 @@ The notice starts in status `received`. The other routes, all under `/v1/admin/d
 - the people to notify and the strikes to add.
 
 **What `action` does:**
-1. Tombstones each song. Its charts and stored library audio are deleted. Regeneration and re-upload of the same file return `410 taken_down`.
-2. Removes every AeroBeat playlist that contains the song, or that the notice names.
-3. Re-points today and every future calendar day that used a removed playlist. The new playlist is the least recently released archive playlist with no tombstoned song. Playlists on the calendar in the last 14 days are used only as a last resort.
-4. Gives every uploader of the file a strike. Three active strikes in 365 days turn uploads off (`uploads_disabled`).
-5. Sends inbox messages to uploaders and to friends sharing a playlist with the song. Uploaders also get an email, held until email sending is on.
+1. Tombstones the material and removes access. Retained content stays restricted; private audio is quarantined and its former serving key is removed, preventing old signed URLs from fetching it. Regeneration/re-upload remains blocked.
+2. Removes affected playlists and applies the existing clean-calendar-replacement behavior. This is not permission to resume general curation or replace schedules outside a reviewed notice.
+3. Records an allegation, **not a confirmed strike**. A separate authenticated human decision confirms or reverses infringement.
+4. Queues affected-athlete inbox/email notifications and retains notification IDs. Copyright email uses the existing `[AeroBeat-DMCA]` subject tag. SES acceptance alone is not received-delivery proof, and copyright mail does not enable social email/SMS.
 
-**What `counter` does:**
-- pauses the strike;
-- queues a copy for the claimant;
-- sets `restoreAfter` to 10 business days and `restoreBy` to 14.
+**Account review:** the fixed published threshold is three active, human-confirmed infringements within 365 days. Pending, disputed, reversed, expired and unreviewed historical records do not count. Reaching the threshold blocks uploads; termination is a separate reviewed decision denying authenticated service access, including stale bearer identities. Data is retained and billing management remains available. Reinstatement needs a reviewed count below the threshold; a counter-notice does not silently reinstate an account.
 
-The nightly job then restores the material unless a lawsuit was recorded. A restore lifts the tombstone, removes the strike, returns playlists to the archive (past calendar days are not changed back) and clears the library flag. The athlete adds the file again to play it.
+**Complete counter-notice:** supply `from:{name,email,address,phone}`, `material`, `signature`, `jurisdiction`, and `statements:{mistakePerjury:true,jurisdictionConsent:true,serviceConsent:true}`. Protected records retain the complete affirmed copy for claimant forwarding. The associated strike becomes disputed. Put-back occurs after the 10-business-day lower bound, within the 14-business-day window, unless court action is recorded. Calculations preserve receipt time and exclude UTC weekends and observed U.S. federal holidays; this calendar convention is not legal certification.
 
-Settings: `dmca.strikeLimit`, `dmca.strikeWindowDays`, `dmca.counterBusinessDays`, `dmca.counterBusinessDaysMax`, `dmca.replacementGapDays`.
+The restore returns the **same retained content/access**, without requiring reupload or chart regeneration, and reverses the strike with audit retained. Other independent holds still apply. Historically deleted bytes cannot be described as recovered. Legacy incomplete counters need human re-review; request-supplied test clocks are rejected. Owned tests must use the exact single-notice restore route, never fall back to the global runner.
+
+Historical strike/counter setting keys do not override the fixed policy. `dmca.replacementGapDays` (14) still controls clean daily replacements.
 
 Rehearsal: `aerobeat-vendor-aws/ops/dmca-rehearsal.mjs`.
 - `--notice f.json` (the default mode) is a dry run, safe on production.

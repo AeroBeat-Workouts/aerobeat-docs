@@ -141,11 +141,14 @@ access. A URL already issued is short-lived; revocation is not a promise to eras
 already downloaded. Removing a song deletes the owner's file and removes it from their
 personal playlists.
 
-Copyright removal keeps an explanatory **removed** row, deletes the audio copies and
-drops the song from personal playlists. The playlists themselves remain. The same
-file cannot be re-uploaded while its takedown is active. After a counter-notice restore,
-the row becomes **missing**, because deleted audio is not recovered: the athlete must
-add the file again. Repeated copyright strikes can disable uploads. See the
+As of December 3, copyright removal restricts retained content and quarantines private
+audio, removing the former serving key so old signed URLs cannot fetch it. The same
+file cannot be re-uploaded while its takedown is active. After a complete valid
+counter-notice and the required waiting period, restoration returns the same retained
+content without reupload or chart regeneration, unless another hold applies. Historical
+audio deleted under the older implementation cannot be recovered by this change.
+Allegations are not confirmed strikes. Three active human-confirmed infringements in
+365 days block uploads; account termination is a separate reviewed decision. See the
 [copyright notice contract](generated-chart-service-api.md#admin-copyright-notices-dmca)
 and the [inbox contract](generated-chart-service-api.md#inbox), rather than treating
 these states as generic generation failures.

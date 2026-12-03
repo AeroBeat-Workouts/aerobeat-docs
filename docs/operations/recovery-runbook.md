@@ -150,64 +150,21 @@ There is no Lambda version history to switch to. The deploy updates the function
 
 The 2026-12-01 chart sweep saved the rows it changed in `aerobeat-vendor-aws/ops/chart-sweep-2026-12-01-rows.json` so they can be restored. There is no general restore script.
 
-## Restart the playlist curator and reviewer Leads
+## Curation is stopped: preserve serving playlists
 
-Daily playlists are made by two agent Leads under the AeroBeat Coordinator. The goal is always 30 days of approved, scheduled daily playlists ahead of today. See [Playlists and curation](../architecture/playlists-and-curation.md) for the product side.
+**December 3 direction supersedes all historical curator/reviewer restart instructions.** Do not recreate these Leads, resume old timers or refill a 30-day buffer after a fleet wipe. New company curation is discontinued; existing scheduled originals keep serving unchanged. Read the [adopted transition plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-execution.md) and final `~/.dsh/projects/aerobeat/.curator-work/RESUME.md` before any old runbook. The [qualified pitch](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-pitch.md) is a product direction, not a legal guarantee.
 
-| Lead | Job | Must never |
-| :--- | :--- | :--- |
-| **Curator** | Plans themes a month ahead, picks 3–4 songs (15–25 minutes) per day, queues missing charts, runs the checks, submits playlists | Approve its own playlists |
-| **Reviewer** | Re-runs the checks, plays every song in the real game end to end, approves with evidence or requests changes | Edit a playlist |
+### Cold-start checks, not curation writes
 
-The API enforces the split: an actor can only approve what a different actor submitted.
+1. Recover the Coordinator/API ownership and inspect the latest plans. Historical scripts in `aerobeat-vendor-aws/ops/curation/` are not current instructions to act.
+2. Read `GET /v1/playlists/daily`. Authorized operators may inspect `GET /v1/admin/calendar` and `GET /v1/admin/playlists`; preserve existing rows, dates, checks and logs. The Curator's last verified snapshot was 61 original scheduled dates December 2–January 31, with 60 consecutive from December 3. A backend delivered batch of 20 is not the full calendar.
+3. Keep `daily-2027-01-28-celebration` unapproved for publication (last `derrick_pending`) and `daily-2026-12-29-celebration-revision` unapproved for publication (last `submitted`). The January 28 Move Mix and December 29 scheduled original remain intact. Do not move, replace, submit, schedule, reject/recreate or replay old drafts. Reviewer passes and earlier approvals do not lift the stop.
+4. Diagnose package failures with the API owner and `ops/guard-scheduled-packages.mjs`; preserve the converter pin and copyright restrictions. Daily fallback uses the oldest eligible released archive playlist, skipping tombstoned songs. If none exists, or daily is disabled, a 404 is possible; escalate an outage rather than curate a replacement.
+5. Keep canceled shared song-store branches/flags off. Shared BeatSaver delivery and cross-athlete private-audio dedup were not deployed and must not be activated during recovery. Existing private My Music storage and ordinary application backups are separate.
 
-### Where their instructions live
+No deletion, unscheduling or archive date is authorized. Any later archive is playlist metadata only to cookie's internal drive, with a small read-back check and explicit direction; no audio transfer. Do not delete the separate internal research corpus on this instruction.
 
-- Runbook for both Leads: `aerobeat-vendor-aws/ops/curation/README.md`.
-- Plan and decisions: `gambit-bsgen/.plans/2026-12-01-aerobeat-tiers-v2.md`.
-- Each playlist row in `aerobeat-meta` records the curator and reviewer session ids and a log of every status change.
-
-### What each Lead needs
-
-- A DSH session in workspace `~/.dsh/projects/aerobeat` on pico, created by the AeroBeat Coordinator with the `task-lead` preset.
-- The AWS profile `aerobeat` (to read the admin token from Secrets Manager `aerobeat-admin-token`).
-- On every admin call, the header `x-aerobeat-actor: curator` or `x-aerobeat-actor: reviewer`.
-- Curator tools, run in `aerobeat-vendor-aws`:
-    - `node ops/curation/themes.mjs 60` lists upcoming holidays and release dates (Nager.Date and Wikidata, no key);
-    - `node ops/enqueue-backfill.mjs <ids file>` queues uncached songs at backfill priority;
-    - the admin routes `POST /v1/admin/playlists`, `POST /v1/admin/playlists/:id/check` and `POST /v1/admin/playlists/:id/status`.
-- Reviewer tools: the same `check` route, and the real-game runner in `aerobeat-web-assembly`:
-
-    ```sh
-    node scripts/e2e-playlist-review.mjs --playlist=<id>
-    ```
-
-    It plays the playlist's songs on the published game in emulated VR, in Flow and Boxing. Pico runs one browser at a time, so the reviewer may have to wait for other Leads' browsers.
-
-### How to restart them
-
-1. The AeroBeat Coordinator creates two new Task Leads. Give each one its role, the runbook path and the plan path above.
-2. Each Lead reads `GET /v1/admin/calendar` and `GET /v1/admin/playlists` to see where the work stands. Every playlist's log shows its last state.
-3. The curator resumes at the earliest day without an approved playlist. The reviewer takes every playlist in `submitted`.
-4. Run the watchdog (below) to confirm the buffer.
-
-If no playlist is ready for a day, the API falls back to the oldest archive playlist. Athletes always get a daily, so a lost Lead is not an outage.
-
-### Watchdog
-
-```sh
-cd aerobeat-vendor-aws
-AWS_PROFILE=aerobeat node ops/curation/watchdog.mjs
-```
-
-It prints one JSON verdict and exits with:
-
-- `0` ok;
-- `1` warn (under 21 buffer days, or a stuck playlist): tell the Coordinator;
-- `2` alert (under 14 days): tell Derrick;
-- `3` emergency (under 7 days): the curator must catch up now.
-
-It also flags reviews waiting more than 2 days, curators not resubmitting within 2 days, 3 or more review round trips on one playlist, and anything scheduled without review evidence. It is meant to run daily.
+The old watchdog may still report low buffers or stale pending reviews. Its exit codes are diagnostic, **not recovery acceptance or orders to catch up**. Do not rearm refill schedules. Replacement Home/free creation/Pro Boxing remain a separately approved transition, not a restart prerequisite. See [Playlists and curation](../architecture/playlists-and-curation.md) for source links and [How to start work](start-work.md#december-3-restart-boundary) for assignment boundaries.
 
 ## Generation backfill and Spark GPU windows
 
@@ -289,9 +246,9 @@ Run these after any recovery. All of them use the real deployed services.
 | Legal pages | `curl -sI https://www.aerobeat-workouts.com/legal/privacy/` | `200` |
 | API answers | `curl -s https://api.aerobeat-workouts.com/v1/playlists/daily` | `200` with today's playlist (the daily rolls over at 05:00 UTC) |
 | Playlist songs serve | `cd aerobeat-vendor-aws && AWS_PROFILE=aerobeat node ops/guard-scheduled-packages.mjs` | Exit 0, `N/N playlist songs serve` |
-| Curation buffer | `AWS_PROFILE=aerobeat node ops/curation/watchdog.mjs` | Exit 0 |
-| Playlists and library | `ops/e2e-playlists.sh` | All `ok` |
-| Curation hand-off | `ops/e2e-curation.sh` | All `ok` |
+| Curation state (read-only) | Authorized `GET /v1/admin/calendar` and `GET /v1/admin/playlists` | Existing originals unchanged; no refill or pending-candidate publication |
+| Playlists and library | `ops/e2e-playlists.sh` | All `ok`; inspect mutation/cleanup scope before running |
+| Historical curation hand-off | Do not run `ops/e2e-curation.sh` as fleet recovery | New curation is stopped; old watchdog thresholds are not acceptance gates |
 | Sign-in and roles (Cognito) | `ops/e2e-roles.sh` | All `ok` |
 | Athlete score and Capture Data | `ops/e2e-rating-capture.sh` | All `ok` |
 | A playlist plays in the real game | `cd aerobeat-web-assembly && node scripts/e2e-playlist-review.mjs --playlist=<id>` | Final line `ORACLE playlist-review PASS` |
@@ -309,8 +266,7 @@ As of 2026-12-01, these are not documented or not built in the sources:
 - **No API rollback switch.** Lambda versions and aliases are not used, so rollback is a redeploy of older code.
 - **No Stripe check.** No script confirms that Stripe webhooks still reach the API. Stripe and Cognito settings themselves were made by hand and have no setup script.
 - **The AWS worker AMI build is incomplete in source.** `provision-worker-host.sh` expects `ops/build-worker-ami.sh` to have copied the repos, but that script is not in the repo.
-- **The watchdog is not confirmed scheduled.** Its header says to run it daily on a DSH schedule; no source shows that schedule exists.
-- **Curator and reviewer Lead session ids are not recorded in docs.** Find them in the playlist logs or with `peer_sessions`.
+- **Historical curation scheduling is obsolete.** Do not recover a watchdog/refill timer or recreate Curator/Reviewer sessions. December 3 final direction and pending-record preservation above supersede older schedules and session logs.
 - **Spark windows are arranged by hand.** The planned worker heartbeat item `aerobeat-workers`, which would let the API hold back AWS workers while Sparks are running, is not built. The API still uses `WORKER_MIN_QUEUED=1`.
 - **Backfill state is not recorded.** The backfill was on hold for the map-format audit, which returned "go after three fixes". The sources do not say whether nightly backfill has started.
 - **Several READMEs are stale.** `aerobeat-bsgen-service/README.md` still says "Pre-AWS" and "46 cases" (the suite has 120 tests). `aerobeat-vendor-aws/README.md` still lists compute, the API front door and CloudFront under "Not yet".

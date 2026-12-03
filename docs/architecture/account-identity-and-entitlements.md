@@ -2,7 +2,7 @@
 
 AeroBeat owns its athlete records. Sign-in and payment providers are plugged in behind AeroBeat interfaces. Neither of them decides who an athlete is on AeroBeat or what plan they have.
 
-This page describes what is built as of 2026-12-01. Exact routes and payloads are in the [Generated Chart Service API](generated-chart-service-api.md). The earlier Godot-era strategy (mod.io catalog, platform-store purchases of "premium workouts", `aerobeat-tool-api`) was dropped; it is kept in the [archive](../archive/godot-era/architecture/account-identity-and-entitlements.md).
+Entitlement status was checked against service source and owner plans on 2026-12-03. The adopted Free/Pro transition below is not a shipped entitlement change; other dated implementation notes retain their stated dates. Exact routes and payloads are in the [Generated Chart Service API](generated-chart-service-api.md). The earlier Godot-era strategy (mod.io catalog, platform-store purchases of "premium workouts", `aerobeat-tool-api`) was dropped; it is kept in the [archive](../archive/godot-era/architecture/account-identity-and-entitlements.md).
 
 ## Terms
 
@@ -44,11 +44,26 @@ On each API request, the service checks the Cognito ID token locally against Cog
 
 ## Tiers
 
-Tiers v2 has been live since 2026-12-01. In short:
+### Current implemented rules
 
-- **Guests and free athletes** play today's daily playlist.
-- **Paid athletes** (AeroBeat Premium) also get a personal library that grows by up to 12 new songs a day, the archive of past AeroBeat playlists, and the **For You** group (Recommended, Popular, New To You).
-- **Admins** have no cap and can use the admin routes.
+Tiers remain `free`, `paid` and `admin`; Pro is the proposed product label, not a new identity type.
+
+- **Guests and free athletes** can play today's daily; existing archive and For You API reads remain paid/admin-only. The free new-pick cap defaults to zero.
+- **Paid athletes** (currently AeroBeat Premium) get up to 12 new library picks/day by default, the released curated archive and the existing For You archive selections.
+- **My Music** upload/creation defaults remain paid-only: free defaults are zero songs, bytes and playlists; paid defaults are 500 songs, 3 GiB and 50 playlists. Stored settings can override these values. Authorized friend-share recipients may be free; this is private sharing, not public discovery.
+- **Fixed difficulty activity** requires exactly the `paid` tier in the current handler, including for an admin-tier caller. It preserves adaptive rating state. The backend owner records installed proof; the client Options pickup belongs to the in-flight 0.1.3 work, not a claim that the full new offer shipped.
+- **Boxing** has not moved behind the proposed Pro gate. Do not lock it early merely because the transition direction was adopted.
+- **Admins** have effectively unlimited default pick limits and access to admin routes; that does not override every feature-specific check.
+
+### Adopted Free/Pro transition — not shipped
+
+Derrick adopted the direction on December 3: stop new company curation, keep existing scheduled originals serving, and cancel the undeployed shared song store. Replacement Home discovery, broader public music access, free bounded uploads/creation and Pro Boxing form a separate transition. **Boxing and the replacement Home must ship together**, after design/release approval; no version or date is promised here.
+
+A later For You plan records approval to begin an automatic workout composer and a future five-saved-playlist free allowance with no Pro playlist-count cap. That is not unlimited uploads/storage, nor evidence that those gates are deployed. The wider transition design and exact release remain separate approval points. Existing free friends, private ownership/sharing, safety restrictions, capture consent and retention must be preserved.
+
+The proposal is risk reduction, not a legal guarantee. Counsel must review actual content flows and the new billing offer; algorithmic discovery or free music alone does not establish safe-harbor eligibility.
+
+Sources: [transition plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-execution.md), [qualified pitch](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-pitch.md), [For You plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/.plans/2026-12-03-for-you-workouts.md), and current service [admission](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/src/domain/admission.js), [music limits](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/src/domain/music.js), [handler gates](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/src/api/handler.js) and [pick defaults](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/src/local/settings-picks.js).
 
 The full table, including activity, rating and Capture Data rights, is in [Generated Chart Service API: Tiers](generated-chart-service-api.md#tiers). How playlists are made is in [Playlists and curation](playlists-and-curation.md).
 
@@ -60,7 +75,7 @@ BeatSaver import and play in the browser need no account at all.
 
 - **Seller:** Gambit Games LLC. AeroBeat is a product of that company.
 - **Product:** "AeroBeat Premium", $5 per month, no trial. Renews until cancelled. Promotion codes are accepted.
-- **Provider:** Stripe, in live mode. Keys live in AWS Secrets Manager.
+- **Provider:** existing Stripe live-mode integration; keys live in AWS Secrets Manager. This page does not verify current checkout availability or authorize billing under the new offer. The transition owner must establish payment state and obtain the required review before changing offer/copy or billing.
 
 How it works:
 
