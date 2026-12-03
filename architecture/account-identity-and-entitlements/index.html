@@ -2625,6 +2625,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Tiers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#current-implemented-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current implemented rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adopted-freepro-transition-not-shipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adopted Free/Pro transition — not shipped
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3296,6 +3324,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Tiers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#current-implemented-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current implemented rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adopted-freepro-transition-not-shipped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adopted Free/Pro transition — not shipped
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3375,7 +3431,7 @@
 
 <h1 id="account-identity-and-entitlements">Account, Identity, and Entitlements<a class="headerlink" href="#account-identity-and-entitlements" title="Permanent link">&para;</a></h1>
 <p>AeroBeat owns its athlete records. Sign-in and payment providers are plugged in behind AeroBeat interfaces. Neither of them decides who an athlete is on AeroBeat or what plan they have.</p>
-<p>This page describes what is built as of 2026-12-01. Exact routes and payloads are in the <a href="../generated-chart-service-api/">Generated Chart Service API</a>. The earlier Godot-era strategy (mod.io catalog, platform-store purchases of "premium workouts", <code>aerobeat-tool-api</code>) was dropped; it is kept in the <a href="../../archive/godot-era/architecture/account-identity-and-entitlements/">archive</a>.</p>
+<p>Entitlement status was checked against service source and owner plans on 2026-12-03. The adopted Free/Pro transition below is not a shipped entitlement change; other dated implementation notes retain their stated dates. Exact routes and payloads are in the <a href="../generated-chart-service-api/">Generated Chart Service API</a>. The earlier Godot-era strategy (mod.io catalog, platform-store purchases of "premium workouts", <code>aerobeat-tool-api</code>) was dropped; it is kept in the <a href="../../archive/godot-era/architecture/account-identity-and-entitlements/">archive</a>.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Athlete:</strong> a person with an AeroBeat account.</li>
@@ -3439,12 +3495,21 @@
 <p>On each API request, the service checks the Cognito ID token locally against Cognito's public keys. It maps the identity to an athlete. A first sign-in creates a new athlete on the <code>free</code> tier. The tier is then read from <code>aerobeat-athletes</code>, not from the token, so a tier change applies on the athlete's next request.</p>
 <p><code>GET /v1/me</code> returns the athlete's tier, roles, <code>devMode</code>, preferences and whether Capture Data is on. <code>PUT /v1/me/prefs</code> changes the athlete's own preferences: <code>captureOptOut</code> (stop Capture Data) and <code>regionOptOut</code> (never store their country).</p>
 <h2 id="tiers">Tiers<a class="headerlink" href="#tiers" title="Permanent link">&para;</a></h2>
-<p>Tiers v2 has been live since 2026-12-01. In short:</p>
+<h3 id="current-implemented-rules">Current implemented rules<a class="headerlink" href="#current-implemented-rules" title="Permanent link">&para;</a></h3>
+<p>Tiers remain <code>free</code>, <code>paid</code> and <code>admin</code>; Pro is the proposed product label, not a new identity type.</p>
 <ul>
-<li><strong>Guests and free athletes</strong> play today's daily playlist.</li>
-<li><strong>Paid athletes</strong> (AeroBeat Premium) also get a personal library that grows by up to 12 new songs a day, the archive of past AeroBeat playlists, and the <strong>For You</strong> group (Recommended, Popular, New To You).</li>
-<li><strong>Admins</strong> have no cap and can use the admin routes.</li>
+<li><strong>Guests and free athletes</strong> can play today's daily; existing archive and For You API reads remain paid/admin-only. The free new-pick cap defaults to zero.</li>
+<li><strong>Paid athletes</strong> (currently AeroBeat Premium) get up to 12 new library picks/day by default, the released curated archive and the existing For You archive selections.</li>
+<li><strong>My Music</strong> upload/creation defaults remain paid-only: free defaults are zero songs, bytes and playlists; paid defaults are 500 songs, 3 GiB and 50 playlists. Stored settings can override these values. Authorized friend-share recipients may be free; this is private sharing, not public discovery.</li>
+<li><strong>Fixed difficulty activity</strong> requires exactly the <code>paid</code> tier in the current handler, including for an admin-tier caller. It preserves adaptive rating state. The backend owner records installed proof; the client Options pickup belongs to the in-flight 0.1.3 work, not a claim that the full new offer shipped.</li>
+<li><strong>Boxing</strong> has not moved behind the proposed Pro gate. Do not lock it early merely because the transition direction was adopted.</li>
+<li><strong>Admins</strong> have effectively unlimited default pick limits and access to admin routes; that does not override every feature-specific check.</li>
 </ul>
+<h3 id="adopted-freepro-transition-not-shipped">Adopted Free/Pro transition — not shipped<a class="headerlink" href="#adopted-freepro-transition-not-shipped" title="Permanent link">&para;</a></h3>
+<p>Derrick adopted the direction on December 3: stop new company curation, keep existing scheduled originals serving, and cancel the undeployed shared song store. Replacement Home discovery, broader public music access, free bounded uploads/creation and Pro Boxing form a separate transition. <strong>Boxing and the replacement Home must ship together</strong>, after design/release approval; no version or date is promised here.</p>
+<p>A later For You plan records approval to begin an automatic workout composer and a future five-saved-playlist free allowance with no Pro playlist-count cap. That is not unlimited uploads/storage, nor evidence that those gates are deployed. The wider transition design and exact release remain separate approval points. Existing free friends, private ownership/sharing, safety restrictions, capture consent and retention must be preserved.</p>
+<p>The proposal is risk reduction, not a legal guarantee. Counsel must review actual content flows and the new billing offer; algorithmic discovery or free music alone does not establish safe-harbor eligibility.</p>
+<p>Sources: <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-execution.md">transition plan</a>, <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-pitch.md">qualified pitch</a>, <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/.plans/2026-12-03-for-you-workouts.md">For You plan</a>, and current service <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/src/domain/admission.js">admission</a>, <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/src/domain/music.js">music limits</a>, <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/src/api/handler.js">handler gates</a> and <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/src/local/settings-picks.js">pick defaults</a>.</p>
 <p>The full table, including activity, rating and Capture Data rights, is in <a href="../generated-chart-service-api/#tiers">Generated Chart Service API: Tiers</a>. How playlists are made is in <a href="../playlists-and-curation/">Playlists and curation</a>.</p>
 <p>Tiers change limits and priority. They never change which code runs. Every number is a server setting that an admin can change without a release, so the game must read limits from the API rather than hard-code them.</p>
 <p>BeatSaver import and play in the browser need no account at all.</p>
@@ -3452,7 +3517,7 @@
 <ul>
 <li><strong>Seller:</strong> Gambit Games LLC. AeroBeat is a product of that company.</li>
 <li><strong>Product:</strong> "AeroBeat Premium", $5 per month, no trial. Renews until cancelled. Promotion codes are accepted.</li>
-<li><strong>Provider:</strong> Stripe, in live mode. Keys live in AWS Secrets Manager.</li>
+<li><strong>Provider:</strong> existing Stripe live-mode integration; keys live in AWS Secrets Manager. This page does not verify current checkout availability or authorize billing under the new offer. The transition owner must establish payment state and obtain the required review before changing offer/copy or billing.</li>
 </ul>
 <p>How it works:</p>
 <ol>
@@ -3512,7 +3577,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 01:22:18 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 20:48:34 UTC">December 3, 2026</span>
   </span>
 
     

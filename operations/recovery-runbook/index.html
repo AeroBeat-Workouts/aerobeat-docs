@@ -911,55 +911,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#restart-the-playlist-curator-and-reviewer-leads" class="md-nav__link">
+  <a href="#curation-is-stopped-preserve-serving-playlists" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Restart the playlist curator and reviewer Leads
+        Curation is stopped: preserve serving playlists
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Restart the playlist curator and reviewer Leads">
+    <nav class="md-nav" aria-label="Curation is stopped: preserve serving playlists">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#where-their-instructions-live" class="md-nav__link">
+  <a href="#cold-start-checks-not-curation-writes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Where their instructions live
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#what-each-lead-needs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What each Lead needs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#how-to-restart-them" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How to restart them
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#watchdog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Watchdog
+        Cold-start checks, not curation writes
       
     </span>
   </a>
@@ -3589,55 +3556,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#restart-the-playlist-curator-and-reviewer-leads" class="md-nav__link">
+  <a href="#curation-is-stopped-preserve-serving-playlists" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Restart the playlist curator and reviewer Leads
+        Curation is stopped: preserve serving playlists
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Restart the playlist curator and reviewer Leads">
+    <nav class="md-nav" aria-label="Curation is stopped: preserve serving playlists">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#where-their-instructions-live" class="md-nav__link">
+  <a href="#cold-start-checks-not-curation-writes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Where their instructions live
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#what-each-lead-needs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What each Lead needs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#how-to-restart-them" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How to restart them
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#watchdog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Watchdog
+        Cold-start checks, not curation writes
       
     </span>
   </a>
@@ -3974,74 +3908,18 @@ scripts/release/publish.sh<span class="w"> </span>verify-stable<span class="w"> 
 </ol>
 <h3 id="charts">Charts<a class="headerlink" href="#charts" title="Permanent link">&para;</a></h3>
 <p>The 2026-12-01 chart sweep saved the rows it changed in <code>aerobeat-vendor-aws/ops/chart-sweep-2026-12-01-rows.json</code> so they can be restored. There is no general restore script.</p>
-<h2 id="restart-the-playlist-curator-and-reviewer-leads">Restart the playlist curator and reviewer Leads<a class="headerlink" href="#restart-the-playlist-curator-and-reviewer-leads" title="Permanent link">&para;</a></h2>
-<p>Daily playlists are made by two agent Leads under the AeroBeat Coordinator. The goal is always 30 days of approved, scheduled daily playlists ahead of today. See <a href="../../architecture/playlists-and-curation/">Playlists and curation</a> for the product side.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Lead</th>
-<th style="text-align: left;">Job</th>
-<th style="text-align: left;">Must never</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Curator</strong></td>
-<td style="text-align: left;">Plans themes a month ahead, picks 3–4 songs (15–25 minutes) per day, queues missing charts, runs the checks, submits playlists</td>
-<td style="text-align: left;">Approve its own playlists</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Reviewer</strong></td>
-<td style="text-align: left;">Re-runs the checks, plays every song in the real game end to end, approves with evidence or requests changes</td>
-<td style="text-align: left;">Edit a playlist</td>
-</tr>
-</tbody>
-</table>
-<p>The API enforces the split: an actor can only approve what a different actor submitted.</p>
-<h3 id="where-their-instructions-live">Where their instructions live<a class="headerlink" href="#where-their-instructions-live" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Runbook for both Leads: <code>aerobeat-vendor-aws/ops/curation/README.md</code>.</li>
-<li>Plan and decisions: <code>gambit-bsgen/.plans/2026-12-01-aerobeat-tiers-v2.md</code>.</li>
-<li>Each playlist row in <code>aerobeat-meta</code> records the curator and reviewer session ids and a log of every status change.</li>
-</ul>
-<h3 id="what-each-lead-needs">What each Lead needs<a class="headerlink" href="#what-each-lead-needs" title="Permanent link">&para;</a></h3>
-<ul>
-<li>A DSH session in workspace <code>~/.dsh/projects/aerobeat</code> on pico, created by the AeroBeat Coordinator with the <code>task-lead</code> preset.</li>
-<li>The AWS profile <code>aerobeat</code> (to read the admin token from Secrets Manager <code>aerobeat-admin-token</code>).</li>
-<li>On every admin call, the header <code>x-aerobeat-actor: curator</code> or <code>x-aerobeat-actor: reviewer</code>.</li>
-<li>Curator tools, run in <code>aerobeat-vendor-aws</code>:<ul>
-<li><code>node ops/curation/themes.mjs 60</code> lists upcoming holidays and release dates (Nager.Date and Wikidata, no key);</li>
-<li><code>node ops/enqueue-backfill.mjs &lt;ids file&gt;</code> queues uncached songs at backfill priority;</li>
-<li>the admin routes <code>POST /v1/admin/playlists</code>, <code>POST /v1/admin/playlists/:id/check</code> and <code>POST /v1/admin/playlists/:id/status</code>.</li>
-</ul>
-</li>
-<li>
-<p>Reviewer tools: the same <code>check</code> route, and the real-game runner in <code>aerobeat-web-assembly</code>:</p>
-<div class="highlight"><pre><span></span><code>node<span class="w"> </span>scripts/e2e-playlist-review.mjs<span class="w"> </span>--playlist<span class="o">=</span>&lt;id&gt;
-</code></pre></div>
-<p>It plays the playlist's songs on the published game in emulated VR, in Flow and Boxing. Pico runs one browser at a time, so the reviewer may have to wait for other Leads' browsers.</p>
-</li>
-</ul>
-<h3 id="how-to-restart-them">How to restart them<a class="headerlink" href="#how-to-restart-them" title="Permanent link">&para;</a></h3>
+<h2 id="curation-is-stopped-preserve-serving-playlists">Curation is stopped: preserve serving playlists<a class="headerlink" href="#curation-is-stopped-preserve-serving-playlists" title="Permanent link">&para;</a></h2>
+<p><strong>December 3 direction supersedes all historical curator/reviewer restart instructions.</strong> Do not recreate these Leads, resume old timers or refill a 30-day buffer after a fleet wipe. New company curation is discontinued; existing scheduled originals keep serving unchanged. Read the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-execution.md">adopted transition plan</a> and final <code>~/.dsh/projects/aerobeat/.curator-work/RESUME.md</code> before any old runbook. The <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-pitch.md">qualified pitch</a> is a product direction, not a legal guarantee.</p>
+<h3 id="cold-start-checks-not-curation-writes">Cold-start checks, not curation writes<a class="headerlink" href="#cold-start-checks-not-curation-writes" title="Permanent link">&para;</a></h3>
 <ol>
-<li>The AeroBeat Coordinator creates two new Task Leads. Give each one its role, the runbook path and the plan path above.</li>
-<li>Each Lead reads <code>GET /v1/admin/calendar</code> and <code>GET /v1/admin/playlists</code> to see where the work stands. Every playlist's log shows its last state.</li>
-<li>The curator resumes at the earliest day without an approved playlist. The reviewer takes every playlist in <code>submitted</code>.</li>
-<li>Run the watchdog (below) to confirm the buffer.</li>
+<li>Recover the Coordinator/API ownership and inspect the latest plans. Historical scripts in <code>aerobeat-vendor-aws/ops/curation/</code> are not current instructions to act.</li>
+<li>Read <code>GET /v1/playlists/daily</code>. Authorized operators may inspect <code>GET /v1/admin/calendar</code> and <code>GET /v1/admin/playlists</code>; preserve existing rows, dates, checks and logs. The Curator's last verified snapshot was 61 original scheduled dates December 2–January 31, with 60 consecutive from December 3. A backend delivered batch of 20 is not the full calendar.</li>
+<li>Keep <code>daily-2027-01-28-celebration</code> unapproved for publication (last <code>derrick_pending</code>) and <code>daily-2026-12-29-celebration-revision</code> unapproved for publication (last <code>submitted</code>). The January 28 Move Mix and December 29 scheduled original remain intact. Do not move, replace, submit, schedule, reject/recreate or replay old drafts. Reviewer passes and earlier approvals do not lift the stop.</li>
+<li>Diagnose package failures with the API owner and <code>ops/guard-scheduled-packages.mjs</code>; preserve the converter pin and copyright restrictions. Daily fallback uses the oldest eligible released archive playlist, skipping tombstoned songs. If none exists, or daily is disabled, a 404 is possible; escalate an outage rather than curate a replacement.</li>
+<li>Keep canceled shared song-store branches/flags off. Shared BeatSaver delivery and cross-athlete private-audio dedup were not deployed and must not be activated during recovery. Existing private My Music storage and ordinary application backups are separate.</li>
 </ol>
-<p>If no playlist is ready for a day, the API falls back to the oldest archive playlist. Athletes always get a daily, so a lost Lead is not an outage.</p>
-<h3 id="watchdog">Watchdog<a class="headerlink" href="#watchdog" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>aerobeat-vendor-aws
-<span class="nv">AWS_PROFILE</span><span class="o">=</span>aerobeat<span class="w"> </span>node<span class="w"> </span>ops/curation/watchdog.mjs
-</code></pre></div>
-<p>It prints one JSON verdict and exits with:</p>
-<ul>
-<li><code>0</code> ok;</li>
-<li><code>1</code> warn (under 21 buffer days, or a stuck playlist): tell the Coordinator;</li>
-<li><code>2</code> alert (under 14 days): tell Derrick;</li>
-<li><code>3</code> emergency (under 7 days): the curator must catch up now.</li>
-</ul>
-<p>It also flags reviews waiting more than 2 days, curators not resubmitting within 2 days, 3 or more review round trips on one playlist, and anything scheduled without review evidence. It is meant to run daily.</p>
+<p>No deletion, unscheduling or archive date is authorized. Any later archive is playlist metadata only to cookie's internal drive, with a small read-back check and explicit direction; no audio transfer. Do not delete the separate internal research corpus on this instruction.</p>
+<p>The old watchdog may still report low buffers or stale pending reviews. Its exit codes are diagnostic, <strong>not recovery acceptance or orders to catch up</strong>. Do not rearm refill schedules. Replacement Home/free creation/Pro Boxing remain a separately approved transition, not a restart prerequisite. See <a href="../../architecture/playlists-and-curation/">Playlists and curation</a> for source links and <a href="../start-work/#december-3-restart-boundary">How to start work</a> for assignment boundaries.</p>
 <h2 id="generation-backfill-and-spark-gpu-windows">Generation backfill and Spark GPU windows<a class="headerlink" href="#generation-backfill-and-spark-gpu-windows" title="Permanent link">&para;</a></h2>
 <h3 id="how-generation-is-routed">How generation is routed<a class="headerlink" href="#how-generation-is-routed" title="Permanent link">&para;</a></h3>
 <p>All workers, on AWS or on a Spark, take jobs from the same DynamoDB queue, <code>aerobeat-queue</code>. Each job has a lease. A crashed worker's job returns to the queue when its lease lapses.</p>
@@ -4131,19 +4009,19 @@ ops/spark-backfill.sh<span class="w"> </span>stop
 <td style="text-align: left;">Exit 0, <code>N/N playlist songs serve</code></td>
 </tr>
 <tr>
-<td style="text-align: left;">Curation buffer</td>
-<td style="text-align: left;"><code>AWS_PROFILE=aerobeat node ops/curation/watchdog.mjs</code></td>
-<td style="text-align: left;">Exit 0</td>
+<td style="text-align: left;">Curation state (read-only)</td>
+<td style="text-align: left;">Authorized <code>GET /v1/admin/calendar</code> and <code>GET /v1/admin/playlists</code></td>
+<td style="text-align: left;">Existing originals unchanged; no refill or pending-candidate publication</td>
 </tr>
 <tr>
 <td style="text-align: left;">Playlists and library</td>
 <td style="text-align: left;"><code>ops/e2e-playlists.sh</code></td>
-<td style="text-align: left;">All <code>ok</code></td>
+<td style="text-align: left;">All <code>ok</code>; inspect mutation/cleanup scope before running</td>
 </tr>
 <tr>
-<td style="text-align: left;">Curation hand-off</td>
-<td style="text-align: left;"><code>ops/e2e-curation.sh</code></td>
-<td style="text-align: left;">All <code>ok</code></td>
+<td style="text-align: left;">Historical curation hand-off</td>
+<td style="text-align: left;">Do not run <code>ops/e2e-curation.sh</code> as fleet recovery</td>
+<td style="text-align: left;">New curation is stopped; old watchdog thresholds are not acceptance gates</td>
 </tr>
 <tr>
 <td style="text-align: left;">Sign-in and roles (Cognito)</td>
@@ -4177,8 +4055,7 @@ ops/spark-backfill.sh<span class="w"> </span>stop
 <li><strong>No API rollback switch.</strong> Lambda versions and aliases are not used, so rollback is a redeploy of older code.</li>
 <li><strong>No Stripe check.</strong> No script confirms that Stripe webhooks still reach the API. Stripe and Cognito settings themselves were made by hand and have no setup script.</li>
 <li><strong>The AWS worker AMI build is incomplete in source.</strong> <code>provision-worker-host.sh</code> expects <code>ops/build-worker-ami.sh</code> to have copied the repos, but that script is not in the repo.</li>
-<li><strong>The watchdog is not confirmed scheduled.</strong> Its header says to run it daily on a DSH schedule; no source shows that schedule exists.</li>
-<li><strong>Curator and reviewer Lead session ids are not recorded in docs.</strong> Find them in the playlist logs or with <code>peer_sessions</code>.</li>
+<li><strong>Historical curation scheduling is obsolete.</strong> Do not recover a watchdog/refill timer or recreate Curator/Reviewer sessions. December 3 final direction and pending-record preservation above supersede older schedules and session logs.</li>
 <li><strong>Spark windows are arranged by hand.</strong> The planned worker heartbeat item <code>aerobeat-workers</code>, which would let the API hold back AWS workers while Sparks are running, is not built. The API still uses <code>WORKER_MIN_QUEUED=1</code>.</li>
 <li><strong>Backfill state is not recorded.</strong> The backfill was on hold for the map-format audit, which returned "go after three fixes". The sources do not say whether nightly backfill has started.</li>
 <li><strong>Several READMEs are stale.</strong> <code>aerobeat-bsgen-service/README.md</code> still says "Pre-AWS" and "46 cases" (the suite has 120 tests). <code>aerobeat-vendor-aws/README.md</code> still lists compute, the API front door and CloudFront under "Not yet".</li>
@@ -4248,7 +4125,7 @@ ops/spark-backfill.sh<span class="w"> </span>stop
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 20:46:21 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 20:48:34 UTC">December 3, 2026</span>
   </span>
 
     

@@ -4872,8 +4872,8 @@ is real audio, then queues chart generation. A mismatch deletes the upload and r
 <p><strong>A song in the list</strong> looks like <code>{sha, song: "upload:&lt;sha&gt;", provider: "upload", mapId,
 title, artist, bytes, source: "file" | "youtube", youtubeId?, state, error?, addedAt,
 attestedAt}</code>. <code>state</code> is <code>generating</code>, <code>ready</code>, <code>failed</code>, <code>removed</code> (after a copyright
-notice, with <code>removed: {reason, noticeId, at}</code>) or <code>missing</code> (restored after a
-counter-notice; add the file again). A pending YouTube link appears as <code>{youtubeId, title,
+notice, with <code>removed: {reason, noticeId, at}</code>) or <code>missing</code> (historical bytes are unavailable).
+Current valid counter-notice restoration returns retained audio without another upload; it cannot recreate bytes deleted under the older implementation. A pending YouTube link appears as <code>{youtubeId, title,
 state: "fetching" | "failed", error?, addedAt}</code>. A link's size is known only once the
 audio is fetched; if it is over <code>music.maxFileBytes</code> or the library's free space, the link
 ends <code>failed</code> with the reason in <code>error</code>, nothing is stored, and it uses no slot.
@@ -5434,7 +5434,10 @@ a <strong>tombstone</strong>, so the map is never regenerated. Requests for it t
 lifts the tombstone; the next request regenerates. Every takedown and restore is
 logged with actor, time, reason, and the charts removed.</p>
 <h3 id="admin-copyright-notices-dmca">Admin: copyright notices (DMCA)<a class="headerlink" href="#admin-copyright-notices-dmca" title="Permanent link">&para;</a></h3>
-<p>Admin accounts only. The design is in aerobeat-web-assembly <code>.plans/2026-12-02-dmca-tombstone.md</code>.</p>
+<p>Except for the public intake and locator routes below, these routes require an admin account. This describes service source as of 2026-12-03 (<code>a157c3d</code>), not a legal compliance certificate or proof that every route has been exercised live. The owning plan is assembly <code>.plans/2026-12-02-dmca-tombstone.md</code>.</p>
+<p><strong>Public intake:</strong> <code>POST /v1/dmca/notices</code> accepts <code>claimant:{name,email,address,phone}</code>, <code>work</code>, <code>locations</code>, <code>signature</code> and <code>statements:{goodFaith:true,accuracyAuthority:true}</code>. Optional <code>context:{playlistId,playlistSource,songKeys}</code> provides locator hints, not reviewed material mappings. The response is only <code>{id,status:"received"}</code>; receipt is not a takedown. Full contact details and affirmed wording stay in the protected record. The desktop copyright-help form uses this route without requiring an account.</p>
+<p><code>GET /v1/dmca/playlists/:id</code> returns only already-released playlist/song identifiers, titles and artists for legal identification. It returns no audio, charts, private content or operator fields. Manual location entry remains available when lookup fails.</p>
+<p><strong>Human review:</strong> the protected, contact-free <code>GET /v1/admin/dmca/review-queue</code> lists received notices oldest first, including unresolved or suspicious ones. Derrick is the designated agent and reviews within two business days, using the UTC U.S. federal business calendar. A 24-elapsed-hour internal flag is not a weekend staffing promise. Incoming-mail watchdog coverage remains conditional on the human-owned forwarding rule being configured and verified; queue alerts do not action notices.</p>
 <p><strong>Record a notice.</strong> <code>POST /v1/admin/dmca/notices</code> with body:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"claimant"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"contact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">},</span><span class="w"> </span><span class="nt">"work"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"song"</span><span class="p">,</span><span class="w"> </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"beatsaver:&lt;id&gt; | youtube:&lt;id&gt; | upload:&lt;sha256&gt;"</span><span class="p">}</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="p">{</span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"playlist"</span><span class="p">,</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">}]}</span>
 </code></pre></div>
@@ -5472,20 +5475,40 @@ logged with actor, time, reason, and the charts removed.</p>
 <td>Closes a notice that fails §512(c)(3).</td>
 </tr>
 <tr>
-<td><code>POST notices/:id/counter {from, statement?}</code></td>
-<td>Records a counter-notice (see below).</td>
+<td><code>PATCH notices/:id {items}</code></td>
+<td>Maps unresolved public locations to song/playlist IDs while received; does not remove anything.</td>
+</tr>
+<tr>
+<td><code>POST notices/:id/counter</code></td>
+<td>Records a complete valid counter-notice (see below).</td>
 </tr>
 <tr>
 <td><code>POST notices/:id/lawsuit {note?}</code></td>
-<td>Records the claimant's court action. The restore is cancelled and the strike stays.</td>
+<td>Records court action and blocks automatic put-back.</td>
+</tr>
+<tr>
+<td><code>POST notices/:id/restore</code></td>
+<td>Applies normal timing, validation and court checks to this notice only.</td>
 </tr>
 <tr>
 <td><code>POST run</code></td>
-<td>The nightly restore job. It also runs on the nightly schedule.</td>
+<td>Runs due restores across notices; not a substitute for a single-case test.</td>
 </tr>
 <tr>
 <td><code>GET strikes/:athlete</code></td>
-<td>Returns <code>{allowed, strikes, limit, items}</code>.</td>
+<td>Inspects copyright standing.</td>
+</tr>
+<tr>
+<td><code>POST strikes/:athlete {noticeId,decision,reason}</code></td>
+<td>Human decision: <code>confirmed</code> or <code>reversed</code>.</td>
+</tr>
+<tr>
+<td><code>GET accounts/:athlete</code></td>
+<td>Inspects account standing and audit.</td>
+</tr>
+<tr>
+<td><code>POST accounts/:athlete {decision,reason}</code></td>
+<td>Separate reviewed <code>terminate</code> or <code>reinstate</code> decision.</td>
 </tr>
 </tbody>
 </table>
@@ -5495,17 +5518,14 @@ logged with actor, time, reason, and the charts removed.</p>
 - each calendar day and its new playlist (<code>unreplacedDays</code> lists days with no replacement);
 - the people to notify and the strikes to add.</p>
 <p><strong>What <code>action</code> does:</strong>
-1. Tombstones each song. Its charts and stored library audio are deleted. Regeneration and re-upload of the same file return <code>410 taken_down</code>.
-2. Removes every AeroBeat playlist that contains the song, or that the notice names.
-3. Re-points today and every future calendar day that used a removed playlist. The new playlist is the least recently released archive playlist with no tombstoned song. Playlists on the calendar in the last 14 days are used only as a last resort.
-4. Gives every uploader of the file a strike. Three active strikes in 365 days turn uploads off (<code>uploads_disabled</code>).
-5. Sends inbox messages to uploaders and to friends sharing a playlist with the song. Uploaders also get an email, held until email sending is on.</p>
-<p><strong>What <code>counter</code> does:</strong>
-- pauses the strike;
-- queues a copy for the claimant;
-- sets <code>restoreAfter</code> to 10 business days and <code>restoreBy</code> to 14.</p>
-<p>The nightly job then restores the material unless a lawsuit was recorded. A restore lifts the tombstone, removes the strike, returns playlists to the archive (past calendar days are not changed back) and clears the library flag. The athlete adds the file again to play it.</p>
-<p>Settings: <code>dmca.strikeLimit</code>, <code>dmca.strikeWindowDays</code>, <code>dmca.counterBusinessDays</code>, <code>dmca.counterBusinessDaysMax</code>, <code>dmca.replacementGapDays</code>.</p>
+1. Tombstones the material and removes access. Retained content stays restricted; private audio is quarantined and its former serving key is removed, preventing old signed URLs from fetching it. Regeneration/re-upload remains blocked.
+2. Removes affected playlists and applies the existing clean-calendar-replacement behavior. This is not permission to resume general curation or replace schedules outside a reviewed notice.
+3. Records an allegation, <strong>not a confirmed strike</strong>. A separate authenticated human decision confirms or reverses infringement.
+4. Queues affected-athlete inbox/email notifications and retains notification IDs. Copyright email uses the existing <code>[AeroBeat-DMCA]</code> subject tag. SES acceptance alone is not received-delivery proof, and copyright mail does not enable social email/SMS.</p>
+<p><strong>Account review:</strong> the fixed published threshold is three active, human-confirmed infringements within 365 days. Pending, disputed, reversed, expired and unreviewed historical records do not count. Reaching the threshold blocks uploads; termination is a separate reviewed decision denying authenticated service access, including stale bearer identities. Data is retained and billing management remains available. Reinstatement needs a reviewed count below the threshold; a counter-notice does not silently reinstate an account.</p>
+<p><strong>Complete counter-notice:</strong> supply <code>from:{name,email,address,phone}</code>, <code>material</code>, <code>signature</code>, <code>jurisdiction</code>, and <code>statements:{mistakePerjury:true,jurisdictionConsent:true,serviceConsent:true}</code>. Protected records retain the complete affirmed copy for claimant forwarding. The associated strike becomes disputed. Put-back occurs after the 10-business-day lower bound, within the 14-business-day window, unless court action is recorded. Calculations preserve receipt time and exclude UTC weekends and observed U.S. federal holidays; this calendar convention is not legal certification.</p>
+<p>The restore returns the <strong>same retained content/access</strong>, without requiring reupload or chart regeneration, and reverses the strike with audit retained. Other independent holds still apply. Historically deleted bytes cannot be described as recovered. Legacy incomplete counters need human re-review; request-supplied test clocks are rejected. Owned tests must use the exact single-notice restore route, never fall back to the global runner.</p>
+<p>Historical strike/counter setting keys do not override the fixed policy. <code>dmca.replacementGapDays</code> (14) still controls clean daily replacements.</p>
 <p>Rehearsal: <code>aerobeat-vendor-aws/ops/dmca-rehearsal.mjs</code>.
 - <code>--notice f.json</code> (the default mode) is a dry run, safe on production.
 - <code>--rehearse</code> runs the whole flow live on throwaway accounts and playlists, then cleans up.</p>
@@ -5956,7 +5976,7 @@ providers wired), and inbound SMS keywords (STOP, HELP) are not connected.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 20:51:23 UTC">December 2, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 20:48:34 UTC">December 3, 2026</span>
   </span>
 
     
