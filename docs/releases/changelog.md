@@ -1,6 +1,6 @@
 # Release Notes
 
-Facts checked **2026-12-03, 15:39 ET**, for the daily pass since December 2 at 15:40 ET. HTTP/version checks are fresh; browser results below are attributed to their owners, not rerun by the docs gardener.
+Facts checked **2026-12-04, 15:38 ET**, for the daily pass since December 3 at 15:40 ET. HTTP/version checks are fresh; browser results below are attributed to their owners, not rerun by the docs gardener.
 
 ## Published releases
 
@@ -48,8 +48,9 @@ Sign-in worked only on integration review; this disclosed release-specific issue
 
 ## Review and future work
 
-- **Public integration review is separate from both stable and current source.** At this check `/review/integration/` returned 200 with `integration-B1XsFaTu.js` (the integration owner's older `3f2cd84` publication); its `version.json` returned 403.
-- **0.1.3 is source/local-built work, not published.** The integration plan's December 3 15:37 checkpoint identifies `a232899e` / `integration-DyYTJXit.js`. Round5's first menu slice, Friends privacy/birthday, fixed difficulty and the complete notice reader are in the approved pickup scope. Natural flat between-song behavior passed 142/142, and the Settings version line passed flat 33/33 plus IWER 35/35. Combined account, fidelity, remaining native flows and exact-public-build proof remain incomplete; these are not whole-release passes.
+- **Exact internal target, not a release.** `/review/integration/integration.html` now serves corrected build35 `integration-DzzWdjnM.js` (owner-bound assembly `972a9803+`) without a rebuild or root change. This is internal test publication, not a new Derrick review. The directory/default index still serves older B1XsFaTu; version metadata returns 403.
+- **0.1.3 remains incomplete.** Build35's real paid Preview passed 128/128 locally; both original-reference screenshot pairs received bounded structural acceptance with nonblocking follow-ups, not exact-pixel or whole-menu acceptance. The genuine recording passed the source/native calibration predicate, but the wrapper retained exit 1 on a separate telemetry assertion. C40 ran no full-game journey. Full genuine-input flat, served guest IWER/domain checks and remaining account/fidelity acceptance are still open. See [Menu design](../architecture/menu-design.md) for the current boundary and next step.
+- **Release ledger reconciled, game unchanged.** Assembly correction `a7a96ca7` now records 0.1.2's confirmed released tickets and December 3 stable date. It does not announce a new release.
 - **Safe Harbor direction is adopted; execution design awaits approval.** Continue approved 0.1.3 work. Replacement discovery Home and Boxing-to-Pro are a later coupled transition, not shipped changes or a promised 0.1.4 cut. Existing scheduled dailies continue serving. See [current status](../architecture/status-2026-11.md).
 - **0.0.x through 0.0.158** were direct website deployments without GitHub Releases. The retained 0.0.158 page uses absolute assets and only works after promotion to root.
 

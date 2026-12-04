@@ -12,6 +12,11 @@ This page is current as of 2026-12-01 (bsgen-service commit `0b6c5a4`, aerobeat-
 commit `3789129`). The handler in `aerobeat-bsgen-service/src/api/handler.js` is the
 source of truth when this page and the code disagree.
 
+**December 4 addition:** the [Friends ghosts](#friends-ghosts) and
+[account achievements](#account-achievements) sections below describe current source
+contracts, not a claim that this source revision is deployed in production. Their dated
+operator evidence is identified separately from game acceptance.
+
 ## Where it runs
 
 https://api.aerobeat-workouts.com (AWS us-east-1). The game at aerobeat-workouts.com
@@ -537,6 +542,8 @@ Signed in. Records one thing the athlete did. Returns `201 {id}`. The game shoul
 | `durationSec` | number | Seconds actually played |
 | `completed` | boolean | Finished the song, or (on `playlist_play`) the playlist |
 | `partial` | boolean | v3. On a finished `playlist_play`: `true` when the athlete skipped or rewound. A partial play never sets a playlist best |
+| `completionId` | string, 1–128 identifier characters | Stable per actual workout run; retries reuse it. See [Account achievements](#account-achievements) |
+| `context` | `workout`, `preview`, `test` or `replay` | Only explicit `workout` may earn achievements |
 | `mode` | `flow` or `boxing` | |
 | `input` | `webcam`, `vr`, `mouse`, `touch`, `gamepad` or `keyboard` | |
 | `difficulty` | string | For example `Hard` |
@@ -573,6 +580,126 @@ A **playlist best** is recorded only from a finished `playlist_play` (`completed
 `score.points` above 0, and `partial` not `true`). A partial finish still shows in the feed
 but sets no best; the start event shows nowhere. The game does not send the finish event
 yet, so no bests are recorded so far. A failure in this step never loses the play.
+
+### Account achievements
+
+**Source contract reviewed December 4.** `GET /v1/me/achievements` requires the current
+signed-in athlete, not a generic admin token. It returns
+`{completedWorkouts, earnedThemeIds, canEquipRewards, achievements, grandfathering}` with
+`Cache-Control: private, no-store`. There is no cross-account lookup or client grant route.
+
+Each achievement has `id`, `name`, `earnedAt` (null until earned), and either a count
+`requirement` or a seasonal `window: {from,to}`. A theme award adds
+`reward: {kind:"theme",id}`. Windows are start-inclusive/end-exclusive UTC and repeat annually.
+
+| Achievement | Earning rule | Theme reward |
+| :--- | :--- | :--- |
+| `first-steps` (First Steps) | One completed workout | None |
+| `aero` (Aero) | Five completed workouts | `frutiger-aero` |
+| `winter-visitor` (Winter Visitor) | A completed workout December 18–26 UTC | `winter-holidays` |
+| `midnight-mover` (Midnight Mover) | A completed workout December 28–January 2 UTC | `new-years` |
+
+The winter window ends December 27 at 00:00 UTC; New Year's ends January 3 at 00:00 UTC.
+Seasonal entries have no count requirement. Free athletes earn on the same terms as paid
+athletes. Only **currently paid/admin** athletes get `canEquipRewards:true`; downgrade
+retains earned ownership but not permission to equip. Aqua remains the default.
+`grandfathering.status:"no_reliable_server_evidence"` means historical Aero ownership
+is not inferred from a theme selection or browser storage. Backfill needs reliable server
+history and an approved migration. See [theme entitlements](themes-and-theme-kit.md).
+
+**Completion producer.** Use the existing authenticated `POST /v1/activity` route:
+
+```json
+{"kind":"playlist_play","playlist":"workout-reference","completed":true,"partial":false,"context":"workout","completionId":"unique-run-id"}
+```
+
+Create `completionId` at actual scored workout-run creation, not when opening the
+collection. It must be 1–128 letters, digits, `_`, `.`, `:` or `-`. Reuse it on retries;
+a new actual exercise run, including repeating a Library workout, needs a new ID.
+Private/local playlists use their own playlist reference through the same route.
+The completion's first server timestamp wins through an atomic account-scoped insert.
+Readback derives awards from those immutable timestamps, including seasonal qualification.
+
+Only `playlist_play` with **all four** of `completed:true`, `partial:false`, explicit
+`context:"workout"` and a valid `completionId` can count. Previews/Test (`preview`/`test`),
+recorded playback (`replay`), start/abandoned/partial runs, per-song events and legacy
+events missing the ID or context do not award. No minimum score or duration is imposed;
+this is validated client-reported completion, not anti-cheat or physical-workout proof.
+
+With achievements composed, the normal `201` activity response adds
+`achievements:{counted:true|false}`. `false` means ineligible or already recorded, not a
+failed activity request. Unknown contexts or malformed IDs return `400 invalid_request`.
+Retry-stability applies to the award, not every other activity consumer. Friends-only
+self/admin resets retain achievements; actual account deletion clears them. The current
+under-13 account-removal handler explicitly invokes cleanup; other account-removal
+adapters must do so too.
+
+**Evidence boundary:** service `4690541`, vendor `1a81875` and the achievements deployment
+plan record an 82-assertion installed operator run using synthetic activity and scoped
+cleanup. That dated backend result is not fresh production verification, real gameplay,
+rendered-theme acceptance or live seasonal earning. This docs pass performed no deployment.
+
+### Friends ghosts
+
+**Source/backend integration contract reviewed December 4.** A ghost is an explicitly
+shared, completed **numeric movement recording**, not video/audio or a diagnostic export.
+Per-run `shareWithFriends:true` consent is independent of Capture Data opt-in and the
+Friends score-sharing switch. Neither existing preference authorizes ghost sharing.
+All routes below require the signed-in athlete, reject generic admin tokens, and return
+private/no-store responses. See [Friends ghosts flow](friends-and-social.md#opt-in-friends-ghosts).
+
+| Route | Request / response |
+| :--- | :--- |
+| `POST /v1/ghosts` | Body `{requestId,shareWithFriends:true,completed:true,format,schemaVersion,byteSize,compatibleIdentity,score}`. Returns `201 {ghostId,uploadUrl,expiresIn:3600,maxBytes:10485760,byteSize}`. |
+| `POST /v1/ghosts/:id/complete` | Owner only, after PUT of exactly `byteSize` bytes to the upload URL. Returns `{ghostId,published:true}` after validating the stored bytes and copying them to a separate published key. |
+| `POST /v1/friends/ghosts/find` | Body `{compatibleIdentity}`. Returns `{ghosts:[{ghostId,athleteId,name,score,format,schemaVersion,compatibleIdentity}]}`; never movement URLs. |
+| `GET /v1/ghosts` | Owner-only list `{ghosts:[{ghostId,score,format,schemaVersion,compatibleIdentity,published,createdAt}]}`. Includes pending uploads, excludes withdrawn rows, no URLs. Available after reload/downgrade or Friends being turned off. |
+| `GET /v1/ghosts/:id` | Published source fields (as in find) plus `{downloadUrl,expiresIn:3600,byteSize}`. Rechecks current access before issuing a private URL. |
+| `DELETE /v1/ghosts/:id` | Owner only. Returns `{ghostId,withdrawn:true}`; stops new discovery/download authorization. Available after downgrade or Friends being turned off. |
+
+`requestId` uses the same 1–128 identifier-character syntax as `completionId`. Reuse it
+only for the same run and identical metadata; changed content needs a new ID. A retry
+cannot reverse withdrawal. `score` is finite and nonnegative, not a verified score claim.
+The compressed cap is **10 MiB**. Supported pairs are camera
+`aerobeat/play_movement_recording`, schema 2 (`.jsonl.gz`), and XR
+`aerobeat-xr-capture`, schema 1 (`.abxc.gz`). The format must match `inputKind`.
+Actual-file validation is required; supplied metadata cannot bypass it. The original
+numeric file retains its configuration and calibration. Pending files are not discoverable.
+
+`compatibleIdentity` has exactly these required fields: `package`, `variant`, `chart`,
+`mode`, `ruleset`, `recipe`, `mapHash`, `scoreIdentityHash`, `modifiers`, `inputKind`,
+`gameSetup`. `modifiers` are unique sorted strings; `inputKind` is `camera` or `xr`.
+Other values retain the client's JSON shape. Matching is exact, including nested values
+(object key order is immaterial); no compatibility is guessed or relaxed.
+
+**Current access, not an old entitlement:** Free owners may publish. Creating/finalizing
+requires valid teen/adult age, Friends enabled and unrestricted standing. Discovery and
+non-owner downloads require current paid/admin tier and both participants' valid age,
+enabled/unrestricted Friends profiles, mutual current friendship and no block in either
+direction. A stale search result does not authorize a later download. The owner can still
+read published recordings, list and withdraw after downgrade or Friends off.
+
+**Withdrawal is not immediate erasure.** Already issued private URLs remain usable until
+their normal **one-hour expiry**, and downloaded data cannot be recalled. Withdrawal
+keeps bytes for that expiry. Friends-only deletion/reset retains owner recordings but
+stops friend access. Actual account removal is different: `ghosts.forget` withdraws all
+indexed runs, deletes pending/published objects and full metadata/index entries, keeping
+only an opaque ghost-ID withdrawal timestamp without athlete or movement data. The
+under-13 handler calls it explicitly; other account-removal adapters must also call it.
+Existing PUT grants cannot be individually recalled and retain normal one-hour expiry;
+this source introduces no new storage lifecycle or revocation policy.
+
+Missing/unavailable/withdrawn ghosts use `404 provider_not_found`; invalid consent,
+identity, format, size or changed retry metadata uses `400 invalid_request`. Missing
+required age uses `403 age_required`; tier or enabled/unrestricted-Friends refusals use
+`403 forbidden_tier`. Cross-owner access does not expose private recordings.
+
+**Evidence boundary:** `fd4b38f`, `90a4452` and `87ddd2b` implement the source contract;
+vendor `88a7813` composes it. The archived Ghosts deployment/status plans record a
+54-assertion installed API/storage run with synthetic numeric camera bytes and 36 cleanup
+checks. This is dated operator evidence, not current production deployment verification,
+physical gameplay/rendering acceptance, an elapsed-hour URL-expiry trial or a live XR
+recording trial. This docs pass made no live account or deployment changes.
 
 ### `GET /v1/community`
 
@@ -1096,6 +1223,11 @@ not.
 | Rating history (`/v1/rating/history`) | no | no | yes | yes |
 | Capture Data (unless opted out) | no | yes | yes | yes |
 | Friends, feed, reactions, notifications | no | yes | yes | yes |
+| Earn account achievements | no | yes | yes | yes |
+| Equip earned reward themes | no | no | yes | yes |
+| Publish own ghost (current valid/enabled Friends required) | no | yes | yes | yes |
+| Discover/read another current friend's compatible ghost | no | no | yes | yes |
+| List/read/withdraw own ghost after downgrade or Friends off | no | yes | yes | yes |
 | Trends (`/v1/me/trends`) | no | no | yes | yes |
 | Queue priority | n/a | normal | higher | highest |
 
@@ -1110,7 +1242,8 @@ limit; the live API does not offer YouTube yet (it needs a home-network relay).
 
 As of 2026-12-01.
 
-Live: everything above on https://api.aerobeat-workouts.com, sign-in (email and Google),
+Historical December 1 live snapshot (not a deployment claim for the December 4 additions):
+sign-in (email and Google),
 tiers, roles and `devMode`, Stripe billing, picks and library, playlists and For You,
 activity and stats, curation routes, the on-demand GPU worker, the ffmpeg.wasm browser
 encoder, uploads and job status. Added 2026-12-01 and checked against the live API by
@@ -1133,6 +1266,14 @@ UI yet and does not send the finished `playlist_play` event. Email and SMS are n
 providers wired), and inbound SMS keywords (STOP, HELP) are not connected.
 
 ## Sources
+
+December 4 additions: service `4690541`, `fd4b38f`, `90a4452`, `87ddd2b` (merged
+`f299b19`); `src/domain/achievements.js`, `activity.js`, `ghosts.js`, `ghost-format.js`,
+`src/api/handler.js` and README. Local HTTP coverage is in `test/achievements-http.test.js`
+and `test/ghosts-http.test.js`. Dated operator evidence is recorded in vendor
+`.plans/2026-12-03-achievements-deployment.md`,
+`.plans/archive/2026-12-03-ghosts-deployment.md` and its installed-status follow-up.
+No fresh deployment or live test was performed for this documentation pass.
 
 - aerobeat-bsgen-service/src/api/handler.js
 - aerobeat-bsgen-service/src/domain/activity.js

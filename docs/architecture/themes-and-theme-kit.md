@@ -110,6 +110,27 @@ The runtime imports only PlayCanvas (passed in as `pc`) and the menu theme contr
 
 **Planned:** each playlist carries a `themeId`, and paid athletes can override it in settings (theme kit plan slice 6). See [Playlists and Curation](playlists-and-curation.md) and [Account Identity and Entitlements](account-identity-and-entitlements.md).
 
+## Achievement rewards: earning versus equipping (December 4)
+
+The account-achievements contract separates **ownership** from **use**. Free and Pro accounts earn equally; equipping an earned reward theme requires current paid/admin eligibility. Downgrading retains earned ownership, but personal reward selection falls back to Aqua while ineligible. Aqua remains the default. See the [Account achievements API](generated-chart-service-api.md#account-achievements) for the authenticated readback and completion fields.
+
+| Achievement | Earning rule | Reward |
+| :--- | :--- | :--- |
+| First Steps | Complete one workout | Badge, no theme |
+| Aero | Complete five workouts | `frutiger-aero` |
+| Winter Visitor | Complete a workout December 18–26 UTC | `winter-holidays` |
+| Midnight Mover | Complete a workout December 28–January 2 UTC | `new-years` |
+
+Seasonal windows repeat annually, start inclusive and end exclusive: December 18 00:00Z–December 27 00:00Z, and December 28 00:00Z–January 3 00:00Z. Missing a season means another opportunity next year, not bought access. Manifest occasion/featuring dates do not define earning windows.
+
+Only actual scored workout completion should submit `playlist_play` with `completed:true`, `partial:false`, `context:"workout"` and a run-specific `completionId`. Create that ID at run start and reuse it on retries; the server counts it once, using its first completion timestamp. Genuine repeat exercise from Library gets a new ID. Preview, Test, recorded replay, starts, abandoned/partial runs, per-song events and legacy events missing the ID or workout context do not earn. There is no minimum score/duration or collection-screen grant action; the backend validates reported activity, not physical movement. Local/private playlists use the same completion contract.
+
+Historical Aero ownership is **not inferred** from browser storage or prior selection. Readback currently reports `grandfathering.status: "no_reliable_server_evidence"`; backfill needs trustworthy server history and an approved migration.
+
+**Evidence boundary:** this is the current backend contract and a queued client/integration candidate, not a newly shipped game feature. The service plan records 348 service checks, four actual local HTTP tests and a locally built/imported Lambda; those are not production proof. Separately, the December 3 deployment plan records 82 installed API assertions on service `4690541` / vendor `1a81875` (template 62), including retries and downgrade retention. That dated synthetic direct-HTTP proof does not establish the current production baseline, actual game completion wiring, browser/theme equip, physical exercise or live seasonal earning. This docs pass performed no fresh live verification or deployment. The product plan keeps game acceptance pending for the new Home/Pro release, not 0.1.3. No game rollout, curation restart or SafeHarbor shipment is implied; curation remains stopped and SafeHarbor remains unshipped.
+
+Sources for this dated update: `aerobeat-bsgen-service/README.md` (Account achievements), `src/domain/achievements.js`, `src/domain/activity.js`, `src/api/handler.js`, and `.plans/2026-12-03-achievements-api.md`; `aerobeat-vendor-aws/.plans/2026-12-03-achievements-deployment.md`; the approved assembly `.plans/2026-12-03-achievements-unlocks.md` (isolated checkout `.achievements-unlocks-plan`).
+
 ## Contract 1: the menu theme module (`aerobeat/menu_theme` v2)
 
 A theme's `src/index.js` default-exports one JavaScript object. The runtime calls it only through these slots. Source: `aerobeat-web-contracts/src/menu-theme-contracts.js`; validator `menuThemeProblems(theme)`.

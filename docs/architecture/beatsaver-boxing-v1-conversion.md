@@ -15,6 +15,16 @@ Use this page when you need the current truth for:
 
 This page is intentionally a **conversion architecture and rules** document, not a general Boxing gameplay page and not a choreography how-to.
 
+## December 4: music-based knee planner is a separate source candidate
+
+The service's configured music-based planner is not the legacy leg-knee conversion described below. Trusted internal callers explicitly select annotation v2 with complete knee profiles and durations. Omission preserves v1 behavior; there is no new public HTTP knob or default activation. Provisional device-test durations are not physical acceptance or approved gameplay defaults.
+
+The planner uses analyzed musical drop contact, with audio lead applied once. It reserves involved hands across preparation, hold, descent and recovery. Activity from every bound chart, difficulty and variant is unioned with whole-body activity and global transitions. Unsafe knees are omitted without moving the contact or deleting ordinary notes. No drop evidence means no knees. The strict song-package v6 charts remain unchanged; the existing audio-attachment exporter carries the closed v2 sidecar and rebinds final hashes.
+
+The approved fresh `304ea` replay produced five packages and 12,585 activity spans, with **zero safe directional cuts and zero knees for all three profiles**. This is successful safe omission through bake/export/consumer reload, not proof of positive real-music knee play or physical headset comfort. Positive phases and conflict cases are synthetic regressions. Source QA is accepted, but deployment/default activation and paired-client release remain held; positive real-music movement is follow-up `aerobeat-web-assembly-tc8x4`.
+
+Reproduction commands, coherent dependency pins and retained outputs are in the service's [completed generator-integration plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/.plans/archive/2026-12-04-knee-planner-generator-integration.md). Read its current source boundary before changing a recipe or interpreting an empty plan as a failure.
+
 ## Why this is the canonical home
 
 The Boxing gameplay pages describe the player-facing feature and current authored chart intent. They are not the most truthful place for a BeatSaver-specific import/conversion contract that spans:

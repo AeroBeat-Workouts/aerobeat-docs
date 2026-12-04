@@ -4,8 +4,9 @@ AeroBeat's social features are built for **encouragement, not ranking**. Friends
 other's workouts, streaks, weekly minutes and playlist bests, and cheer each other with emoji.
 There are no ranked boards, no position numbers and no global top-athletes list.
 
-This page describes the feature as of **2026-12-02**. It covers friend requests, what friends
-see, the feed and reactions, notifications, the referral reward, community totals, and privacy.
+The core social snapshot below is dated **2026-12-02**. The **December 4** addition covers
+opt-in numeric Friends ghosts and account achievements from current source and dated
+operator evidence, not a claim of current production deployment or shipped game controls.
 
 ## Status at a glance
 
@@ -45,10 +46,70 @@ that the public game already exposes every control. Email and SMS sending remain
 | Privacy policy text for friends, age, SMS and referral | Done: live, effective 2026-12-02 (see [Privacy](#privacy-and-opt-outs)) |
 | Health-app sync (Apple Health, Health Connect, Google Health API) | Planned, deferred |
 | Community challenges | Future idea, not approved |
+| Per-run numeric Friends ghosts | Backend contract; dated installed API/storage proof, not current production/game acceptance |
+| Account achievements and reward-theme ownership | Backend contract; dated installed API proof, actual game earning/equip acceptance separate |
 
 The design is `aerobeat-web-assembly/.plans/2026-12-01-friends-design.md`. The routes are in
 [Generated Chart Service API](generated-chart-service-api.md#friends). Where the plan and
 the code differ, this page describes the code and lists the differences at the end.
+
+## Opt-in Friends ghosts
+
+A **ghost** is a completed numeric movement recording that a friend can replay alongside
+an exactly compatible run. It is not a video, audio file, public leaderboard or diagnostic
+Capture Data export. This December 4 section describes the backend contract; game controls
+and rendering have separate acceptance.
+
+1. **Choose to share that run.** The owner explicitly consents for each completed recording.
+   Capture Data opt-in and score sharing do **not** authorize ghost sharing. A free athlete
+   can be an owner; publishing requires valid teen/adult age, Friends on and unrestricted
+   standing. Supported numeric files retain their configuration/calibration.
+2. **Upload, then publish.** The client uploads the declared number of bytes to a private
+   URL, then finalizes. The server checks the actual camera-v2 or XR-v1 file, with a 10 MiB
+   compressed cap, before making it discoverable. Retrying the same run uses the same
+   request ID; changed data needs a new one.
+3. **Find an exact compatible friend.** The consumer must currently be paid/admin. Both
+   participants need valid age, enabled/unrestricted Friends, mutual current friendship
+   and no block. Matching includes the chart/package, scoring identity, modifiers, input
+   kind and game setup; there is no guessed fallback. Discovery returns metadata, not
+   movement URLs. Download authorization rechecks current access, not an earlier result.
+4. **Keep owner control.** The owner can list pending/published non-withdrawn recordings
+   after reload, downgrade or Friends off, then withdraw a run. The owner can also read
+   published recordings without retaining paid status. Withdrawal stops new discovery and
+   download authorization; an upload retry cannot re-enable it.
+
+**One-hour limit, not instant recall:** already issued private URLs remain usable until
+normal one-hour expiry; downloaded data cannot be recalled. Withdrawal keeps the bytes
+for those issued URLs. Deleting only Friends data, including an admin Friends reset,
+retains private owner recordings while friend access stops. Actual account removal
+instead withdraws indexed runs, deletes pending/published objects and full metadata,
+and retains only an opaque ghost-ID withdrawal timestamp. The under-13 handler invokes
+this cleanup; other account-removal adapters must explicitly do so. Outstanding PUT grants
+also keep their normal expiry; there is no new per-URL revocation policy.
+
+Routes, exact compatibility fields and errors belong in the
+[Friends ghosts API contract](generated-chart-service-api.md#friends-ghosts).
+The service README's backend-candidate wording is not deployment evidence. Later archived
+vendor plans record 54 installed API/storage assertions and 36 cleanup checks on frozen
+service `87ddd2b` / vendor `88a7813`, using synthetic numeric camera bytes. Those dated
+results do not establish today's production baseline, real gameplay rendering, a live XR
+trial or an elapsed-hour expiry test. This documentation pass made no live changes.
+
+## Account achievements
+
+Achievements belong to the account, not its Friends profile. Only actual scored workout
+completion can earn: opening the collection, a preview/Test, a recorded replay, a start,
+an abandoned/partial run or a per-song event cannot award. Each new exercise run gets a
+new completion ID; retries keep the same ID and first server timestamp. There is no
+minimum score/duration threshold or claim that client-reported completion proves exercise.
+
+Free and paid athletes earn equally. Earned theme ownership survives downgrade, but only
+current paid/admin athletes can equip reward themes. Friends-only deletion retains awards;
+actual account deletion clears them. Historical Aero ownership is not guessed from old
+browser state. See the [achievement API contract](generated-chart-service-api.md#account-achievements)
+and [theme earning/equip rules](themes-and-theme-kit.md#achievement-rewards-earning-versus-equipping-december-4).
+The vendor plan records 82 installed API assertions on `4690541` / `1a81875`; this does not
+establish current production state or complete normal game earning/theme acceptance.
 
 ## Who can use friends
 
@@ -409,6 +470,14 @@ Other integration limits retained from the previous snapshot:
 ## Sources
 
 Current change references:
+
+- December 4 ghosts: service `fd4b38f`, `90a4452`, `87ddd2b`; `src/domain/ghosts.js`,
+  `src/domain/ghost-format.js`, `src/api/handler.js` and README. Dated operator results:
+  vendor `.plans/archive/2026-12-03-ghosts-deployment.md` and
+  `.plans/archive/2026-12-03-ghosts-installed-status.md`.
+- December 4 achievements: service `4690541`; `src/domain/achievements.js`,
+  `src/domain/activity.js` and handler; vendor
+  `.plans/2026-12-03-achievements-deployment.md` at frozen pair `4690541` / `1a81875`.
 
 - `aerobeat-bsgen-service` README and `src/api/handler.js`, `src/domain/friends.js`,
   `src/domain/notify.js` at `d7a422a36dbfdd411ff4243ca5b23a0fd64288d5` (age corrections).

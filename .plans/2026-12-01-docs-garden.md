@@ -2,7 +2,12 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-03 15:51 ET
+## RESUME — updated 2026-12-04 15:46 ET
+
+- **December 4 pass in progress:** tracked tree started clean at `2a1d0e8` (December 3 CI/Pages/public checks had passed; Coordinator informed). Release/menu worker `24656965-3e0e-4e9d-b267-1e408ccc2887` finished five-page refresh: stable remains 0.1.2; corrected35 is internal test publication, not 0.1.3 release or blanket fidelity acceptance; C40 has no finished driver/journey. Source ledger now includes 0.1.2, resolving yesterday's reported omission.
+- **Current integration (15:49 ET):** worker `d98257ca-e8be-4428-9bd3-d43922ab8483` finished API/friends/theme ghost+achievement contracts, with dated operator-installed evidence attributed separately from current game acceptance. Parent reviewed consent, withdrawal, deletion and retry boundaries. Parent also added the configured-knee source boundary to conversion: accepted source QA/safe omission, no positive real-music/physical acceptance or default deployment. Both workers and all jobs settled. API→social anchor resolved. Next: final strict build, commit/push explicit owned files, verify CI/Pages/public text. Preserve original three untracked files. No sibling code writes or release actions. Next daily source cutoff December 4 15:40 ET.
+
+### December 3 checkpoint (completed publication)
 
 - **December 3 daily pass:** curation-stop/recovery, current-versus-future entitlements and copyright lifecycle pushed as `1d02b01`. Release/menu/status/changelog refresh and Aqua supplier note are ready for commit; strict integrated build exited 0. Independently checked root/latest/immutable 0.1.2 version files: HTTP 200, product 0.1.2. Release Lead's explicit load-only exception remains an exception, not a native PASS. 0.1.3 is local/incomplete, not released. New Home/Boxing Pro transition design awaits approval; no automatic curation restart, date moves, deletion or shared-store deployment authorized.
 - **Current work:** workers `24656965-3e0e-4e9d-b267-1e408ccc2887` and `7dfc1da9-88fa-410c-b997-4c2459bf74a3` finished, no jobs outstanding. Next: commit/push remaining owned pages, verify Publish Docs/Pages and public content, report major change to Coordinator. Beads still fails with remote schema mismatch/missing `is_blocked`; no ledger repair attempted. Preserve existing three untracked files. Next daily source cutoff: 2026-12-03 15:40 ET.
