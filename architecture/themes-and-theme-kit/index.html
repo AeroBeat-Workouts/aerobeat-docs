@@ -2902,6 +2902,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#achievement-rewards-earning-versus-equipping-december-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Achievement rewards: earning versus equipping (December 4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contract-1-the-menu-theme-module-aerobeatmenu_theme-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3654,6 +3665,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#achievement-rewards-earning-versus-equipping-december-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Achievement rewards: earning versus equipping (December 4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contract-1-the-menu-theme-module-aerobeatmenu_theme-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4145,6 +4167,44 @@
 <li><code>createThemeSwitcher</code> destroys the old menu and canvas, then starts the new theme on a fresh canvas.</li>
 </ul>
 <p><strong>Planned:</strong> each playlist carries a <code>themeId</code>, and paid athletes can override it in settings (theme kit plan slice 6). See <a href="../playlists-and-curation/">Playlists and Curation</a> and <a href="../account-identity-and-entitlements/">Account Identity and Entitlements</a>.</p>
+<h2 id="achievement-rewards-earning-versus-equipping-december-4">Achievement rewards: earning versus equipping (December 4)<a class="headerlink" href="#achievement-rewards-earning-versus-equipping-december-4" title="Permanent link">&para;</a></h2>
+<p>The account-achievements contract separates <strong>ownership</strong> from <strong>use</strong>. Free and Pro accounts earn equally; equipping an earned reward theme requires current paid/admin eligibility. Downgrading retains earned ownership, but personal reward selection falls back to Aqua while ineligible. Aqua remains the default. See the <a href="../generated-chart-service-api/#account-achievements">Account achievements API</a> for the authenticated readback and completion fields.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Achievement</th>
+<th style="text-align: left;">Earning rule</th>
+<th style="text-align: left;">Reward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">First Steps</td>
+<td style="text-align: left;">Complete one workout</td>
+<td style="text-align: left;">Badge, no theme</td>
+</tr>
+<tr>
+<td style="text-align: left;">Aero</td>
+<td style="text-align: left;">Complete five workouts</td>
+<td style="text-align: left;"><code>frutiger-aero</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Winter Visitor</td>
+<td style="text-align: left;">Complete a workout December 18–26 UTC</td>
+<td style="text-align: left;"><code>winter-holidays</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Midnight Mover</td>
+<td style="text-align: left;">Complete a workout December 28–January 2 UTC</td>
+<td style="text-align: left;"><code>new-years</code></td>
+</tr>
+</tbody>
+</table>
+<p>Seasonal windows repeat annually, start inclusive and end exclusive: December 18 00:00Z–December 27 00:00Z, and December 28 00:00Z–January 3 00:00Z. Missing a season means another opportunity next year, not bought access. Manifest occasion/featuring dates do not define earning windows.</p>
+<p>Only actual scored workout completion should submit <code>playlist_play</code> with <code>completed:true</code>, <code>partial:false</code>, <code>context:"workout"</code> and a run-specific <code>completionId</code>. Create that ID at run start and reuse it on retries; the server counts it once, using its first completion timestamp. Genuine repeat exercise from Library gets a new ID. Preview, Test, recorded replay, starts, abandoned/partial runs, per-song events and legacy events missing the ID or workout context do not earn. There is no minimum score/duration or collection-screen grant action; the backend validates reported activity, not physical movement. Local/private playlists use the same completion contract.</p>
+<p>Historical Aero ownership is <strong>not inferred</strong> from browser storage or prior selection. Readback currently reports <code>grandfathering.status: "no_reliable_server_evidence"</code>; backfill needs trustworthy server history and an approved migration.</p>
+<p><strong>Evidence boundary:</strong> this is the current backend contract and a queued client/integration candidate, not a newly shipped game feature. The service plan records 348 service checks, four actual local HTTP tests and a locally built/imported Lambda; those are not production proof. Separately, the December 3 deployment plan records 82 installed API assertions on service <code>4690541</code> / vendor <code>1a81875</code> (template 62), including retries and downgrade retention. That dated synthetic direct-HTTP proof does not establish the current production baseline, actual game completion wiring, browser/theme equip, physical exercise or live seasonal earning. This docs pass performed no fresh live verification or deployment. The product plan keeps game acceptance pending for the new Home/Pro release, not 0.1.3. No game rollout, curation restart or SafeHarbor shipment is implied; curation remains stopped and SafeHarbor remains unshipped.</p>
+<p>Sources for this dated update: <code>aerobeat-bsgen-service/README.md</code> (Account achievements), <code>src/domain/achievements.js</code>, <code>src/domain/activity.js</code>, <code>src/api/handler.js</code>, and <code>.plans/2026-12-03-achievements-api.md</code>; <code>aerobeat-vendor-aws/.plans/2026-12-03-achievements-deployment.md</code>; the approved assembly <code>.plans/2026-12-03-achievements-unlocks.md</code> (isolated checkout <code>.achievements-unlocks-plan</code>).</p>
 <h2 id="contract-1-the-menu-theme-module-aerobeatmenu_theme-v2">Contract 1: the menu theme module (<code>aerobeat/menu_theme</code> v2)<a class="headerlink" href="#contract-1-the-menu-theme-module-aerobeatmenu_theme-v2" title="Permanent link">&para;</a></h2>
 <p>A theme's <code>src/index.js</code> default-exports one JavaScript object. The runtime calls it only through these slots. Source: <code>aerobeat-web-contracts/src/menu-theme-contracts.js</code>; validator <code>menuThemeProblems(theme)</code>.</p>
 <table>
@@ -4714,7 +4774,7 @@ node<span class="w"> </span><span class="nv">$P</span>/checklist.mjs<span class=
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 20:51:20 UTC">December 3, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 20:48:59 UTC">December 4, 2026</span>
   </span>
 
     

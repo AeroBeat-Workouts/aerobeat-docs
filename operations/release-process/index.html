@@ -3552,9 +3552,9 @@
 
 
 <h1 id="release-process">Release Process<a class="headerlink" href="#release-process" title="Permanent link">&para;</a></h1>
-<p>This page explains publication, stable promotion and rollback. Facts checked <strong>2026-12-03, 15:39 ET</strong>, for the daily pass since December 2 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.</p>
+<p>This page explains publication, stable promotion and rollback. Facts checked <strong>2026-12-04, 15:38 ET</strong>, for the daily pass since December 3 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.</p>
 <h2 id="current-release-state">Current release state<a class="headerlink" href="#current-release-state" title="Permanent link">&para;</a></h2>
-<p><strong>0.1.2 is published and stable. 0.1.3 is not published.</strong> Stable acceptance of 0.1.2 includes Derrick's explicit load-only exception, detailed below; do not describe every native gate as passing.</p>
+<p><strong>0.1.2 is published and stable. 0.1.3 is not released; a bounded internal test build is served separately.</strong> Stable acceptance of 0.1.2 includes Derrick's explicit load-only exception, detailed below; do not describe every native gate as passing.</p>
 <table>
 <thead>
 <tr>
@@ -3588,8 +3588,12 @@
 <td style="text-align: left;">HTTP 200; product 0.1.0, build <code>c6109d55abbdddc79458e08ffd8d31216f7b7ef4</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="https://www.aerobeat-workouts.com/review/integration/">Integration review</a></td>
-<td style="text-align: left;">HTTP 200; <code>integration-B1XsFaTu.js</code>, the owner's older <code>3f2cd84</code> publication. <code>version.json</code> returns 403; this is not the current local 0.1.3 artifact</td>
+<td style="text-align: left;"><a href="https://www.aerobeat-workouts.com/review/integration/">Integration directory</a></td>
+<td style="text-align: left;">HTTP 200; older <code>integration-B1XsFaTu.js</code> / owner-recorded <code>3f2cd84</code>. <code>version.json</code> returns 403</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://www.aerobeat-workouts.com/review/integration/integration.html">Exact internal test entry</a></td>
+<td style="text-align: left;">HTTP 200; corrected build35 <code>integration-DzzWdjnM.js</code>, owner-bound assembly <code>972a9803+</code>. Internal test publication only, not a release, stable promotion or new human review</td>
 </tr>
 </tbody>
 </table>
@@ -3690,11 +3694,13 @@
 <p><strong>Final acceptance, December 3:</strong> Derrick's 07:58 ET decision accepted only the startup-load metric using morning medians 8384 ms (immutable 0.1.2) versus 8656 ms (stable 0.1.1). Release promoted the unchanged kept build at 08:06:34 ET. Literal root verification then passed <strong>163 functional checks, eight comparisons (worst 2.28%) and all non-load metrics</strong>, but native load <strong>11954 ms remained FAIL against the unchanged 5829 ms reference</strong>. Menu/play p95 were 19.2/24.5 ms; heap 18.3/35.1 MB; errors were empty. Record the human exception separately, not as an all-green native run.</p>
 <p>The integration owner subsequently passed genuine sign-in <strong>8/8</strong>, four each on literal root and immutable 0.1.2, with real Cognito return and rendered paid state. Release records completion and cleanup by 08:35 ET. Its matrix is 5/5 verified including the explicit exception, not five native gate passes. The docs gardener's fresh HTTP/version checks confirm the installed stamps, not a rerun of those browser journeys.</p>
 <h2 id="integration-and-013-are-not-released">Integration and 0.1.3 are not released<a class="headerlink" href="#integration-and-013-are-not-released" title="Permanent link">&para;</a></h2>
-<p>The integration plan's December 3 15:37 checkpoint identifies local artifact <code>a232899e</code> / <code>integration-DyYTJXit.js</code>, version 0.1.3. Natural flat between-song behavior passed 142/142; Settings version passed flat 33/33 and fresh IWER 35/35. Current acceptance remains <strong>2/26</strong>, with 15/26 ever-proven; older results are not all current-build passes. Genuine combined account/fixed/fidelity checks, remaining flows and public owner checks remain incomplete. A planned VR source pickup requires a new combined build and validation.</p>
-<p>No new 0.1.3 integration tuple has been published. Public review still loads the older <code>B1XsFaTu</code> bundle. Round5 is a partial migration: first vertical and approved privacy/reader pickups belong to 0.1.3; remaining My Music/Library and full reader kit ports are later work. Design-review passes are not production acceptance.</p>
+<p>The integration owner's December 4 checkpoint identifies corrected <strong>build35</strong>, assembly <code>972a9803+</code> / <code>integration-DzzWdjnM.js</code>, with all 18 approved supplier pins unchanged. Real paid Preview cases passed <strong>128/128</strong> locally (flat 52/52, IWER 76/76). Both original-reference screenshot comparisons were accepted at the existing <strong>structural</strong> tier with nonblocking follow-ups. This is a bounded Preview result, not full-frame pixel equality, all-nine-anchor or whole-workout acceptance.</p>
+<p>The sole publisher served those exact frozen bytes at <code>/review/integration/integration.html</code> on December 4, without rebuilding or changing root/latest. The owner records all 86 files checked for bytes, MIME and caching. Fresh docs HTTP checks confirm the generated entry's Dzz bundle; the directory's default index still serves older B1XsFaTu. <strong>Internal publication is not a public release or a new Derrick review.</strong> Served runtime, Friends and notice-reader checks remain separate from earlier local results.</p>
+<p>At the December 4 15:02 checkpoint, a genuine original recording passed the source/native calibration predicate, but its wrapper still exited 1 on a separate telemetry-attempt assertion. C40 staged the fixture and started a browser, then stopped before any driver/context/journey at its deadline. No full flat-game pass follows from either result. Next is the existing full flat case with unchanged calibration; the served guest IWER check and remaining domain/fidelity checks also remain open. The separate webcam-capture utility passed a served fake-camera record/download check; that is not physical-camera or game acceptance.</p>
+<p>Round5 remains a partial migration: first vertical and approved privacy/reader pickups belong to 0.1.3; remaining My Music/Library and full reader kit ports are later work. See <a href="../../architecture/menu-design/#current-013-evidence-not-release-acceptance">Menu design</a> for the compact current boundary. Historical source and screenshot passes do not certify a changed build.</p>
 <p>Safe Harbor product direction was adopted December 3, but its execution design awaits approval. Continue approved 0.1.3; replacement discovery Home and Boxing-to-Pro must ship together in a separately agreed cut. Do not infer that those features or a proposed 0.1.4 date are approved or released.</p>
 <h2 id="open-dependencies">Open dependencies<a class="headerlink" href="#open-dependencies" title="Permanent link">&para;</a></h2>
-<p>0.1.3 still needs combined real-account, fidelity, remaining native-flow and exact-public-build checks. Full sibling snapshot follow-up <code>fhst</code> remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The release ledger omission noted below needs Release reconciliation, not a docs-led ledger repair.</p>
+<p>0.1.3 still needs the full genuine-input flat journey, served guest IWER and domain-owner checks, remaining account/fidelity/native-flow coverage and release gates. Full sibling snapshot follow-up <code>fhst</code> remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The previous release-ledger omission is resolved below.</p>
 <h2 id="rollback">Rollback<a class="headerlink" href="#rollback" title="Permanent link">&para;</a></h2>
 <p>Never overwrite a published release. Rollback separately promotes an older kept version under approval and repeats post-promotion checks. Preserve 0.1.1, 0.1.0 and legacy 0.0.158.</p>
 <p>The publisher now force-copies kept <strong>non-asset</strong> objects after website deployment, invalidates the CDN and verifies public product/full commit before success. This fixes an observed S3 sync omission of older same-size files; upload exit zero alone was not proof of rollback. Hashed assets retain the website deployer's existing immutable cache handling. Release records genuine forward and rollback readback checks. Metadata verification does not replace full root/sign-in checks or prove every old header repaired.</p>
@@ -3703,15 +3709,15 @@
 <p>This heading is retained for old links. The pre-semver flow used <code>build:friend-game</code>, a signed bundle manifest and immutable local snapshots. Preserve those snapshots; do not run the retired <code>version:patch</code> flow on current main. The old HTML release-proof tag is not live version authority.</p>
 <h2 id="ticket-board-and-source-discrepancies">Ticket board and source discrepancies<a class="headerlink" href="#ticket-board-and-source-discrepancies" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://github.com/orgs/AeroBeat-Workouts/projects/1">AeroBeat GitHub Project</a> mirrors Beads. Beads remain authoritative; source merge alone is not shipped Done. Release owns <code>scripts/ticket-board/releases.json</code>.</p>
-<p>At checked assembly <code>origin/main</code> <strong><code>5b21ceea</code></strong>, that ledger still records only 0.1.0/0.1.1 as released/stable and has an empty candidate map. It is <strong>stale relative to published and accepted 0.1.2</strong>. Do not use its omission to deny the release or infer that 0.1.3 shipped. Ledger reconciliation belongs to Release, not this docs pass.</p>
+<p>The previous omission is <strong>resolved</strong>: Release correction <code>a7a96ca7</code>, present in checked assembly <code>origin/main</code> <strong><code>aac577ea</code></strong>, records 0.1.2's confirmed released tickets and stable date December 3. Candidates remain empty; no 0.1.3 release is recorded. This is ledger reconciliation, not a new game deployment.</p>
 <p>Canonical assembly is dirty and diverged; no sibling branch or worktree was changed. Evidence priority for this pass: actual GitHub/public deployment, current release-tooling and Round5 plans, then timestamped <code>origin/main</code> records. Older tooling completion/proposal/menu headings still describe obsolete states. Candidate images, source suites and local builds are not installed or human approval evidence.</p>
 <h2 id="related-pages-and-sources">Related pages and sources<a class="headerlink" href="#related-pages-and-sources" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../releases/changelog/">Release notes</a>, <a href="../../architecture/status-2026-11/">status</a>, <a href="../verification-standard/">verification</a>, <a href="../recovery-runbook/">recovery</a>.</li>
 <li>Release-tooling: <code>.plans/2026-12-02-release-0.1.2.md</code> (08:35 completion), <code>.plans/2026-12-03-paired-load-check.md</code>, README rollback/operator instructions.</li>
-<li>Menu-integration: <code>.plans/2026-12-02-round5-real-menu.md</code> (December 3 15:37 checkpoint), earlier <code>.plans/2026-12-01-menu-integration.md</code> for staged/public history.</li>
+<li>Menu-integration: <code>.plans/2026-12-02-round5-real-menu.md</code> (December 4 current checkpoint and corrected-build35 comparison), earlier <code>.plans/2026-12-01-menu-integration.md</code> for staged/public history.</li>
 <li>Assembly <code>origin/main</code>: release-process/tooling plans, release ledger; assembly <code>.plans/2026-12-03-safe-harbor-execution.md</code> for adopted direction and pending design.</li>
-<li>GitHub release list/details and public HTML/version files checked December 3 at 15:38–15:39 ET.</li>
+<li>GitHub release list/details and public HTML/version files checked December 4 at 15:38 ET.</li>
 </ul>
 
 
@@ -3733,7 +3739,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 20:51:20 UTC">December 3, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 20:48:59 UTC">December 4, 2026</span>
   </span>
 
     
