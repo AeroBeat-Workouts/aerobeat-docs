@@ -3,7 +3,7 @@
 AeroBeat content is authored and imported as a layered model rather than a single flat chart blob.
 
 !!! note "How this maps to the web game (November 2026)"
-    The concepts on this page carried over. The file format did not. The Godot-era `song-package.yaml` folder layout is gone. In the browser game, a song package is a validated JSON record (`aerobeat.song-package.v6`) stored in IndexedDB by `aerobeat-web-content-authoring`, loaded and verified by `aerobeat-web-content`, and exported as one `AEROPKG1` file. Each imported difficulty becomes one package holding one Flow chart and two Boxing charts (with and without knee strikes). All difficulties from one BeatSaver map version are grouped into a **collection** that shares one copy of the audio. Playlists are still planned. Environments are chosen by the athlete, not stored in the package.
+    The concepts on this page carried over. The file format did not. The Godot-era `song-package.yaml` folder layout is gone. In the browser game, a song package is a validated JSON record (`aerobeat.song-package.v6`) stored in IndexedDB by `aerobeat-web-content-authoring`, loaded and verified by `aerobeat-web-content`, and exported as one `AEROPKG1` file. Each imported difficulty becomes one package holding one Flow chart and two Boxing charts (with and without knee strikes). All difficulties from one BeatSaver map version are grouped into a **collection** that shares one copy of the audio. Playlists are implemented as service records and private My Music groupings, not an extension of the package schema; see [Playlists and curation](playlists-and-curation.md) and [My Music](my-music.md). New company curation is stopped while existing scheduled originals remain. Environments are chosen by the athlete, not stored in the package. Optional musical-variant sidecars are separate from strict v6 charts; see [configured knee and mixed-angle candidates](beatsaver-boxing-v1-conversion.md#december-5-explicit-mixed-angle-candidate) for opt-in versus released boundaries.
 
 ## Durable default hierarchy
 
@@ -11,7 +11,7 @@ AeroBeat content is authored and imported as a layered model rather than a singl
 - **Song**
 - **Chart**
 - **Set**
-- **Playlist** (future multi-song grouping)
+- **Playlist** (implemented service/private-library grouping; separate from package transport)
 
 Default imported-player truth does **not** require package-local coaching or package-local environments.
 

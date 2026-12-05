@@ -1,6 +1,6 @@
 # Menu Design
 
-This page separates the approved menu target, the released game and current development. Updated for the **December 4, 2026 daily pass**. The original December 1 design is no longer an accurate implementation inventory: the shared menu shipped in 0.1.0, stable is now 0.1.2, and Round5 production migration is in progress for 0.1.3.
+This page separates the approved menu target, the released game and current development. Updated for the **December 5, 2026 daily pass**. The original December 1 design is no longer an accurate implementation inventory: the shared menu shipped in 0.1.0, stable is now 0.1.2, and Round5 production migration is in progress for 0.1.3.
 
 Related: [Themes and theme kit](themes-and-theme-kit.md), [release process](../operations/release-process.md), [current status](status-2026-11.md), [playlists and curation](playlists-and-curation.md).
 
@@ -14,7 +14,7 @@ Related: [Themes and theme kit](themes-and-theme-kit.md), [release process](../o
 
 ## What is released
 
-Fresh public HTML/version checks on December 4 at 15:38 ET found **0.1.2**, frozen `7846600` / `integration-BPSfkvfe.js`, at root, latest and immutable 0.1.2. The release includes the shared 3D menu, two themes with paid selection, daily API playlists, Library, playlist runs, hosted flat/VR play, adaptive difficulty and sign-in. 0.1.2 adds uploaded/shared music, Friends setup/birthday/SMS consent, removed-song handling, theme gameplay colours and account-controlled diagnostics.
+Fresh public HTML/version checks on December 5 at 15:36 ET found **0.1.2**, frozen `7846600` / `integration-BPSfkvfe.js`, at root, latest and immutable 0.1.2. The release includes the shared 3D menu, two themes with paid selection, daily API playlists, Library, playlist runs, hosted flat/VR play, adaptive difficulty and sign-in. 0.1.2 adds uploaded/shared music, Friends setup/birthday/SMS consent, removed-song handling, theme gameplay colours and account-controlled diagnostics.
 
 Keep release-specific limits visible: friend privacy sharing controls are not in 0.1.2; email/SMS sending stays disabled; the developer panel's published VR display is unverified. Playlist-theme memory remains per playlist rather than the original per-athlete target. Do not apply later source changes to kept releases.
 
@@ -24,7 +24,7 @@ The Release Lead records final root 163 functional passes and eight comparisons,
 
 1. **One world:** menu, gameplay and results share one theme world in flat and VR. A screen change does not create a new app, camera or XR session. Only a VR theme swap fades to black; the prototype's flat crossfade is not a production requirement.
 2. **Shared gameplay shapes:** themes can set colours, not redefine notes, arrows or equipment.
-3. **Paid affordances:** show locked features clearly, with the approved Premium-selection prompt. A lock does not replace authoritative service entitlement checks.
+3. **Paid affordances:** show locked features clearly; only deliberate selection opens Premium, not passive hover/dwell. A lock does not replace authoritative service entitlement checks.
 4. **Visible system controls:** fullscreen/Exit VR, Settings and Account remain accessible. No hidden developer tool or mock payment is an athlete feature.
 5. **Explicit Play:** selecting a card opens its preview; it never starts the song automatically.
 
@@ -51,15 +51,22 @@ Reuse genuine Cognito callback and device sign-in. In VR, device code/local QR a
 
 ## Current 0.1.3 evidence, not release acceptance
 
-The integration owner's December 4 checkpoint identifies corrected **build35**, assembly `972a9803+` / `integration-DzzWdjnM.js`, with the same 18 approved supplier pins:
+The integration owner's December 5 checkpoint identifies frozen **build40**, assembly `faa0ffda` / `integration-BFXara0H.js`. The publication owner checked all 86 files and protected paths; the integration parent accepted publication. Fresh docs HTTP checks confirm BFX at [the exact generated entry](https://www.aerobeat-workouts.com/review/integration/integration.html). The directory/default index still serves older B1XsFaTu and version metadata returns 403. Root/latest remain 0.1.2.
 
-- **Paid Preview: bounded local acceptance.** Real flat 52/52 and IWER 76/76 passed, including native identity, paid fixed choice/free-switch locking and no unintended gameplay. The comparison owner supplied both actual screenshots, original-reference composites, token tables, geometry, metrics and residual lists; the parent reviewed them and closed the repair/comparison tasks. Required progress labels, separator, original current-theme art/name and Issue/header clearance now match.
-- **Structural, not pixel-exact.** Both valid comparisons received GO WITH FOLLOW-UPS at the unchanged structural tier. Strict raw differences were 12.69% flat and 23.04% IWER; these are advisory here, not a claimed 5% full-frame match. Unknown rendering fields, changing reveal/material phase and lower IWER projection remain explicit limits. No new reference or tolerance was invented.
-- **Exact internal publication, not a release.** The sole publisher served frozen35 without rebuild at [the generated integration entry](https://www.aerobeat-workouts.com/review/integration/integration.html). Docs HTTP checks on December 4 at 15:38 ET confirm its Dzz bundle. The directory/default index still serves older B1XsFaTu and `version.json` returns 403. Legacy HTML proof metadata is not the Settings version. Root/latest stay 0.1.2; this target is not a new Derrick review.
-- **Genuine recording: calibration boundary only.** The owner reports that the original body recording qualified for unchanged native calibration. The wrapper still exited 1 on a separate telemetry-attempt assertion; this is not an overall pass. C40 staged the complete converted input and started a browser, but stopped before any driver/context/journey at its deadline. The full flat case remains unrun at the 15:02 checkpoint.
-- **Next:** run the existing full flat journey with genuine input, complete the served guest IWER and domain-owner checks, then finish remaining account, fixed-level and all-nine-anchor coverage. The guest served check was still operationally pending in its 15:24 owner checkpoint; setup aborts and a running attempt are not product results. Earlier source/local proofs do not certify this served tuple.
+- **Locked controls now require deliberate selection.** Resting a pointer or dwelling over a locked control no longer opens Premium. Deliberate mouse/touch/ray selection still does, and Upgrade remains available. Installed checks verified that guest access was not granted.
+- **Run52: installed flat guest flow passed 142/142**, with zero page errors. It used the genuine recorded input and unchanged build40. Natural Between, once-only next-song advance, Pause/Resume, Exit to stopped Results and Back to Home passed in the same app/camera/theme/game world. The owner reviewed the Between/Results screenshots. This is recorded-input functional proof, not a new physical-camera, pixel-fidelity or headset pass.
+- **Historical fidelity stays build-bound.** Corrected build35's paid Preview had 128/128 local functional checks and both original-reference comparisons accepted structurally with follow-ups. That is not a fresh build40 paid/IWER or all-nine-anchor pass. Candidate birthday images are also not approved goldens.
+- **Release decision, December 5 at 14:50–14:59 ET:** finish 0.1.3 from unchanged build40 after one fresh full flat/paid/IWER entitlement run and Derrick's physical Quest check. Both are still pending at the inspected checkpoint. Do not rebuild private next-release code as 0.1.3; existing release gates and approval boundaries remain.
 
 A separate [webcam-capture utility](https://www.aerobeat-workouts.com/review/webcam-capture/) was published for original local WebM recording, with no audio or upload. Its owner verified real served Record→Stop→Download using a recorded fake camera and viewed the screenshots. This proves the utility's download flow, not physical-camera or full-game acceptance. It adds a separate required utility row; partial Preview evidence does not complete the original menu matrix.
+
+## 0.1.4: common UI kit and private next runtime
+
+Derrick assigned the **common UI kit release** on December 5. One additive `@aerobeat/web-ui/menu-kit` package will serve both real menus and Home v2 mockups; do not maintain duplicate component implementations. The mobile panel switcher belongs to that same package. Extract the package first, switch both consumers, then port real Home before the remaining screens.
+
+Onboarding changes are later-release work: remove Sign In from the Webcam/VR choice and offer it from the main menu after calibration, using the approved mockup. They do not change build40. Home v2 design direction is approved; **Derrick must approve each real in-engine screen before golden locking or release acceptance**. Mockup checks alone are not game proof.
+
+Private next-candidate knees/Mixed/audio/accessibility work belongs to 0.1.4, not the pending 0.1.3 release. The inspected repaired local build is `integration-Cdlm_b94.js`; canonical knee API/IWER fixtures passed 2/2, and later audio-rate plus natural-next fixtures passed 2/3. The remaining Mixed case exposed a real incompatibility with knees enabled; its fix is open. These component checks do not exercise the whole app flow or establish physical play/fidelity acceptance. The next source fix and affected runtime check must preserve both approved knees and lane changes rather than silently turning one off. No private next-candidate or visible Mixed/Turns controls are published by this pass.
 
 ## Design truth and approval limits
 
@@ -69,14 +76,14 @@ The owning integration plan retains all three golden families and nine anchors. 
 
 ## Safe Harbor transition is separate
 
-Derrick adopted the product direction on December 3; **execution design still awaits approval**. Continue approved 0.1.3. Stop new company curation, keep existing scheduled dailies serving and leave the proposed shared song store inactive.
+Derrick adopted the product direction on December 3. Stop new company curation, keep existing scheduled dailies serving and leave the proposed shared song store inactive. December 5's shared-kit/Home v2 approval advances the UI design; it does not itself deploy the separate entitlement/discovery transition.
 
-A replacement discovery Home (Popular / For You / Newest / Top Rated), public-library changes and revised Free/Pro access are proposed for a separately agreed transition. **Boxing moves to Pro only in the same release as that Home.** Current stable Boxing/theme entitlements are not changed by this document. Layout, public discovery contract, quotas, version/date and new Home reference still need approval; do not call it an already approved 0.1.4 feature or a legal guarantee. Existing Round5 references remain binding for unchanged screens.
+A replacement discovery Home (Popular / For You / Newest / Top Rated), public-library changes and revised Free/Pro access are proposed for a separately agreed transition. **Boxing moves to Pro only in the same release as that Home.** Current stable Boxing/theme entitlements are not changed by this document. The shared-kit plan now registers the approved Home v2 design direction, but real-screen approval, public discovery/quotas and the coupled entitlement rollout remain separate delivery gates. Do not treat that plan as proof the entire transition is implemented or as a legal guarantee. Existing Round5 references remain binding for unchanged screens.
 
 ## Sources
 
-- Menu-integration `.plans/2026-12-02-round5-real-menu.md`, December 4 checkpoint, cutlines, fidelity registration and `.ui-fidelity/evidence/round5-9d78-preview/corrected35/README.md`.
+- Menu-integration `.plans/2026-12-02-round5-real-menu.md`, December 5 build40 publication/run52 checkpoint, plus `.plans/2026-12-05-013-quest-check.md` and `.plans/2026-12-05-common-ui-kit-014.md`. Corrected35 comparison remains historical at `.ui-fidelity/evidence/round5-9d78-preview/corrected35/README.md`.
 - Menu-layouts `.plans/2026-12-01-menu-design.md`, registered source `810b438` / docs `c93d58d` as consumed by integration.
 - Release-tooling `.plans/2026-12-02-release-0.1.2.md`, completed stable acceptance and explicit load exception.
 - Assembly `.plans/2026-12-03-safe-harbor-execution.md`, December 3 12:22 ET: adopted direction, pending execution approval.
-- Actual GitHub Releases and public HTML/version checks, December 4 at 15:38 ET. Canonical assembly's dirty/diverged checkout was not switched or treated as current deployment authority.
+- Actual GitHub Releases and public HTML/version checks, December 5 at 15:36 ET. Canonical assembly's dirty/diverged checkout was not switched or treated as current deployment authority.

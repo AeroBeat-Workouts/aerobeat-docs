@@ -25,6 +25,18 @@ The approved fresh `304ea` replay produced five packages and 12,585 activity spa
 
 Reproduction commands, coherent dependency pins and retained outputs are in the service's [completed generator-integration plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/.plans/archive/2026-12-04-knee-planner-generator-integration.md). Read its current source boundary before changing a recipe or interpreting an empty plan as a failure.
 
+## December 5: explicit mixed-angle candidate
+
+The later `--lane-turns-v4` producer option is an isolated opt-in candidate, not a production API/cache/default change. Without that option, the frozen v3 package and annotations remain unchanged. Do not rewrite old source stages or infer that a successful prototype changes stable 0.1.2.
+
+The approved route uses genuine 30/60/90-degree steps: a full clockwise circuit followed by a counterclockwise return. Large turns use four Flow preparation pairs or a 600 ms note-free Boxing breath followed by a canonical hook. Right turns use `hook_left` moving inward-right; left turns use `hook_right` moving inward-left. Preparation must finish its native span before the cut. Knee/body reservations and audio remain unchanged. Small 30-degree steps have no special breath/preparation/grace block.
+
+**Visibility matters, not only scoring time.** The initial package failed real Flow observation because an incoming model became visible during its sky prelude, before the requested grace ended. The replacement adds the actual frozen 1000 ms incoming-sky-prelude lead to the local generation check. It removes only incoming ordinary notes that could appear early; it does not change warnings, turns, preparation, knee profiles, native judging or the requested grace.
+
+The owning service plan records source, native and public-prototype acceptance for the replacement `840b4b14`, including both Flow and Boxing, all 14 turns, preparation hits/score, seven rendered graces, transport and restart. Those are scoped owner-attributed results, not a gardener browser run or blanket game release acceptance. Physical Quest comfort, the original-six test set and global integration remain separate. The rejected `03c584bb` packet remains rejected and unchanged.
+
+See the service's [completed mixed-angle choreography plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/.plans/archive/2026-12-05-mixed-angle-choreography-contract.md) and [visible-grace diagnosis](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/.plans/archive/2026-12-05-mixed-angle-visible-grace-debug.md) for exact package/source closure and retained proof. Provisional timing and comfort are not approved physical defaults.
+
 ## Why this is the canonical home
 
 The Boxing gameplay pages describe the player-facing feature and current authored chart intent. They are not the most truthful place for a BeatSaver-specific import/conversion contract that spans:

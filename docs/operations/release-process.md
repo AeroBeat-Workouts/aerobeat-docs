@@ -1,6 +1,6 @@
 # Release Process
 
-This page explains publication, stable promotion and rollback. Facts checked **2026-12-04, 15:38 ET**, for the daily pass since December 3 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
+This page explains publication, stable promotion and rollback. Facts checked **2026-12-05, 15:36 ET**, for the daily pass since December 4 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
 
 ## Current release state
 
@@ -15,7 +15,7 @@ This page explains publication, stable promotion and rollback. Facts checked **2
 | Kept `/releases/0.1.1/` | HTTP 200; product 0.1.1, build `44f69eaacb5aed9ef38289c972bd2f519fcb6d81` |
 | Kept `/releases/0.1.0/` | HTTP 200; product 0.1.0, build `c6109d55abbdddc79458e08ffd8d31216f7b7ef4` |
 | [Integration directory](https://www.aerobeat-workouts.com/review/integration/) | HTTP 200; older `integration-B1XsFaTu.js` / owner-recorded `3f2cd84`. `version.json` returns 403 |
-| [Exact internal test entry](https://www.aerobeat-workouts.com/review/integration/integration.html) | HTTP 200; corrected build35 `integration-DzzWdjnM.js`, owner-bound assembly `972a9803+`. Internal test publication only, not a release, stable promotion or new human review |
+| [Exact internal test entry](https://www.aerobeat-workouts.com/review/integration/integration.html) | HTTP 200; frozen build40 `integration-BFXara0H.js`, owner-bound assembly `faa0ffda`. Accepted publication and intended 0.1.3 candidate, not yet a release or stable promotion |
 
 Root/latest/immutable 0.1.2 load `integration-BPSfkvfe.js`. The release metadata uses `product` for the game version; `version: 1` identifies the schema, not AeroBeat 1.0.
 
@@ -112,19 +112,19 @@ The integration owner subsequently passed genuine sign-in **8/8**, four each on 
 
 ## Integration and 0.1.3 are not released
 
-The integration owner's December 4 checkpoint identifies corrected **build35**, assembly `972a9803+` / `integration-DzzWdjnM.js`, with all 18 approved supplier pins unchanged. Real paid Preview cases passed **128/128** locally (flat 52/52, IWER 76/76). Both original-reference screenshot comparisons were accepted at the existing **structural** tier with nonblocking follow-ups. This is a bounded Preview result, not full-frame pixel equality, all-nine-anchor or whole-workout acceptance.
+The integration owner's December 5 checkpoint identifies frozen **build40**, clean source `faa0ffda` / `integration-BFXara0H.js`. The sole publisher's receipt `974d09ca` and parent review bind all 86 files and protected paths. Publication changed only the generated entry and main bundle relative to build39; root/latest/default index remained protected. Fresh HTTP checks confirm BFX at `/review/integration/integration.html`; the directory/default index still loads older B1XsFaTu. Accepted publication is not yet a release or gameplay/fidelity acceptance.
 
-The sole publisher served those exact frozen bytes at `/review/integration/integration.html` on December 4, without rebuilding or changing root/latest. The owner records all 86 files checked for bytes, MIME and caching. Fresh docs HTTP checks confirm the generated entry's Dzz bundle; the directory's default index still serves older B1XsFaTu. **Internal publication is not a public release or a new Derrick review.** Served runtime, Friends and notice-reader checks remain separate from earlier local results.
+**Run52 passed 142/142 installed flat-guest checks**, zero page errors, using genuine recorded input and unchanged build40. It covered natural Between, once-only next-song advance, Pause/Resume, stopped Results and Home return in the same world. The owner viewed the actual Between/Results screenshots; physical-camera, physical Quest and pixel-fidelity acceptance are not implied. Earlier paid128 and IWER results remain historical build-bound evidence, not fresh full build40 acceptance.
 
-At the December 4 15:02 checkpoint, a genuine original recording passed the source/native calibration predicate, but its wrapper still exited 1 on a separate telemetry-attempt assertion. C40 staged the fixture and started a browser, then stopped before any driver/context/journey at its deadline. No full flat-game pass follows from either result. Next is the existing full flat case with unchanged calibration; the served guest IWER check and remaining domain/fidelity checks also remain open. The separate webcam-capture utility passed a served fake-camera record/download check; that is not physical-camera or game acceptance.
+**Derrick's December 5 release decision:** finish 0.1.3 from unchanged build40 after one fresh full flat/paid/IWER entitlement run and his physical Quest check. The integration owner has the full-run assignment and prepared `.plans/2026-12-05-013-quest-check.md`; neither gate is recorded complete at this pass. Existing release gates and promotion approval remain binding.
 
-Round5 remains a partial migration: first vertical and approved privacy/reader pickups belong to 0.1.3; remaining My Music/Library and full reader kit ports are later work. See [Menu design](../architecture/menu-design.md#current-013-evidence-not-release-acceptance) for the compact current boundary. Historical source and screenshot passes do not certify a changed build.
+**0.1.4 is a separate common UI kit release.** One shared `@aerobeat/web-ui/menu-kit` must serve game and mockups, with real Home ported first and per-screen in-engine approval before golden locking. Local knees/Mixed/audio/accessibility and onboarding changes belong there, not in 0.1.3. The private repaired next runtime `integration-Cdlm_b94.js` has component-level knee and audio/next-song results, but Mixed with knees exposed an open compatibility bug. Do not publish that dirty tree as build40 or reuse old flow results for it. See [Menu design](../architecture/menu-design.md#current-013-evidence-not-release-acceptance).
 
-Safe Harbor product direction was adopted December 3, but its execution design awaits approval. Continue approved 0.1.3; replacement discovery Home and Boxing-to-Pro must ship together in a separately agreed cut. Do not infer that those features or a proposed 0.1.4 date are approved or released.
+Safe Harbor product direction was adopted December 3. New company curation remains stopped and existing scheduled dailies keep serving. December 5's approved shared-kit/Home v2 design does not itself deliver discovery or change access: replacement discovery Home and Boxing-to-Pro remain a coupled rollout, not current shipped entitlements.
 
 ## Open dependencies
 
-0.1.3 still needs the full genuine-input flat journey, served guest IWER and domain-owner checks, remaining account/fidelity/native-flow coverage and release gates. Full sibling snapshot follow-up `fhst` remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The previous release-ledger omission is resolved below.
+0.1.3 still needs the newly assigned full flat/paid/IWER entitlement run, Derrick's physical Quest check and the remaining release gates. Run52's bounded flat pass does not replace that full scope. Full sibling snapshot follow-up `fhst` remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The previous release-ledger omission is resolved below.
 
 ## Rollback
 
@@ -142,7 +142,7 @@ This heading is retained for old links. The pre-semver flow used `build:friend-g
 
 The [AeroBeat GitHub Project](https://github.com/orgs/AeroBeat-Workouts/projects/1) mirrors Beads. Beads remain authoritative; source merge alone is not shipped Done. Release owns `scripts/ticket-board/releases.json`.
 
-The previous omission is **resolved**: Release correction `a7a96ca7`, present in checked assembly `origin/main` **`aac577ea`**, records 0.1.2's confirmed released tickets and stable date December 3. Candidates remain empty; no 0.1.3 release is recorded. This is ledger reconciliation, not a new game deployment.
+The previous omission is **resolved**: Release correction `a7a96ca7`, present in checked assembly `origin/main` **`ed098982`**, records 0.1.2's confirmed released tickets and stable date December 3. Candidates remain empty; no 0.1.3 release is recorded. This is ledger reconciliation, not a new game deployment.
 
 Canonical assembly is dirty and diverged; no sibling branch or worktree was changed. Evidence priority for this pass: actual GitHub/public deployment, current release-tooling and Round5 plans, then timestamped `origin/main` records. Older tooling completion/proposal/menu headings still describe obsolete states. Candidate images, source suites and local builds are not installed or human approval evidence.
 
@@ -150,6 +150,6 @@ Canonical assembly is dirty and diverged; no sibling branch or worktree was chan
 
 - [Release notes](../releases/changelog.md), [status](../architecture/status-2026-11.md), [verification](verification-standard.md), [recovery](recovery-runbook.md).
 - Release-tooling: `.plans/2026-12-02-release-0.1.2.md` (08:35 completion), `.plans/2026-12-03-paired-load-check.md`, README rollback/operator instructions.
-- Menu-integration: `.plans/2026-12-02-round5-real-menu.md` (December 4 current checkpoint and corrected-build35 comparison), earlier `.plans/2026-12-01-menu-integration.md` for staged/public history.
+- Menu-integration: `.plans/2026-12-02-round5-real-menu.md` (December 5 build40/run52 checkpoint), `.plans/2026-12-05-common-ui-kit-014.md` and the physical Quest checklist, earlier `.plans/2026-12-01-menu-integration.md` for staged/public history.
 - Assembly `origin/main`: release-process/tooling plans, release ledger; assembly `.plans/2026-12-03-safe-harbor-execution.md` for adopted direction and pending design.
-- GitHub release list/details and public HTML/version files checked December 4 at 15:38 ET.
+- GitHub release list/details and public HTML/version files checked December 5 at 15:36 ET.

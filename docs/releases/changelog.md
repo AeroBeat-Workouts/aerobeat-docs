@@ -1,6 +1,6 @@
 # Release Notes
 
-Facts checked **2026-12-04, 15:38 ET**, for the daily pass since December 3 at 15:40 ET. HTTP/version checks are fresh; browser results below are attributed to their owners, not rerun by the docs gardener.
+Facts checked **2026-12-05, 15:36 ET**, for the daily pass since December 4 at 15:40 ET. HTTP/version checks are fresh; browser results below are attributed to their owners, not rerun by the docs gardener.
 
 ## Published releases
 
@@ -48,10 +48,11 @@ Sign-in worked only on integration review; this disclosed release-specific issue
 
 ## Review and future work
 
-- **Exact internal target, not a release.** `/review/integration/integration.html` now serves corrected build35 `integration-DzzWdjnM.js` (owner-bound assembly `972a9803+`) without a rebuild or root change. This is internal test publication, not a new Derrick review. The directory/default index still serves older B1XsFaTu; version metadata returns 403.
-- **0.1.3 remains incomplete.** Build35's real paid Preview passed 128/128 locally; both original-reference screenshot pairs received bounded structural acceptance with nonblocking follow-ups, not exact-pixel or whole-menu acceptance. The genuine recording passed the source/native calibration predicate, but the wrapper retained exit 1 on a separate telemetry assertion. C40 ran no full-game journey. Full genuine-input flat, served guest IWER/domain checks and remaining account/fidelity acceptance are still open. See [Menu design](../architecture/menu-design.md) for the current boundary and next step.
+- **Accepted build40 publication, not a release.** `/review/integration/integration.html` now serves `integration-BFXara0H.js`, clean source `faa0ffda`, without changing root/latest. Passive hover/dwell no longer opens Premium; deliberate locked-control selection still does. The default directory remains older B1XsFaTu; version metadata returns 403.
+- **0.1.3's remaining decision gates are explicit.** Run52 passed 142/142 installed flat-guest checks, zero errors, through natural Between, Pause/Resume, Results and Home using genuine recorded input. On December 5 Derrick directed unchanged build40 for 0.1.3 after one fresh full flat/paid/IWER entitlement run and his physical Quest check. Neither is recorded complete; historical paid/fidelity checks do not substitute.
+- **0.1.4 is the common UI kit release.** One shared package will serve real menus and Home v2 mockups; each real screen requires in-engine approval before golden locking. Private knees/Mixed/audio/accessibility and onboarding work is separate from build40. The next runtime has bounded component passes and an open Mixed-plus-knees compatibility bug, not release acceptance. See [Menu design](../architecture/menu-design.md).
 - **Release ledger reconciled, game unchanged.** Assembly correction `a7a96ca7` now records 0.1.2's confirmed released tickets and December 3 stable date. It does not announce a new release.
-- **Safe Harbor direction is adopted; execution design awaits approval.** Continue approved 0.1.3 work. Replacement discovery Home and Boxing-to-Pro are a later coupled transition, not shipped changes or a promised 0.1.4 cut. Existing scheduled dailies continue serving. See [current status](../architecture/status-2026-11.md).
+- **Safe Harbor direction is adopted, not shipped.** Home v2/shared-kit design approval does not itself complete the coupled discovery/Boxing-to-Pro transition or authorize an entitlement rollout. Existing scheduled dailies continue serving. See [current status](../architecture/status-2026-11.md).
 - **0.0.x through 0.0.158** were direct website deployments without GitHub Releases. The retained 0.0.158 page uses absolute assets and only works after promotion to root.
 
 Publishing and stable promotion remain separate operations. Standing promotion approval does not authorize unfinished builds; the 0.1.2 load exception required Derrick's separate decision.

@@ -2,7 +2,12 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-04 15:46 ET
+## RESUME — updated 2026-12-05 15:38 ET
+
+- **December 4 complete:** `c76621c` pushed, strict build 0, Publish Docs/Pages successful, public ghost/achievement anchors HTTP 200. Coordinator informed; all workers/jobs settled at close.
+- **December 5 active slice:** start HEAD `c76621c`, tracked clean. Parent documented the explicitly opt-in mixed-angle replacement and its attributed source/native/public-prototype results, preserving physical/global acceptance limits and rejected initial packet; corrected stale planned-playlist wording in content model. Strict parent build exited 0. Worker `24656965-3e0e-4e9d-b267-1e408ccc2887` finished release/menu/status/index/changelog refresh and actual public-version checks: stable stays 0.1.2; build40 has an attributed flat pass, but fresh complete entitlement/IWER and physical Quest gates remain; common-kit/private runtime is separate 0.1.4 scope. Parent reviewed the changed menu boundary. All workers/jobs settled. Beads still fails missing `is_blocked`/remote schema mismatch on December 5; no migration attempted. Next: final integrated build, commit/push completed owned docs, verify CI/Pages/public content. No product writes/release actions. Preserve original three untracked files. Next daily source cutoff December 5 15:40 ET.
+
+### December 4 checkpoint details (completed publication)
 
 - **December 4 pass in progress:** tracked tree started clean at `2a1d0e8` (December 3 CI/Pages/public checks had passed; Coordinator informed). Release/menu worker `24656965-3e0e-4e9d-b267-1e408ccc2887` finished five-page refresh: stable remains 0.1.2; corrected35 is internal test publication, not 0.1.3 release or blanket fidelity acceptance; C40 has no finished driver/journey. Source ledger now includes 0.1.2, resolving yesterday's reported omission.
 - **Current integration (15:49 ET):** worker `d98257ca-e8be-4428-9bd3-d43922ab8483` finished API/friends/theme ghost+achievement contracts, with dated operator-installed evidence attributed separately from current game acceptance. Parent reviewed consent, withdrawal, deletion and retry boundaries. Parent also added the configured-knee source boundary to conversion: accepted source QA/safe omission, no positive real-music/physical acceptance or default deployment. Both workers and all jobs settled. API→social anchor resolved. Next: final strict build, commit/push explicit owned files, verify CI/Pages/public text. Preserve original three untracked files. No sibling code writes or release actions. Next daily source cutoff December 4 15:40 ET.
