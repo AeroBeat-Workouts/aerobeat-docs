@@ -2,7 +2,9 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-05 15:38 ET
+## RESUME — updated 2026-12-05 15:43 ET
+
+- **December 5 complete:** docs artifact `6e4e4e4` pushed; strict build exits 0; Publish Docs and Pages succeeded. Public menu/conversion pages returned HTTP 200 with new Run52/replacement-package text. Nonvisual acceptance tracker in owner session `session-3dcba385-b2c1-43e4-b95b-ed399fffd16b`, keys `docs-strict-build` and `docs-public-publication`, contains build and public-text evidence for this artifact. Screenshots N/A: prose publication, not a new product UI acceptance run. All workers/jobs done. Next daily source cutoff December 5 15:40 ET; recurring goal/timer remain active. No product deployment, defaults or physical acceptance claimed.
 
 - **December 4 complete:** `c76621c` pushed, strict build 0, Publish Docs/Pages successful, public ghost/achievement anchors HTTP 200. Coordinator informed; all workers/jobs settled at close.
 - **December 5 active slice:** start HEAD `c76621c`, tracked clean. Parent documented the explicitly opt-in mixed-angle replacement and its attributed source/native/public-prototype results, preserving physical/global acceptance limits and rejected initial packet; corrected stale planned-playlist wording in content model. Strict parent build exited 0. Worker `24656965-3e0e-4e9d-b267-1e408ccc2887` finished release/menu/status/index/changelog refresh and actual public-version checks: stable stays 0.1.2; build40 has an attributed flat pass, but fresh complete entitlement/IWER and physical Quest gates remain; common-kit/private runtime is separate 0.1.4 scope. Parent reviewed the changed menu boundary. All workers/jobs settled. Beads still fails missing `is_blocked`/remote schema mismatch on December 5; no migration attempted. Next: final integrated build, commit/push completed owned docs, verify CI/Pages/public content. No product writes/release actions. Preserve original three untracked files. Next daily source cutoff December 5 15:40 ET.
