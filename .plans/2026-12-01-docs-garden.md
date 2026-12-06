@@ -2,7 +2,12 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-05 15:43 ET
+## RESUME — updated 2026-12-06 15:41 ET
+
+- **December 6 ready to publish:** start `7160c30`, tracked clean. Release worker finished five pages: stable remains 0.1.2; exact integration entry remains frozen40; revised owner decision leaves physical Quest as 0.1.3's remaining gate, without pretending paid/IWER passed. Private014 Flow/audio baseline is attributed and Results repair awaits its next genuine runtime check. Parent added source-only guest public music/Flow access and selected negative-availability contract corrections. No deployment or product acceptance added by gardener.
+- **Next:** strict integrated build, explicit-file commit/push, refresh existing nonvisual tracker (`docs-strict-build`, `docs-public-publication` in this owner session), verify CI/Pages/public content and report material change. All workers/jobs settled. Preserve original three untracked files. Next daily cutoff December 6 15:40 ET. Beads remote schema issue remains unmodified; no product deployment authority.
+
+### December 5 completed checkpoint
 
 - **December 5 complete:** docs artifact `6e4e4e4` pushed; strict build exits 0; Publish Docs and Pages succeeded. Public menu/conversion pages returned HTTP 200 with new Run52/replacement-package text. Nonvisual acceptance tracker in owner session `session-3dcba385-b2c1-43e4-b95b-ed399fffd16b`, keys `docs-strict-build` and `docs-public-publication`, contains build and public-text evidence for this artifact. Screenshots N/A: prose publication, not a new product UI acceptance run. All workers/jobs done. Next daily source cutoff December 5 15:40 ET; recurring goal/timer remain active. No product deployment, defaults or physical acceptance claimed.
 

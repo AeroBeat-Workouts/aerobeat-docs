@@ -1,6 +1,6 @@
 # Release Process
 
-This page explains publication, stable promotion and rollback. Facts checked **2026-12-05, 15:36 ET**, for the daily pass since December 4 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
+This page explains publication, stable promotion and rollback. Facts checked **2026-12-06, 15:36 ET**, for the daily pass since December 5 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
 
 ## Current release state
 
@@ -116,15 +116,15 @@ The integration owner's December 5 checkpoint identifies frozen **build40**, cle
 
 **Run52 passed 142/142 installed flat-guest checks**, zero page errors, using genuine recorded input and unchanged build40. It covered natural Between, once-only next-song advance, Pause/Resume, stopped Results and Home return in the same world. The owner viewed the actual Between/Results screenshots; physical-camera, physical Quest and pixel-fidelity acceptance are not implied. Earlier paid128 and IWER results remain historical build-bound evidence, not fresh full build40 acceptance.
 
-**Derrick's December 5 release decision:** finish 0.1.3 from unchanged build40 after one fresh full flat/paid/IWER entitlement run and his physical Quest check. The integration owner has the full-run assignment and prepared `.plans/2026-12-05-013-quest-check.md`; neither gate is recorded complete at this pass. Existing release gates and promotion approval remain binding.
+**Revised decision, December 5 at 18:35 ET (`4e96d57f`):** Derrick accepted unchanged build40 on what passed. Run57 guest-flat passed 142/142; paid and IWER automated acceptance remain **unproven, not passing**. The final automated attempt failed a guest Issue-category check and never reached paid/IWER. **The sole remaining 0.1.3 gate is Derrick's physical Quest check**, using `.plans/2026-12-05-013-quest-check.md`. After his PASS, the Coordinator authorizes the sole publisher to promote that exact build. No further 0.1.3 driver-fix run is required; no Quest PASS or promotion is recorded at this pass.
 
-**0.1.4 is a separate common UI kit release.** One shared `@aerobeat/web-ui/menu-kit` must serve game and mockups, with real Home ported first and per-screen in-engine approval before golden locking. Local knees/Mixed/audio/accessibility and onboarding changes belong there, not in 0.1.3. The private repaired next runtime `integration-Cdlm_b94.js` has component-level knee and audio/next-song results, but Mixed with knees exposed an open compatibility bug. Do not publish that dirty tree as build40 or reuse old flow results for it. See [Menu design](../architecture/menu-design.md#current-013-evidence-not-release-acceptance).
+**0.1.4 remains private.** Common-kit guest Flow baseline `a19cb5cf` is pushed, not publicly deployed. Actual14 verified genuine calibration, saved return, Search → Preview → native Flow with advancing audio in one world. Actual15 observed Pause/Resume and saved/native Music/SFX changes but retained its overall FAIL on a terminal-state witness mismatch. Results was then ported to the shared kit, with 161 affected source checks and fresh16 build passing; the genuine16 journey is next, not a completed runtime pass. Accounts/VR, remaining play controls and Derrick's per-screen golden approval are still separate gaps. Never rebuild this private tree as 0.1.3. See [Menu design](../architecture/menu-design.md#current-013-evidence-not-release-acceptance).
 
 Safe Harbor product direction was adopted December 3. New company curation remains stopped and existing scheduled dailies keep serving. December 5's approved shared-kit/Home v2 design does not itself deliver discovery or change access: replacement discovery Home and Boxing-to-Pro remain a coupled rollout, not current shipped entitlements.
 
 ## Open dependencies
 
-0.1.3 still needs the newly assigned full flat/paid/IWER entitlement run, Derrick's physical Quest check and the remaining release gates. Run52's bounded flat pass does not replace that full scope. Full sibling snapshot follow-up `fhst` remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The previous release-ledger omission is resolved below.
+Under Derrick's revised decision, only his physical Quest check remains before the Coordinator can authorize exact build40 promotion. Paid/IWER automated coverage stays explicitly unproven, not an outstanding full-suite requirement or a retroactive pass. Full sibling snapshot follow-up `fhst` remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The previous release-ledger omission is resolved below.
 
 ## Rollback
 
@@ -150,6 +150,6 @@ Canonical assembly is dirty and diverged; no sibling branch or worktree was chan
 
 - [Release notes](../releases/changelog.md), [status](../architecture/status-2026-11.md), [verification](verification-standard.md), [recovery](recovery-runbook.md).
 - Release-tooling: `.plans/2026-12-02-release-0.1.2.md` (08:35 completion), `.plans/2026-12-03-paired-load-check.md`, README rollback/operator instructions.
-- Menu-integration: `.plans/2026-12-02-round5-real-menu.md` (December 5 build40/run52 checkpoint), `.plans/2026-12-05-common-ui-kit-014.md` and the physical Quest checklist, earlier `.plans/2026-12-01-menu-integration.md` for staged/public history.
+- Menu-integration: `.plans/2026-12-02-round5-real-menu.md` (revised Quest-only decision `4e96d57f`), `.plans/2026-12-05-common-ui-kit-014.md` and the physical Quest checklist, earlier `.plans/2026-12-01-menu-integration.md` for staged/public history.
 - Assembly `origin/main`: release-process/tooling plans, release ledger; assembly `.plans/2026-12-03-safe-harbor-execution.md` for adopted direction and pending design.
-- GitHub release list/details and public HTML/version files checked December 5 at 15:36 ET.
+- GitHub release list/details and public HTML/version files checked December 6 at 15:36 ET.

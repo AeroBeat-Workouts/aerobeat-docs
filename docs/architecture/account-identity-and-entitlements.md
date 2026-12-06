@@ -4,6 +4,14 @@ AeroBeat owns its athlete records. Sign-in and payment providers are plugged in 
 
 Entitlement status was checked against service source and owner plans on 2026-12-03. The adopted Free/Pro transition below is not a shipped entitlement change; other dated implementation notes retain their stated dates. Exact routes and payloads are in the [Generated Chart Service API](generated-chart-service-api.md). The earlier Godot-era strategy (mod.io catalog, platform-store purchases of "premium workouts", `aerobeat-tool-api`) was dropped; it is kept in the [archive](../archive/godot-era/architecture/account-identity-and-entitlements.md).
 
+## December 6 source change — not a live entitlement assertion
+
+The approved 0.1.4 service slice makes public music, released archive/For You and ordinary Flow free, including anonymous cached and uncached requests. Guest Library uses eligible public catalog songs, never another athlete's private picks. Signed-in selections still persist to that athlete's own Library. Public requests keep normal queue priority without daily song quotas; private uploads/shares, copyright removals, age/standing checks and resource safeguards remain protected.
+
+Premium follows an **explicit requested recipe**: Boxing, lane changes, knees or other musical variants. Explicit Flow/off/no-knees is free. An omitted/null selection retains the historical dual Flow+Boxing bundle/cache identity and is not itself an explicit paid selection; requests are not silently converted to Flow. BeatSaver audio stays provider-streamed and the shared audio store remains off.
+
+The [completed server slice](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/.plans/archive/2026-12-06-guest-flow-server.md) records 418 source checks and 20 real loopback HTTP checks, including corrected stale catalog metadata and authenticated Library persistence. This is source/local-built acceptance only. The owning API/integration flow must deploy the scoped changes and prove the real guest journey; do not apply this table of future behavior to stable 0.1.2 or infer that the full coupled Home/Boxing transition shipped.
+
 ## Terms
 
 - **Athlete:** a person with an AeroBeat account.

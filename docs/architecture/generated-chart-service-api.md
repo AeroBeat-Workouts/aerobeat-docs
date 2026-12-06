@@ -12,6 +12,8 @@ This page is current as of 2026-12-01 (bsgen-service commit `0b6c5a4`, aerobeat-
 commit `3789129`). The handler in `aerobeat-bsgen-service/src/api/handler.js` is the
 source of truth when this page and the code disagree.
 
+**December 6 source-only update:** the approved guest/public-music changes are described in [Account entitlements](account-identity-and-entitlements.md#december-6-source-change-not-a-live-entitlement-assertion); they do not establish a current live rollout. Selected lane plans can successfully finish with `selectedMusicalProfile`, `laneChangesAvailable: false` and message `no lane changes available for this song`. This expected no-gap result is not `generation_failed`, positive choreography or permission to fall back silently. The client must display unavailability and disable that lane choice. The cold first stored result now uses the same metadata helper as warm reconversion; concurrent selections retain their own profiles while sharing one base generation job. Eight handler/cache regressions pass on source `7e83b27`; native choreography and installed deployment are separate checks. Invalid requests and genuine compute/conversion failures keep their existing taxonomy.
+
 **December 4 addition:** the [Friends ghosts](#friends-ghosts) and
 [account achievements](#account-achievements) sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
