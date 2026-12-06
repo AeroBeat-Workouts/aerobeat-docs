@@ -4355,6 +4355,7 @@ its own athlete records: tier, roles, preferences and athlete rating.</p>
 <p>This page is current as of 2026-12-01 (bsgen-service commit <code>0b6c5a4</code>, aerobeat-web-api
 commit <code>3789129</code>). The handler in <code>aerobeat-bsgen-service/src/api/handler.js</code> is the
 source of truth when this page and the code disagree.</p>
+<p><strong>December 6 source-only update:</strong> the approved guest/public-music changes are described in <a href="../account-identity-and-entitlements/#december-6-source-change-not-a-live-entitlement-assertion">Account entitlements</a>; they do not establish a current live rollout. Selected lane plans can successfully finish with <code>selectedMusicalProfile</code>, <code>laneChangesAvailable: false</code> and message <code>no lane changes available for this song</code>. This expected no-gap result is not <code>generation_failed</code>, positive choreography or permission to fall back silently. The client must display unavailability and disable that lane choice. The cold first stored result now uses the same metadata helper as warm reconversion; concurrent selections retain their own profiles while sharing one base generation job. Eight handler/cache regressions pass on source <code>7e83b27</code>; native choreography and installed deployment are separate checks. Invalid requests and genuine compute/conversion failures keep their existing taxonomy.</p>
 <p><strong>December 4 addition:</strong> the <a href="#friends-ghosts">Friends ghosts</a> and
 <a href="#account-achievements">account achievements</a> sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
@@ -6227,7 +6228,7 @@ No fresh deployment or live test was performed for this documentation pass.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 20:48:59 UTC">December 4, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 20:41:18 UTC">December 6, 2026</span>
   </span>
 
     

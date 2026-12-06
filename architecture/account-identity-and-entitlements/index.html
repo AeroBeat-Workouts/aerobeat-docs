@@ -2584,6 +2584,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-6-source-change-not-a-live-entitlement-assertion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 6 source change — not a live entitlement assertion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#terms" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3283,6 +3294,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-6-source-change-not-a-live-entitlement-assertion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 6 source change — not a live entitlement assertion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#terms" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3432,6 +3454,10 @@
 <h1 id="account-identity-and-entitlements">Account, Identity, and Entitlements<a class="headerlink" href="#account-identity-and-entitlements" title="Permanent link">&para;</a></h1>
 <p>AeroBeat owns its athlete records. Sign-in and payment providers are plugged in behind AeroBeat interfaces. Neither of them decides who an athlete is on AeroBeat or what plan they have.</p>
 <p>Entitlement status was checked against service source and owner plans on 2026-12-03. The adopted Free/Pro transition below is not a shipped entitlement change; other dated implementation notes retain their stated dates. Exact routes and payloads are in the <a href="../generated-chart-service-api/">Generated Chart Service API</a>. The earlier Godot-era strategy (mod.io catalog, platform-store purchases of "premium workouts", <code>aerobeat-tool-api</code>) was dropped; it is kept in the <a href="../../archive/godot-era/architecture/account-identity-and-entitlements/">archive</a>.</p>
+<h2 id="december-6-source-change-not-a-live-entitlement-assertion">December 6 source change — not a live entitlement assertion<a class="headerlink" href="#december-6-source-change-not-a-live-entitlement-assertion" title="Permanent link">&para;</a></h2>
+<p>The approved 0.1.4 service slice makes public music, released archive/For You and ordinary Flow free, including anonymous cached and uncached requests. Guest Library uses eligible public catalog songs, never another athlete's private picks. Signed-in selections still persist to that athlete's own Library. Public requests keep normal queue priority without daily song quotas; private uploads/shares, copyright removals, age/standing checks and resource safeguards remain protected.</p>
+<p>Premium follows an <strong>explicit requested recipe</strong>: Boxing, lane changes, knees or other musical variants. Explicit Flow/off/no-knees is free. An omitted/null selection retains the historical dual Flow+Boxing bundle/cache identity and is not itself an explicit paid selection; requests are not silently converted to Flow. BeatSaver audio stays provider-streamed and the shared audio store remains off.</p>
+<p>The <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/main/.plans/archive/2026-12-06-guest-flow-server.md">completed server slice</a> records 418 source checks and 20 real loopback HTTP checks, including corrected stale catalog metadata and authenticated Library persistence. This is source/local-built acceptance only. The owning API/integration flow must deploy the scoped changes and prove the real guest journey; do not apply this table of future behavior to stable 0.1.2 or infer that the full coupled Home/Boxing transition shipped.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Athlete:</strong> a person with an AeroBeat account.</li>
@@ -3577,7 +3603,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 20:48:34 UTC">December 3, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 20:41:18 UTC">December 6, 2026</span>
   </span>
 
     
