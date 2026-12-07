@@ -3453,7 +3453,7 @@
 
 <h1 id="how-to-start-work-on-aerobeat">How to start work on AeroBeat<a class="headerlink" href="#how-to-start-work-on-aerobeat" title="Permanent link">&para;</a></h1>
 <p>This page tells an agent or developer how to pick up AeroBeat work from a cold start: who decides what, where the work records live, which branch to use, how to run the checks and how to report. Facts are as of 2026-12-01.</p>
-<p>If you only read one thing: <strong>read the owning repo's README and active plan, check its Beads, work on a topic branch, prove your change with an end-to-end test on the real build, and report the test command and its output.</strong></p>
+<p>If you only read one thing: <strong>read the owning repo's README and active plan, check its Beads and git state, keep the assigned current branch, prove the affected behavior on the real build, and report the test command and result.</strong> Do not create or switch branches as an automatic recovery step; follow explicit assignment and release ownership.</p>
 <h2 id="december-3-restart-boundary">December 3 restart boundary<a class="headerlink" href="#december-3-restart-boundary" title="Permanent link">&para;</a></h2>
 <p><strong>Do not restart company playlist curation.</strong> Derrick stopped new curation and canceled the undeployed shared song store. Existing scheduled originals continue serving unchanged; no replacement, date move, deletion or archive date is authorized. Old timers, reviewer passes and historical approvals do not lift the stop.</p>
 <p>Before playlist, Home or entitlement work, read the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-execution.md">adopted transition plan</a>, its <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/main/.plans/2026-12-03-safe-harbor-pitch.md">qualified pitch</a>, and the final local handoff <code>~/.dsh/projects/aerobeat/.curator-work/RESUME.md</code>. Its historical next steps are canceled. Do not recreate Curator/Reviewer sessions, replay draft scripts or merge held song-store branches as recovery.</p>
@@ -3553,19 +3553,19 @@ bd<span class="w"> </span>close<span class="w"> </span>&lt;id&gt;<span class="w"
 <tbody>
 <tr>
 <td style="text-align: left;"><code>main</code></td>
-<td style="text-align: left;">What is released, or about to be. Each repo's <code>main</code> fast-forwards to the frozen release at freeze time.</td>
+<td style="text-align: left;">Canonical source, not proof of the deployed game. It may differ from a kept release or an owner's integration checkout. Read the release tuple and deployed version metadata.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Topic branches</td>
-<td style="text-align: left;">Where work lands, for example <code>theme-kit-verbs</code> or <code>fix/flow-arrow-direction</code>. One topic per branch.</td>
+<td style="text-align: left;">Existing bounded work branches, for example <code>theme-kit-verbs</code>. Use the branch in the assignment; do not create a new one or switch a shared checkout unprompted.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>menu-integration</code></td>
-<td style="text-align: left;">The <code>aerobeat-web-assembly</code> branch that wires the new 3D menu and themes into the real game. Checked out separately at <code>aerobeat-web-assembly-menu-integration</code>. It becomes <code>main</code> only through a release candidate, and only when Derrick approves the switch.</td>
+<td style="text-align: left;">Assembly integration worktree, checked out separately at <code>aerobeat-web-assembly-menu-integration</code>. It can contain private next-release work while a frozen older artifact awaits acceptance. Never publish its current HEAD as a frozen candidate by assumption.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>release/&lt;version&gt;</code></td>
-<td style="text-align: left;">A release candidate, owned by the Release Lead. Topic branches fast-forward into it, with no merge commits. The tooling exists on <code>main</code> since 2026-12-01. As of 2026-12-02 the only one is <code>release/0.1.0</code>, a candidate that has not been released.</td>
+<td style="text-align: left;">Release Lead-owned candidates. A branch, tag, source commit and actual built commit can differ; use the <a href="../release-process/#current-release-state">current release state</a>, not an old branch inventory, for publication truth.</td>
 </tr>
 </tbody>
 </table>
@@ -3689,7 +3689,7 @@ npm<span class="w"> </span>run<span class="w"> </span>test:browser<span class="w
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 20:48:34 UTC">December 3, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 20:46:50 UTC">December 7, 2026</span>
   </span>
 
     
