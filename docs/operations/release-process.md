@@ -1,10 +1,10 @@
 # Release Process
 
-This page explains publication, stable promotion and rollback. Facts checked **2026-12-06, 15:36 ET**, for the daily pass since December 5 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
+This page explains publication, stable promotion and rollback. Facts checked **2026-12-07, 15:39 ET**, for the daily pass since December 6 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
 
 ## Current release state
 
-**0.1.2 is published and stable. 0.1.3 is not released; a bounded internal test build is served separately.** Stable acceptance of 0.1.2 includes Derrick's explicit load-only exception, detailed below; do not describe every native gate as passing.
+**0.1.2 is published and stable. 0.1.3 was skipped after a failed physical Quest check; build40 was never promoted. Private 0.1.4 is the current review candidate.** Stable acceptance of 0.1.2 includes Derrick's explicit load-only exception, detailed below; do not describe every native gate as passing.
 
 | Surface | Observed state |
 | :--- | :--- |
@@ -15,7 +15,8 @@ This page explains publication, stable promotion and rollback. Facts checked **2
 | Kept `/releases/0.1.1/` | HTTP 200; product 0.1.1, build `44f69eaacb5aed9ef38289c972bd2f519fcb6d81` |
 | Kept `/releases/0.1.0/` | HTTP 200; product 0.1.0, build `c6109d55abbdddc79458e08ffd8d31216f7b7ef4` |
 | [Integration directory](https://www.aerobeat-workouts.com/review/integration/) | HTTP 200; older `integration-B1XsFaTu.js` / owner-recorded `3f2cd84`. `version.json` returns 403 |
-| [Exact internal test entry](https://www.aerobeat-workouts.com/review/integration/integration.html) | HTTP 200; frozen build40 `integration-BFXara0H.js`, owner-bound assembly `faa0ffda`. Accepted publication and intended 0.1.3 candidate, not yet a release or stable promotion |
+| [Exact internal test entry](https://www.aerobeat-workouts.com/review/integration/integration.html) | HTTP 200; frozen build40 `integration-BFXara0H.js`, owner-bound assembly `faa0ffda`. Historical skipped 0.1.3 build; Quest failed, never promoted. Still served, not a current candidate |
+| [Private 0.1.4 Quest review](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) | HTTP 200; entry and directory alias load `integration-Ayv3KJYa.js`. `version.json` returns 403. Dedicated review staging only |
 
 Root/latest/immutable 0.1.2 load `integration-BPSfkvfe.js`. The release metadata uses `product` for the game version; `version: 1` identifies the schema, not AeroBeat 1.0.
 
@@ -67,11 +68,11 @@ Screenshot comparisons use the existing 5% default; candidate captures are not h
 
 Derrick approved a new method on December 3 at 07:58 ET, **from 0.1.3 only**. Supply the previous-stable target using `--perf-stable=<dir-or-url>` to `gates.mjs`, or `AEROBEAT_PERF_STABLE` for the publisher. The existing runner measures six fresh sequential runs: stable/candidate, three pairs. Candidate load median must be at most 20% above stable median. Every individual observation must remain within 60000 ms; all frame/heap/error checks remain binding. Keep all six raw results and reject missing or failed controls.
 
-Before promotion, root can be the previous-stable control. After promotion, root is the candidate: use the kept previous release, never root against itself. For a future 0.1.3 root with previous stable 0.1.2:
+Before promotion, root can be the previous-stable control. After promotion, root is the candidate: use the kept previous release, never root against itself. For an authorized future candidate with previous stable 0.1.2 (0.1.3 was skipped; this example does not authorize promotion):
 
 ```sh
 AEROBEAT_PERF_STABLE=https://www.aerobeat-workouts.com/releases/0.1.2/ \
-  bash scripts/release/publish.sh verify-stable 0.1.3 --apply
+  bash scripts/release/publish.sh verify-stable "$CANDIDATE_VERSION" --apply
 ```
 
 The Release Lead reports 40/40 source tests and a real six-run tooling check: stable 0.1.1 median 7883 ms, candidate fixture 0.1.2 median 6057 ms, all 24 non-load rows passing. This proves the tooling boundary on existing fixtures, not product 0.1.3 acceptance. It does not retroactively change frozen 0.1.2.
@@ -110,21 +111,21 @@ The first root verification failed on an encoder-asset connection error and trig
 
 The integration owner subsequently passed genuine sign-in **8/8**, four each on literal root and immutable 0.1.2, with real Cognito return and rendered paid state. Release records completion and cleanup by 08:35 ET. Its matrix is 5/5 verified including the explicit exception, not five native gate passes. The docs gardener's fresh HTTP/version checks confirm the installed stamps, not a rerun of those browser journeys.
 
-## Integration and 0.1.3 are not released
+## Skipped 0.1.3 and current private 0.1.4 review
 
 The integration owner's December 5 checkpoint identifies frozen **build40**, clean source `faa0ffda` / `integration-BFXara0H.js`. The sole publisher's receipt `974d09ca` and parent review bind all 86 files and protected paths. Publication changed only the generated entry and main bundle relative to build39; root/latest/default index remained protected. Fresh HTTP checks confirm BFX at `/review/integration/integration.html`; the directory/default index still loads older B1XsFaTu. Accepted publication is not yet a release or gameplay/fidelity acceptance.
 
 **Run52 passed 142/142 installed flat-guest checks**, zero page errors, using genuine recorded input and unchanged build40. It covered natural Between, once-only next-song advance, Pause/Resume, stopped Results and Home return in the same world. The owner viewed the actual Between/Results screenshots; physical-camera, physical Quest and pixel-fidelity acceptance are not implied. Earlier paid128 and IWER results remain historical build-bound evidence, not fresh full build40 acceptance.
 
-**Revised decision, December 5 at 18:35 ET (`4e96d57f`):** Derrick accepted unchanged build40 on what passed. Run57 guest-flat passed 142/142; paid and IWER automated acceptance remain **unproven, not passing**. The final automated attempt failed a guest Issue-category check and never reached paid/IWER. **The sole remaining 0.1.3 gate is Derrick's physical Quest check**, using `.plans/2026-12-05-013-quest-check.md`. After his PASS, the Coordinator authorizes the sole publisher to promote that exact build. No further 0.1.3 driver-fix run is required; no Quest PASS or promotion is recorded at this pass.
+**0.1.3 was skipped, not left awaiting a gate.** Derrick's physical Quest check failed, and he explicitly skipped 0.1.3 on **December 5 at 22:53 ET**, superseding the earlier 18:35 decision (`4e96d57f`). Build40 was **never promoted**. Run57 guest-flat's 142/142 remains historical evidence; paid/IWER automated acceptance remains **unproven, not passing**. The final automated attempt failed a guest Issue-category check before those cases. Source: Coordinator confirmation, December 7 at 15:43 ET, correcting the stale Round5 checkpoint. Current human review is private 0.1.4, not another build40 promotion gate.
 
-**0.1.4 remains private.** Common-kit guest Flow baseline `a19cb5cf` is pushed, not publicly deployed. Actual14 verified genuine calibration, saved return, Search → Preview → native Flow with advancing audio in one world. Actual15 observed Pause/Resume and saved/native Music/SFX changes but retained its overall FAIL on a terminal-state witness mismatch. Results was then ported to the shared kit, with 161 affected source checks and fresh16 build passing; the genuine16 journey is next, not a completed runtime pass. Accounts/VR, remaining play controls and Derrick's per-screen golden approval are still separate gaps. Never rebuild this private tree as 0.1.3. See [Menu design](../architecture/menu-design.md#current-013-evidence-not-release-acceptance).
+**0.1.4 has a staged private Quest review, not a normal release.** [Its exact entry](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) and directory alias now serve `integration-Ayv3KJYa.js`; metadata returns 403. Source `eb72730c` / delivery `d030a5ab` fixes Derrick's reported stock-menu boot flash by constructing no legacy controls. Original deployed first-frame coverage failed; fresh and exact deployed review5 each passed 76/76 IWER checks through measured setup, native Flow/audio/hits, Pause/Resume, Exit/Results/Home and unchanged world/session. Publisher-matched bytes and owner-viewed images bind those results; the artifact retains its honest precommit stamp `311cc8f9+`. Derrick's physical recheck, goldens, complete text coverage and broader account/multi-song/Mixed-sign acceptance remain open. Stable/latest/immutable/build40 were untouched. See [Menu design](../architecture/menu-design.md#014-common-ui-kit-and-private-next-runtime).
 
 Safe Harbor product direction was adopted December 3. New company curation remains stopped and existing scheduled dailies keep serving. December 5's approved shared-kit/Home v2 design does not itself deliver discovery or change access: replacement discovery Home and Boxing-to-Pro remain a coupled rollout, not current shipped entitlements.
 
 ## Open dependencies
 
-Under Derrick's revised decision, only his physical Quest check remains before the Coordinator can authorize exact build40 promotion. Paid/IWER automated coverage stays explicitly unproven, not an outstanding full-suite requirement or a retroactive pass. Full sibling snapshot follow-up `fhst` remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The previous release-ledger omission is resolved below.
+Current candidate `integration-Ayv3KJYa.js` awaits Derrick's private 0.1.4 Quest recheck and the other acceptance gaps above. Skipped 0.1.3 has no pending promotion action; its physical Quest check failed and its paid/IWER automated coverage remains unproven. Full sibling snapshot follow-up `fhst` remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The previous release-ledger omission is resolved below.
 
 ## Rollback
 
@@ -150,6 +151,6 @@ Canonical assembly is dirty and diverged; no sibling branch or worktree was chan
 
 - [Release notes](../releases/changelog.md), [status](../architecture/status-2026-11.md), [verification](verification-standard.md), [recovery](recovery-runbook.md).
 - Release-tooling: `.plans/2026-12-02-release-0.1.2.md` (08:35 completion), `.plans/2026-12-03-paired-load-check.md`, README rollback/operator instructions.
-- Menu-integration: `.plans/2026-12-02-round5-real-menu.md` (revised Quest-only decision `4e96d57f`), `.plans/2026-12-05-common-ui-kit-014.md` and the physical Quest checklist, earlier `.plans/2026-12-01-menu-integration.md` for staged/public history.
+- Menu-integration: `.plans/2026-12-02-round5-real-menu.md` (historical `4e96d57f`, superseded by Coordinator's December 7 15:43 ET confirmation of the December 5 skip), `.plans/2026-12-05-common-ui-kit-014.md` and the physical Quest checklist, earlier `.plans/2026-12-01-menu-integration.md` for staged/public history.
 - Assembly `origin/main`: release-process/tooling plans, release ledger; assembly `.plans/2026-12-03-safe-harbor-execution.md` for adopted direction and pending design.
-- GitHub release list/details and public HTML/version files checked December 6 at 15:36 ET.
+- GitHub release list/details and public HTML/version files checked December 7 at 15:39 ET.

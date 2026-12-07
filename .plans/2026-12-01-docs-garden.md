@@ -2,7 +2,12 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-06 15:41 ET
+## RESUME — updated 2026-12-07 15:41 ET
+
+- **December 7 active:** baseline `aafd22d`, tracked clean, original three untracked files protected. Worker `24656965-3e0e-4e9d-b267-1e408ccc2887` refreshes five release/menu pages from private014 boot-fix/source-delivery notes and fresh public checks. Parent corrected stale automatic topic-branch and unreleased-0.1.0 recovery advice; added qualified December 7 Aero sky-only candidate/budget/art-residual notes. Other checked service/adapter/website/contracts/content/gameplay/API lanes had no new commits since December 6 15:40 ET. No product/source edits.
+- **Material correction, 15:43 ET:** Coordinator confirmed Derrick skipped 0.1.3 December 5 at 22:53 after a failed physical Quest check. Build40 must never promote. Worker is correcting all five pages from stale Quest-pending prose to skipped history. Current candidate is private014, awaiting Derrick's Quest recheck; stable remains 0.1.2. This supersedes the older Round5 CURRENT section. Next: collect correction, integrated strict build/diff review, explicit commit/push, refresh same nonvisual build/public tracker rows, verify CI/Pages/public changed text, report material change. Recurring goal/timer stay active. No release/default/art acceptance inferred. Next cutoff December 7 15:40 ET.
+
+### December 6 completed checkpoint
 
 - **December 6 ready to publish:** start `7160c30`, tracked clean. Release worker finished five pages: stable remains 0.1.2; exact integration entry remains frozen40; revised owner decision leaves physical Quest as 0.1.3's remaining gate, without pretending paid/IWER passed. Private014 Flow/audio baseline is attributed and Results repair awaits its next genuine runtime check. Parent added source-only guest public music/Flow access and selected negative-availability contract corrections. No deployment or product acceptance added by gardener.
 - **Publication verified 15:47 ET:** `05fe194` pushed; strict integrated build exited 0; Publish Docs/Pages succeeded. Public entitlement/release pages returned HTTP 200 with current text. Existing nonvisual tracker (`docs-strict-build`, `docs-public-publication` in owner session `session-3dcba385-b2c1-43e4-b95b-ed399fffd16b`) records both passing checks for that artifact; this is docs publication, not gameplay proof. All workers/jobs settled. Daily pass complete; recurring maintenance remains active. Preserve original three untracked files. Next daily cutoff December 6 15:40 ET. Beads remote schema issue remains unmodified; no product deployment authority.

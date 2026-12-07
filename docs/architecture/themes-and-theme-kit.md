@@ -10,6 +10,12 @@ This page explains the shared menu runtime, the two contracts a theme must meet,
 
 Frutiger Aqua `184f9d5` added `src/parts.js`, an optional `theme.parts` token supplier and `create(ctx)` factory. It supplies the approved glass/pill/bubble/ring appearance and flat content plates; the shared kit owns layout, native input and content replacement. Supplier disposal must preserve caller roots, textures and the runtime quad. `b6c09ce` preserves progress from current part flags. Its source checks use a null graphics device, so browser rendering and approved-reference fidelity remain the assembly owner's checks, not a claim made by this page.
 
+### December 7 Frutiger Aero candidate
+
+The theme owner's sky-only candidate separates a photographic sky from real mountain/slope, land/water, city and moving monorail geometry. The owner's README records source checks and native IWER rendering, with no missing/added pixels in the bounded same-generator pruning comparison. This is not general art equality or human approval: the rock toe/material boundary still has visible residuals, framing is partly unusable, and the all-angle scenery golden remains pending. Later procedural mountain art commits are further candidates, not accepted stable art.
+
+The dated canonical meter reports 39,473 triangles, 77 enabled visible mesh instances and 88.76 MiB textures within the project's existing budgets. The separate raw stereo draw diagnostic is 104; **77 is an instance proxy, not a claim that raw draw calls are below 80**. Hardware frame time, physical Quest, installed Root and human art acceptance remain separate. A qualified static review publication is not default-theme promotion. Read the [theme owner's current README](https://github.com/AeroBeat-Workouts/aerobeat-theme-frutiger-aero/blob/main/README.md) and source plan before reusing older panorama descriptions or treating a budget pass as visual acceptance.
+
 The following component snapshot is dated December 2; do not use its historical branch/pin details as a current release tuple.
 
 | Piece | Where it lives | State |

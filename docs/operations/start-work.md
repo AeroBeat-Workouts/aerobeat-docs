@@ -2,7 +2,7 @@
 
 This page tells an agent or developer how to pick up AeroBeat work from a cold start: who decides what, where the work records live, which branch to use, how to run the checks and how to report. Facts are as of 2026-12-01.
 
-If you only read one thing: **read the owning repo's README and active plan, check its Beads, work on a topic branch, prove your change with an end-to-end test on the real build, and report the test command and its output.**
+If you only read one thing: **read the owning repo's README and active plan, check its Beads and git state, keep the assigned current branch, prove the affected behavior on the real build, and report the test command and result.** Do not create or switch branches as an automatic recovery step; follow explicit assignment and release ownership.
 
 ## December 3 restart boundary
 
@@ -69,10 +69,10 @@ Do these in order before changing anything.
 
 | Branch | Purpose |
 | :--- | :--- |
-| `main` | What is released, or about to be. Each repo's `main` fast-forwards to the frozen release at freeze time. |
-| Topic branches | Where work lands, for example `theme-kit-verbs` or `fix/flow-arrow-direction`. One topic per branch. |
-| `menu-integration` | The `aerobeat-web-assembly` branch that wires the new 3D menu and themes into the real game. Checked out separately at `aerobeat-web-assembly-menu-integration`. It becomes `main` only through a release candidate, and only when Derrick approves the switch. |
-| `release/<version>` | A release candidate, owned by the Release Lead. Topic branches fast-forward into it, with no merge commits. The tooling exists on `main` since 2026-12-01. As of 2026-12-02 the only one is `release/0.1.0`, a candidate that has not been released. |
+| `main` | Canonical source, not proof of the deployed game. It may differ from a kept release or an owner's integration checkout. Read the release tuple and deployed version metadata. |
+| Topic branches | Existing bounded work branches, for example `theme-kit-verbs`. Use the branch in the assignment; do not create a new one or switch a shared checkout unprompted. |
+| `menu-integration` | Assembly integration worktree, checked out separately at `aerobeat-web-assembly-menu-integration`. It can contain private next-release work while a frozen older artifact awaits acceptance. Never publish its current HEAD as a frozen candidate by assumption. |
+| `release/<version>` | Release Lead-owned candidates. A branch, tag, source commit and actual built commit can differ; use the [current release state](release-process.md#current-release-state), not an old branch inventory, for publication truth. |
 
 There are no long-lived release branches.
 
