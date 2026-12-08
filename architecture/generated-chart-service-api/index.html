@@ -2640,6 +2640,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#internal-nightly-operations-email-december-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal nightly operations email — December 8
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-it-runs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3741,6 +3752,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#internal-nightly-operations-email-december-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal nightly operations email — December 8
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-it-runs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4360,6 +4382,9 @@ source of truth when this page and the code disagree.</p>
 <a href="#account-achievements">account achievements</a> sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.</p>
+<h2 id="internal-nightly-operations-email-december-8">Internal nightly operations email — December 8<a class="headerlink" href="#internal-nightly-operations-email-december-8" title="Permanent link">&para;</a></h2>
+<p>This is <strong>not a public API endpoint</strong>. Internal <code>createNotify().opsNightly({text})</code> uses a fixed operations recipient/subject and <code>ops-nightly</code> receipt tag; recipient, subject and tag overrides are rejected. Only actual boolean <code>notify.opsNightly.email.enabled: true</code>, through the existing admin settings route with a reason, enables this path. Default is off. Global email/SMS and copyright controls remain independent; enabling global delivery or draining historical mail is not part of nightly alerting.</p>
+<p>The path reuses existing provider/suppression checks and durable notification receipts. It is internal nonmarketing mail, without the ordinary marketing footer or postal-setting requirement. <code>opsNightly</code> returns <code>notificationId</code>; internal <code>emailDelivery(notificationId)</code> reads its receipt/events. Queued/provider-accepted is not Delivery, and Delivery is recipient-server acceptance rather than guaranteed inbox placement. The API owner records a December 7 installed fixed-recipient test with a matching private SES Delivery event. This dated evidence does not authorize another send or establish ordinary athlete email/SMS delivery. See <a href="../../operations/recovery-runbook/#december-8-installed-nightly-readiness-and-operations-alerts">nightly recovery</a>.</p>
 <h2 id="where-it-runs">Where it runs<a class="headerlink" href="#where-it-runs" title="Permanent link">&para;</a></h2>
 <p>https://api.aerobeat-workouts.com (AWS us-east-1). The game at aerobeat-workouts.com
 calls it directly; CORS allows that origin and localhost:5173 for development.</p>
@@ -6228,7 +6253,7 @@ No fresh deployment or live test was performed for this documentation pass.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 6, 2026 20:41:18 UTC">December 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 20:41:54 UTC">December 8, 2026</span>
   </span>
 
     

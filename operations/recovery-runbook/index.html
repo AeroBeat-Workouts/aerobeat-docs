@@ -783,6 +783,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-8-installed-nightly-readiness-and-operations-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 8: installed nightly readiness and operations alerts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#terms-used-on-this-page" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3428,6 +3439,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-8-installed-nightly-readiness-and-operations-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 8: installed nightly readiness and operations alerts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#terms-used-on-this-page" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3722,6 +3744,11 @@
 <h1 id="recovery-runbook">Recovery runbook<a class="headerlink" href="#recovery-runbook" title="Permanent link">&para;</a></h1>
 <p>Use this page to bring AeroBeat back after a production-halting issue or after agent sessions are wiped. It says what runs where, how to republish each piece, how to restart the agent Leads, and how to confirm everything is healthy again.</p>
 <p>Facts are as of 2026-12-01 unless dated otherwise. Where a procedure is planned but not built, this page says so. The <a href="#known-gaps">Known gaps</a> section lists what you cannot yet recover from the docs alone.</p>
+<h2 id="december-8-installed-nightly-readiness-and-operations-alerts">December 8: installed nightly readiness and operations alerts<a class="headerlink" href="#december-8-installed-nightly-readiness-and-operations-alerts" title="Permanent link">&para;</a></h2>
+<p>The API owner records three installed outcomes on December 7: current/NEXT daily metadata <strong>and actual package</strong> reads, one priority-zero generation package followed by normal idle worker termination, and one narrowly gated internal email with a matching SES Delivery receipt. The first natural scheduled run on December 8 completed with zero failures; all eight current/NEXT metadata/package checks passed. This is bounded catalog progress, not whole-catalog regeneration or proof of every recipe.</p>
+<p>Recover the existing once-nightly event at <strong>07:30 UTC</strong>, not a new timer or always-on Spark worker. It checks the release-calendar current and NEXT dates; archive fallback and merely queued work do not count as ready. Its existing bounds allow at most eight submit calls per release-calendar night and 128 inspected references per invocation. Missing/legacy availability is checked using the existing fresh provider path; explicit unavailable, private, NSFW and tombstoned content remain excluded. Unknown/network failure is not permission to generate. A dry run must not write cache/state/reservations/queue/notifications or launch a worker.</p>
+<p>Backend2 is the sole authorized API deployer after Coordinator approval. Use the exact installed paired service/worker recipe and the unchanged predeploy guard; do not replace them with canonical main or run a writing nightly as an email test. Internal alerts use only actual boolean <code>notify.opsNightly.email.enabled: true</code>, a fixed recipient and the existing provider/receipt path. Keep global email/SMS and unrelated queues unchanged. Both the API and private SES receipt receiver need the matching narrow patch. SES Delivery proves recipient-server acceptance, <strong>not inbox placement</strong>.</p>
+<p>Morning operations must independently confirm the existing invocation and advancing <code>lastCheckedAt</code>; a dead scheduler cannot report its own missed run. Use the <a href="https://github.com/AeroBeat-Workouts/aerobeat-vendor-aws/blob/main/ops/NIGHTLY-BACKFILL-RUNBOOK.md">owning nightly runbook</a> for exact read-only checks, target identity, bounds and separately approved recovery actions. Historical source-only instructions in that runbook are superseded by its dated installed results, not permission to redeploy or repeat a paid test.</p>
 <h2 id="terms-used-on-this-page">Terms used on this page<a class="headerlink" href="#terms-used-on-this-page" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Game:</strong> the static browser build of AeroBeat, served at <a href="https://www.aerobeat-workouts.com">https://www.aerobeat-workouts.com</a>.</li>
@@ -3925,8 +3952,9 @@ scripts/release/publish.sh<span class="w"> </span>verify-stable<span class="w"> 
 <p>All workers, on AWS or on a Spark, take jobs from the same DynamoDB queue, <code>aerobeat-queue</code>. Each job has a lease. A crashed worker's job returns to the queue when its lease lapses.</p>
 <ul>
 <li><strong>Athlete requests</strong> are queued at priority 1 or higher. The API starts an AWS GPU worker when work is queued and none is running (<code>WORKER_MIN_QUEUED=1</code>). That worker stops itself after 10 idle minutes and has a 6-hour hard stop.</li>
-<li><strong>Backfill</strong> is queued at priority 0. AWS workers run with <code>MIN_PRIORITY=1</code>, so they never take backfill. Backfill runs only on the Sparks.</li>
+<li><strong>Backfill</strong> is queued at priority 0. The installed bounded nightly path now uses the compatible existing AWS worker at <code>MIN_PRIORITY=0</code>, preferring athlete priority-one work. It is no longer Spark-only. Match the actual worker/recipe closure in the <a href="#december-8-installed-nightly-readiness-and-operations-alerts">December 8 nightly section</a>; do not alter a running worker by assumption.</li>
 </ul>
+<p>The Spark commands below describe the <strong>older manual path</strong>, not an automatic recovery action or a substitute for the installed bounded nightly. Historical GPU windows and session IDs must be reconfirmed with current owners before use.</p>
 <h3 id="who-grants-spark-time">Who grants Spark time<a class="headerlink" href="#who-grants-spark-time" title="Permanent link">&para;</a></h3>
 <p>The Sparks normally run the fleet's DeepSeek model. Any GPU use on a Spark stops DeepSeek for the whole fleet. So:</p>
 <ul>
@@ -4057,7 +4085,7 @@ ops/spark-backfill.sh<span class="w"> </span>stop
 <li><strong>The AWS worker AMI build is incomplete in source.</strong> <code>provision-worker-host.sh</code> expects <code>ops/build-worker-ami.sh</code> to have copied the repos, but that script is not in the repo.</li>
 <li><strong>Historical curation scheduling is obsolete.</strong> Do not recover a watchdog/refill timer or recreate Curator/Reviewer sessions. December 3 final direction and pending-record preservation above supersede older schedules and session logs.</li>
 <li><strong>Spark windows are arranged by hand.</strong> The planned worker heartbeat item <code>aerobeat-workers</code>, which would let the API hold back AWS workers while Sparks are running, is not built. The API still uses <code>WORKER_MIN_QUEUED=1</code>.</li>
-<li><strong>Backfill state is not recorded.</strong> The backfill was on hold for the map-format audit, which returned "go after three fixes". The sources do not say whether nightly backfill has started.</li>
+<li><strong>Whole-catalog completion is not established.</strong> The installed nightly now records bounded progress and the first natural run passed December 8, but that is not completion of all catalog songs or all recipes. Read its current state/identity and actual packages before claiming readiness; do not restart the historical manual batch.</li>
 <li><strong>Several READMEs are stale.</strong> <code>aerobeat-bsgen-service/README.md</code> still says "Pre-AWS" and "46 cases" (the suite has 120 tests). <code>aerobeat-vendor-aws/README.md</code> still lists compute, the API front door and CloudFront under "Not yet".</li>
 </ul>
 <h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
@@ -4125,7 +4153,7 @@ ops/spark-backfill.sh<span class="w"> </span>stop
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 20:48:34 UTC">December 3, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 20:41:54 UTC">December 8, 2026</span>
   </span>
 
     
