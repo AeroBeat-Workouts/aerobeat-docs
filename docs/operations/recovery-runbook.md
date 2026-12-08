@@ -4,6 +4,16 @@ Use this page to bring AeroBeat back after a production-halting issue or after a
 
 Facts are as of 2026-12-01 unless dated otherwise. Where a procedure is planned but not built, this page says so. The [Known gaps](#known-gaps) section lists what you cannot yet recover from the docs alone.
 
+## December 8: installed nightly readiness and operations alerts
+
+The API owner records three installed outcomes on December 7: current/NEXT daily metadata **and actual package** reads, one priority-zero generation package followed by normal idle worker termination, and one narrowly gated internal email with a matching SES Delivery receipt. The first natural scheduled run on December 8 completed with zero failures; all eight current/NEXT metadata/package checks passed. This is bounded catalog progress, not whole-catalog regeneration or proof of every recipe.
+
+Recover the existing once-nightly event at **07:30 UTC**, not a new timer or always-on Spark worker. It checks the release-calendar current and NEXT dates; archive fallback and merely queued work do not count as ready. Its existing bounds allow at most eight submit calls per release-calendar night and 128 inspected references per invocation. Missing/legacy availability is checked using the existing fresh provider path; explicit unavailable, private, NSFW and tombstoned content remain excluded. Unknown/network failure is not permission to generate. A dry run must not write cache/state/reservations/queue/notifications or launch a worker.
+
+Backend2 is the sole authorized API deployer after Coordinator approval. Use the exact installed paired service/worker recipe and the unchanged predeploy guard; do not replace them with canonical main or run a writing nightly as an email test. Internal alerts use only actual boolean `notify.opsNightly.email.enabled: true`, a fixed recipient and the existing provider/receipt path. Keep global email/SMS and unrelated queues unchanged. Both the API and private SES receipt receiver need the matching narrow patch. SES Delivery proves recipient-server acceptance, **not inbox placement**.
+
+Morning operations must independently confirm the existing invocation and advancing `lastCheckedAt`; a dead scheduler cannot report its own missed run. Use the [owning nightly runbook](https://github.com/AeroBeat-Workouts/aerobeat-vendor-aws/blob/main/ops/NIGHTLY-BACKFILL-RUNBOOK.md) for exact read-only checks, target identity, bounds and separately approved recovery actions. Historical source-only instructions in that runbook are superseded by its dated installed results, not permission to redeploy or repeat a paid test.
+
 ## Terms used on this page
 
 - **Game:** the static browser build of AeroBeat, served at <https://www.aerobeat-workouts.com>.
@@ -173,7 +183,9 @@ The old watchdog may still report low buffers or stale pending reviews. Its exit
 All workers, on AWS or on a Spark, take jobs from the same DynamoDB queue, `aerobeat-queue`. Each job has a lease. A crashed worker's job returns to the queue when its lease lapses.
 
 - **Athlete requests** are queued at priority 1 or higher. The API starts an AWS GPU worker when work is queued and none is running (`WORKER_MIN_QUEUED=1`). That worker stops itself after 10 idle minutes and has a 6-hour hard stop.
-- **Backfill** is queued at priority 0. AWS workers run with `MIN_PRIORITY=1`, so they never take backfill. Backfill runs only on the Sparks.
+- **Backfill** is queued at priority 0. The installed bounded nightly path now uses the compatible existing AWS worker at `MIN_PRIORITY=0`, preferring athlete priority-one work. It is no longer Spark-only. Match the actual worker/recipe closure in the [December 8 nightly section](#december-8-installed-nightly-readiness-and-operations-alerts); do not alter a running worker by assumption.
+
+The Spark commands below describe the **older manual path**, not an automatic recovery action or a substitute for the installed bounded nightly. Historical GPU windows and session IDs must be reconfirmed with current owners before use.
 
 ### Who grants Spark time
 
@@ -268,7 +280,7 @@ As of 2026-12-01, these are not documented or not built in the sources:
 - **The AWS worker AMI build is incomplete in source.** `provision-worker-host.sh` expects `ops/build-worker-ami.sh` to have copied the repos, but that script is not in the repo.
 - **Historical curation scheduling is obsolete.** Do not recover a watchdog/refill timer or recreate Curator/Reviewer sessions. December 3 final direction and pending-record preservation above supersede older schedules and session logs.
 - **Spark windows are arranged by hand.** The planned worker heartbeat item `aerobeat-workers`, which would let the API hold back AWS workers while Sparks are running, is not built. The API still uses `WORKER_MIN_QUEUED=1`.
-- **Backfill state is not recorded.** The backfill was on hold for the map-format audit, which returned "go after three fixes". The sources do not say whether nightly backfill has started.
+- **Whole-catalog completion is not established.** The installed nightly now records bounded progress and the first natural run passed December 8, but that is not completion of all catalog songs or all recipes. Read its current state/identity and actual packages before claiming readiness; do not restart the historical manual batch.
 - **Several READMEs are stale.** `aerobeat-bsgen-service/README.md` still says "Pre-AWS" and "46 cases" (the suite has 120 tests). `aerobeat-vendor-aws/README.md` still lists compute, the API front door and CloudFront under "Not yet".
 
 ## Sources

@@ -19,6 +19,12 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## Internal nightly operations email — December 8
+
+This is **not a public API endpoint**. Internal `createNotify().opsNightly({text})` uses a fixed operations recipient/subject and `ops-nightly` receipt tag; recipient, subject and tag overrides are rejected. Only actual boolean `notify.opsNightly.email.enabled: true`, through the existing admin settings route with a reason, enables this path. Default is off. Global email/SMS and copyright controls remain independent; enabling global delivery or draining historical mail is not part of nightly alerting.
+
+The path reuses existing provider/suppression checks and durable notification receipts. It is internal nonmarketing mail, without the ordinary marketing footer or postal-setting requirement. `opsNightly` returns `notificationId`; internal `emailDelivery(notificationId)` reads its receipt/events. Queued/provider-accepted is not Delivery, and Delivery is recipient-server acceptance rather than guaranteed inbox placement. The API owner records a December 7 installed fixed-recipient test with a matching private SES Delivery event. This dated evidence does not authorize another send or establish ordinary athlete email/SMS delivery. See [nightly recovery](../operations/recovery-runbook.md#december-8-installed-nightly-readiness-and-operations-alerts).
+
 ## Where it runs
 
 https://api.aerobeat-workouts.com (AWS us-east-1). The game at aerobeat-workouts.com

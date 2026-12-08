@@ -2,7 +2,12 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-07 15:41 ET
+## RESUME — updated 2026-12-08 15:40 ET
+
+- **December 8 active:** baseline `aa661cc`, tracked clean, original three untracked preserved. Worker `24656965-3e0e-4e9d-b267-1e408ccc2887` owns five release/menu pages; worker `7dfc1da9-88fa-410c-b997-4c2459bf74a3` owns the theme page. Parent documented installed nightly/current-NEXT package readiness and fixed-recipient narrow ops email in recovery/API; corrected stale Spark-only and unknown-nightly-state guidance. No product/source/deployment actions.
+- **Workers integrated 15:42 ET:** private014 current Dcor account/workout checks remain separate from prior daily/Aqua and physical/full-matrix acceptance; theme iteration4 source remains ahead of published iteration3 with corrected Petal native/art checks pending. Parent reviewed scope and source/deployed distinctions. All workers/jobs settled. Next: integrated strict build/diff, explicit-file commit/push, refresh existing nonvisual tracker keys (`docs-strict-build`, `docs-public-publication`), verify CI/Pages/public changed text, report material change. Preserve skipped 0.1.3/stable 0.1.2 versus actual private014 boundaries; no human art/Quest approval inferred. Next source cutoff December 8 15:40 ET. Recurring maintenance active.
+
+### December 7 completed checkpoint
 
 - **December 7 complete, publication verified 15:48 ET:** artifact `5c866bf` pushed; strict build exits 0; Publish Docs/Pages succeeded and actual public release page returns HTTP 200 with skipped-0.1.3 decision. Existing nonvisual tracker in owner session records `docs-strict-build` and `docs-public-publication` for that artifact (screenshots N/A; no product gameplay acceptance). All workers/jobs settled. Next daily cutoff December 7 15:40 ET; recurring maintenance stays active.
 - **December 7 implementation history:** baseline `aafd22d`, tracked clean, original three untracked files protected. Worker `24656965-3e0e-4e9d-b267-1e408ccc2887` refreshes five release/menu pages from private014 boot-fix/source-delivery notes and fresh public checks. Parent corrected stale automatic topic-branch and unreleased-0.1.0 recovery advice; added qualified December 7 Aero sky-only candidate/budget/art-residual notes. Other checked service/adapter/website/contracts/content/gameplay/API lanes had no new commits since December 6 15:40 ET. No product/source edits.
