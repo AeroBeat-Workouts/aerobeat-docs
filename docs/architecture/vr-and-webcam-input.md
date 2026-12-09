@@ -2,12 +2,23 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-As of 2026-12-01:
+## Current release and December 9 source boundaries
 
-- **Shipped (live game 0.0.158):** webcam play only. The live game contains no VR gameplay code.
-- **On `main` of `aerobeat-web-assembly`, not released:** VR gameplay with controllers and tracked hands, camera-free "Play in VR", and a VR menu that hands off to a song in one VR session. It runs on review pages and has been checked on an emulated Quest 3 and in Derrick's Quest 2 playtests.
-- **On the `menu-integration` branch, not merged:** the real game behind the new 3D menu, with mouse, touch, webcam wrists and VR as menu inputs.
-- **Planned:** see [Planned work](#planned-work).
+Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 is a separate review candidate, not stable. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
+
+### Webcam menu controls — source candidate
+
+The approved controller adds three tracked-webcam modes using the same shoulder-relative mapper: **Two-Hand Hold** (default, both pointers agree, 520 ms), **Point & Swipe** (either arm points, then a rapid downward movement on the target; holding never selects), and **One-Hand Hold** (either wrist, 780 ms). Mode changes, stale/lost wrists and exits reset pending gestures. Swipe uses actual measurement timestamps, not render ticks. The validated preference is device-local and belongs in Settings → Camera Menu Controls, not calibration.
+
+The owner records 187 focused source checks and an affected Vite build. Shared screen intake, thin host wiring and actual recorded-video acceptance remain separate; this is not a shipped control, detector-accuracy proof or physical comfort pass. Mouse, touch, VR, gameplay and calibration behavior must remain unchanged. See the [current webcam-menu plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-09-webcam-menu-pointer.md).
+
+### VR hit haptics — source correction, physical symptom unresolved
+
+Native Great judgements use `result: "hit", tier: "great"`; reading `result` as the grade sent the wrong strength. The correction requests strength **1.0 for Great**, **0.7 for other hits**, for the existing **60 ms**, using the resolved event's required physical hands. Misses, ignored and shadow events stay silent; the existing post-advance boundary and native deduplication prevent repeated pulses. No queue, rate limit or longer pulse is introduced.
+
+This establishes a source dispatch defect, not the complete cause of intermittent no-feel on Quest. Renderer actuator-promise handling and real left/right/repeated/chord hits, misses, reconnect and Pause/Resume still require their owning checks. Controlled WebXR actuator ports are not physical haptic acceptance. See the [haptics diagnosis and scope](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-09-vr-hit-haptics.md).
+
+The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 
 For the whole-product picture, read [Status (2026-11)](status-2026-11.md) and [Architecture overview](overview.md) first.
 

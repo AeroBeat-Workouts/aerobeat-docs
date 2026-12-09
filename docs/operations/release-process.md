@@ -1,6 +1,6 @@
 # Release Process
 
-This page explains publication, stable promotion and rollback. Facts checked **2026-12-08, 15:38 ET**, for the daily pass since December 7 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
+This page explains publication, stable promotion and rollback. Facts checked **2026-12-09, 15:38 ET**, for the daily pass since December 8 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
 
 ## Current release state
 
@@ -16,7 +16,7 @@ This page explains publication, stable promotion and rollback. Facts checked **2
 | Kept `/releases/0.1.0/` | HTTP 200; product 0.1.0, build `c6109d55abbdddc79458e08ffd8d31216f7b7ef4` |
 | [Integration directory](https://www.aerobeat-workouts.com/review/integration/) | HTTP 200; older `integration-B1XsFaTu.js` / owner-recorded `3f2cd84`. `version.json` returns 403 |
 | [Exact internal test entry](https://www.aerobeat-workouts.com/review/integration/integration.html) | HTTP 200; frozen build40 `integration-BFXara0H.js`, owner-bound assembly `faa0ffda`. Historical skipped 0.1.3 build; Quest failed, never promoted. Still served, not a current candidate |
-| [Private 0.1.4 Quest review](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) | HTTP 200; entry and directory alias load `integration-DcorRNvY.js`. `version.json` returns 403. Dedicated review staging only |
+| [Private 0.1.4 Quest review](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) | HTTP 200; entry and directory alias load `integration-CThp2GeM.js`. `version.json` returns 403. Dedicated review staging only |
 
 Root/latest/immutable 0.1.2 load `integration-BPSfkvfe.js`. The release metadata uses `product` for the game version; `version: 1` identifies the schema, not AeroBeat 1.0.
 
@@ -119,15 +119,15 @@ The integration owner's December 5 checkpoint identifies frozen **build40**, cle
 
 **0.1.3 was skipped, not left awaiting a gate.** Derrick's physical Quest check failed, and he explicitly skipped 0.1.3 on **December 5 at 22:53 ET**, superseding the earlier 18:35 decision (`4e96d57f`). Build40 was **never promoted**. Run57 guest-flat's 142/142 remains historical evidence; paid/IWER automated acceptance remains **unproven, not passing**. The final automated attempt failed a guest Issue-category check before those cases. Source: Coordinator confirmation, December 7 at 15:43 ET, correcting the stale Round5 checkpoint. Current human review is private 0.1.4, not another build40 promotion gate.
 
-**0.1.4 remains a staged private review, not a normal release.** [Its exact entry](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) and directory alias now serve `integration-DcorRNvY.js`; metadata returns 403. Source `aed0f43a`, acceptance record `8319f8ff`, repairs inconsistent paid/admin flags and keeps ready Workout responsive without bypassing actual Loading, authorization or native readiness. Candidate and exact installed seven-account matrices each passed 7/7 with 1,366 native assertions, genuine API identity, measured XR/controller input, advancing audio and Pause/Exit; owned fixtures were fully deleted. Publisher-matched bytes retain their honest precommit stamp `931146c3+`.
+**0.1.4 remains staged private review, not a normal release.** [Its exact entry](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) and directory alias now serve `integration-CThp2GeM.js`; metadata returns 403. The owner binds fingerprint `2639a001` / runtime `bd252368+` to installed selected-collection loading and native musical annotations. Returning VR Preview passed 93/93, Mirror/Speed 247/247 and bounded Flow → Boxing → Flow observation 51/51. The knee run's native 67/67 did **not** earn visual acceptance: Derrick rejected cues popping in rather than travelling down the lane.
 
-The preceding server-only daily/Aqua repair (`e69448cd`, installed record `931146c3`) passed 116/116 IWER checks with zero chart-conversion workers and a visible Aqua highway. Those checks and earlier boot-flash results remain bound to their prior artifacts, not recertification on the new Workout bytes. Only private 0.1.4 was republished; stable/latest/immutable/build40 stayed unchanged. Physical Quest recheck, goldens, other-world highway visibility, full-song/performance and broader retained acceptance remain open. See [Menu design](../architecture/menu-design.md#014-common-ui-kit-and-private-next-runtime).
+New webcam menu controls, near-hand webcam Flow composition and VR haptics repairs are source/built work, not this served artifact. Seekable proof-movie derivatives preserve the raw captures; they do not turn rejected behavior into a pass. Earlier seven-account, daily/Aqua and boot results stay tied to their earlier bytes. Knee re-recording, actual new webcam behavior, physical Quest, goldens, full-daily/other-world and performance acceptance remain open. Stable/latest/immutable/build40 stayed unchanged. See [Menu design](../architecture/menu-design.md#014-common-ui-kit-and-private-next-runtime).
 
 Safe Harbor product direction was adopted December 3. New company curation remains stopped and existing scheduled dailies keep serving. December 5's approved shared-kit/Home v2 design does not itself deliver discovery or change access: replacement discovery Home and Boxing-to-Pro remain a coupled rollout, not current shipped entitlements.
 
 ## Open dependencies
 
-Current candidate `integration-DcorRNvY.js` awaits Derrick's private 0.1.4 Quest recheck and the other acceptance gaps above. Skipped 0.1.3 has no pending promotion action; its physical Quest check failed and its paid/IWER automated coverage remains unproven. Full sibling snapshot follow-up `fhst` remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The previous release-ledger omission is resolved below.
+Current candidate `integration-CThp2GeM.js` awaits Derrick's private 0.1.4 Quest recheck and the other acceptance gaps above. Skipped 0.1.3 has no pending promotion action; its physical Quest check failed and its paid/IWER automated coverage remains unproven. Full sibling snapshot follow-up `fhst` remains outside the completed first tooling slice. Root security policy/authentication remain with the bsgen/API owner. The previous release-ledger omission is resolved below.
 
 ## Rollback
 
@@ -156,4 +156,4 @@ Canonical assembly is dirty and diverged; no sibling branch or worktree was chan
 - Menu-integration: `.plans/2026-12-02-round5-real-menu.md` (historical `4e96d57f`, superseded by Coordinator's December 7 15:43 ET confirmation of the December 5 skip), `.plans/2026-12-05-common-ui-kit-014.md` and the physical Quest checklist, earlier `.plans/2026-12-01-menu-integration.md` for staged/public history.
 - Current private P0 delivery: menu-integration `.plans/2026-12-07-workout-entitlements-p0.md` (`8319f8ff`) and `.plans/2026-12-07-daily-playlist-p0.md` (`931146c3`).
 - Assembly `origin/main`: release-process/tooling plans, release ledger; assembly `.plans/2026-12-03-safe-harbor-execution.md` for adopted direction and pending design.
-- GitHub release list/details and public HTML/version files checked December 8 at 15:38 ET.
+- GitHub release list/details and public HTML/version files checked December 9 at 15:38 ET.

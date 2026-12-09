@@ -2,7 +2,12 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-08 15:40 ET
+## RESUME — updated 2026-12-09 15:43 ET
+
+- **December 9 active:** baseline `96559b0`, tracked clean and original three untracked protected. Release/menu worker `24656965-3e0e-4e9d-b267-1e408ccc2887` owns five pages; theme worker `7dfc1da9-88fa-410c-b997-4c2459bf74a3` returned current I7 versus private material options with strict build 0. Parent replaced obsolete webcam-only live version header and documented source-only webcam modes/native haptics with physical limits; parent strict build 0. No product/source/deployment actions.
+- **Next:** collect release worker, review integrated changes, strict build, explicit eight-file commit/push, refresh existing nonvisual tracker rows and verify CI/Pages/public changed text. Report material changes to Coordinator. Next source cutoff December 9 15:40 ET. Recurring maintenance remains active; stable/private review/human acceptance remain distinct.
+
+### December 8 completed checkpoint
 
 - **December 8 complete, publication verified 15:48 ET:** artifact `a4be091` pushed; strict build 0, CI/Pages success, actual public recovery/theme pages HTTP 200 with current text. Existing nonvisual tracker keys `docs-strict-build` and `docs-public-publication` in owner session hold current artifact evidence (screenshots N/A; no gameplay proof). All workers/jobs settled; recurring goal/timer active. Next cutoff December 8 15:40 ET.
 - **December 8 implementation history:** baseline `aa661cc`, tracked clean, original three untracked preserved. Worker `24656965-3e0e-4e9d-b267-1e408ccc2887` owns five release/menu pages; worker `7dfc1da9-88fa-410c-b997-4c2459bf74a3` owns the theme page. Parent documented installed nightly/current-NEXT package readiness and fixed-recipient narrow ops email in recovery/API; corrected stale Spark-only and unknown-nightly-state guidance. No product/source/deployment actions.
