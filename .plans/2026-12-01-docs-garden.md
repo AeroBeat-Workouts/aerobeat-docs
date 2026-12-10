@@ -2,7 +2,13 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-10 08:50 ET
+## RESUME — updated 2026-12-10 15:38 ET
+
+- **Afternoon delta pass active:** baseline `a4e00cf`, tracked clean, original three untracked protected. Source window December 10 08:50–15:38 ET. Menu runtime advanced through the isolated two-credit SDK candidate for paired R15; Aero added held private green-depth prototypes and an approved lighter rail material. Same two workers own their previous five-page release/menu and one-page theme slices. Other checked assembly, generator/service/adapter, website, API/content/gameplay lanes have no new commits in this window. Parent integrates, strict-builds and verifies publication; no cleanup/product actions.
+- **Afternoon integrated result:** both bounded workers settled. Private review now serves approved R10 `CJokgF5b`, while R15's local transport gain does not pass startup/frame gates or change the served artifact. Shared Preview supplier intake stays held with its discovered missing-count defect and correction in progress. Aero lighter rail is served, but grass-depth v3 remains held/private and effects unbound. Seven changed files only; integrated strict build exit 0 in 2.16 seconds (`/tmp/docs-dec10-pm-integrated`), whitespace check clean. Other source lanes unchanged; original three untracked preserved.
+- **Next:** commit/push, refresh the same two nonvisual tracker rows for the afternoon docs artifact, verify CI/Pages and actual current public text. Then set next daily source cutoff to December 10 15:40 ET.
+
+### December 10 morning checkpoint
 
 - **December 10 docs pass advanced to morning on continuation:** baseline `ecbc025`, tracked clean and original three untracked protected. Worker `24656965-3e0e-4e9d-b267-1e408ccc2887` owns five menu/release pages (R10 private performance evidence); worker `7dfc1da9-88fa-410c-b997-4c2459bf74a3` owns theme ripple/host dependency update. Parent corrected obsolete 0.0.158/legacy-deployer table guidance in recovery; other checked assembly/backend/adapter/website lanes have no new source changes since previous cutoff. No cleanup or product actions.
 - **Integrated morning result:** both workers finished within ownership. Eight changed files report private R10 scripted Quest clocks (performance still failing), frozen public review versus newer source, accepted I8 material/front-join review versus partial unbound effects, and current recovery publishing guidance. Stable 0.1.2 and skipped 0.1.3 unchanged. Strict integrated MkDocs build exit 0 in 2.21 seconds (`/tmp/docs-dec10-integrated`); whitespace check clean. Beads remains unavailable: `bd ready --json` exit 1, shared schema v26/v66 mismatch and missing `is_blocked`; no migration attempted.
