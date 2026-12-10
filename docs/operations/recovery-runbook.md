@@ -31,7 +31,7 @@ Morning operations must independently confirm the existing invocation and advanc
 
 | Piece | Where it runs | Source repo | How it is deployed |
 | :--- | :--- | :--- | :--- |
-| Game (version 0.0.158) | S3 bucket `aerobeat-site-<account>` (private) behind CloudFront, comment `aerobeat-site` | `aerobeat-web-assembly` (build), `aerobeat-website` (hosting, legal pages) | `aerobeat-website/ops/deploy.sh` |
+| Game (kept semver releases; see current [release state](release-process.md#current-release-state)) | S3 bucket `aerobeat-site-<account>` (private) behind CloudFront, comment `aerobeat-site` | `aerobeat-web-assembly` (build), `aerobeat-website` (hosting, legal pages) | Approved semver publisher and immutable artifact; the root `ops/deploy.sh` example below is historical, not the normal release command |
 | Legal pages | Same bucket, `/legal/privacy/` and `/legal/terms/` | `aerobeat-website/legal/` | Same deploy, added on every run |
 | Review pages (staging) | Same bucket, `/review/` | `aerobeat-web-assembly/design/` | `design/publish-review.sh`; the menu integration build uses `design/publish-integration.sh` on the `menu-integration` branch |
 | API | AWS Lambda `aerobeat-api` (Node 22, arm64, 1 GB) behind HTTP API `aerobeat-api` and the custom domain `api.aerobeat-workouts.com`, us-east-1 | `aerobeat-vendor-aws` (AWS adapter), `aerobeat-bsgen-service` (product logic) | `aerobeat-vendor-aws/ops/deploy.sh` |

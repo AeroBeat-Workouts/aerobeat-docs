@@ -2,7 +2,11 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-10 06:59 ET
+## RESUME — updated 2026-12-10 08:50 ET
+
+- **December 10 docs pass advanced to morning on continuation:** baseline `ecbc025`, tracked clean and original three untracked protected. Worker `24656965-3e0e-4e9d-b267-1e408ccc2887` owns five menu/release pages (R10 private performance evidence); worker `7dfc1da9-88fa-410c-b997-4c2459bf74a3` owns theme ripple/host dependency update. Parent corrected obsolete 0.0.158/legacy-deployer table guidance in recovery; other checked assembly/backend/adapter/website lanes have no new source changes since previous cutoff. No cleanup or product actions.
+- **Integrated morning result:** both workers finished within ownership. Eight changed files report private R10 scripted Quest clocks (performance still failing), frozen public review versus newer source, accepted I8 material/front-join review versus partial unbound effects, and current recovery publishing guidance. Stable 0.1.2 and skipped 0.1.3 unchanged. Strict integrated MkDocs build exit 0 in 2.21 seconds (`/tmp/docs-dec10-integrated`); whitespace check clean. Beads remains unavailable: `bd ready --json` exit 1, shared schema v26/v66 mismatch and missing `is_blocked`; no migration attempted.
+- **Next:** explicit eight-file commit/push, refresh existing nonvisual build/public-text tracker and verify CI/Pages/current public text. Report material changes to Coordinator. Morning source cutoff December 10 08:50 ET; afternoon cycle can check only later changes, not repeat this pass. Stable/private source/human acceptance remain distinct.
 
 - **Cleanup stood down by Coordinator at 06:51 ET:** Chip now exclusively owns cleanup, protected-root reconciliation and any exact manifest for Derrick. This Lead performed no deletion and will not apply its review inventory. Coordinator instructed protection of whole top-level repos/worktrees touched within seven days, with only separately assessed nested stale output potentially eligible. The earlier guessed `aerobeat-menu-layouts` path was nonexistent and corrected to Chip immediately; actual active roots must come from their owners, not this inventory. All workers/jobs here are settled. Next owned action: scheduled daily documentation refresh at 15:36 ET, source cutoff December 9 15:40 ET; preserve the three original untracked files.
 

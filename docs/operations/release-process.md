@@ -1,6 +1,6 @@
 # Release Process
 
-This page explains publication, stable promotion and rollback. Facts checked **2026-12-09, 15:38 ET**, for the daily pass since December 8 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
+This page explains publication, stable promotion and rollback. Facts checked **2026-12-10, 08:49 ET**, for the early daily pass since December 9 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
 
 ## Current release state
 
@@ -121,7 +121,7 @@ The integration owner's December 5 checkpoint identifies frozen **build40**, cle
 
 **0.1.4 remains staged private review, not a normal release.** [Its exact entry](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) and directory alias now serve `integration-CThp2GeM.js`; metadata returns 403. The owner binds fingerprint `2639a001` / runtime `bd252368+` to installed selected-collection loading and native musical annotations. Returning VR Preview passed 93/93, Mirror/Speed 247/247 and bounded Flow → Boxing → Flow observation 51/51. The knee run's native 67/67 did **not** earn visual acceptance: Derrick rejected cues popping in rather than travelling down the lane.
 
-New webcam menu controls, near-hand webcam Flow composition and VR haptics repairs are source/built work, not this served artifact. Seekable proof-movie derivatives preserve the raw captures; they do not turn rejected behavior into a pass. Earlier seven-account, daily/Aqua and boot results stay tied to their earlier bytes. Knee re-recording, actual new webcam behavior, physical Quest, goldens, full-daily/other-world and performance acceptance remain open. Stable/latest/immutable/build40 stayed unchanged. See [Menu design](../architecture/menu-design.md#014-common-ui-kit-and-private-next-runtime).
+**Newer R10 is locally built and measured on real headsets, not published to this review.** Source `80372e57` builds `integration-CJokgF5b.js`; checkpoint `82ddcd45` records Quest 2/3 press-to-countdown **3.142 / 2.540 seconds**. Only Quest 3 passes that under-three-second case; both still fail the 50 ms frame limit. Action-consumption timings **2.598 / 1.984 seconds** exclude the normal held-selection gesture and must not be mislabeled press latency. Actual native clocks use scripted input, not human-controller, audible/pixel or public acceptance. The final decode now completes in Preview; complete family delivery, activation and shader/link work remain. SDK-only then renderer-only supplier intake will each be measured on both Quests with unchanged gates. Earlier account/daily/Aqua/boot and frozen-review visual results remain build-bound. Knee repair, broader gameplay/goldens and performance acceptance stay open. Stable/latest/immutable/build40 stayed unchanged. See [Menu design](../architecture/menu-design.md#014-common-ui-kit-and-private-next-runtime).
 
 Safe Harbor product direction was adopted December 3. New company curation remains stopped and existing scheduled dailies keep serving. December 5's approved shared-kit/Home v2 design does not itself deliver discovery or change access: replacement discovery Home and Boxing-to-Pro remain a coupled rollout, not current shipped entitlements.
 
@@ -156,4 +156,4 @@ Canonical assembly is dirty and diverged; no sibling branch or worktree was chan
 - Menu-integration: `.plans/2026-12-02-round5-real-menu.md` (historical `4e96d57f`, superseded by Coordinator's December 7 15:43 ET confirmation of the December 5 skip), `.plans/2026-12-05-common-ui-kit-014.md` and the physical Quest checklist, earlier `.plans/2026-12-01-menu-integration.md` for staged/public history.
 - Current private P0 delivery: menu-integration `.plans/2026-12-07-workout-entitlements-p0.md` (`8319f8ff`) and `.plans/2026-12-07-daily-playlist-p0.md` (`931146c3`).
 - Assembly `origin/main`: release-process/tooling plans, release ledger; assembly `.plans/2026-12-03-safe-harbor-execution.md` for adopted direction and pending design.
-- GitHub release list/details and public HTML/version files checked December 9 at 15:38 ET.
+- GitHub release list/details and public HTML/version files checked December 10 at 08:49 ET.
