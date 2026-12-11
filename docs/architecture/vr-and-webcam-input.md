@@ -2,9 +2,17 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-## Current release and December 9 source boundaries
+## Current release and December 11 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 is a separate review candidate, not stable. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
+
+### Calibration — approved browser-local policy, integration in progress
+
+The December 11 policy keeps genuine measured calibration **in this browser only**, separately for webcam and VR. It is not loaded from or saved to an account. A valid local profile should skip measurement after entry; Settings or in-game Recalibrate clears only the current mode, preserves the other and opens calibration with Back. Switching webcam/VR requires a page refresh, not an in-app mode swap. Historical remote metrics are ignored; this change does not authorize deleting old server data.
+
+A completed genuine measurement must survive lowered arms, an aborted rehold and brief tracking loss. Explicit remeasurement belongs on the calibration screen: VR uses both controllers with trigger or grip during the one-second T-pose, and Continue remains explicit. Retaining measured dimensions is not permission to invent fresh tracking, controller identity or live readiness.
+
+Native source `4dcd5966` preserves committed geometry/status, with focused source regressions passing. Browser-store source `82f4ae2c` removes account adapters and adds current-mode clearing. Caller wiring, saved-profile skip, webcam measurement permission and actual new-build interaction still need their combined checks. Earlier RC4 human/menu results belong to that earlier build, not this policy's full acceptance. See the [current shared-screen/calibration plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md).
 
 ### Webcam menu controls — source candidate
 
@@ -78,7 +86,7 @@ The athlete holds a T-pose. `aerobeat-web-input` checks, on measured frames only
 - Each shoulder–elbow–wrist angle is at least 130°.
 - Knee-strike Boxing also needs both knees visible in the same frames.
 
-The pose must be held for **2000 ms**; the samples are averaged. Calibration is not saved: the athlete T-poses every session.
+In the original unsaved webcam flow, the pose is held for **2000 ms** and samples are averaged; the athlete measures again each session. That historical behavior is not the December 11 browser-local policy described above. Its saved-profile and remeasurement behavior still needs combined affected-build validation.
 
 ### Grid mapping
 

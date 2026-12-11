@@ -2,7 +2,13 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
 
-## RESUME — updated 2026-12-10 15:38 ET
+## RESUME — updated 2026-12-11 15:40 ET
+
+- **December 11 daily pass active:** baseline `7f689e2`, tracked clean and original three untracked protected. Window since December 10 15:40 ET. Same two workers own release/menu five pages and theme page. Parent owns input/calibration documentation: approved browser-local per-mode policy, stable completed measurements and pending caller/webcam integration. Runtime source `4dcd5966`, UI `a8682cc`, Gameplay `44bcfcd` and private theme V4 `f7bbe3d` are the material source deltas. Other checked assembly/service/generator/adapter/website/API/content/renderer/Aqua lanes have no new commits.
+- **Integrated result:** both bounded workers settled; eight changed files. Private RC1 is served for UI feedback but fails first-song audio validation; RC2 is rejected and RC4's partial human results are not full playback acceptance. Browser-local calibration policy/native retention and pending caller/webcam integration are explicit. Private V4 twelve-direction theme preview remains separate from public rail/I8 and common-cap/device/game adoption. Integrated strict build exit 0 in 2.25 seconds (`/tmp/docs-dec11-integrated`), whitespace clean. Beads read still fails on shared v26/v66 `is_blocked` schema mismatch; no migration. No product/cleanup/device actions.
+- **Next:** explicit eight-file commit/push, refresh existing nonvisual tracker and verify CI/Pages/current public text. Next source cutoff December 11 15:40 ET.
+
+### December 10 afternoon checkpoint
 
 - **Afternoon delta pass active:** baseline `a4e00cf`, tracked clean, original three untracked protected. Source window December 10 08:50–15:38 ET. Menu runtime advanced through the isolated two-credit SDK candidate for paired R15; Aero added held private green-depth prototypes and an approved lighter rail material. Same two workers own their previous five-page release/menu and one-page theme slices. Other checked assembly, generator/service/adapter, website, API/content/gameplay lanes have no new commits in this window. Parent integrates, strict-builds and verifies publication; no cleanup/product actions.
 - **Afternoon integrated result:** both bounded workers settled. Private review now serves approved R10 `CJokgF5b`, while R15's local transport gain does not pass startup/frame gates or change the served artifact. Shared Preview supplier intake stays held with its discovered missing-count defect and correction in progress. Aero lighter rail is served, but grass-depth v3 remains held/private and effects unbound. Seven changed files only; integrated strict build exit 0 in 2.16 seconds (`/tmp/docs-dec10-pm-integrated`), whitespace check clean. Other source lanes unchanged; original three untracked preserved.
