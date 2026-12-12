@@ -4,6 +4,16 @@ Use this page to bring AeroBeat back after a production-halting issue or after a
 
 Facts are as of 2026-12-01 unless dated otherwise. Where a procedure is planned but not built, this page says so. The [Known gaps](#known-gaps) section lists what you cannot yet recover from the docs alone.
 
+## December 12: recover review automation separately from releases
+
+The automatic latest pipeline owns only `/review/latest-game/` and `/review/latest-ui/`. Game review combines `menu-integration` with current UI `main` in a throwaway build; its UI pin can differ from Root's committed supplier pin. UI review combines `menu-layouts` with UI `main`. Neither page is a stable release. Read each entry's `latest.json` and bottom-left build/test label before attributing a failure or screenshot.
+
+The owner records both user services, `aerobeat-latest-deploy` and `aerobeat-latest-test`, active after the December 11 deferred update window. On recovery, inspect their current status and logs under `~/.cache/aerobeat-latest/` before restarting anything. The deploy loop checks heads every minute, retains the previous good page on build failure and publishes only its own prefixes. Test-state changes are batched to the owning Leads; a new publication or pending label is not a passing test.
+
+Coordinate the existing shared Spark browser slot before a test. The pipeline's `pause-until` and `hold-deploys-until` files separately pause tests and page changes for another owner's capture. Historical allocations do not establish a current hardware claim. Follow the [owning latest-pipeline plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/latest-pipeline/.plans/2026-12-11-latest-pipeline.md), not a new watcher or replacement publisher.
+
+The December 11 approved lane-only API rollout uses 2048 MiB and preset 1.2.3; the table's older 1 GB value is historical. Recover the currently approved service/worker tuple with Backend2, not canonical main or a held knee/SDK candidate. The current paired rollout uses revision-checked code-only updates and retained rollback bytes; do not run the broad historical `ops/deploy.sh` example below over it. BeatSaver source audio now comes directly from its provider; see the [dated source-audio contract](../architecture/generated-chart-service-api.md#december-12-update-source-audio-and-bounded-cache-readiness).
+
 ## December 8: installed nightly readiness and operations alerts
 
 The API owner records three installed outcomes on December 7: current/NEXT daily metadata **and actual package** reads, one priority-zero generation package followed by normal idle worker termination, and one narrowly gated internal email with a matching SES Delivery receipt. The first natural scheduled run on December 8 completed with zero failures; all eight current/NEXT metadata/package checks passed. This is bounded catalog progress, not whole-catalog regeneration or proof of every recipe.

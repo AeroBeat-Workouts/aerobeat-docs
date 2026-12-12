@@ -1,6 +1,6 @@
 # Release Process
 
-This page explains publication, stable promotion and rollback. Facts checked **2026-12-11, 15:38 ET**, for the daily pass since December 10 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
+This page explains publication, stable promotion and rollback. Facts checked **2026-12-12, 15:40 ET**, for the daily pass since December 11 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.
 
 ## Current release state
 
@@ -16,6 +16,8 @@ This page explains publication, stable promotion and rollback. Facts checked **2
 | Kept `/releases/0.1.0/` | HTTP 200; product 0.1.0, build `c6109d55abbdddc79458e08ffd8d31216f7b7ef4` |
 | [Integration directory](https://www.aerobeat-workouts.com/review/integration/) | HTTP 200; older `integration-B1XsFaTu.js` / owner-recorded `3f2cd84`. `version.json` returns 403 |
 | [Exact internal test entry](https://www.aerobeat-workouts.com/review/integration/integration.html) | HTTP 200; frozen build40 `integration-BFXara0H.js`, owner-bound assembly `faa0ffda`. Historical skipped 0.1.3 build; Quest failed, never promoted. Still served, not a current candidate |
+| [Latest game development review](https://www.aerobeat-workouts.com/review/latest-game/integration.html) | Moving Root + UI build; public metadata/results: `bc38c388` / `bb55036`, 68 passed / 3 failed. Not `/review/latest/` and not a release |
+| [Latest UI mock review](https://www.aerobeat-workouts.com/review/latest-ui/) | Moving menu-layouts + UI build; `7e523058` / `bb55036`, 206 passed / 12 failed. Not real-game acceptance |
 | [Private 0.1.4 Quest review](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) | HTTP 200; entry and directory alias load `integration-BXyB3ftc.js`. `version.json` returns 403. Dedicated review staging only |
 
 Root/latest/immutable 0.1.2 load `integration-BPSfkvfe.js`. The release metadata uses `product` for the game version; `version: 1` identifies the schema, not AeroBeat 1.0.
@@ -119,9 +121,11 @@ The integration owner's December 5 checkpoint identifies frozen **build40**, cle
 
 **0.1.3 was skipped, not left awaiting a gate.** Derrick's physical Quest check failed, and he explicitly skipped 0.1.3 on **December 5 at 22:53 ET**, superseding the earlier 18:35 decision (`4e96d57f`). Build40 was **never promoted**. Run57 guest-flat's 142/142 remains historical evidence; paid/IWER automated acceptance remains **unproven, not passing**. The final automated attempt failed a guest Issue-category check before those cases. Source: Coordinator confirmation, December 7 at 15:43 ET, correcting the stale Round5 checkpoint. Current human review is private 0.1.4, not another build40 promotion gate.
 
-**0.1.4 remains private review, not a normal release.** [Its exact entry](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) and directory alias now serve RC1 `integration-BXyB3ftc.js`; metadata returns 403. RC1 was published for UI feedback only and cannot start today's first Daily Flow song: client PCM validation fails before playback. The other three songs were not attempted. Later separately staged RC2 was rejected; do not promote it.
+**0.1.4 remains private review, not a normal release.** [Its exact entry](https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html) and directory alias now serve RC1 `integration-BXyB3ftc.js`; metadata returns 403. RC1 was published for UI feedback only. Its recorded December 11 check failed the first Daily Flow song, Primo Victoria, at client PCM validation before playback; the other three songs were not attempted. Later separately staged RC2 was rejected; do not promote it.
 
-Newer local diagnostics reach first-song completion, but second-song generation and fresh byte-proof gaps remain; RC4 has a relayed human Quest single-click/calibration pass, not natural full-Daily or golden acceptance. Latest browser-local calibration retention, UI eligibility/readability and gameplay height/obstacle/tier source repairs need a consolidated build and genuine affected-flow checks. R16 was dropped; earlier R10/R15 timings do not certify these newer artifacts. Natural all-four plus the cached regression, latest controller/webcam behavior, feedback and performance remain open. Stable/latest/immutable/build40 stayed unchanged. See [Menu design](../architecture/menu-design.md#014-common-ui-kit-and-private-next-runtime).
+**Newer pipelines are separate review surfaces.** Latest-game includes real-data Home and browser-local per-mode calibration, but its E2E remains failing. Latest-ui is the mock, not the game; the separately frozen Home WIP is not automatically advanced with it. Local original-provider Preview Play/Stop and partial guest Flow/Easy Pause/Resume/Exit have real movies and fresh reviews. They do not establish physical audibility, natural playlist completion, Boxing or VR. The paid natural-playlist capture was interrupted and its actor deleted; a stop wrapper's success flag is not a playback pass.
+
+Natural all-four plus the cached regression, cold preparation, current controller/webcam behavior, high-energy performance and final visual acceptance remain open. The coherent knee supplier cohort is held for atomic intake and new webcam/VR movies; earlier rejected knee visuals remain unaccepted. Newly reported early completion, grey song options and Quest layout/input problems are active follow-ups, not inferred repairs. R16 was dropped; earlier R10/R15 timings do not certify newer artifacts. Stable/latest/immutable/build40 stayed unchanged. See [Menu design](../architecture/menu-design.md#014-common-ui-kit-and-private-next-runtime).
 
 Safe Harbor product direction was adopted December 3. New company curation remains stopped and existing scheduled dailies keep serving. December 5's approved shared-kit/Home v2 design does not itself deliver discovery or change access: replacement discovery Home and Boxing-to-Pro remain a coupled rollout, not current shipped entitlements.
 
@@ -156,4 +160,5 @@ Canonical assembly is dirty and diverged; no sibling branch or worktree was chan
 - Menu-integration: `.plans/2026-12-02-round5-real-menu.md` (historical `4e96d57f`, superseded by Coordinator's December 7 15:43 ET confirmation of the December 5 skip), `.plans/2026-12-05-common-ui-kit-014.md` and the physical Quest checklist, earlier `.plans/2026-12-01-menu-integration.md` for staged/public history.
 - Current private P0 delivery: menu-integration `.plans/2026-12-07-workout-entitlements-p0.md` (`8319f8ff`) and `.plans/2026-12-07-daily-playlist-p0.md` (`931146c3`).
 - Assembly `origin/main`: release-process/tooling plans, release ledger; assembly `.plans/2026-12-03-safe-harbor-execution.md` for adopted direction and pending design.
-- GitHub release list/details and public HTML/version files checked December 11 at 15:38 ET.
+- Menu-integration `.plans/2026-12-11-shared-screens-release-candidate.md` (`bc38c388`), menu-layouts `.plans/2026-12-11-home-preview-revision.md` (`7e523058`) and UI shared-screen plan (`bb55036`): current partial evidence, failures and held follow-ups.
+- GitHub release list/details and public HTML/version files checked December 12 at 15:40 ET.

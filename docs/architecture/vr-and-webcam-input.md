@@ -2,7 +2,7 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-## Current release and December 11 source boundaries
+## Current release and December 12 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 is a separate review candidate, not stable. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -12,7 +12,9 @@ The December 11 policy keeps genuine measured calibration **in this browser only
 
 A completed genuine measurement must survive lowered arms, an aborted rehold and brief tracking loss. Explicit remeasurement belongs on the calibration screen: VR uses both controllers with trigger or grip during the one-second T-pose, and Continue remains explicit. Retaining measured dimensions is not permission to invent fresh tracking, controller identity or live readiness.
 
-Native source `4dcd5966` preserves committed geometry/status, with focused source regressions passing. Browser-store source `82f4ae2c` removes account adapters and adds current-mode clearing. Caller wiring, saved-profile skip, webcam measurement permission and actual new-build interaction still need their combined checks. Earlier RC4 human/menu results belong to that earlier build, not this policy's full acceptance. See the [current shared-screen/calibration plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md).
+Native source `4dcd5966` preserves committed geometry/status. Input source `862f506` adds `setCalibrationCaptureEnabled(false)`: it blocks new initial, recovery and healthy T-pose measurements, but preserves saved restoration, live tracking and the measured checklist used for T-pose-to-Pause. Permission changes clear unfinished accumulation, so re-enabling requires a full real hold. Browser-store source `82f4ae2c` removes account adapters and adds current-mode clearing.
+
+The affected assembly `190ff7b6` / UI `a8682cc` / Input `862f506` build compiled and a genuine emulated XR run reached measured calibration, exact native Continue and Home. Committed geometry survived with honest live flags, but the suite **failed overall (16 of 17 checks passed)**: its requested 60 ms stimulus lasted 303.6 ms, outside the unchanged 40–80 ms guard. Saved-profile skip, Recalibrate/Back, lowered-arm/held-transfer behavior, webcam and physical coverage remain unproved. Earlier RC4 human/menu results belong to that earlier build, not this policy's full acceptance. See the [current shared-screen/calibration plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md).
 
 ### Webcam menu controls — source candidate
 

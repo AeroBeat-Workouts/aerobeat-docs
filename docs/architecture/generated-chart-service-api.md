@@ -19,6 +19,16 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 12 update — source audio and bounded cache readiness
+
+The December 11 installed BeatSaver source-audio path returns derived charts with a manifest naming the verified Published version, download URL, archive SHA-256 and original audio entry/hash. The browser downloads the source ZIP directly from BeatSaver, verifies it and applies the recorded lead/gain once before native export. A Published version hash is not an archive or audio SHA-256. Both BeatSaver `/audio` forms return `422 audio_unavailable`; they do not sign historical stored audio. This supersedes the December 10 server-final-audio experiment, not Upload, My Music or YouTube behavior.
+
+Legacy chart recovery uses the immutable raw manifest's original edits and analysis, not the final-audio manifest's zero edits. Existing raw/native/chart identities remain unchanged; changed delivery bytes receive a new content hash. Native export binds the actual browser-rendered audio hash. Historical stored media has not been deleted, and this contract grants no cleanup or bulk-backfill authority.
+
+The owner records installed ordinary and paid-selected API/package checks. Later lane-only preset **1.2.3** is live, but proposed 1.2.4/knee annotations v5 and the SDK camera-chain correction remain separate held intakes. The saved December 11 four-song playlist is warm for Flow/OFF and Flow/90°, with twenty validated native difficulties in each recipe. Those are distinct cache keys/bundle hashes even when package IDs share a family. Cache readiness is not natural four-song playback or cold-generation acceptance; a later human cold-song failure remains under diagnosis. Do not substitute another day's Daily playlist.
+
+The camera-chain correction filters impossible same-hand chains **after** camera hand remapping. Its packaged SDK checks pass, but Root intake and actual Webcam/Auto playback remain pending. Optional backend raw-chain filtering did not change the seventy recovered source charts and is not required for that client fix. See the service owner's source-audio rollout and paired-recordings plans; the rest of this page retains individually dated contracts.
+
 ## Internal nightly operations email — December 8
 
 This is **not a public API endpoint**. Internal `createNotify().opsNightly({text})` uses a fixed operations recipient/subject and `ops-nightly` receipt tag; recipient, subject and tag overrides are rejected. Only actual boolean `notify.opsNightly.email.enabled: true`, through the existing admin settings route with a reason, enables this path. Default is off. Global email/SMS and copyright controls remain independent; enabling global delivery or draining historical mail is not part of nightly alerting.
