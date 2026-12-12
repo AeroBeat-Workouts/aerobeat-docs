@@ -2836,15 +2836,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-11-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-12-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 11 source boundaries
+        Current release and December 12 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 11 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 12 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3526,15 +3526,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-11-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-12-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 11 source boundaries
+        Current release and December 12 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 11 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 12 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3917,12 +3917,13 @@
 
 <h1 id="vr-and-webcam-input">VR and Webcam Input<a class="headerlink" href="#vr-and-webcam-input" title="Permanent link">&para;</a></h1>
 <p>AeroBeat has two ways to play: a <strong>webcam</strong> in front of the athlete, or a <strong>VR headset</strong> in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.</p>
-<h2 id="current-release-and-december-11-source-boundaries">Current release and December 11 source boundaries<a class="headerlink" href="#current-release-and-december-11-source-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="current-release-and-december-12-source-boundaries">Current release and December 12 source boundaries<a class="headerlink" href="#current-release-and-december-12-source-boundaries" title="Permanent link">&para;</a></h2>
 <p>Stable <strong>0.1.2</strong> includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 is a separate review candidate, not stable. Read <a href="../../operations/release-process/#current-release-state">release state</a> for exact artifacts and current acceptance limits.</p>
 <h3 id="calibration-approved-browser-local-policy-integration-in-progress">Calibration — approved browser-local policy, integration in progress<a class="headerlink" href="#calibration-approved-browser-local-policy-integration-in-progress" title="Permanent link">&para;</a></h3>
 <p>The December 11 policy keeps genuine measured calibration <strong>in this browser only</strong>, separately for webcam and VR. It is not loaded from or saved to an account. A valid local profile should skip measurement after entry; Settings or in-game Recalibrate clears only the current mode, preserves the other and opens calibration with Back. Switching webcam/VR requires a page refresh, not an in-app mode swap. Historical remote metrics are ignored; this change does not authorize deleting old server data.</p>
 <p>A completed genuine measurement must survive lowered arms, an aborted rehold and brief tracking loss. Explicit remeasurement belongs on the calibration screen: VR uses both controllers with trigger or grip during the one-second T-pose, and Continue remains explicit. Retaining measured dimensions is not permission to invent fresh tracking, controller identity or live readiness.</p>
-<p>Native source <code>4dcd5966</code> preserves committed geometry/status, with focused source regressions passing. Browser-store source <code>82f4ae2c</code> removes account adapters and adds current-mode clearing. Caller wiring, saved-profile skip, webcam measurement permission and actual new-build interaction still need their combined checks. Earlier RC4 human/menu results belong to that earlier build, not this policy's full acceptance. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md">current shared-screen/calibration plan</a>.</p>
+<p>Native source <code>4dcd5966</code> preserves committed geometry/status. Input source <code>862f506</code> adds <code>setCalibrationCaptureEnabled(false)</code>: it blocks new initial, recovery and healthy T-pose measurements, but preserves saved restoration, live tracking and the measured checklist used for T-pose-to-Pause. Permission changes clear unfinished accumulation, so re-enabling requires a full real hold. Browser-store source <code>82f4ae2c</code> removes account adapters and adds current-mode clearing.</p>
+<p>The affected assembly <code>190ff7b6</code> / UI <code>a8682cc</code> / Input <code>862f506</code> build compiled and a genuine emulated XR run reached measured calibration, exact native Continue and Home. Committed geometry survived with honest live flags, but the suite <strong>failed overall (16 of 17 checks passed)</strong>: its requested 60 ms stimulus lasted 303.6 ms, outside the unchanged 40–80 ms guard. Saved-profile skip, Recalibrate/Back, lowered-arm/held-transfer behavior, webcam and physical coverage remain unproved. Earlier RC4 human/menu results belong to that earlier build, not this policy's full acceptance. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md">current shared-screen/calibration plan</a>.</p>
 <h3 id="webcam-menu-controls-source-candidate">Webcam menu controls — source candidate<a class="headerlink" href="#webcam-menu-controls-source-candidate" title="Permanent link">&para;</a></h3>
 <p>The approved controller adds three tracked-webcam modes using the same shoulder-relative mapper: <strong>Two-Hand Hold</strong> (default, both pointers agree, 520 ms), <strong>Point &amp; Swipe</strong> (either arm points, then a rapid downward movement on the target; holding never selects), and <strong>One-Hand Hold</strong> (either wrist, 780 ms). Mode changes, stale/lost wrists and exits reset pending gestures. Swipe uses actual measurement timestamps, not render ticks. The validated preference is device-local and belongs in Settings → Camera Menu Controls, not calibration.</p>
 <p>The owner records 187 focused source checks and an affected Vite build. Shared screen intake, thin host wiring and actual recorded-video acceptance remain separate; this is not a shipped control, detector-accuracy proof or physical comfort pass. Mouse, touch, VR, gameplay and calibration behavior must remain unchanged. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-09-webcam-menu-pointer.md">current webcam-menu plan</a>.</p>
@@ -4305,7 +4306,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 20:47:25 UTC">December 11, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 20:56:29 UTC">December 12, 2026</span>
   </span>
 
     
