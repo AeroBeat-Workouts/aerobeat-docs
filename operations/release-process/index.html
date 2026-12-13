@@ -3552,7 +3552,7 @@
 
 
 <h1 id="release-process">Release Process<a class="headerlink" href="#release-process" title="Permanent link">&para;</a></h1>
-<p>This page explains publication, stable promotion and rollback. Facts checked <strong>2026-12-12, 15:40 ET</strong>, for the daily pass since December 11 at 15:40 ET. Public HTTP/version and GitHub checks are fresh. Browser results are attributed to the owning Leads, not rerun by the docs gardener.</p>
+<p>This page explains publication, stable promotion and rollback. Development evidence was refreshed <strong>December 13, 2026</strong>, since December 12 at 3:40 PM ET. The release table retains the <strong>December 12, 3:40 PM ET</strong> public HTTP/version and GitHub observations; these were not rerun. Browser results are attributed to the owning Leads, not rerun by the docs gardener.</p>
 <h2 id="current-release-state">Current release state<a class="headerlink" href="#current-release-state" title="Permanent link">&para;</a></h2>
 <p><strong>0.1.2 is published and stable. 0.1.3 was skipped after a failed physical Quest check; build40 was never promoted. Private 0.1.4 is the current review candidate.</strong> Stable acceptance of 0.1.2 includes Derrick's explicit load-only exception, detailed below; do not describe every native gate as passing.</p>
 <table>
@@ -3597,11 +3597,11 @@
 </tr>
 <tr>
 <td style="text-align: left;"><a href="https://www.aerobeat-workouts.com/review/latest-game/integration.html">Latest game development review</a></td>
-<td style="text-align: left;">Moving Root + UI build; public metadata/results: <code>bc38c388</code> / <code>bb55036</code>, 68 passed / 3 failed. Not <code>/review/latest/</code> and not a release</td>
+<td style="text-align: left;">Moving Root + UI build; Lead467 records December 13 run <code>142021-game</code>, <code>cb6bb9d5</code> / <code>2576c0f9</code>, 287 reported checks / 0 failures. Not <code>/review/latest/</code> and not a release</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="https://www.aerobeat-workouts.com/review/latest-ui/">Latest UI mock review</a></td>
-<td style="text-align: left;">Moving menu-layouts + UI build; <code>7e523058</code> / <code>bb55036</code>, 206 passed / 12 failed. Not real-game acceptance</td>
+<td style="text-align: left;">Moving menu-layouts + UI mock; owner records focused December 13 public XR run <code>558e33db</code> / <code>9cd56d50</code>, 78/0. Not a full-suite or real-game acceptance result</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html">Private 0.1.4 Quest review</a></td>
@@ -3710,7 +3710,7 @@
 <p><strong>Run52 passed 142/142 installed flat-guest checks</strong>, zero page errors, using genuine recorded input and unchanged build40. It covered natural Between, once-only next-song advance, Pause/Resume, stopped Results and Home return in the same world. The owner viewed the actual Between/Results screenshots; physical-camera, physical Quest and pixel-fidelity acceptance are not implied. Earlier paid128 and IWER results remain historical build-bound evidence, not fresh full build40 acceptance.</p>
 <p><strong>0.1.3 was skipped, not left awaiting a gate.</strong> Derrick's physical Quest check failed, and he explicitly skipped 0.1.3 on <strong>December 5 at 22:53 ET</strong>, superseding the earlier 18:35 decision (<code>4e96d57f</code>). Build40 was <strong>never promoted</strong>. Run57 guest-flat's 142/142 remains historical evidence; paid/IWER automated acceptance remains <strong>unproven, not passing</strong>. The final automated attempt failed a guest Issue-category check before those cases. Source: Coordinator confirmation, December 7 at 15:43 ET, correcting the stale Round5 checkpoint. Current human review is private 0.1.4, not another build40 promotion gate.</p>
 <p><strong>0.1.4 remains private review, not a normal release.</strong> <a href="https://www.aerobeat-workouts.com/review/release/0.1.4/integration.html">Its exact entry</a> and directory alias now serve RC1 <code>integration-BXyB3ftc.js</code>; metadata returns 403. RC1 was published for UI feedback only. Its recorded December 11 check failed the first Daily Flow song, Primo Victoria, at client PCM validation before playback; the other three songs were not attempted. Later separately staged RC2 was rejected; do not promote it.</p>
-<p><strong>Newer pipelines are separate review surfaces.</strong> Latest-game includes real-data Home and browser-local per-mode calibration, but its E2E remains failing. Latest-ui is the mock, not the game; the separately frozen Home WIP is not automatically advanced with it. Local original-provider Preview Play/Stop and partial guest Flow/Easy Pause/Resume/Exit have real movies and fresh reviews. They do not establish physical audibility, natural playlist completion, Boxing or VR. The paid natural-playlist capture was interrupted and its actor deleted; a stop wrapper's success flag is not a playback pass.</p>
+<p><strong>Newer pipelines are separate review surfaces.</strong> Lead467 records December 13 Latest <code>142021-game</code> at 287 reported checks / 0 failures, game <code>cb6bb9d5</code> + UI <code>2576c0f9</code>, before driver correction <code>2c131647</code>. Shared Preview, Pause and Results drivers have advanced beyond the earlier failures. The mock owner separately records focused public emulated Quest 3 coverage at 78/0 on mock <code>558e33db</code> / UI <code>9cd56d50</code>; this is not game acceptance or the whole latest-ui suite. The separately frozen Home WIP is not automatically advanced. Private HUD A/B captures and reviewer preference for B are not Derrick's layout approval; revised populated webcam/VR captures, moving-note clearance and Pause dwell review remain outstanding. These scopes do not establish physical audibility, natural playlist completion or physical Quest acceptance. Corrected local Flow90 packages reached the third song, not the fourth or a live-package pass. The interrupted paid natural-playlist capture remains unpassed.</p>
 <p>Natural all-four plus the cached regression, cold preparation, current controller/webcam behavior, high-energy performance and final visual acceptance remain open. The coherent knee supplier cohort is held for atomic intake and new webcam/VR movies; earlier rejected knee visuals remain unaccepted. Newly reported early completion, grey song options and Quest layout/input problems are active follow-ups, not inferred repairs. R16 was dropped; earlier R10/R15 timings do not certify newer artifacts. Stable/latest/immutable/build40 stayed unchanged. See <a href="../../architecture/menu-design/#014-common-ui-kit-and-private-next-runtime">Menu design</a>.</p>
 <p>Safe Harbor product direction was adopted December 3. New company curation remains stopped and existing scheduled dailies keep serving. December 5's approved shared-kit/Home v2 design does not itself deliver discovery or change access: replacement discovery Home and Boxing-to-Pro remain a coupled rollout, not current shipped entitlements.</p>
 <h2 id="open-dependencies">Open dependencies<a class="headerlink" href="#open-dependencies" title="Permanent link">&para;</a></h2>
@@ -3732,7 +3732,7 @@
 <li>Menu-integration: <code>.plans/2026-12-02-round5-real-menu.md</code> (historical <code>4e96d57f</code>, superseded by Coordinator's December 7 15:43 ET confirmation of the December 5 skip), <code>.plans/2026-12-05-common-ui-kit-014.md</code> and the physical Quest checklist, earlier <code>.plans/2026-12-01-menu-integration.md</code> for staged/public history.</li>
 <li>Current private P0 delivery: menu-integration <code>.plans/2026-12-07-workout-entitlements-p0.md</code> (<code>8319f8ff</code>) and <code>.plans/2026-12-07-daily-playlist-p0.md</code> (<code>931146c3</code>).</li>
 <li>Assembly <code>origin/main</code>: release-process/tooling plans, release ledger; assembly <code>.plans/2026-12-03-safe-harbor-execution.md</code> for adopted direction and pending design.</li>
-<li>Menu-integration <code>.plans/2026-12-11-shared-screens-release-candidate.md</code> (<code>bc38c388</code>), menu-layouts <code>.plans/2026-12-11-home-preview-revision.md</code> (<code>7e523058</code>) and UI shared-screen plan (<code>bb55036</code>): current partial evidence, failures and held follow-ups.</li>
+<li>December 13 development evidence: menu-integration <code>.plans/2026-12-11-shared-screens-release-candidate.md</code> (<code>2c131647</code>), menu-layouts <code>.plans/2026-12-11-home-preview-revision.md</code> (<code>1cf40dcc</code>) and UI <code>.plans/2026-12-08-shared-menu-screens.md</code> (<code>b6d882a</code>). Private <code>.hud467-dec13</code> is <code>f6f29637</code> with a locally changed UI pin, not a release. See Menu design for the exact source changes and bounded results.</li>
 <li>GitHub release list/details and public HTML/version files checked December 12 at 15:40 ET.</li>
 </ul>
 
@@ -3755,7 +3755,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 20:56:29 UTC">December 12, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 13, 2026 22:02:21 UTC">December 13, 2026</span>
   </span>
 
     
