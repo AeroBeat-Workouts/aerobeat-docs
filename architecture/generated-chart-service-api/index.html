@@ -2640,6 +2640,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-12-decisions-processing-cache-and-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 12 decisions — processing, cache and catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#december-12-update-source-audio-and-bounded-cache-readiness" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3763,6 +3774,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-12-decisions-processing-cache-and-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 12 decisions — processing, cache and catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#december-12-update-source-audio-and-bounded-cache-readiness" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4404,6 +4426,16 @@ source of truth when this page and the code disagree.</p>
 <a href="#account-achievements">account achievements</a> sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.</p>
+<h2 id="december-12-decisions-processing-cache-and-catalog">December 12 decisions — processing, cache and catalog<a class="headerlink" href="#december-12-decisions-processing-cache-and-catalog" title="Permanent link">&para;</a></h2>
+<p>Derrick set the following policy on December 12. These are architecture decisions, not a claim that every part is deployed:</p>
+<ul>
+<li><strong>Keep the front end lightweight.</strong> All map and variant processing runs on the server. For each difficulty, the server makes 90°, 360° and Mixed mode variants and caches them with the song's charts.</li>
+<li><strong>Keep serving the cache.</strong> Old maps and variants stay in place and keep being served until Derrick orders a cache-bust. Every package is tagged with its bsgen version and variant-heuristic version.</li>
+<li><strong>Regenerate only what changed.</strong> Variants can be regenerated without regenerating base charts. A new base from a bsgen update always requires regenerating that song's variants with the latest variant logic.</li>
+<li><strong>Run the BeatSaver catalog on Sparks only, not AWS.</strong> Process the popular list first, then the full catalog. Non-catalog Spark work has priority; the catalog fills idle time. Regenerating variants takes priority over generating new bases. A ledger tracks converted songs, variants pending, remaining songs and failures.</li>
+<li><strong>Design only:</strong> duplicate-song detection for Create uploads and corpus deduplication are planned, not shipped. Backend2 (<code>e5a42381</code>) owns that plan.</li>
+</ul>
+<p>The dated delivery evidence below does not override this policy or prove its full implementation.</p>
 <h2 id="december-12-update-source-audio-and-bounded-cache-readiness">December 12 update — source audio and bounded cache readiness<a class="headerlink" href="#december-12-update-source-audio-and-bounded-cache-readiness" title="Permanent link">&para;</a></h2>
 <p>The December 11 installed BeatSaver source-audio path returns derived charts with a manifest naming the verified Published version, download URL, archive SHA-256 and original audio entry/hash. The browser downloads the source ZIP directly from BeatSaver, verifies it and applies the recorded lead/gain once before native export. A Published version hash is not an archive or audio SHA-256. Both BeatSaver <code>/audio</code> forms return <code>422 audio_unavailable</code>; they do not sign historical stored audio. This supersedes the December 10 server-final-audio experiment, not Upload, My Music or YouTube behavior.</p>
 <p>Legacy chart recovery uses the immutable raw manifest's original edits and analysis, not the final-audio manifest's zero edits. Existing raw/native/chart identities remain unchanged; changed delivery bytes receive a new content hash. Native export binds the actual browser-rendered audio hash. Historical stored media has not been deleted, and this contract grants no cleanup or bulk-backfill authority.</p>
@@ -6280,7 +6312,7 @@ No fresh deployment or live test was performed for this documentation pass.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 12, 2026 20:56:29 UTC">December 12, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 13, 2026 03:01:25 UTC">December 13, 2026</span>
   </span>
 
     
