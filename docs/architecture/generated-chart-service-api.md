@@ -24,8 +24,8 @@ operator evidence is identified separately from game acceptance.
 Derrick set the following policy on December 12. These are architecture decisions, not a claim that every part is deployed:
 
 - **Keep the front end lightweight.** All map and variant processing runs on the server. For each difficulty, the server makes 90°, 360° and Mixed mode variants and caches them with the song's charts.
-- **Keep serving the cache.** Old maps and variants stay in place and keep being served until Derrick orders a cache-bust. Every package is tagged with its bsgen version and variant-heuristic version.
-- **Regenerate only what changed.** Variants can be regenerated without regenerating base charts. A new base from a bsgen update always requires regenerating that song's variants with the latest variant logic.
+- **Keep serving the cache.** Old maps and variants keep being served until a regenerated replacement is written or Derrick orders a cache-bust. Every package is tagged with its bsgen version and variant-heuristic version.
+- **Regenerate only what changed.** Variants can be regenerated without regenerating base charts. A new base from a bsgen update always requires regenerating that song's variants with the latest variant logic. Once the repaired variant heuristic is ready, regenerate every existing variant first in the next free Spark queue, ahead of new song conversions; new conversions still include their variants. Keep serving each old variant until its replacement is written: this is regeneration, not a cache-bust.
 - **Run the BeatSaver catalog on Sparks only, not AWS.** Process the popular list first, then the full catalog. Non-catalog Spark work has priority; the catalog fills idle time. Regenerating variants takes priority over generating new bases. A ledger tracks converted songs, variants pending, remaining songs and failures.
 - **Design only:** duplicate-song detection for Create uploads and corpus deduplication are planned, not shipped. Backend2 (`e5a42381`) owns that plan.
 
