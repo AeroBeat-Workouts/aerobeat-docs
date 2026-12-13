@@ -2,7 +2,7 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-## Current release and December 12 source boundaries
+## Current release and December 13 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 is a separate review candidate, not stable. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -27,6 +27,12 @@ The owner records 187 focused source checks and an affected Vite build. Shared s
 Native Great judgements use `result: "hit", tier: "great"`; reading `result` as the grade sent the wrong strength. The correction requests strength **1.0 for Great**, **0.7 for other hits**, for the existing **60 ms**, using the resolved event's required physical hands. Misses, ignored and shadow events stay silent; the existing post-advance boundary and native deduplication prevent repeated pulses. No queue, rate limit or longer pulse is introduced.
 
 This establishes a source dispatch defect, not the complete cause of intermittent no-feel on Quest. Renderer actuator-promise handling and real left/right/repeated/chord hits, misses, reconnect and Pause/Resume still require their owning checks. Controlled WebXR actuator ports are not physical haptic acceptance. See the [haptics diagnosis and scope](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-09-vr-hit-haptics.md).
+
+### December 13 Flow90 — corrected local evidence, visibility still failing
+
+The renderer owner's corrected local Flow90 build (`integration-C2uGD3Nk.js`) checked six cuts across three songs: 252 of 252 warning checks passed, with a 43.2 m track and signed endpoint tolerances. All 46 expected note IDs had positive alpha, including unchanged ordinary notes and variant notes around turns. This establishes note presence in that local run, not unobscured icons or continuous visibility of every base note.
+
+Visibility still fails: Aqua glass depth writes obscure lettering, and HUD A overlaps an arrow. The combined HUD B/7941/Root recapture remains pending. A live Flow90 attempt stopped before playback on a package-hash mismatch; corrected local evidence is not live acceptance. Ordinary 360/Mixed playback, fresh combined review and physical coverage remain open; knee behavior remains held. See the [renderer lane-mix evidence and remaining failures](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/331bf9daff8d2e4218fb814d9bacba80b5337532/.plans/2026-12-11-vr-lane-mix-regressions.md).
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 

@@ -4,6 +4,12 @@ Use this page to bring AeroBeat back after a production-halting issue or after a
 
 Facts are as of 2026-12-01 unless dated otherwise. Where a procedure is planned but not built, this page says so. The [Known gaps](#known-gaps) section lists what you cannot yet recover from the docs alone.
 
+## December 13: recover the active catalog catch-up, not a new queue
+
+The catalog owner records idle-only variant regeneration running on Spark B/C with the repaired heuristic 1.2.5. Its isolated catch-up entry does not take new base leases. Recover it with the owner from the exact analyzed-base assignments and fresh ledger; do not overwrite the entry with the older base-worker wrapper. Failed or interrupted selectors remain pending. Existing packages stay served until replacements are written. Non-catalog claims and compute keep priority.
+
+Before resuming new bases, reconcile actual stored selector outputs after the drain; completed-file counts are not complete cache readiness. The post-catch-up worker loop and December 13 Spark-first interactive overflow are **not installed**. Do not activate either from this runbook, restart workers merely to pick up diagnostics, or deploy the offline overflow candidate to AWS. Its proposed recurring queue recheck still needs approval and a real one-job recovery check. See [current processing delivery](../architecture/generated-chart-service-api.md#december-13-delivery-variant-catch-up-and-proposed-reuse) and the catalog owner's paired service plan `2026-12-10-beatsaver-spark-prebake.md`.
+
 ## December 12: recover review automation separately from releases
 
 The automatic latest pipeline owns only `/review/latest-game/` and `/review/latest-ui/`. Game review combines `menu-integration` with current UI `main` in a throwaway build; its UI pin can differ from Root's committed supplier pin. UI review combines `menu-layouts` with UI `main`. Neither page is a stable release. Read each entry's `latest.json` and bottom-left build/test label before attributing a failure or screenshot.

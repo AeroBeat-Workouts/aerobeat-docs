@@ -31,6 +31,14 @@ Derrick set the following policy on December 12. These are architecture decision
 
 The dated delivery evidence below does not override this policy or prove its full implementation.
 
+## December 13 delivery — variant catch-up and proposed reuse
+
+The catalog owner records the repaired variant writer live on idle Spark B/C since December 12, using heuristic **1.2.5** and exact analyzed bases. New base leases stopped before catch-up began. The four-song December 11 Daily readback checked eight selected outputs across forty difficulty entries; this is package evidence, not full playlist playback. By December 13 at **11:56 AM ET**, worker logs showed 8,214 distinct completed songs. The estimated 1,510 still pending included exceptions and 62 bases without analysis. Reconcile against a fresh ledger after drain; log totals alone do not prove all selectors are ready. Failed inputs stay held rather than being retried unchanged.
+
+Create already reuses compatible byte-identical uploads by SHA-256. Recognition across encodings, uploads and separate BeatSaver IDs remains **design only**: the proposal checks the recording and its timeline, keeps ownership and source bindings separate, and falls back to ordinary conversion for uncertain matches. No acoustic index, corpus merge, deletion or automatic reuse rollout is claimed.
+
+Interactive Spark-first overflow is a separate **offline-tested, unactivated** candidate. It gives public jobs a proposed bounded Spark-first interval before AWS fallback; private jobs remain AWS-only and priority-zero catalog work remains off EC2. The owner records 79 passing offline tests, not a deployed scheduler or live recovery proof. Activation requires separate approval, matching worker/launcher settings and a real scheduled recheck proving a lone delayed job cannot stall. See the paired service plans `2026-12-10-beatsaver-spark-prebake.md` and `2026-12-12-audio-reuse-and-overflow.md`, plus the AWS adapter's archived `2026-12-13-spark-first-overflow.md`.
+
 ## December 12 update — source audio and bounded cache readiness
 
 The December 11 installed BeatSaver source-audio path returns derived charts with a manifest naming the verified Published version, download URL, archive SHA-256 and original audio entry/hash. The browser downloads the source ZIP directly from BeatSaver, verifies it and applies the recorded lead/gain once before native export. A Published version hash is not an archive or audio SHA-256. Both BeatSaver `/audio` forms return `422 audio_unavailable`; they do not sign historical stored audio. This supersedes the December 10 server-final-audio experiment, not Upload, My Music or YouTube behavior.
