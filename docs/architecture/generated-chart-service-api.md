@@ -19,6 +19,18 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 12 decisions — processing, cache and catalog
+
+Derrick set the following policy on December 12. These are architecture decisions, not a claim that every part is deployed:
+
+- **Keep the front end lightweight.** All map and variant processing runs on the server. For each difficulty, the server makes 90°, 360° and Mixed mode variants and caches them with the song's charts.
+- **Keep serving the cache.** Old maps and variants stay in place and keep being served until Derrick orders a cache-bust. Every package is tagged with its bsgen version and variant-heuristic version.
+- **Regenerate only what changed.** Variants can be regenerated without regenerating base charts. A new base from a bsgen update always requires regenerating that song's variants with the latest variant logic.
+- **Run the BeatSaver catalog on Sparks only, not AWS.** Process the popular list first, then the full catalog. Non-catalog Spark work has priority; the catalog fills idle time. Regenerating variants takes priority over generating new bases. A ledger tracks converted songs, variants pending, remaining songs and failures.
+- **Design only:** duplicate-song detection for Create uploads and corpus deduplication are planned, not shipped. Backend2 (`e5a42381`) owns that plan.
+
+The dated delivery evidence below does not override this policy or prove its full implementation.
+
 ## December 12 update — source audio and bounded cache readiness
 
 The December 11 installed BeatSaver source-audio path returns derived charts with a manifest naming the verified Published version, download URL, archive SHA-256 and original audio entry/hash. The browser downloads the source ZIP directly from BeatSaver, verifies it and applies the recorded lead/gain once before native export. A Published version hash is not an archive or audio SHA-256. Both BeatSaver `/audio` forms return `422 audio_unavailable`; they do not sign historical stored audio. This supersedes the December 10 server-final-audio experiment, not Upload, My Music or YouTube behavior.

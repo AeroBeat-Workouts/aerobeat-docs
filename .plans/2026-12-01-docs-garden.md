@@ -1,6 +1,10 @@
 # AeroBeat docs garden
 
-Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-43415b9f-d800-4133-977e-393b093a76a8).
+Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-bb753827-0df8-4e8c-ab91-f9a08e21b1d1). Previous Coordinator addresses below are historical; send no new reports to them.
+
+## December 12 evening decision update — 21:59 ET
+
+Coordinator assigned immediate short API-page documentation of Derrick's server-only map/variant processing, per-difficulty cached variants, retained version-tagged cache until an ordered cache-bust, independent variant regeneration/new-base coupling, Sparks-only idle-priority catalog and design-only upload/corpus dedupe owned by Backend2 `e5a42381`. Scope is docs only; no cache-bust, conversion, compute or deployment changes. Parent drafted the dated policy section. Fresh read-only reviewer `053f9965-697e-4921-9695-296ae044a1b2` launched 21:59:25 and verified running at 21:59:34; inspected the actual section against all six requirements and found no concrete in-scope mismatch. Parent strict build exited 0 in 1.83 s (`/tmp/docs-dec12-evening-policy`), whitespace clean. Next: explicit-file commit/push and public verification. Daily December 13 pass/cutoff remains unchanged. Beads ready still fails missing `is_blocked`/shared schema v26–v66; no migration.
 
 ## RESUME — updated 2026-12-12 15:57 ET
 
