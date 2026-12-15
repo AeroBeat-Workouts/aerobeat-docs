@@ -2640,6 +2640,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-15-public-discovery-and-playlist-descriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 15 — public discovery and playlist descriptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#december-12-decisions-processing-cache-and-catalog" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3830,6 +3841,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-15-public-discovery-and-playlist-descriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 15 — public discovery and playlist descriptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#december-12-decisions-processing-cache-and-catalog" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4510,6 +4532,42 @@ source of truth when this page and the code disagree.</p>
 <a href="#account-achievements">account achievements</a> sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.</p>
+<h2 id="december-15-public-discovery-and-playlist-descriptions">December 15 — public discovery and playlist descriptions<a class="headerlink" href="#december-15-public-discovery-and-playlist-descriptions" title="Permanent link">&para;</a></h2>
+<p>This dated update supersedes the older paid-only public-playlist guidance below. The service owner records the discovery rollout on December 15 and separately records description delivery and its draft-helper repair. These are attributed installed API results, not a fresh live check by this docs pass or Home/gameplay acceptance.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Route</th>
+<th style="text-align: left;">Current public contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET /v1/playlists</code></td>
+<td style="text-align: left;">Guest/Free access to released public archive entries.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /v1/playlists/:id</code></td>
+<td style="text-align: left;">Public released detail; unreleased records remain protected.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /v1/playlists/popular</code></td>
+<td style="text-align: left;"><code>{window:"30d", playlists:[…]}</code>; released archive ranked by completed playlist plays descending, newest first on ties. Preview by playlist ID.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /v1/playlists/mine</code></td>
+<td style="text-align: left;">Existing archive-based Recommended/Popular/New To You group; public, personalized only when signed in. Not the automatic workout composer.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /v1/workouts/for-you</code></td>
+<td style="text-align: left;"><code>state:"ready"</code>, <code>basis:"taste"</code> or <code>"popular-fallback"</code>, and an unsaved <code>workout</code>. Preview its songs in order. <code>state:"insufficient_catalog"</code> has no workout to preview. Reads return <code>private, no-store</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Popular counts completed, nonpartial playlist plays, excludes explicit non-workout contexts, and deduplicates supplied completion IDs per athlete. Older finishes without context/IDs can still count. It is distinct from paid <code>GET /v1/stats/popular</code>, which reports distinct-athlete popularity. Marked synthetic discovery activity intentionally affects discovery ranking but is filtered from real community, admin and paid statistics. Installed guest and Free reads returned the same 14 ranked IDs; guest fallback and signed-in taste each returned four-song workouts. Fresh community totals excluded the fixtures. Existing paid cache rows were not refreshed or read with paid credentials, so installed paid-statistics exclusion remains only partially verified pending natural refresh and an authorized read.</p>
+<p>Public Daily, archive, detail and Popular playlist objects now carry optional plain-text <code>description</code> for Preview. Missing historical copy is allowed; removed cards omit it. The owner records a description-only transaction across 61 calendar records and matching Daily/14 archive/14 Popular/14 detail readbacks without changing song order or other fields. This metadata update proves neither new publication nor playback.</p>
+<p>Curator draft saves preserve authored copy and otherwise derive text from the playlist title, song names and relative pace; private <code>themeNotes</code> never supply public copy. The first helper incorrectly compared the closing tempo with the opener and truncated multi-part names. Repair <code>860f03e</code> compares the last two named tracks and shortens only simple artist/title pairs. The owner records installation at <strong>3:28 PM ET</strong>, unchanged public responses/configuration, six focused and 44 isolated playlist checks passing, and a fresh independent review with no actionable findings. All 61 authored descriptions survived local resave. The first natural curator draft remains unverified; no live test draft was created.</p>
+<p>Evidence: <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/0bd99fa/.plans/2026-12-15-discovery.md">discovery rollout</a>, handler change <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/commit/85cb665">85cb665</a>, and <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/09dc5fa/.plans/2026-12-15-playlist-descriptions.md">description rollout/repair</a>. Public music and ordinary Flow access do not grant private upload/audio access or paid variant selections. Daily playback progress and its still-open enforcement/history limits are recorded on <a href="../playlists-and-curation/#december-15-coverage-checkpoint">Playlists and curation</a>.</p>
 <h2 id="december-12-decisions-processing-cache-and-catalog">December 12 decisions — processing, cache and catalog<a class="headerlink" href="#december-12-decisions-processing-cache-and-catalog" title="Permanent link">&para;</a></h2>
 <p>Derrick set the following policy on December 12. These are architecture decisions, not a claim that every part is deployed:</p>
 <ul>
@@ -4524,7 +4582,7 @@ operator evidence is identified separately from game acceptance.</p>
 <p>The catalog owner records the repaired variant writer live on idle Spark B/C since December 12, using heuristic <strong>1.2.5</strong> and exact analyzed bases. New base leases stopped before catch-up began. The four-song December 11 Daily readback checked eight selected outputs across forty difficulty entries; this is package evidence, not full playlist playback. By December 13 at <strong>11:56 AM ET</strong>, worker logs showed 8,214 distinct completed songs. The estimated 1,510 still pending included exceptions and 62 bases without analysis. Reconcile against a fresh ledger after drain; log totals alone do not prove all selectors are ready. Failed inputs stay held rather than being retried unchanged.</p>
 <p>Create already reuses compatible byte-identical uploads by SHA-256. Recognition across encodings, uploads and separate BeatSaver IDs remains <strong>design only</strong>: the proposal checks the recording and its timeline, keeps ownership and source bindings separate, and falls back to ordinary conversion for uncertain matches. No acoustic index, corpus merge, deletion or automatic reuse rollout is claimed.</p>
 <h3 id="december-14-drained-batches-reconciled-ledger-and-zero-wait-overflow">December 14 — drained batches, reconciled ledger and zero-wait overflow<a class="headerlink" href="#december-14-drained-batches-reconciled-ledger-and-zero-wait-overflow" title="Permanent link">&para;</a></h3>
-<p>The assigned variant batches have drained. The December 14 recovered ledger reports <strong>145,908 eligible songs: 9,724 converted, 136,032 remaining and 152 failed</strong>. Of the converted songs, 9,162 have all eighteen current variant records; 562 remain pending, including 62 unresolved bases and 500 analyzed songs with 5,448 outstanding selections. These are reconciled metadata counts, not served-byte or athlete-playback acceptance. Failed and identity-mismatched songs remain held; there is no permission to retry them, lease new bases or force a refresh. The next check is the ordinary December 15 refresh at <strong>4:00 AM ET</strong>, followed by comparison with actual Daily content and playback on both Latest surfaces.</p>
+<p>The assigned variant batches have drained. The December 14 recovered ledger reports <strong>145,908 eligible songs: 9,724 converted, 136,032 remaining and 152 failed</strong>. Of the converted songs, 9,162 have all eighteen current variant records; 562 remain pending, including 62 unresolved bases and 500 analyzed songs with 5,448 outstanding selections. These are reconciled metadata counts, not served-byte or athlete-playback acceptance. Failed and identity-mismatched songs remain held; there is no permission to retry them, lease new bases or force a refresh. The subsequent ordinary December 15 refresh completed at <strong>4:38 AM ET</strong>: the owner reports 145,932 eligible = 9,724 converted + 136,056 remaining + 152 failed. Against the newer heuristic target <strong>1.2.8</strong>, all 9,724 converted bases require regeneration (9,662 analyzed, 62 unresolved); the older 562-pending count is not comparable to this new target. At <strong>12:11 PM ET</strong>, four sleeping workers and no ready jobs were observed, not renewed catch-up throughput. The claim checker now admits only the approved shared Spark B catalog slot, not Blender C; marker eligibility alone proves no processing. The December 15 Daily API song order and bounded guest Home/Preview/playback checks are recorded in the <a href="../playlists-and-curation/#december-15-coverage-checkpoint">coverage checkpoint</a>, separately from metadata readiness. Source: <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/708e65a/.plans/2026-12-10-beatsaver-spark-prebake.md">owner record</a>.</p>
 <p>Interactive public BeatSaver overflow is separate from the idle catalog. On December 13 the owner installed a dedicated public worker on Spark B and the AWS routing change at <strong>zero wait</strong>. The private minute recheck deployed successfully and recorded fourteen successful scheduled deliveries. Private jobs remain AWS-only; priority-zero catalog jobs remain off EC2. The proposed thirty-second Spark-first grace remains <strong>off</strong>. As of the December 14 at <strong>1:25 PM ET</strong> passive check, natural EC2 startup and a lone public job waking without a second request were still unproved. Do not mistake the 79 offline tests, worker startup or scheduled delivery for that end-to-end proof.</p>
 <p>Create's cross-encoding reuse and storage/notification proposal remains design only, including the approved ability to repair takedowns using existing authorized items after downgrade and to finish already accepted jobs subject to rights and blocks. See the service's <code>2026-12-10-beatsaver-spark-prebake.md</code> and <code>2026-12-12-audio-reuse-and-overflow.md</code>, and the AWS adapter's active <code>2026-12-13-spark-first-overflow.md</code> and archived <code>2026-12-13-create-spark-architecture.md</code> plans.</p>
 <h2 id="december-12-update-source-audio-and-bounded-cache-readiness">December 12 update — source audio and bounded cache readiness<a class="headerlink" href="#december-12-update-source-audio-and-bounded-cache-readiness" title="Permanent link">&para;</a></h2>
@@ -6403,7 +6461,7 @@ No fresh deployment or live test was performed for this documentation pass.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 00:01:30 UTC">December 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 21:01:54 UTC">December 15, 2026</span>
   </span>
 
     
