@@ -25,18 +25,26 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 15 coverage checkpoint
+
+The service owner's **3:39 PM ET** record reports eight complete guest workouts on release candidate (RC) 0.1.4, game `BWZTcaEM`: December 15 on all five difficulties and December 14 on Easy, Normal and Hard. All used Flow with turns and knees off in IWER, an emulated headset. That is **32/21,960 song checks** across the 61-date working scope (5,490 required four-song runs), not a complete date or physical Quest acceptance. December 15 has 5/90 runs and 20/360 checks; December 14 has 3/90 and 12/360. Other settings, missing selections and held work remain in the denominator.
+
+Earlier Latest successes remain attached to their tested game builds; they do not accumulate on the RC or a newer Latest. Latest UI `C6CSdF07` returned Daily 200 and opened Indie Energy from Guest Home, but that does not verify playback on Latest game `CZO7QGBw`. Earlier import/automatic-skip and native-audio-end failures were followed by specific successful retests, not blanket clearance. Offline package repairs likewise do not count as gameplay. Published-history reconciliation and installed publication enforcement remain open.
+
+Source: the owner's [dated playback record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/708e65a/.plans/2026-12-10-beatsaver-spark-prebake.md) and [working coverage JSON](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/708e65a/ops/potd/coverage.json). These are source records of reported runs, not an installed acceptance tracker or proof of the calendar's public history.
+
 ## Implemented service behavior
 
-These are existing backend rules, not the future Free/Pro offer. See [Account identity and entitlements](account-identity-and-entitlements.md) and the [API contract](generated-chart-service-api.md).
+### December 15 — public discovery and descriptions
 
-| Athlete | Today's daily | Released archive and current For You | New library picks |
-|---|---|---|---|
-| Guest | Yes | Locked | None |
-| Free | Yes | Locked | Default cap 0 |
-| Paid | Yes | Yes | Default cap 12/day |
-| Admin | Yes | Yes, plus unreleased records by id | Effectively unlimited default |
+Guests and Free athletes can read released public playlists and ordinary Flow; the former paid-only archive/For You restrictions are historical. Private My Music, current-Friend sharing, copyright and account-safety checks remain separate. A private share is not public community publication. See the [API update](generated-chart-service-api.md#december-15-public-discovery-and-playlist-descriptions) for the precise routes and evidence limits.
 
-Server settings can override caps. Paid My Music creation and authorized private friend sharing are separate from the curated calendar; receiving a valid share does not require a paid tier. A private share is not public community publication.
+- **Popular** (`GET /v1/playlists/popular`) ranks released archive playlists by completed workouts over 30 days, newest first on ties. It is not the paid distinct-athlete statistics report.
+- **For You workout** (`GET /v1/workouts/for-you`) returns an unsaved ordered workout, personalized when possible and using a public-popularity fallback for guests. An insufficient-catalog response has no workout to preview. This is distinct from `GET /v1/playlists/mine`, which selects existing archive playlists.
+- Public Daily, archive, detail and Popular responses include plain-text `description` when present. Older entries may omit it; removed cards never expose it. The owner records description-only updates to all 61 calendar records, with public readbacks preserving IDs, songs and ordering.
+- Draft saves preserve authored descriptions or derive missing copy from the title, song names and pace, never private `themeNotes`. The December 15 repair compares the final song with its predecessor, not the opener, and preserves ambiguous multi-part song names. Local replay reproduced both old errors and verified the fixes. The helper is installed, but the first natural curator draft remains unverified; this does not authorize restarting curation.
+
+The owner records installed guest/Free discovery HTTP checks and independent review. UI/playback acceptance remains separate. Synthetic discovery workouts intentionally influence Popular but are excluded from real statistics; cached paid-statistics exclusion still awaits natural refresh and an authorized read. Sources: [discovery rollout](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/0bd99fa/.plans/2026-12-15-discovery.md) and [description rollout and repair](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/09dc5fa/.plans/2026-12-15-playlist-descriptions.md).
 
 ### Daily and fallback
 
@@ -47,7 +55,7 @@ The calendar maps a date to a playlist id. The day boundary defaults to **05:00 
 - No eligible fallback, or `daily.enabled = false`, produces `404 provider_not_found`. Do not promise that a daily can never be unavailable.
 - Released means `scheduled` with a date that has arrived; it is not a separate stored status.
 
-The existing paid `GET /v1/playlists/mine` selects Recommended, Popular and New To You from the curated archive. It does not compose a new workout. Popularity is rebuilt lazily from activity, not by a proven nightly scheduler.
+`GET /v1/playlists/mine` is public and selects Recommended, Popular and New To You from the curated archive, personalized only when signed in. It does not compose a new workout. Its popularity input is rebuilt lazily from activity, separately from the completed-workout ranking above, not by a proven nightly scheduler.
 
 ### Historical review records
 
@@ -59,7 +67,7 @@ December 3 source added controlled celebration exceptions, canonical source-char
 
 The replacement Home and coupled entitlement release still await design/release approval. Direction is public community/BeatSaver discovery through Popular, For You, Newest and Top Rated; free Flow and basic bounded creation; Pro Boxing and fixed difficulty. **Boxing moves to Pro in the same release as the replacement Home, not earlier.** Public community publication is not established merely because private friend sharing works.
 
-A separate automatic For You workout composer/save slice has begun under its own plan. Its proposed song sequencing and private saved snapshots are not the existing archive recommendation, and source work is not a deployed Home or free-upload entitlement change. Consult that plan for current limits and approval checkpoints rather than treating this page as a rollout instruction.
+The separate automatic For You composer/save service has recorded deployed HTTP acceptance, including a Free private saved snapshot. That is not the existing archive recommendation, deployed Home acceptance or a free-upload entitlement change. Consult its plan for limits and approval checkpoints rather than treating this page as a rollout instruction.
 
 This is a risk-reduction product direction, **not a legal safe-harbor guarantee**. Algorithmic discovery, free music and third-party links do not by themselves establish legal eligibility. Counsel review of actual activities and the new billing offer remains required by the adopted plan.
 

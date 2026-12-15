@@ -2,7 +2,7 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-## Current release and December 14 source boundaries
+## Current release and December 15 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 is a separate review candidate, not stable. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -17,6 +17,14 @@ Native source `4dcd5966` preserves committed geometry/status. Input source `862f
 The earlier assembly `190ff7b6` / UI `a8682cc` / Input `862f506` emulated XR suite **failed overall (16 of 17 checks passed)**: its requested 60 ms stimulus lasted 303.6 ms, outside the unchanged 40–80 ms guard. That failure is historical, not a measurement of the current build.
 
 On December 14 at **6:40 PM ET**, the owner records installed Latest game `933ab006` / SDK `e65d844d` passing **208/208 recorded-camera checks**. Both the header and Settings calibration entries required a fresh measurement and explicit Continue. Only the shared countdown appeared before Playing; Pause also worked. Explicit Calibrate must remeasure even when the browser has a saved profile; ordinary returning entry remains distinct. SDK Confirm placement now uses measured shoulder reach, but actual comfortable reach, text contrast, XR parity and physical camera/headset acceptance remain separate. Earlier RC4 human results do not clear the new policy. See the [current shared-screen/calibration plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md).
+
+### Mouse browsing and VR menu input — December 15 partial delivery
+
+Mouse is a browsing-only option beside Webcam and VR. It must not request camera permission or start a workout; the same restriction notice replaces calibration and blocks attempted starts. Resetting input through the host's Demo options must clear the remembered input choice, not account data.
+
+The shared UI owner records installed restriction notices and no workout launch on both Latest hosts. Latest UI retained Mouse, but the game forgot it on reload before reset; a local host correction still needs installed confirmation. Emulator reset links and the game's build-number reset returned to setup through refresh, but persistence must pass before those resets can establish the whole flow. This is partial browsing delivery, not Mouse gameplay or complete reset acceptance.
+
+In a separate local emulated Quest 3 Search check, a 0.408 m grip-held controller movement did not scroll results, while the same trigger-held movement did. The runtime handles selection dragging, not squeeze dragging. Grip scrolling and world-grab behavior remain with the runtime owner; no physical headset pass is implied. See the [dated shared-screen/input findings](https://github.com/AeroBeat-Workouts/aerobeat-web-ui/blob/ea646da/.plans/2026-12-08-shared-menu-screens.md).
 
 ### Webcam menu controls — source candidate
 

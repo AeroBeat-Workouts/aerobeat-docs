@@ -2,13 +2,13 @@
 
 AeroBeat is a browser game. It ships as one web component, `<aero-game>`, built from small JavaScript packages. A separate service on AWS generates charts, serves daily playlists and handles accounts.
 
-This page describes the live game (version 0.0.158) and then what is built but not yet live. Facts are as of 2026-12-02. For a one-page map of what is live and who owns what, see [AeroBeat status](status-2026-11.md).
+Stable is **0.1.2**; 0.1.3 was skipped, and the newer Latest and release-candidate builds are separate review artifacts. This page maps package responsibilities, not the current release tuple. See [AeroBeat status](status-2026-11.md) and [release state](../operations/release-process.md#current-release-state) for dated delivery and acceptance.
 
 ## At a glance
 
 | | |
 | :--- | :--- |
-| **Runtime** | Any modern browser. No install, no desktop wrapper. VR headsets use the browser's WebXR support (built on `main`, not released). |
+| **Runtime** | Any modern browser. No install, no desktop wrapper. VR headsets use the browser's WebXR support; acceptance depends on the tested release/build. |
 | **Language** | JavaScript (ES modules) with JSDoc types. |
 | **Build** | Vite. Packages link to each other as local `file:` dependencies. |
 | **3D rendering** | PlayCanvas. |
@@ -35,7 +35,7 @@ The services, and the package that owns each one:
 | Input | `aerobeat-web-input` | T-pose calibration and mapping body points onto the athlete's play grid. |
 | Audio | `aerobeat-web-audio` | Playing the song and providing the authoritative song clock. |
 | Gameplay | `aerobeat-web-gameplay` | Judging hits and misses, scoring, pauses and countdowns. |
-| Renderer | `aerobeat-web-renderer` | Drawing notes, walls, sabers and gloves with PlayCanvas. On `main` (not released), also the VR view. |
+| Renderer | `aerobeat-web-renderer` | Drawing notes, walls, sabers, gloves and the VR view with PlayCanvas. |
 | Content | `aerobeat-web-content` | Loading and verifying song packages; resolving which chart to play. |
 | Content authoring | `aerobeat-web-content-authoring` | Converting Beat Saber maps to AeroBeat charts; the IndexedDB library; `AEROPKG1` export. |
 | BeatSaver vendor | `aerobeat-web-vendor-beatsaver` | Searching BeatSaver, downloading maps, reading map ZIPs. |
@@ -48,14 +48,14 @@ Packages talk only through public exports. Validation scripts in each repo fail 
 
 ## How one run works
 
-1. **Pick a song.** The athlete searches BeatSaver or opens a local ZIP. The browser converts every Standard difficulty into one Flow chart and two Boxing charts (with and without knee strikes). The result is saved to IndexedDB as a song package.
-2. **Calibrate.** The camera starts. The athlete holds a T-pose for two seconds. `aerobeat-web-input` locks a 4×3 grid to the athlete's body.
-3. **Count down and play.** The audio clock drives everything. Gameplay checks measured wrist, nose and knee positions against each note's collider. The renderer draws at the display's own frame rate.
-4. **Finish.** In the live game, scores stay in the browser. The athlete can download the run's movement data and replay it in Test mode.
+1. **Pick a workout.** The menu selects a daily, library workout or song and resolves its actual packages. Map and variant processing follows the [server-only processing policy](generated-chart-service-api.md#december-12-decisions-processing-cache-and-catalog), not the historical browser-conversion flow.
+2. **Calibrate.** Webcam or VR supplies genuine measured geometry. The current browser-local retention and explicit remeasurement policy is described in [input](vr-and-webcam-input.md#calibration-approved-browser-local-policy-integration-in-progress); source and installed checks remain distinct.
+3. **Count down and play.** The audio clock drives everything. Gameplay checks measured poses against each note's collider. The renderer draws at the display's own frame rate.
+4. **Finish.** The run reaches Results. Saving local scores and recording account activity are separate responsibilities; see the current account and playlist contracts. Starting a song or skipping one is not a completed workout.
 
 Camera video and pose data never leave the device.
 
-In VR (built on `main` of `aerobeat-web-assembly`, not released) the same judge is used. The headset supplies the two hand poses directly, so there is no camera and no pose model. The VR input code lives in `aerobeat-web-assembly` and `aerobeat-web-renderer`. See [VR and webcam input](vr-and-webcam-input.md).
+In VR the same judge is used. The headset supplies the two hand poses directly, so there is no camera and no pose model. The VR input code lives in `aerobeat-web-assembly` and `aerobeat-web-renderer`. See [VR and webcam input](vr-and-webcam-input.md).
 
 ## Modes
 
@@ -67,7 +67,7 @@ Conversion rules are in [BeatSaver to Flow](beatsaver-flow-v1-conversion.md) and
 
 ## The server
 
-The browser does most of the work. The server exists for things the browser cannot do alone:
+The browser owns input, rendering and playback. The server owns processing and shared records:
 
 1. **Generate charts** for songs that have no Beat Saber map. `aerobeat-bsgen-service` queues the job. A GPU worker runs bsgen, an AI map generator (source: `gambit-bsgen`). Workers run first on AeroBeat's home GPU machines, with AWS GPUs as overflow. The server converts the result to AeroBeat charts and stores them. Audio is never stored long-term.
 2. **Know who the athlete is** and what tier they are on (guest, free, paid or admin). The server uses that to decide playlist access and the daily song allowance, and to take payment.
@@ -75,7 +75,7 @@ The browser does most of the work. The server exists for things the browser cann
 
 The service never imports a vendor SDK. It talks to small interfaces ("seams"): storage, queue, sign-in, billing and athlete records. Vendor repos implement them: `aerobeat-vendor-aws`, `aerobeat-vendor-cognito`, `aerobeat-vendor-stripe` and `aerobeat-vendor-youtube`.
 
-In the browser, `aerobeat-web-api` is the one place the game talks to the server. It handles sign-in, the current athlete, payment pages and API calls. It is built and tested, but the live game does not use it yet.
+In the browser, `aerobeat-web-api` is the one place the game talks to the server. It handles sign-in, the current athlete, payment pages and API calls. The current menu uses it for service-backed data; individual host features still require their dated installed checks.
 
 Details:
 
@@ -86,18 +86,20 @@ Details:
 - [Playlists and curation](playlists-and-curation.md)
 - [Athlete score](athlete-score.md)
 
-## Built, not yet live
+## Current delivery boundaries
 
-These parts are real code, but the live game (0.0.158) does not include them yet. Each will reach athletes through the release process. The first release under it, **0.1.0**, is a candidate that has not been released as of 2026-12-02.
+The old December 2 “built, not yet live” inventory is superseded. Stable 0.1.2 already includes the shared menu and flat/VR paths. Later menu, discovery, calibration and gameplay work must be attributed to its actual Latest or candidate build, not backdated into stable.
 
-| Part | Where it is | What it does | Read more |
-| :--- | :--- | :--- | :--- |
-| 3D menu in the real game | `aerobeat-web-assembly`, branch `menu-integration`; review build at [/review/integration/](https://www.aerobeat-workouts.com/review/integration/) | The 3D menu becomes the front door. It loads the daily playlist from the API, plays its songs in order, and accepts mouse, touch, webcam wrists and VR controllers. In VR, one session goes from menu to song. | [Themes and theme kit](themes-and-theme-kit.md) |
-| Menu themes | `aerobeat-theme-frutiger-aero`, `aerobeat-theme-frutiger-aqua` (both in the menu integration build), `aerobeat-theme-winter-holidays`, `aerobeat-theme-new-years` (not in a game build yet) | Swappable looks for the menu. The theme kit plan aims for four new themes a week from January. | [Themes and theme kit](themes-and-theme-kit.md) |
-| VR gameplay | `aerobeat-web-assembly` `main` (not released) | Play Flow and Boxing on a Quest with controllers or tracked hands, without a camera. | [VR and webcam input](vr-and-webcam-input.md) |
-| Athlete score | Rating code in `aerobeat-web-gameplay`; game wiring on `aerobeat-web-assembly` `main`; API live | The game picks and switches charts from the athlete's rating, so there is no difficulty menu. The level indicator and end-of-song card are still planned. | [Athlete score](athlete-score.md) |
-| Daily playlists in the game | Server live; game reads the daily on `menu-integration` only | A free daily playlist for everyone; archive, For You and a song library for paid athletes. | [Playlists and curation](playlists-and-curation.md) |
-| Sign-in and payment in the game | `aerobeat-web-api`, `aerobeat-web-vendor-cognito`; sign-in on `menu-integration` | Sign-in in 2D and in VR is built. Subscribe and Manage billing are not built in the game. | [Account, Identity, and Entitlements](account-identity-and-entitlements.md) |
+- [Menu UI](menu-design.md) records shared-screen intake and remaining host checks.
+- [Themes and theme kit](themes-and-theme-kit.md) separates public themes from private candidates and physical acceptance.
+- [VR and webcam input](vr-and-webcam-input.md) records calibration, browsing-only Mouse and unresolved input checks.
+- [Athlete score](athlete-score.md) describes rating policy and its delivery boundaries.
+- [Playlists and curation](playlists-and-curation.md) records public discovery and the full-playthrough daily validation requirement. Music discovery is not a paid-only library.
+- [Account, Identity, and Entitlements](account-identity-and-entitlements.md) separates guest access, account features and paid modes.
+
+### December 15 audio-clock source correction
+
+Native music time remains authoritative through buffering and seeking. Audio source `d6f8b79` settles a confirmed native end before exposing a stopped clock; `6b1c170` clamps the native position to decoded music duration until the actual end transfers timing to any silent scoring tail. This prevents a last-packet duration disagreement from advancing the scoring tail early. These are source corrections, not proof that every song reaches Results on Latest or a release candidate. See the [audio service source and regression tests](https://github.com/AeroBeat-Workouts/aerobeat-web-audio/commit/6b1c170c327021ba038d17648045b5a53136b597).
 
 How work is proven and shipped: [Verification standard](../operations/verification-standard.md) and [Release process](../operations/release-process.md).
 
