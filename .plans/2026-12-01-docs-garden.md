@@ -6,9 +6,10 @@ Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, 
 
 Current decision: continue the approved daily docs pass. The recorded goal blocker was a transport failure (`WebSocket closed 1006`), not a product or approval dependency. Native tool calls now succeed; resumed the existing goal on Derrick's recheck instruction. Source window starts December 13 at 3:40 PM ET. Tracked main is clean at `1ea5127`; original three untracked files remain protected. Memory retrieval is healthy local-vector. Beads readiness still fails on shared missing `is_blocked`/v26–v66; no migration authorized or performed.
 
-1. In progress: source deltas and affected docs. Menu/release coder `45f3d929-e69d-4ec7-8ea1-88d7dbd1aea6` launched and verified running; owns the five menu/release overview pages. Parent owns API/recovery/input/theme and an anti-UI-drift architecture page if absent. Skill implementation remains assigned to Lead 813, not this Lead.
-2. Pending: integrated strict build and fresh independent document review; correct actionable feedback before publication.
-3. Pending: explicit-file commit/push, verify Publish Docs/Pages and actual changed public text, then checkpoint the next daily pass.
+1. Complete: source deltas and nine affected public pages. Menu/release coder45f3d929 and parent scopes integrated. Skill implementation remains assigned to Lead813, not this Lead.
+2. Complete: strict build and fresh independent document review; no required corrections remain.
+3. Complete: artifact `e0d65feac84d68d5fb9459da8b396f9d29abc8c8` pushed; Publish Docs49425108017 and Pages49425184054 (`251e8d76`) succeeded. All nine actual public pages returned HTTP200;20 reviewed-text assertions passed December14 at7:05PM ET. Existing tracker rows2/2 pass (local-built build and installed public prose; screenshots N/A, no gameplay acceptance). Watcher bash-20 collected exit0. Next daily pass December15 at3:36PM ET, source cutoff December14 at6:40PM ET.
+4. In progress: separate draft-only legal/report-routing work in website `.plans/2026-12-14-host-based-report-routing-draft.md`. Coder96c2e719 owns terms/privacy, verified running7:05PM ET; parent owns help/form. Reviewable diffs go to Coordinator before publication; Derrick legal review is required.
 
 Acceptance remains owner-session tracker keys `docs-strict-build` and `docs-public-publication`; screenshots N/A for prose. No product, release, hardware or cleanup actions. Daily timer remains armed. A broad filename discovery timed out without effects; scoped source inspection completed.
 
