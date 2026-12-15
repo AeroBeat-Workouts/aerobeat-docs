@@ -2,6 +2,20 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-bb753827-0df8-4e8c-ab91-f9a08e21b1d1). Previous Coordinator addresses below are historical; send no new reports to them.
 
+## December 14 daily pass — resumed 6:35 PM ET
+
+Current decision: continue the approved daily docs pass. The recorded goal blocker was a transport failure (`WebSocket closed 1006`), not a product or approval dependency. Native tool calls now succeed; resumed the existing goal on Derrick's recheck instruction. Source window starts December 13 at 3:40 PM ET. Tracked main is clean at `1ea5127`; original three untracked files remain protected. Memory retrieval is healthy local-vector. Beads readiness still fails on shared missing `is_blocked`/v26–v66; no migration authorized or performed.
+
+1. In progress: source deltas and affected docs. Menu/release coder `45f3d929-e69d-4ec7-8ea1-88d7dbd1aea6` launched and verified running; owns the five menu/release overview pages. Parent owns API/recovery/input/theme and an anti-UI-drift architecture page if absent. Skill implementation remains assigned to Lead 813, not this Lead.
+2. Pending: integrated strict build and fresh independent document review; correct actionable feedback before publication.
+3. Pending: explicit-file commit/push, verify Publish Docs/Pages and actual changed public text, then checkpoint the next daily pass.
+
+Acceptance remains owner-session tracker keys `docs-strict-build` and `docs-public-publication`; screenshots N/A for prose. No product, release, hardware or cleanup actions. Daily timer remains armed. A broad filename discovery timed out without effects; scoped source inspection completed.
+
+Ready to publish at 7:01 PM ET: source cutoff frozen December 14 at 6:40 PM ET. Coder45f3d929 settled with five menu/release pages, corrected6:40 citation and fresh independent e80b5f4d clean review. Parent added reconciled catalog/zero-wait deployment versus grace-off boundaries, recovery guidance, local Flow/Mixed depth failure and current recorded-camera calibration evidence, plus new UI baseline policy page/navigation. Other checked canonical theme/input/API/content/gameplay/website lanes had no new commits. Integrated fresh QA3109e944 inspected all nine public pages and actual generated HTML: no required corrections; strict build exit0, whitespace0,1,269 local links/fragments0fail and pinned renderer citationHTTP200. Source/local/installed/physical and candidate/approved distinctions preserved. No public prose changes after this review. Nonblocking: replace unexplained internal owner labels and reduce repeated proof inventories later; Beads filing still unavailable.
+
+Coordinator added a separate **draft-only** legal/report-routing assignment at6:51PM ET: draft terms/privacy/copyright-help and report-form prefill from controlled-versus-BeatSaver-hosted content policy, then send diffs for Derrick review before publication. Website source ownership must be grounded; do not bundle any unapproved legal copy in this docs publication. NY-r16 review explicitly dropped. Read-only storage facts collected; attempted report to Chip5aa02d6a timed out after destination acceptance, so delivery uncertain and no blind retry. No mount/cleanup changes.
+
 ## December 13 daily pass — 3:45 PM ET
 
 Active: tracked docs tree clean at `bc21ca2`; original three untracked files preserved. Source window since December 12 at 3:40 PM ET. Menu/release coder `0cbc0933-1416-4acb-ae91-c9976da7836d` launched and verified running; owns five public menu/release overview pages only. Parent owns processing/API, recovery and any remaining source deltas, integration, fresh review and publication. Memory semantic retrieval healthy local-vector. Beads still fails on shared missing `is_blocked`; no migration. Existing broken 4687d worktree pointer unchanged. No product, hardware or cleanup actions.

@@ -2,7 +2,7 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-## Current release and December 13 source boundaries
+## Current release and December 14 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 is a separate review candidate, not stable. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -14,7 +14,9 @@ A completed genuine measurement must survive lowered arms, an aborted rehold and
 
 Native source `4dcd5966` preserves committed geometry/status. Input source `862f506` adds `setCalibrationCaptureEnabled(false)`: it blocks new initial, recovery and healthy T-pose measurements, but preserves saved restoration, live tracking and the measured checklist used for T-pose-to-Pause. Permission changes clear unfinished accumulation, so re-enabling requires a full real hold. Browser-store source `82f4ae2c` removes account adapters and adds current-mode clearing.
 
-The affected assembly `190ff7b6` / UI `a8682cc` / Input `862f506` build compiled and a genuine emulated XR run reached measured calibration, exact native Continue and Home. Committed geometry survived with honest live flags, but the suite **failed overall (16 of 17 checks passed)**: its requested 60 ms stimulus lasted 303.6 ms, outside the unchanged 40–80 ms guard. Saved-profile skip, Recalibrate/Back, lowered-arm/held-transfer behavior, webcam and physical coverage remain unproved. Earlier RC4 human/menu results belong to that earlier build, not this policy's full acceptance. See the [current shared-screen/calibration plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md).
+The earlier assembly `190ff7b6` / UI `a8682cc` / Input `862f506` emulated XR suite **failed overall (16 of 17 checks passed)**: its requested 60 ms stimulus lasted 303.6 ms, outside the unchanged 40–80 ms guard. That failure is historical, not a measurement of the current build.
+
+On December 14 at **6:40 PM ET**, the owner records installed Latest game `933ab006` / SDK `e65d844d` passing **208/208 recorded-camera checks**. Both the header and Settings calibration entries required a fresh measurement and explicit Continue. Only the shared countdown appeared before Playing; Pause also worked. Explicit Calibrate must remeasure even when the browser has a saved profile; ordinary returning entry remains distinct. SDK Confirm placement now uses measured shoulder reach, but actual comfortable reach, text contrast, XR parity and physical camera/headset acceptance remain separate. Earlier RC4 human results do not clear the new policy. See the [current shared-screen/calibration plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md).
 
 ### Webcam menu controls — source candidate
 
@@ -32,7 +34,11 @@ This establishes a source dispatch defect, not the complete cause of intermitten
 
 The renderer owner's corrected local Flow90 build (`integration-C2uGD3Nk.js`) checked six cuts across three songs: 252 of 252 warning checks passed, with a 43.2 m track and signed endpoint tolerances. All 46 expected note IDs had positive alpha, including unchanged ordinary notes and variant notes around turns. This establishes note presence in that local run, not unobscured icons or continuous visibility of every base note.
 
-Visibility still fails: Aqua glass depth writes obscure lettering, and HUD A overlaps an arrow. The combined HUD B/7941/Root recapture remains pending. A live Flow90 attempt stopped before playback on a package-hash mismatch; corrected local evidence is not live acceptance. Ordinary 360/Mixed playback, fresh combined review and physical coverage remain open; knee behavior remains held. See the [renderer lane-mix evidence and remaining failures](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/331bf9daff8d2e4218fb814d9bacba80b5337532/.plans/2026-12-11-vr-lane-mix-regressions.md).
+Visibility still fails in that baseline: Aqua glass depth writes obscure lettering, and the old HUD overlaps an arrow. A live Flow90 attempt stopped before playback on a package-hash mismatch; corrected local evidence is not live acceptance.
+
+**December 14 local baseline:** Root completed four-song Flow90 and Flow360 runs, covering 35 and 37 turns respectively. Loaded selections matched stored package bindings, and both tracks measured 43.2 m. These runs used the old renderer and UI; ordinary-note presence and matching warning IDs do not prove uninterrupted visibility in both eyes. A musical rest in the source chart is not itself a renderer dropout.
+
+Local Mixed90/360 playback then reproduced the unequal-depth defect: Flow measured **43.200 m**, Boxing **29.135 m**. Warning and switch traces matched authored events, but those traces do not clear the visible sign/HUD overlaps or target continuity. Keep the combined-candidate hold. After integration, compare approaching Mixed targets before and after turns, equal track depth in both modes and clear warning text in both eyes. Before closing, exercise the athlete route from latest-ui into the Latest game; fresh combined artifact review and physical coverage remain separate. Knee behavior remains held. See the [renderer lane-mix evidence and remaining failures](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/0076be2/.plans/2026-12-11-vr-lane-mix-regressions.md).
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 
