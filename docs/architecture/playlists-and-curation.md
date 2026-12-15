@@ -13,6 +13,18 @@ The Curator's final handoff records **61 original scheduled dates, December 2–
 
 The proposed shared song store is **canceled and not deployed**. Do not merge or activate its held branches, shared BeatSaver delivery or cross-athlete private-audio deduplication. BeatSaver playback continues to fetch from BeatSaver. Private My Music uploads, ordinary application-data backups and an internal research corpus are distinct; cancellation is not an instruction to delete them or a claim that all audio has been deleted.
 
+## Playlist of the Day validation requirement — December 14, 2026
+
+**No song may fail or skip.** Before publication, each daily playlist must pass complete playback across Flow, Boxing and Mixed; turns off, 90° and 360°; knees off and on; and all five difficulties. For a four-song playlist, that is **90 complete start-to-Results runs and 360 song checks per date**. Preview, a successful start, internal package checks and skipped songs do not earn completion credit. Missing or held combinations stay in the required total; they are not exemptions.
+
+Check the actual selected chart package and audio for every combination as well. Missing or incorrect selections, fallback, conversion failures and audio decode failures must be reported, not treated as a pass. Package validation supports the playback check; it cannot replace it.
+
+Track scheduled playlists, reconciled published history and per-combination results in JSON. Each result must identify the playlist/date, song slot/map, mode, difficulty, turns, knees, tested build, device, outcome, time and evidence. Keep results from different builds separate. Distinguish a flat browser or emulated headset from a physical Quest; emulator success is not physical-headset acceptance. Complete four-song runs may be distributed across assigned fleet test slots.
+
+**This is a requirement, not a claim that every playlist is already verified or that the full publication gate is installed.** The service's working `ops/potd/coverage.json` covers calendar records from December 2 through January 31; published-history reconciliation remains open. A scheduled date or a JSON row alone proves neither publication nor playback. This validation work does not restart company curation, authorize held changes or lift the restrictions above.
+
+Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
+
 ## Implemented service behavior
 
 These are existing backend rules, not the future Free/Pro offer. See [Account identity and entitlements](account-identity-and-entitlements.md) and the [API contract](generated-chart-service-api.md).
