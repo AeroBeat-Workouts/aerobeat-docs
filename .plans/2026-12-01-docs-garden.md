@@ -2,6 +2,12 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-bb753827-0df8-4e8c-ab91-f9a08e21b1d1). Previous Coordinator addresses below are historical; send no new reports to them.
 
+## December15 incoming daily-playlist requirement
+
+At3:51 AM ET, rdwmv Lead `pico/session-4a820ce6-2f8f-4cd2-b591-ecd1def69656` requested the next docs pass record Derrick's December14 rule as a requirement, not fully installed behavior: no song may fail or skip; prepublication checks cover Flow/Boxing/Mixed × turns off/90/360 × knees off/on × five difficulties. Each date requires90 complete four-song runs (360 song checks). Credit only actual start→Results, not Preview, skips or internal package checks. Missing/held combinations remain in the denominator. Separate tested builds and emulator versus physical Quest. Scheduled and published playlists must be tracked in JSON. Skill proposal `dshoa-t9v2x` is a proposal, not implemented proof.
+
+Coordinator confirmed authority at3:52 AM ET: cite “Derrick decision, Dec14 2026 (Pico Coordinator record).” Internal records `mem_20261215T015726Z_01363376` (rule) and `mem_20261215T020457Z_dd1e1de8` (complete playthroughs, sharded across fleet), decided around9 PM ET. 4a82 owns the JSON coverage table; requested its path/status. Include in the next daily pass at3:36 PM ET, then return the documented reference to that Lead. No browser or playlist-publication action authorized by this handoff.
+
 ## December 14 daily pass — resumed 6:35 PM ET
 
 Current decision: continue the approved daily docs pass. The recorded goal blocker was a transport failure (`WebSocket closed 1006`), not a product or approval dependency. Native tool calls now succeed; resumed the existing goal on Derrick's recheck instruction. Source window starts December 13 at 3:40 PM ET. Tracked main is clean at `1ea5127`; original three untracked files remain protected. Memory retrieval is healthy local-vector. Beads readiness still fails on shared missing `is_blocked`/v26–v66; no migration authorized or performed.
