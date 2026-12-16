@@ -2864,15 +2864,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-15-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-16-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 15 source boundaries
+        Current release and December 16 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 15 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 16 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2887,10 +2887,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#mouse-browsing-and-vr-menu-input-december-15-partial-delivery" class="md-nav__link">
+  <a href="#mouse-browsing-and-vr-menu-input-december-16-installed-checks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mouse browsing and VR menu input — December 15 partial delivery
+        Mouse browsing and VR menu input — December 16 installed checks
       
     </span>
   </a>
@@ -3576,15 +3576,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-15-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-16-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 15 source boundaries
+        Current release and December 16 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 15 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 16 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3599,10 +3599,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#mouse-browsing-and-vr-menu-input-december-15-partial-delivery" class="md-nav__link">
+  <a href="#mouse-browsing-and-vr-menu-input-december-16-installed-checks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mouse browsing and VR menu input — December 15 partial delivery
+        Mouse browsing and VR menu input — December 16 installed checks
       
     </span>
   </a>
@@ -3989,7 +3989,7 @@
 
 <h1 id="vr-and-webcam-input">VR and Webcam Input<a class="headerlink" href="#vr-and-webcam-input" title="Permanent link">&para;</a></h1>
 <p>AeroBeat has two ways to play: a <strong>webcam</strong> in front of the athlete, or a <strong>VR headset</strong> in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.</p>
-<h2 id="current-release-and-december-15-source-boundaries">Current release and December 15 source boundaries<a class="headerlink" href="#current-release-and-december-15-source-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="current-release-and-december-16-source-boundaries">Current release and December 16 source boundaries<a class="headerlink" href="#current-release-and-december-16-source-boundaries" title="Permanent link">&para;</a></h2>
 <p>Stable <strong>0.1.2</strong> includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 is a separate review candidate, not stable. Read <a href="../../operations/release-process/#current-release-state">release state</a> for exact artifacts and current acceptance limits.</p>
 <h3 id="calibration-approved-browser-local-policy-integration-in-progress">Calibration — approved browser-local policy, integration in progress<a class="headerlink" href="#calibration-approved-browser-local-policy-integration-in-progress" title="Permanent link">&para;</a></h3>
 <p>The December 11 policy keeps genuine measured calibration <strong>in this browser only</strong>, separately for webcam and VR. It is not loaded from or saved to an account. A valid local profile should skip measurement after entry; Settings or in-game Recalibrate clears only the current mode, preserves the other and opens calibration with Back. Switching webcam/VR requires a page refresh, not an in-app mode swap. Historical remote metrics are ignored; this change does not authorize deleting old server data.</p>
@@ -3997,10 +3997,10 @@
 <p>Native source <code>4dcd5966</code> preserves committed geometry/status. Input source <code>862f506</code> adds <code>setCalibrationCaptureEnabled(false)</code>: it blocks new initial, recovery and healthy T-pose measurements, but preserves saved restoration, live tracking and the measured checklist used for T-pose-to-Pause. Permission changes clear unfinished accumulation, so re-enabling requires a full real hold. Browser-store source <code>82f4ae2c</code> removes account adapters and adds current-mode clearing.</p>
 <p>The earlier assembly <code>190ff7b6</code> / UI <code>a8682cc</code> / Input <code>862f506</code> emulated XR suite <strong>failed overall (16 of 17 checks passed)</strong>: its requested 60 ms stimulus lasted 303.6 ms, outside the unchanged 40–80 ms guard. That failure is historical, not a measurement of the current build.</p>
 <p>On December 14 at <strong>6:40 PM ET</strong>, the owner records installed Latest game <code>933ab006</code> / SDK <code>e65d844d</code> passing <strong>208/208 recorded-camera checks</strong>. Both the header and Settings calibration entries required a fresh measurement and explicit Continue. Only the shared countdown appeared before Playing; Pause also worked. Explicit Calibrate must remeasure even when the browser has a saved profile; ordinary returning entry remains distinct. SDK Confirm placement now uses measured shoulder reach, but actual comfortable reach, text contrast, XR parity and physical camera/headset acceptance remain separate. Earlier RC4 human results do not clear the new policy. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md">current shared-screen/calibration plan</a>.</p>
-<h3 id="mouse-browsing-and-vr-menu-input-december-15-partial-delivery">Mouse browsing and VR menu input — December 15 partial delivery<a class="headerlink" href="#mouse-browsing-and-vr-menu-input-december-15-partial-delivery" title="Permanent link">&para;</a></h3>
+<h3 id="mouse-browsing-and-vr-menu-input-december-16-installed-checks">Mouse browsing and VR menu input — December 16 installed checks<a class="headerlink" href="#mouse-browsing-and-vr-menu-input-december-16-installed-checks" title="Permanent link">&para;</a></h3>
 <p>Mouse is a browsing-only option beside Webcam and VR. It must not request camera permission or start a workout; the same restriction notice replaces calibration and blocks attempted starts. Resetting input through the host's Demo options must clear the remembered input choice, not account data.</p>
-<p>The shared UI owner records installed restriction notices and no workout launch on both Latest hosts. Latest UI retained Mouse, but the game forgot it on reload before reset; a local host correction still needs installed confirmation. Emulator reset links and the game's build-number reset returned to setup through refresh, but persistence must pass before those resets can establish the whole flow. This is partial browsing delivery, not Mouse gameplay or complete reset acceptance.</p>
-<p>In a separate local emulated Quest 3 Search check, a 0.408 m grip-held controller movement did not scroll results, while the same trigger-held movement did. The runtime handles selection dragging, not squeeze dragging. Grip scrolling and world-grab behavior remain with the runtime owner; no physical headset pass is implied. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-ui/blob/ea646da/.plans/2026-12-08-shared-menu-screens.md">dated shared-screen/input findings</a>.</p>
+<p>The newer guest checks on Latest Demo <code>index-De5KhHIn</code> and game <code>integration-B-kMRZb_</code> reached Preview without camera requests, denied Workout and remembered Mouse through reload. Build-number and emulator resets returned immediately to setup and remained there after reload. Fresh QA reviewed both notices and reset captures; no page errors were observed. Dismissing the notice and signed-in account-data preservation were not exercised. This clears the earlier game reload failure for these builds, not Mouse gameplay or every reset path.</p>
+<p>Installed IWER (emulated Quest 3) checks also supersede the earlier failed grip probe. On Demo <code>index-De5KhHIn</code> Artist and game <code>integration-DKjt9m9u</code> Search, right squeeze moved results 0–7 to 4–11 without activation; trigger restored the first results and opened Preview. Off-menu squeeze grabbed and released the same theme object on both hosts. Fresh QA inspected the captures and traces. This is not physical Quest or angular-velocity acceptance. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-ui/blob/main/.plans/2026-12-08-shared-menu-screens.md">current shared-screen/input findings</a>.</p>
 <h3 id="webcam-menu-controls-source-candidate">Webcam menu controls — source candidate<a class="headerlink" href="#webcam-menu-controls-source-candidate" title="Permanent link">&para;</a></h3>
 <p>The approved controller adds three tracked-webcam modes using the same shoulder-relative mapper: <strong>Two-Hand Hold</strong> (default, both pointers agree, 520 ms), <strong>Point &amp; Swipe</strong> (either arm points, then a rapid downward movement on the target; holding never selects), and <strong>One-Hand Hold</strong> (either wrist, 780 ms). Mode changes, stale/lost wrists and exits reset pending gestures. Swipe uses actual measurement timestamps, not render ticks. The validated preference is device-local and belongs in Settings → Camera Menu Controls, not calibration.</p>
 <p>The owner records 187 focused source checks and an affected Vite build. Shared screen intake, thin host wiring and actual recorded-video acceptance remain separate; this is not a shipped control, detector-accuracy proof or physical comfort pass. Mouse, touch, VR, gameplay and calibration behavior must remain unchanged. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-09-webcam-menu-pointer.md">current webcam-menu plan</a>.</p>
@@ -4012,6 +4012,7 @@
 <p>Visibility still fails in that baseline: Aqua glass depth writes obscure lettering, and the old HUD overlaps an arrow. A live Flow90 attempt stopped before playback on a package-hash mismatch; corrected local evidence is not live acceptance.</p>
 <p><strong>December 14 local baseline:</strong> Root completed four-song Flow90 and Flow360 runs, covering 35 and 37 turns respectively. Loaded selections matched stored package bindings, and both tracks measured 43.2 m. These runs used the old renderer and UI; ordinary-note presence and matching warning IDs do not prove uninterrupted visibility in both eyes. A musical rest in the source chart is not itself a renderer dropout.</p>
 <p>Local Mixed90/360 playback then reproduced the unequal-depth defect: Flow measured <strong>43.200 m</strong>, Boxing <strong>29.135 m</strong>. Warning and switch traces matched authored events, but those traces do not clear the visible sign/HUD overlaps or target continuity. Keep the combined-candidate hold. After integration, compare approaching Mixed targets before and after turns, equal track depth in both modes and clear warning text in both eyes. Before closing, exercise the athlete route from latest-ui into the Latest game; fresh combined artifact review and physical coverage remain separate. Knee behavior remains held. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/0076be2/.plans/2026-12-11-vr-lane-mix-regressions.md">renderer lane-mix evidence and remaining failures</a>.</p>
+<p><strong>December 16 Latest inclusion, not visual clearance:</strong> game <code>f2d0e975</code> / renderer <code>1091ced</code> includes departing-lane turn signs at 75% of mode-sign size, retention of the departing lane through its last note, and Boxing glass matching Flow's 2.52 m width. These source fixes supersede the older candidate's geometry, but the owner keeps both-direction visual checks, final-note visibility and equal widths at the same calibration open for headset review. Installation alone does not clear the overlaps or continuous target visibility. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/c55678b/.plans/2026-12-11-vr-lane-mix-regressions.md">dated renderer handoff and open headset checks</a>.</p>
 <p>The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.</p>
 <p>For the whole-product picture, read <a href="../status-2026-11/">Status (2026-11)</a> and <a href="../overview/">Architecture overview</a> first.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
@@ -4388,7 +4389,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 21:01:54 UTC">December 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 21:04:35 UTC">December 16, 2026</span>
   </span>
 
     
