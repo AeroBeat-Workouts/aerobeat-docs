@@ -25,15 +25,34 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 16 coverage checkpoint
+
+The service owner's **3:22 PM ET** checkpoint reports **13 complete runs / 52 of 21,960 required song checks** on release candidate (RC) 0.1.10, game `integration-dvRaTBLC.js`. These are guest Flow runs with turns and knees off on Spark D using IWER, an emulated Quest:
+
+| Playlist date | Completed difficulties | Runs / required | Song checks / required |
+| :--- | :--- | :--- | :--- |
+| December 12 | Hard | 1/90 | 4/360 |
+| December 14 | Easy, Normal, Hard | 3/90 | 12/360 |
+| December 15 | All five | 5/90 | 20/360 |
+| December 16 | Easy, Normal, Expert, ExpertPlus | 4/90 | 16/360 |
+
+December 16 Hard remains held for execution, **not removed from the denominator**. Other modes, turns, knees and missing combinations remain required. No date is complete and no physical Quest acceptance is claimed. Some page captures were black even when rendered XR-eye captures showed 4/4 Results; the owner reported those discrepancies rather than treating them as visual clearance.
+
+Keep earlier build results separate: RC019 reached 76/21,960 passing song checks. Its failed December 12 Hard attempt remains recorded separately and earned no credit. After the API timeout fix, the authorized December 12 Hard rerun on RC 0.1.10 completed all four songs without skips; both `133b` requests returned 200 and no retry occurred. This verifies that particular replay, not installed timeout fault injection or client retry behavior. Earlier RC 0.1.4 and Latest successes likewise do not transfer to this candidate or a newer Latest. Offline package repairs do not count as gameplay. Published-history reconciliation and installed publication enforcement remain open.
+
+Source: the owner's [dated playback record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/5ac799b/.plans/2026-12-10-beatsaver-spark-prebake.md) and [working coverage JSON](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/5ac799b/ops/potd/coverage.json). These are source records of reported runs, not fresh gameplay validation by this docs pass, an installed acceptance tracker or proof of the calendar's public history.
+
 ## December 15 coverage checkpoint
 
-The service owner's **3:39 PM ET** record reports eight complete guest workouts on release candidate (RC) 0.1.4, game `BWZTcaEM`: December 15 on all five difficulties and December 14 on Easy, Normal and Hard. All used Flow with turns and knees off in IWER, an emulated headset. That is **32/21,960 song checks** across the 61-date working scope (5,490 required four-song runs), not a complete date or physical Quest acceptance. December 15 has 5/90 runs and 20/360 checks; December 14 has 3/90 and 12/360. Other settings, missing selections and held work remain in the denominator.
-
-Earlier Latest successes remain attached to their tested game builds; they do not accumulate on the RC or a newer Latest. Latest UI `C6CSdF07` returned Daily 200 and opened Indie Energy from Guest Home, but that does not verify playback on Latest game `CZO7QGBw`. Earlier import/automatic-skip and native-audio-end failures were followed by specific successful retests, not blanket clearance. Offline package repairs likewise do not count as gameplay. Published-history reconciliation and installed publication enforcement remain open.
-
-Source: the owner's [dated playback record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/708e65a/.plans/2026-12-10-beatsaver-spark-prebake.md) and [working coverage JSON](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/708e65a/ops/potd/coverage.json). These are source records of reported runs, not an installed acceptance tracker or proof of the calendar's public history.
+Historical checkpoint: RC 0.1.4 game `BWZTcaEM` had eight complete emulated-Quest guest Flow runs with turns and knees off (32/21,960 checks): December 15 on all five difficulties and December 14 on Easy, Normal and Hard. Those results remain attached to that build, not the December 16 candidate. Source: [December 15 owner record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/708e65a/.plans/2026-12-10-beatsaver-spark-prebake.md).
 
 ## Implemented service behavior
+
+### December 16 — optional media and discovery follow-up
+
+Public playlist objects can include optional `cover` art, and songs can include optional `video` direct HTTPS MP4/WebM URLs. The owner records a cover-only repair across 61 originals and final four-song video URL readbacks for December 16, preserving identities and ordering. Neither metadata change is a new playlist publication or complete playback proof. Rendered Library art and all-song video acceptance remain separate; the one-song emulated-Quest video sample is bounded in the [API update](generated-chart-service-api.md#december-16-playlist-media-and-retryable-package-checks). Do not repeat trial writes or remove videos before Derrick confirms completion.
+
+The December 16 ordinary guest For You read remained ready with four songs. The naturally refreshed popularity aggregate's observed counts support exclusion of marked discovery fixtures; signed creator and authorized paid endpoint verification remain open. This updates the earlier pending-refresh limitation, not those access checks.
 
 ### December 15 — public discovery and descriptions
 
@@ -44,7 +63,7 @@ Guests and Free athletes can read released public playlists and ordinary Flow; t
 - Public Daily, archive, detail and Popular responses include plain-text `description` when present. Older entries may omit it; removed cards never expose it. The owner records description-only updates to all 61 calendar records, with public readbacks preserving IDs, songs and ordering.
 - Draft saves preserve authored descriptions or derive missing copy from the title, song names and pace, never private `themeNotes`. The December 15 repair compares the final song with its predecessor, not the opener, and preserves ambiguous multi-part song names. Local replay reproduced both old errors and verified the fixes. The helper is installed, but the first natural curator draft remains unverified; this does not authorize restarting curation.
 
-The owner records installed guest/Free discovery HTTP checks and independent review. UI/playback acceptance remains separate. Synthetic discovery workouts intentionally influence Popular but are excluded from real statistics; cached paid-statistics exclusion still awaits natural refresh and an authorized read. Sources: [discovery rollout](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/0bd99fa/.plans/2026-12-15-discovery.md) and [description rollout and repair](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/09dc5fa/.plans/2026-12-15-playlist-descriptions.md).
+The owner records installed guest/Free discovery HTTP checks and independent review. UI/playback acceptance remains separate. Synthetic discovery workouts intentionally influence Popular but are excluded from real statistics; the December 16 follow-up above narrows the remaining installed verification gaps. Sources: [discovery rollout and follow-up](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/1218eb0/.plans/2026-12-15-discovery.md) and [description rollout and repair](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/09dc5fa/.plans/2026-12-15-playlist-descriptions.md).
 
 ### Daily and fallback
 

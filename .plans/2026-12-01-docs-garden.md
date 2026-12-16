@@ -2,6 +2,16 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-bb753827-0df8-4e8c-ab91-f9a08e21b1d1). Previous Coordinator addresses below are historical; send no new reports to them.
 
+## December 16 daily pass — started 3:38 PM ET
+
+Current decision: execute the approved regular daily source-delta pass since December 15 at 3:40 PM ET. Baseline `b4124a4`, tracked main clean; original three untracked files protected. Memory healthy local-vector. Docs Beads still fails missing `is_blocked` on shared v26–v66; no migration. Parent owns integration, input/audio/recovery deltas, strict build, fresh independent actual-document review, explicit commit/push and actual public text verification. No browser, product, hardware, cleanup or website-commit actions. Existing acceptance keys remain `docs-strict-build` and `docs-public-publication` in owner session `session-3dcba385-b2c1-43e4-b95b-ed399fffd16b`; screenshots N/A for prose.
+
+Menu/release coder `1665e7ce-0434-40d9-9de7-be3859c1ae35` owns five overview/menu/release pages; service/playlist coder `37728f76-bdc7-4fcb-b1b1-abd42235f097` owns generated-chart-service-api and playlists-and-curation. Both standalone launches verified running. Parent checks remaining source/dirty-plan deltas. Broad plan discovery timed out without effects; narrowed to relevant owners.
+
+Integration checkpoint **3:53 PM ET**: both coders complete, each with final fresh review clean; service107 assertions and menu19 assertions/596 links pass. Parent corrected obsolete Mouse/grip failures and added installed-renderer inclusion versus open visual checks and failed catalog freshness/retryable timeout recovery. Nine public pages changed. Integrated strict build0 (1.68s), whitespace0 at `/tmp/docs-dec16-integrated`. Fresh whole-document reviewer `b3ab5946-acb4-434d-8386-1f7f411cb3d8` verified running against actual prose/HTML/source. Freeze source cutoff **December16 at3:40 PM ET**; later service results excluded. Next: rendered public-text assertions, final review, explicit ten-file commit/push and actual publication checks. No product/browser/hardware actions.
+
+Ready to publish **4:04 PM ET**: fresh whole-document reviewer `b3ab5946` GO with no required correction; actual nine-page prose/HTML matches independently rebuilt output. Strict build0 (1.60s), whitespace0, both trees142 HTML pages/14,251 local links and fragments0 missing. Parent33 rendered-text assertions pass; pinned renderer citation200. No public prose changes after review. Nonblocking legacy input wording (private0.1.4 historical candidate and branch-only wrist menu) and repeated evidence inventories are safe-to-defer clarity work; Beads filing unavailable due known schema failure, no migration. Next: explicit ten-file commit/push and actual nine-page public verification; no gameplay/release acceptance implied.
+
 ## December 15 daily pass — started 3:39 PM ET
 
 Current decision: execute the regular source-delta pass since December 14 at 6:40 PM ET; completed legal and PotD supplements are not rerun. Baseline `63e8cb4`, tracked main clean; original three untracked files protected. Memory healthy local-vector. Docs-repo Beads still fails missing `is_blocked` on shared v26–v66; parent-project readiness happens to work but does not repair this ledger. No migration.
