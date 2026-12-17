@@ -2,6 +2,14 @@
 
 Status: ACTIVE. Owner: docs gardener Task Lead (session under Coordinator Pico, session-bb753827-0df8-4e8c-ab91-f9a08e21b1d1). Previous Coordinator addresses below are historical; send no new reports to them.
 
+## Current handoff — December 17 at 12:14 AM ET
+
+December 16 remains complete. Next daily pass is December 17 at 3:36 PM ET, inspecting sources since December 16 at 3:40 PM ET. No early or duplicate pass is needed.
+
+Open owning Bead: `aerobeat-web-assembly-wjgrk` (GitHub #1736), set `in_progress` and assigned to this session by Steward839. Added to the recurring goal's open-Bead list. Fold the docs follow-ups `vg3p`, `7fxd`, `rrih`, `ykz7` and only the docs portion of `gzqd.6` into upcoming passes after reading their requirements. On resume, assembly `bd show` failed opening its embedded database with `context canceled` and timed out after 60 seconds; the requested rows were not retrieved. This is distinct from the older docs-ledger schema failure. No database repair or migration attempted. Retry the owning ledger at the next scheduled pass, or use a supplied authoritative handoff if still unavailable.
+
+Memory retrieval is healthy local-vector; relevant new decision hits (Library Daily ordering and approved Preview v3 design) are leads for the next source inspection, not proof of shipped behavior. Tracked main was clean and synced at `e7408c3`; the original three untracked files remain protected. No public document, build or acceptance evidence changed during this administrative linkage.
+
 ## December 16 daily pass — started 3:38 PM ET
 
 Current decision: execute the approved regular daily source-delta pass since December 15 at 3:40 PM ET. Baseline `b4124a4`, tracked main clean; original three untracked files protected. Memory healthy local-vector. Docs Beads still fails missing `is_blocked` on shared v26–v66; no migration. Parent owns integration, input/audio/recovery deltas, strict build, fresh independent actual-document review, explicit commit/push and actual public text verification. No browser, product, hardware, cleanup or website-commit actions. Existing acceptance keys remain `docs-strict-build` and `docs-public-publication` in owner session `session-3dcba385-b2c1-43e4-b95b-ed399fffd16b`; screenshots N/A for prose.
