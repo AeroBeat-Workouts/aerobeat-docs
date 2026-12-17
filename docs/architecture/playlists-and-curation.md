@@ -25,28 +25,36 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
-## December 16 coverage checkpoint
+## December 17 coverage checkpoint
 
-The service owner's **3:22 PM ET** checkpoint reports **13 complete runs / 52 of 21,960 required song checks** on release candidate (RC) 0.1.10, game `integration-dvRaTBLC.js`. These are guest Flow runs with turns and knees off on Spark D using IWER, an emulated Quest:
+The service owner's **12:31 AM ET** checkpoint reports **39 complete runs / 156 of 21,960 required song checks** on release candidate (RC) 0.1.10, game `integration-dvRaTBLC.js`. These are guest Flow runs with turns and knees off on Spark D using IWER, an emulated Quest:
 
 | Playlist date | Completed difficulties | Runs / required | Song checks / required |
 | :--- | :--- | :--- | :--- |
-| December 12 | Hard | 1/90 | 4/360 |
-| December 14 | Easy, Normal, Hard | 3/90 | 12/360 |
+| December 8–12 (each date) | All five | 5/90 | 20/360 |
+| December 14 | All five | 5/90 | 20/360 |
 | December 15 | All five | 5/90 | 20/360 |
 | December 16 | Easy, Normal, Expert, ExpertPlus | 4/90 | 16/360 |
 
-December 16 Hard remains held for execution, **not removed from the denominator**. Other modes, turns, knees and missing combinations remain required. No date is complete and no physical Quest acceptance is claimed. Some page captures were black even when rendered XR-eye captures showed 4/4 Results; the owner reported those discrepancies rather than treating them as visual clearance.
+The denominator remains **61 dates, December 2–January 31: 5,490 complete runs and 21,960 song checks**. No date is complete and no physical Quest acceptance is claimed. December 13, December 16 Hard and December 17–18 remain held. Other modes, turns, knees and missing combinations remain required. Some page captures were black even when rendered XR-eye captures showed 4/4 Results; the owner reported those discrepancies rather than treating them as visual clearance.
 
-Keep earlier build results separate: RC019 reached 76/21,960 passing song checks. Its failed December 12 Hard attempt remains recorded separately and earned no credit. After the API timeout fix, the authorized December 12 Hard rerun on RC 0.1.10 completed all four songs without skips; both `133b` requests returned 200 and no retry occurred. This verifies that particular replay, not installed timeout fault injection or client retry behavior. Earlier RC 0.1.4 and Latest successes likewise do not transfer to this candidate or a newer Latest. Offline package repairs do not count as gameplay. Published-history reconciliation and installed publication enforcement remain open.
+The December 7 guest check stopped at Home before Preview: the date was outside the client’s today-plus-nine window. A December 16 Boxing Easy check stopped at Preview, where guest access showed paid-option restrictions. Neither was a song failure or earned playback credit. Paid-route checks await a decision; no alternate route or admin runs were authorized. By **9:47 AM ET**, no runs were active and the idle Spark D claim had been released.
 
-Source: the owner's [dated playback record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/5ac799b/.plans/2026-12-10-beatsaver-spark-prebake.md) and [working coverage JSON](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/5ac799b/ops/potd/coverage.json). These are source records of reported runs, not fresh gameplay validation by this docs pass, an installed acceptance tracker or proof of the calendar's public history.
+Keep earlier build results separate: RC 0.1.9 reached 76/21,960 passing song checks and RC 0.1.7 reached 40/21,960. The failed RC 0.1.9 December 12 Hard attempt remains recorded and earned no credit. After the API timeout fix, its authorized RC 0.1.10 rerun completed all four songs without skips; both `133b` requests returned 200 and no retry occurred. This verifies that replay, not installed timeout fault injection or client retry behavior. Earlier RC 0.1.4 and Latest successes likewise do not transfer to this candidate or a newer Latest. Offline package repairs do not count as gameplay.
+
+Published-history reconciliation and installed publication enforcement remain open. Across builds, 129 successful journey files matched the four scheduled songs and Results, but only 54 had same-date Eastern timestamps. Neither set establishes publication times. Future scheduled records or available content do not make those dates published: the public archive includes only scheduled dates through today. Preparing future charts or artwork does not authorize early release.
+
+Source: the owner's [dated playback and dependency record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/c9f8cc6/.plans/2026-12-10-beatsaver-spark-prebake.md) and [working coverage JSON](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/c9f8cc6/ops/potd/coverage.json). These are source records of reported runs, not fresh gameplay validation by this docs pass, an installed acceptance tracker or proof of the calendar's public history.
 
 ## December 15 coverage checkpoint
 
 Historical checkpoint: RC 0.1.4 game `BWZTcaEM` had eight complete emulated-Quest guest Flow runs with turns and knees off (32/21,960 checks): December 15 on all five difficulties and December 14 on Easy, Normal and Hard. Those results remain attached to that build, not the December 16 candidate. Source: [December 15 owner record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/708e65a/.plans/2026-12-10-beatsaver-spark-prebake.md).
 
 ## Implemented service behavior
+
+### December 17 — future content is not a released playlist
+
+Optional `coverLarge: {webp, ktx2}` now accompanies the existing thumbnail for linked originals. The owner records installation and readback across all 61 records; released artwork files passed HTTP/byte checks while all 90 future URLs returned 404. The existing published-through-today rule is unchanged. Preparing future charts, descriptions or art does not publish a playlist or prove its playback. See the [service update](generated-chart-service-api.md#playlist-artwork-metadata-and-account-progress) for media access and the narrowly approved song-credit correction.
 
 ### December 16 — optional media and discovery follow-up
 

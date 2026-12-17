@@ -2,9 +2,9 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-## Current release and December 16 source boundaries
+## Current release and December 17 source boundaries
 
-Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 is a separate review candidate, not stable. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
+Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
 ### Calibration — approved browser-local policy, integration in progress
 
@@ -26,11 +26,11 @@ The newer guest checks on Latest Demo `index-De5KhHIn` and game `integration-B-k
 
 Installed IWER (emulated Quest 3) checks also supersede the earlier failed grip probe. On Demo `index-De5KhHIn` Artist and game `integration-DKjt9m9u` Search, right squeeze moved results 0–7 to 4–11 without activation; trigger restored the first results and opened Preview. Off-menu squeeze grabbed and released the same theme object on both hosts. Fresh QA inspected the captures and traces. This is not physical Quest or angular-velocity acceptance. See the [current shared-screen/input findings](https://github.com/AeroBeat-Workouts/aerobeat-web-ui/blob/main/.plans/2026-12-08-shared-menu-screens.md).
 
-### Webcam menu controls — source candidate
+### Webcam menu controls — installed wrist navigation, partial mode evidence
 
 The approved controller adds three tracked-webcam modes using the same shoulder-relative mapper: **Two-Hand Hold** (default, both pointers agree, 520 ms), **Point & Swipe** (either arm points, then a rapid downward movement on the target; holding never selects), and **One-Hand Hold** (either wrist, 780 ms). Mode changes, stale/lost wrists and exits reset pending gestures. Swipe uses actual measurement timestamps, not render ticks. The validated preference is device-local and belongs in Settings → Camera Menu Controls, not calibration.
 
-The owner records 187 focused source checks and an affected Vite build. Shared screen intake, thin host wiring and actual recorded-video acceptance remain separate; this is not a shipped control, detector-accuracy proof or physical comfort pass. Mouse, touch, VR, gameplay and calibration behavior must remain unchanged. See the [current webcam-menu plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-09-webcam-menu-pointer.md).
+The controller's 187 focused source checks do not by themselves establish installed gesture support. Later, installed game `2f8fff37` / SDK `69fe76f` passed both recorded-webcam wrist-choice, tracking-loss, re-arm and reload checks (42/42). A separate run navigated to Search using left-arm selection and opposite-hand confirmation (41/41), without a click. Fresh review confirmed those captures. This establishes bounded installed wrist navigation, not every mode, a right-led game journey, detector accuracy or physical comfort. Mouse, touch, VR, gameplay and calibration behavior must remain unchanged. See the [controller plan](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-09-webcam-menu-pointer.md) and [installed navigation evidence](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/menu-integration/.plans/2026-12-11-shared-screens-release-candidate.md).
 
 ### VR hit haptics — source correction, physical symptom unresolved
 
@@ -49,6 +49,12 @@ Visibility still fails in that baseline: Aqua glass depth writes obscure letteri
 Local Mixed90/360 playback then reproduced the unequal-depth defect: Flow measured **43.200 m**, Boxing **29.135 m**. Warning and switch traces matched authored events, but those traces do not clear the visible sign/HUD overlaps or target continuity. Keep the combined-candidate hold. After integration, compare approaching Mixed targets before and after turns, equal track depth in both modes and clear warning text in both eyes. Before closing, exercise the athlete route from latest-ui into the Latest game; fresh combined artifact review and physical coverage remain separate. Knee behavior remains held. See the [renderer lane-mix evidence and remaining failures](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/0076be2/.plans/2026-12-11-vr-lane-mix-regressions.md).
 
 **December 16 Latest inclusion, not visual clearance:** game `f2d0e975` / renderer `1091ced` includes departing-lane turn signs at 75% of mode-sign size, retention of the departing lane through its last note, and Boxing glass matching Flow's 2.52 m width. These source fixes supersede the older candidate's geometry, but the owner keeps both-direction visual checks, final-note visibility and equal widths at the same calibration open for headset review. Installation alone does not clear the overlaps or continuous target visibility. See the [dated renderer handoff and open headset checks](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/c55678b/.plans/2026-12-11-vr-lane-mix-regressions.md).
+
+### December 17: local stereo video and adaptive-chart corrections
+
+A local stereo comparison isolated far-track breaks to Aqua's near-water surface, not a narrower physical lane. Latest `7b195811` and the local candidate both use a **2.52 m** track. The earlier wide image came from a single-eye capture default; there is no matched Latest gameplay projection measurement. Local renderer `3f71c18` raises the glass from 1 to 10 mm above water, below the 12 mm platform. Fresh reviewers found continuous glass across both eyes in the lyric-video and New Divide captures, with panel tops aligned within three pixels and the native video aspect preserved. A turned view still crops the score and the song title is small. These are sampled local IWER results, not Latest installation or physical-headset flicker clearance.
+
+Separately, local adaptive-chart work now changes future notes and scoring at a safe phrase boundary while retaining earlier events and fixed turn/stance times. Review caught a Boxing punch admitted on a locked turn; Gameplay `8aa62ca` rejects that unsafe change before mutation and permits a later safe boundary. Focused source and rebuilt-artifact checks passed. An earned Auto change during an actual athlete run remains unverified; neither source tests nor synthetic adaptive inputs clear that check. See the [December 17 renderer and adaptive-chart evidence](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/357a257/.plans/2026-12-11-vr-lane-mix-regressions.md).
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 
@@ -135,7 +141,7 @@ In the original unsaved webcam flow, the pose is held for **2000 ms** and sample
 
 ### Wrist pointing in the menu
 
-The new 3D menu (`aerobeat-web-assembly/src/menu`) can be driven by the athlete's wrists. It is not in the live game; it runs on review pages and on the `menu-integration` branch.
+The shared 3D menu (`aerobeat-web-assembly/src/menu`) is no longer branch-only. The bullets below describe its **older standalone wrist controller**, not the current native tracking integration. The shoulder-relative modes and their evidence limits are described [above](#webcam-menu-controls-installed-wrist-navigation-partial-mode-evidence).
 
 - `src/menu/webcam.js` starts the same production CV service the game uses: MediaPipe in a Worker, CPU, Pose Landmarker Lite, the locked thresholds.
 - Each wrist with confidence ≥ 0.5 becomes a 56 px disc on screen. The camera picture is cover-fitted to the canvas and mirrored.
@@ -145,7 +151,7 @@ The new 3D menu (`aerobeat-web-assembly/src/menu`) can be driven by the athlete'
 - Mouse clicks and touch taps still select while the camera is on.
 - The MediaPipe files must come from the page's own origin; the worker refuses other origins.
 
-**Gap:** this maps the whole camera picture onto the screen. Mapping wrists through the calibrated T-pose grid is a later step, even though the 2026-11-08 design says the stored grid should drive menu cursors.
+**Historical limitation:** this standalone controller mapped the whole camera picture onto the screen. The later native shoulder-relative controller above supersedes that mapping; do not infer its installed coverage from this older implementation.
 
 ## VR input (on `main`, not released)
 
