@@ -25,6 +25,14 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 18 — recovered service ledger, unchanged playback credit
+
+The service owner's ordinary **4:00 AM ET** catalog routine completed at **4:38:08 AM ET**, exit 0, and transferred its reconciled ledger to Spark B after the December 16–17 dependency failures. It reports **146,056 eligible songs: 9,725 converted, 136,179 remaining and 152 failed**. All 9,725 converted bases still need heuristic 1.2.8 regeneration (9,663 analyzed, 62 unresolved). These are service inventory counts, not selected-package checks or successful workouts.
+
+**No new playback credit is established by this recovery.** The December 17 RC 0.1.10 checkpoint below remains **39/5,490 complete runs and 156/21,960 song checks**, on IWER rather than physical Quest. Held dates and missing combinations stay required. Neither ledger recovery nor the working JSON closes published-history reconciliation or installs the full publication gate.
+
+Source: [December 18 scheduled recovery and retained playback record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/46c7fad/.plans/2026-12-10-beatsaver-spark-prebake.md). This docs pass performed no fresh gameplay, live API or hardware check.
+
 ## December 17 coverage checkpoint
 
 The service owner's **12:31 AM ET** checkpoint reports **39 complete runs / 156 of 21,960 required song checks** on release candidate (RC) 0.1.10, game `integration-dvRaTBLC.js`. These are guest Flow runs with turns and knees off on Spark D using IWER, an emulated Quest:
@@ -51,6 +59,14 @@ Source: the owner's [dated playback and dependency record](https://github.com/Ae
 Historical checkpoint: RC 0.1.4 game `BWZTcaEM` had eight complete emulated-Quest guest Flow runs with turns and knees off (32/21,960 checks): December 15 on all five difficulties and December 14 on Easy, Normal and Hard. Those results remain attached to that build, not the December 16 candidate. Source: [December 15 owner record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/708e65a/.plans/2026-12-10-beatsaver-spark-prebake.md).
 
 ## Implemented service behavior
+
+### December 18 — versioned song artwork without new publication
+
+The owner records optional `coverVariants: {png, ktx256, ktx512}` installed for playlist songs and readiness, with the first song's art mirrored on its playlist. The 9,730 private sets include all 244 Daily song slots and 61 playlists; that is stored media, not a larger public calendar or new playback evidence. Released membership, exact stored-chart availability and takedowns still gate delivery. Keep existing art and PNG fallback; future and held artwork remains unavailable.
+
+For You's installed artwork attachment runs after selection and preserves the ordered songs. At the cutoff it still omitted art while awaiting the natural December 19 metadata refresh. No cache-bust, client visual acceptance or integrated cover-worker rollout is established. See [versioned artwork](generated-chart-service-api.md#versioned-artwork) for the contract and [owner record](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/3b56309/.plans/2026-12-18-cover-variants.md) for the installed/local/held distinctions.
+
+Global leaderboard scoring also does not replace playlist validation: it accepts eligible opted-in adults' complete scored workouts, while synthetic service checks and a successful handle-edit flow establish neither the missing signed-in leaderboard completion nor any of the 90 required combinations. See [leaderboards and custom handles](generated-chart-service-api.md#public-leaderboards-and-custom-handles).
 
 ### December 17 — future content is not a released playlist
 

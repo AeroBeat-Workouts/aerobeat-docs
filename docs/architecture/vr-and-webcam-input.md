@@ -2,7 +2,7 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-## Current release and December 17 source boundaries
+## Current release and December 18 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -55,6 +55,16 @@ Local Mixed90/360 playback then reproduced the unequal-depth defect: Flow measur
 A local stereo comparison isolated far-track breaks to Aqua's near-water surface, not a narrower physical lane. Latest `7b195811` and the local candidate both use a **2.52 m** track. The earlier wide image came from a single-eye capture default; there is no matched Latest gameplay projection measurement. Local renderer `3f71c18` raises the glass from 1 to 10 mm above water, below the 12 mm platform. Fresh reviewers found continuous glass across both eyes in the lyric-video and New Divide captures, with panel tops aligned within three pixels and the native video aspect preserved. A turned view still crops the score and the song title is small. These are sampled local IWER results, not Latest installation or physical-headset flicker clearance.
 
 Separately, local adaptive-chart work now changes future notes and scoring at a safe phrase boundary while retaining earlier events and fixed turn/stance times. Review caught a Boxing punch admitted on a locked turn; Gameplay `8aa62ca` rejects that unsafe change before mutation and permits a later safe boundary. Focused source and rebuilt-artifact checks passed. An earned Auto change during an actual athlete run remains unverified; neither source tests nor synthetic adaptive inputs clear that check. See the [December 17 renderer and adaptive-chart evidence](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/357a257/.plans/2026-12-11-vr-lane-mix-regressions.md).
+
+### December 18: installed sign layout, bounded clearance and setup gap
+
+The approved layout places the shared turn and mode signs just above the playfield, behind approaching arrows and sabers. The center video aligns with the side-panel tops and preserves aspect within a 704 × 224 outer bound. Earlier raised-sign and overlapping-video candidates are superseded, not alternative current layouts.
+
+On Latest game **`38192d20`** (`integration-CJQbEF7S.js`), a signed-out synthetic Mixed/full-circle IWER fixture showed advancing video and approaching notes in four Turn Right and four Boxing samples. The captured eye showed about **8 pixels** between video and both signs, with no page errors. This is bounded installed emulation evidence using forced synthetic options, not an ordinary Guest entitlement path, all-direction visibility or physical-headset clearance. A separate normal Guest check on `93459c1b` reached Flow Preview with Mix, Boxing and lane changes locked.
+
+The real-song Pro 860 recording on `38192d20` showed nine turn and two Boxing observations with matching placement and arrows passing in front, but no center video. Its failed ratio assertion used the moving eye rather than the fixed design pivot; that failure does not establish a sign-size defect. Fresh review of the combined recordings remains open. Separately, the local setup-retry patch (`7cc73d8d`) passed focused checks and reached automatic Guest XR Home, but its `finishInputSetup` path was still absent from `38192d20`; do not describe it as installed setup acceptance.
+
+Auto remains unverified for an **earned** chart change: neither of the two recorded runs achieved the two consecutive sections of at least six counted notes and 85% weighted accuracy required for a rise. Staying on Easy in those runs does not demonstrate a broken swap or prove that swaps work. No threshold or lane-width change was justified. See the [December 18 renderer, setup and Auto record](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/4ec9dd8/.plans/2026-12-11-vr-lane-mix-regressions.md).
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 
