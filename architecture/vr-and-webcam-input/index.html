@@ -2864,15 +2864,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-17-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-18-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 17 source boundaries
+        Current release and December 18 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 17 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 18 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2935,6 +2935,17 @@
     <span class="md-ellipsis">
       
         December 17: local stereo video and adaptive-chart corrections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#december-18-installed-sign-layout-bounded-clearance-and-setup-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 18: installed sign layout, bounded clearance and setup gap
       
     </span>
   </a>
@@ -3587,15 +3598,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-17-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-18-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 17 source boundaries
+        Current release and December 18 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 17 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 18 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3658,6 +3669,17 @@
     <span class="md-ellipsis">
       
         December 17: local stereo video and adaptive-chart corrections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#december-18-installed-sign-layout-bounded-clearance-and-setup-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 18: installed sign layout, bounded clearance and setup gap
       
     </span>
   </a>
@@ -4011,7 +4033,7 @@
 
 <h1 id="vr-and-webcam-input">VR and Webcam Input<a class="headerlink" href="#vr-and-webcam-input" title="Permanent link">&para;</a></h1>
 <p>AeroBeat has two ways to play: a <strong>webcam</strong> in front of the athlete, or a <strong>VR headset</strong> in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.</p>
-<h2 id="current-release-and-december-17-source-boundaries">Current release and December 17 source boundaries<a class="headerlink" href="#current-release-and-december-17-source-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="current-release-and-december-18-source-boundaries">Current release and December 18 source boundaries<a class="headerlink" href="#current-release-and-december-18-source-boundaries" title="Permanent link">&para;</a></h2>
 <p>Stable <strong>0.1.2</strong> includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read <a href="../../operations/release-process/#current-release-state">release state</a> for exact artifacts and current acceptance limits.</p>
 <h3 id="calibration-approved-browser-local-policy-integration-in-progress">Calibration — approved browser-local policy, integration in progress<a class="headerlink" href="#calibration-approved-browser-local-policy-integration-in-progress" title="Permanent link">&para;</a></h3>
 <p>The December 11 policy keeps genuine measured calibration <strong>in this browser only</strong>, separately for webcam and VR. It is not loaded from or saved to an account. A valid local profile should skip measurement after entry; Settings or in-game Recalibrate clears only the current mode, preserves the other and opens calibration with Back. Switching webcam/VR requires a page refresh, not an in-app mode swap. Historical remote metrics are ignored; this change does not authorize deleting old server data.</p>
@@ -4038,6 +4060,11 @@
 <h3 id="december-17-local-stereo-video-and-adaptive-chart-corrections">December 17: local stereo video and adaptive-chart corrections<a class="headerlink" href="#december-17-local-stereo-video-and-adaptive-chart-corrections" title="Permanent link">&para;</a></h3>
 <p>A local stereo comparison isolated far-track breaks to Aqua's near-water surface, not a narrower physical lane. Latest <code>7b195811</code> and the local candidate both use a <strong>2.52 m</strong> track. The earlier wide image came from a single-eye capture default; there is no matched Latest gameplay projection measurement. Local renderer <code>3f71c18</code> raises the glass from 1 to 10 mm above water, below the 12 mm platform. Fresh reviewers found continuous glass across both eyes in the lyric-video and New Divide captures, with panel tops aligned within three pixels and the native video aspect preserved. A turned view still crops the score and the song title is small. These are sampled local IWER results, not Latest installation or physical-headset flicker clearance.</p>
 <p>Separately, local adaptive-chart work now changes future notes and scoring at a safe phrase boundary while retaining earlier events and fixed turn/stance times. Review caught a Boxing punch admitted on a locked turn; Gameplay <code>8aa62ca</code> rejects that unsafe change before mutation and permits a later safe boundary. Focused source and rebuilt-artifact checks passed. An earned Auto change during an actual athlete run remains unverified; neither source tests nor synthetic adaptive inputs clear that check. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/357a257/.plans/2026-12-11-vr-lane-mix-regressions.md">December 17 renderer and adaptive-chart evidence</a>.</p>
+<h3 id="december-18-installed-sign-layout-bounded-clearance-and-setup-gap">December 18: installed sign layout, bounded clearance and setup gap<a class="headerlink" href="#december-18-installed-sign-layout-bounded-clearance-and-setup-gap" title="Permanent link">&para;</a></h3>
+<p>The approved layout places the shared turn and mode signs just above the playfield, behind approaching arrows and sabers. The center video aligns with the side-panel tops and preserves aspect within a 704 × 224 outer bound. Earlier raised-sign and overlapping-video candidates are superseded, not alternative current layouts.</p>
+<p>On Latest game <strong><code>38192d20</code></strong> (<code>integration-CJQbEF7S.js</code>), a signed-out synthetic Mixed/full-circle IWER fixture showed advancing video and approaching notes in four Turn Right and four Boxing samples. The captured eye showed about <strong>8 pixels</strong> between video and both signs, with no page errors. This is bounded installed emulation evidence using forced synthetic options, not an ordinary Guest entitlement path, all-direction visibility or physical-headset clearance. A separate normal Guest check on <code>93459c1b</code> reached Flow Preview with Mix, Boxing and lane changes locked.</p>
+<p>The real-song Pro 860 recording on <code>38192d20</code> showed nine turn and two Boxing observations with matching placement and arrows passing in front, but no center video. Its failed ratio assertion used the moving eye rather than the fixed design pivot; that failure does not establish a sign-size defect. Fresh review of the combined recordings remains open. Separately, the local setup-retry patch (<code>7cc73d8d</code>) passed focused checks and reached automatic Guest XR Home, but its <code>finishInputSetup</code> path was still absent from <code>38192d20</code>; do not describe it as installed setup acceptance.</p>
+<p>Auto remains unverified for an <strong>earned</strong> chart change: neither of the two recorded runs achieved the two consecutive sections of at least six counted notes and 85% weighted accuracy required for a rise. Staying on Easy in those runs does not demonstrate a broken swap or prove that swaps work. No threshold or lane-width change was justified. See the <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/4ec9dd8/.plans/2026-12-11-vr-lane-mix-regressions.md">December 18 renderer, setup and Auto record</a>.</p>
 <p>The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.</p>
 <p>For the whole-product picture, read <a href="../status-2026-11/">Status (2026-11)</a> and <a href="../overview/">Architecture overview</a> first.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
@@ -4414,7 +4441,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 21:08:09 UTC">December 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 21:02:27 UTC">December 18, 2026</span>
   </span>
 
     
