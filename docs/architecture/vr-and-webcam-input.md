@@ -2,7 +2,7 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-## Current release and December 18 source boundaries
+## Current release and December 19 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -65,6 +65,16 @@ On Latest game **`38192d20`** (`integration-CJQbEF7S.js`), a signed-out syntheti
 The real-song Pro 860 recording on `38192d20` showed nine turn and two Boxing observations with matching placement and arrows passing in front, but no center video. Its failed ratio assertion used the moving eye rather than the fixed design pivot; that failure does not establish a sign-size defect. Fresh review of the combined recordings remains open. Separately, the local setup-retry patch (`7cc73d8d`) passed focused checks and reached automatic Guest XR Home, but its `finishInputSetup` path was still absent from `38192d20`; do not describe it as installed setup acceptance.
 
 Auto remains unverified for an **earned** chart change: neither of the two recorded runs achieved the two consecutive sections of at least six counted notes and 85% weighted accuracy required for a rise. Staying on Easy in those runs does not demonstrate a broken swap or prove that swaps work. No threshold or lane-width change was justified. See the [December 18 renderer, setup and Auto record](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/4ec9dd8/.plans/2026-12-11-vr-lane-mix-regressions.md).
+
+### December 19: setup now checked; Boxing and Preview limits remain
+
+The earlier setup gap is superseded for signed-out XR on Latest game **`cb7c1d51`**: measured setup returned automatically to Home, then controller-selected Search remained active with 12 results and no page errors. Fresh review passed that bounded journey. Home was still black. Signed-in ordering remains source-only; this does not clear the full Home design or physical calibration comfort.
+
+The shared countdown now uses the far-end world sign for both initial start and manual resume. Latest game `7e6b9bf2` included the correction; local stereo review found readable digits and clear video in sampled frames. That is source/installed inclusion plus local emulation, not a physical-headset acceptance result.
+
+A separate signed-out recorded-camera replay on Latest game **`f4a4ce77`** scored all six attempted Boxing punches, but also **all ten unattempted notes** in the sampled interval. The earlier movement gate was not shipped: it suppressed real punches as well as idle hits. Do not describe the current ungated build as a false-hit fix. Contact-ring review showed the left ring brighten on reach and dim afterward while the right stayed dim. No Hop comparisons used the same authored note and unchanged event schedule; they show lower note presentation, not score parity. Native Premium Preview checks for No Hop on both Latest athlete paths remain unproven.
+
+As of December 19 at **2:59 PM ET**, the calibration test-driver repair was queued, not integrated. The separate Preview test still assumed one press cycles difficulty, while the current interaction opens a chooser and requires selecting the level. Further runs were held by the Coordinator; a source diagnosis is not a successful Preview journey or permission to retry. See the [dated setup, countdown, Boxing and Preview evidence](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/c021df6/.plans/2026-12-11-vr-lane-mix-regressions.md).
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 

@@ -19,6 +19,30 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 19 — artwork refresh, package misses and selected charts
+
+This update covers service-owner records after December 18 **3:40 PM ET** through December 19 **4:02 PM ET**, pinned at service `afb7531`. These are attributed installed readbacks and dated checks, not fresh API or gameplay validation by this docs pass. Saved goals, lifetime totals, chart-origin, handles and leaderboard contracts below have no new delivery record in this window.
+
+### Natural For You artwork refresh
+
+At December 19 **2:47 PM ET**, the ordinary guest For You response included PNG fallback and all three `coverVariants` links for songs `120`, `121f`, `1a705` and `2005`; the workout mirrored opener `120`. All 12 asset GETs passed file-signature and dimension checks without a cache bust. This closes the pending natural-refresh observation below, not client texture rendering or performance acceptance. The verified private inventory remains 9,730 sets / 29,190 keys. `A7` still needs fallback because its version identity is unresolved. The integrated conversion worker remains off pending backlog/allowlist reconciliation, a new claim, Spark Center clearance and Derrick's GPU approval.
+
+Source: [December 19 refresh and held worker](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/afb7531/.plans/2026-12-18-cover-variants.md).
+
+### Package misses must not hide completed work
+
+The owner records a follow-up installed December 18 at **8:03 PM ET**: guest `fffff/package` returned 404 with `Cache-Control: no-store` and no ETag. This prevents new negative-cache entries from hiding a subsequently completed package; it does not purge existing caches. Successful public packages retain mandatory revalidation with `public, no-cache`, a strong ETag and `Vary: Origin, Accept-Encoding`. Guest `b769` returned unchanged gzip bytes and an empty matching 304. Access checks still precede validators. Six health checks passed before and after; configuration, CDN, client, data and other routes were unchanged. Independent review checked the actual bundles, including 404/503 and unchanged private responses. This is not shared fresh CDN caching or a client timing result.
+
+Source: [installed miss protection and conditional readbacks](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/b05af32/.plans/2026-12-18-package-cache.md).
+
+### Latest selected stance packages, not a Live base rebuild
+
+The December 18 **4:49 PM ET** direction narrowed conversion to CPU-only Latest Playlist of the Day songs for December 2–18: 68 distinct songs and 11 stance-capable selections each. Three songs (`66e6`, `567`, `238a`) lacked analyzed bases and remain follow-ups without new inputs. At **6:59 PM ET**, the owner records installation for the other 65 songs: 715 selected rows, 1,430 matching checksums and 3,575 scored levels verified through the deployed package reader. All 65 base charts remained unchanged. Served Live used base-package requests rather than Latest's selected path; no Live, future-date, full-catalog or GPU rebuild is claimed. Fresh review verified 390 Mixed and 325 Boxing bindings; the separate 244-song release remains held.
+
+At **7:39 PM ET**, Latest Game `0da939dd+` completed Boss Battle's four songs in order in guest Flow Auto on Spark C CPU with an emulated Quest 2. Packages and ZIPs returned 200 and Results showed Playlist Complete with four rows and 2,100 points. This bounded playback check does **not** exercise stance changes, paid selections, physical-headset performance or uninterrupted audio. It does not transfer credit to the RC 0.1.10 [coverage checkpoint](playlists-and-curation.md#december-17-coverage-checkpoint).
+
+Source: [selected-package scope, installed reconciliation and guest playback](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/e5874a4/.plans/2026-12-18-clarity-stance-review.md).
+
 ## December 18 — artwork, account progress and package revalidation
 
 This update covers owner records through **3:40 PM ET**, pinned at service `3b56309`. Installed HTTP checks below are attributed to the service owner; this docs pass did not exercise the live API or game.
