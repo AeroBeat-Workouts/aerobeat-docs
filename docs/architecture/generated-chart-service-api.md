@@ -19,6 +19,36 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 20 — server-only covers and a partially reduced variant backlog
+
+This update covers owner records after December 19 **4:02 PM ET** through December 20 **3:40 PM ET**. Installed observations are attributed to the owners, not fresh API, browser or gameplay checks by this docs pass. The package-cache and selected-stance delivery records below have no newer installation in the inspected window.
+
+### Server-only artwork: corrected installed routes, bounded proof
+
+The December 19 **4:17 PM ET** direction requires AeroBeat-hosted artwork only: use 512-pixel KTX2 for the large Playlist of the Day image and 256 elsewhere. If decoding fails, use the returned server PNG, never a direct BeatSaver cover request. Generate 128-pixel KTX2 privately, but do not load or serve it. This is the required client behavior, not evidence that every screen complies. Menu reads still do not perform image conversion.
+
+At December 20 **1:13 AM ET**, the service owner reports published Latest Game `8c683998` Guest Search returned 20/20 matching server 256 textures with normal readiness and made no external cover requests in either the normal or readiness-blocked run. Those captures show the playlist grid, not every individual song. Earlier normal-readiness success on `3324bee9+` did not cover fallback: its blocked-readiness run fetched 20 BeatSaver JPGs. At that checkpoint, Demo `0d94ec27` stopped external JPGs but its browser content security policy blocked four Daily PNGs (`56fc`, `75ba`, `1492`, `1f2a`). That policy failure and the pending corrected desktop capture are historical, superseded by the publisher's later record.
+
+The publisher closed `uo8qp.1/.2` after reviewing corrected 1600×900 Guest captures: Game `bea6849e+` showed the full selected song tile and 20/20 matched Search covers, with 39 small and one large KTX2 HTTP 200 overall; Demo `0d94ec27` showed Hero Showdown with four PNG256 HTTP 200. Provider requests were metadata only, and independent review agreed. Later installed observations at **1:08 PM ET** show Demo Daily `b1d29f94` with both leading covers and Game `ctHec5EB` with hero/focus sharing 512 and four neighbors using 256. At **1:17 PM ET**, Game `743bd8ed` showed artwork on all eight fully visible Library cards after loading; at **1:32 PM ET**, Demo `B2Pk0PZR` Home hero/focus matched without blanks. These supersede the earlier route/capture gaps, not full-catalog, Results, VR or golden acceptance. Demo resolution and installed fallback remain unproven in the publisher record through **3:30 PM ET**; backend worker holds below remain separate.
+
+Source: [successor publisher's corrected installed artwork and remaining limits](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/4190143f2daf77eb6c4677a09afaee7c3ee13089/.plans/2026-12-11-shared-screens-release-candidate.md).
+
+### Private cover expansion is not a full catalog rollout
+
+The December 19 **8:25 PM ET** published-ID snapshot reconciled **147,447 IDs**, one version each. Of 9,731 stored versions, 9,721 matched it; the other ten remain intact. The 137,726 missing versions include 35 explicitly flagged entries; an absent flag is not eligibility approval. This artwork snapshot is distinct from the eligible chart ledger below. Exact archive checks resolved 4,266 of 4,267 unversioned inputs; `32b4b` remains held. Five identified takedowns remain absent. Eligible `2eac6` gained a verified cover set; its installed PNG/256/512 bytes matched storage and its private 128 request returned 404.
+
+By December 20 **1:13 AM ET**, private thumbnail additions reconciled **32,080 objects and 2,760 receipts**, with no differences. These are mixed artwork-object/receipt counts, not complete catalog sets, released songs or playback credit. The source worker creates missing PNG and 128/256/512 KTX2 siblings before chart generation, but production worker deployment remains held. The isolated musical/pipeline check improved to **19/22**, not a full-suite pass: three replay assertions still expose differing source-version versus archive-digest identity handling. No worker rollout or replay repair is established here.
+
+Source: [dated cover scope, private reconciliation and Latest/Demo checks](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/896f6d843e1684e02dbf061afcdc039b85d356af/.plans/2026-12-18-cover-variants.md).
+
+### Scheduled chart ledger recovered; variants remain incomplete
+
+The December 20 scheduled routine exited 0 at **4:37:26 AM ET** after transferring and renaming the ledger on Spark B, without a manual retry or worker launch. The owner reports **146,000 eligible = 9,726 ready bases + 136,122 remaining + 152 failed**, after one takedown. Remaining comprises 121,019 missing and 15,103 queued or leased. All 9,726 bases still need heuristic **1.2.8** variant work, including 62 unresolved bases. Here “ready” describes bases, not complete selections or playable workouts.
+
+The 9,664 analyzed bases need **173,237 selections**: 9,599 need all 18, while 65 need seven each (every Flow setting plus Boxing with turns off and knees on). This is 697 fewer known outstanding selections than December 18, not 697 conversion attempts or new gameplay passes. Monitoring/history QA remains the authorized next step, not conversion. See [unchanged Playlist of the Day credit](playlists-and-curation.md#december-20-ledger-recovery-without-new-playback-credit).
+
+Source: [recovered schedule and partial variant counts](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/ba61788abbd779dbd3fdfe87fa7eb65e1a34c4a4/.plans/2026-12-10-beatsaver-spark-prebake.md).
+
 ## December 19 — artwork refresh, package misses and selected charts
 
 This update covers service-owner records after December 18 **3:40 PM ET** through December 19 **4:02 PM ET**, pinned at service `afb7531`. These are attributed installed readbacks and dated checks, not fresh API or gameplay validation by this docs pass. Saved goals, lifetime totals, chart-origin, handles and leaderboard contracts below have no new delivery record in this window.
