@@ -2640,6 +2640,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-20-server-only-covers-and-a-partially-reduced-variant-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 20 — server-only covers and a partially reduced variant backlog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="December 20 — server-only covers and a partially reduced variant backlog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-only-artwork-corrected-installed-routes-bounded-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server-only artwork: corrected installed routes, bounded proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-cover-expansion-is-not-a-full-catalog-rollout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private cover expansion is not a full catalog rollout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduled-chart-ledger-recovered-variants-remain-incomplete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled chart ledger recovered; variants remain incomplete
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#december-19-artwork-refresh-package-misses-and-selected-charts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4019,6 +4069,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-20-server-only-covers-and-a-partially-reduced-variant-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 20 — server-only covers and a partially reduced variant backlog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="December 20 — server-only covers and a partially reduced variant backlog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-only-artwork-corrected-installed-routes-bounded-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server-only artwork: corrected installed routes, bounded proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-cover-expansion-is-not-a-full-catalog-rollout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private cover expansion is not a full catalog rollout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduled-chart-ledger-recovered-variants-remain-incomplete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled chart ledger recovered; variants remain incomplete
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#december-19-artwork-refresh-package-misses-and-selected-charts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4888,6 +4988,21 @@ source of truth when this page and the code disagree.</p>
 <a href="#account-achievements">account achievements</a> sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.</p>
+<h2 id="december-20-server-only-covers-and-a-partially-reduced-variant-backlog">December 20 — server-only covers and a partially reduced variant backlog<a class="headerlink" href="#december-20-server-only-covers-and-a-partially-reduced-variant-backlog" title="Permanent link">&para;</a></h2>
+<p>This update covers owner records after December 19 <strong>4:02 PM ET</strong> through December 20 <strong>3:40 PM ET</strong>. Installed observations are attributed to the owners, not fresh API, browser or gameplay checks by this docs pass. The package-cache and selected-stance delivery records below have no newer installation in the inspected window.</p>
+<h3 id="server-only-artwork-corrected-installed-routes-bounded-proof">Server-only artwork: corrected installed routes, bounded proof<a class="headerlink" href="#server-only-artwork-corrected-installed-routes-bounded-proof" title="Permanent link">&para;</a></h3>
+<p>The December 19 <strong>4:17 PM ET</strong> direction requires AeroBeat-hosted artwork only: use 512-pixel KTX2 for the large Playlist of the Day image and 256 elsewhere. If decoding fails, use the returned server PNG, never a direct BeatSaver cover request. Generate 128-pixel KTX2 privately, but do not load or serve it. This is the required client behavior, not evidence that every screen complies. Menu reads still do not perform image conversion.</p>
+<p>At December 20 <strong>1:13 AM ET</strong>, the service owner reports published Latest Game <code>8c683998</code> Guest Search returned 20/20 matching server 256 textures with normal readiness and made no external cover requests in either the normal or readiness-blocked run. Those captures show the playlist grid, not every individual song. Earlier normal-readiness success on <code>3324bee9+</code> did not cover fallback: its blocked-readiness run fetched 20 BeatSaver JPGs. At that checkpoint, Demo <code>0d94ec27</code> stopped external JPGs but its browser content security policy blocked four Daily PNGs (<code>56fc</code>, <code>75ba</code>, <code>1492</code>, <code>1f2a</code>). That policy failure and the pending corrected desktop capture are historical, superseded by the publisher's later record.</p>
+<p>The publisher closed <code>uo8qp.1/.2</code> after reviewing corrected 1600×900 Guest captures: Game <code>bea6849e+</code> showed the full selected song tile and 20/20 matched Search covers, with 39 small and one large KTX2 HTTP 200 overall; Demo <code>0d94ec27</code> showed Hero Showdown with four PNG256 HTTP 200. Provider requests were metadata only, and independent review agreed. Later installed observations at <strong>1:08 PM ET</strong> show Demo Daily <code>b1d29f94</code> with both leading covers and Game <code>ctHec5EB</code> with hero/focus sharing 512 and four neighbors using 256. At <strong>1:17 PM ET</strong>, Game <code>743bd8ed</code> showed artwork on all eight fully visible Library cards after loading; at <strong>1:32 PM ET</strong>, Demo <code>B2Pk0PZR</code> Home hero/focus matched without blanks. These supersede the earlier route/capture gaps, not full-catalog, Results, VR or golden acceptance. Demo resolution and installed fallback remain unproven in the publisher record through <strong>3:30 PM ET</strong>; backend worker holds below remain separate.</p>
+<p>Source: <a href="https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/4190143f2daf77eb6c4677a09afaee7c3ee13089/.plans/2026-12-11-shared-screens-release-candidate.md">successor publisher's corrected installed artwork and remaining limits</a>.</p>
+<h3 id="private-cover-expansion-is-not-a-full-catalog-rollout">Private cover expansion is not a full catalog rollout<a class="headerlink" href="#private-cover-expansion-is-not-a-full-catalog-rollout" title="Permanent link">&para;</a></h3>
+<p>The December 19 <strong>8:25 PM ET</strong> published-ID snapshot reconciled <strong>147,447 IDs</strong>, one version each. Of 9,731 stored versions, 9,721 matched it; the other ten remain intact. The 137,726 missing versions include 35 explicitly flagged entries; an absent flag is not eligibility approval. This artwork snapshot is distinct from the eligible chart ledger below. Exact archive checks resolved 4,266 of 4,267 unversioned inputs; <code>32b4b</code> remains held. Five identified takedowns remain absent. Eligible <code>2eac6</code> gained a verified cover set; its installed PNG/256/512 bytes matched storage and its private 128 request returned 404.</p>
+<p>By December 20 <strong>1:13 AM ET</strong>, private thumbnail additions reconciled <strong>32,080 objects and 2,760 receipts</strong>, with no differences. These are mixed artwork-object/receipt counts, not complete catalog sets, released songs or playback credit. The source worker creates missing PNG and 128/256/512 KTX2 siblings before chart generation, but production worker deployment remains held. The isolated musical/pipeline check improved to <strong>19/22</strong>, not a full-suite pass: three replay assertions still expose differing source-version versus archive-digest identity handling. No worker rollout or replay repair is established here.</p>
+<p>Source: <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/896f6d843e1684e02dbf061afcdc039b85d356af/.plans/2026-12-18-cover-variants.md">dated cover scope, private reconciliation and Latest/Demo checks</a>.</p>
+<h3 id="scheduled-chart-ledger-recovered-variants-remain-incomplete">Scheduled chart ledger recovered; variants remain incomplete<a class="headerlink" href="#scheduled-chart-ledger-recovered-variants-remain-incomplete" title="Permanent link">&para;</a></h3>
+<p>The December 20 scheduled routine exited 0 at <strong>4:37:26 AM ET</strong> after transferring and renaming the ledger on Spark B, without a manual retry or worker launch. The owner reports <strong>146,000 eligible = 9,726 ready bases + 136,122 remaining + 152 failed</strong>, after one takedown. Remaining comprises 121,019 missing and 15,103 queued or leased. All 9,726 bases still need heuristic <strong>1.2.8</strong> variant work, including 62 unresolved bases. Here “ready” describes bases, not complete selections or playable workouts.</p>
+<p>The 9,664 analyzed bases need <strong>173,237 selections</strong>: 9,599 need all 18, while 65 need seven each (every Flow setting plus Boxing with turns off and knees on). This is 697 fewer known outstanding selections than December 18, not 697 conversion attempts or new gameplay passes. Monitoring/history QA remains the authorized next step, not conversion. See <a href="../playlists-and-curation/#december-20-ledger-recovery-without-new-playback-credit">unchanged Playlist of the Day credit</a>.</p>
+<p>Source: <a href="https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/ba61788abbd779dbd3fdfe87fa7eb65e1a34c4a4/.plans/2026-12-10-beatsaver-spark-prebake.md">recovered schedule and partial variant counts</a>.</p>
 <h2 id="december-19-artwork-refresh-package-misses-and-selected-charts">December 19 — artwork refresh, package misses and selected charts<a class="headerlink" href="#december-19-artwork-refresh-package-misses-and-selected-charts" title="Permanent link">&para;</a></h2>
 <p>This update covers service-owner records after December 18 <strong>3:40 PM ET</strong> through December 19 <strong>4:02 PM ET</strong>, pinned at service <code>afb7531</code>. These are attributed installed readbacks and dated checks, not fresh API or gameplay validation by this docs pass. Saved goals, lifetime totals, chart-origin, handles and leaderboard contracts below have no new delivery record in this window.</p>
 <h3 id="natural-for-you-artwork-refresh">Natural For You artwork refresh<a class="headerlink" href="#natural-for-you-artwork-refresh" title="Permanent link">&para;</a></h3>
@@ -6876,7 +6991,7 @@ No fresh deployment or live test was performed for this documentation pass.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 19, 2026 21:28:34 UTC">December 19, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 20:54:17 UTC">December 20, 2026</span>
   </span>
 
     
