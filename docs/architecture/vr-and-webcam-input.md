@@ -2,7 +2,7 @@
 
 AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR headset** in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.
 
-## Current release and December 20 source boundaries
+## Current release and December 21 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -85,6 +85,14 @@ VR gameplay video now occupies the shared sign position with its bottom aligned 
 The later AR-switch correction ends VR before requesting AR, with a tap fallback and direct AR startup. Latest Game `f8213242` / UI `6045760` included it; the installed Guest check stayed in VR with no AR request or session end. That verifies the Guest lock, not a successful signed/Pro transition. The exit toast remains local-fixture evidence. Installed emulated keyboard checks later passed 183/183, including a corrected readable Genre query; looking down exposes the full keyboard. Neither check is physical Quest acceptance. See the [December 20 publisher input checkpoints](https://github.com/AeroBeat-Workouts/aerobeat-web-assembly/blob/4190143f/.plans/2026-12-11-shared-screens-release-candidate.md).
 
 **Early Spawn is review-only.** Assembly `b2e07d15` on `review/c19-tus4o` with renderer `7f557cc` puts notes, bombs and walls near the far edge while preserving contact times and the wall interval. Local source tests and built-game captures support the sampled placement; exact onset and wall exit remain source checks, and VR captures show notes only. The proposed **0.90× score factor is not approved**. As of December 20 at **5:31 AM ET**, the owner was parked awaiting Derrick's decision through the Coordinator. Do not integrate it, describe it as Latest, or infer clearance for either Latest Premium Preview-to-play journey. See the [dated driver, video and Early Spawn decision record](https://github.com/AeroBeat-Workouts/aerobeat-web-renderer/blob/516b6da/.plans/2026-12-11-vr-lane-mix-regressions.md).
+
+### December 21: driver closures and installed keyboard/tooltip checks
+
+The renderer steward closed the two completed automated driver tasks on December 20: flat `aed57e5c` passed **242/242**, and emulated Quest Pause `87d71b1f` passed **299/299**. Those closures do not close the related assembly integration tasks or authorize a repeated journey. Early Spawn remains parked for Derrick's score-factor decision; changing that factor requires a scoring recheck. Neither Latest Premium Preview-to-play journey gains clearance from these driver results. Source: the locally inspected renderer owner plan at `173ada6`, dated December 20 **8:10 PM ET**.
+
+December 21 installed keyboard checks passed **216/216**, including all 14 drag, save, type, reopen and fallback checks. The later tooltip placement puts VR tips above controls and below navigation tabs. Installed Game IWER passed **230/230**, including all 14 grip checks; sampled Enter AR, Search and Genre tips cleared their controls with the correct panel angle. Owner desktop and phone Guest checks also passed. Oversized tips retain the old fallback when neither edge fits; that fallback was not seen in these checks. None of this is physical headset, AR-transition or full-workout acceptance.
+
+At the **3:40 PM ET** cutoff, Latest remains frozen for Derrick's workout at Game **`3ad0baae`**, Demo **`25020b3e`**, UI **`6d6c58c`**. The publisher's later local queue is not installed. These input observations come from the locally inspected publisher plan at `c6237a85`, authored December 21 **3:39 PM ET** within the cutoff; this local attribution is not a public reference.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 

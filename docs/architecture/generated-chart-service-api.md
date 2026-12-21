@@ -19,6 +19,28 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 21 — installed artwork follow-up; unchanged variant work
+
+This update covers owner records after December 20 **3:40 PM ET** through December 21 **3:40 PM ET**. Installed checks are attributed to the publisher, not fresh API, browser or gameplay checks by this docs pass. The inspected service plans add no package-cache, selected-stance or cover-worker rollout in this window.
+
+### Installed artwork: Home returns, full textures and Demo size
+
+The successor publisher records installed Guest Aqua Home returns on Game `BWSufZTH`: **1,674/1,674** live texture/draw observations across six returns. Subsequent Game `DEo5S6EY` and Demo `S9patZZ2` Home checks retained the full 512×512 texture, with two flat and four stereo draws. Independent review found the full art above the title with controls and roulette preserved; Demo still used a smaller padded square at that checkpoint.
+
+The December 21 **1:54 PM ET** checkpoint records installed Game `53bd717d` (`DElQF-pH`), Demo `7a1b3200` (`BbUXQwak`) and UI `3feb13d`. Review of four Home captures showed Demo artwork growing from about 250 to 360 displayed pixels, while Game stayed about 368, with aligned captions and no side tint. These are displayed sizes, not source-texture resolutions. The owner also verified delayed 256 and loaded 512 textures at a 555.54-pixel square with full texture coordinates across returns and rapid changes; Popular showed 20 unique covers and For You retained its cover with window redraw stalled in emulated XR.
+
+At **2:20 PM ET**, installed Guest Home checks on Game `BKyZKd-e` and Demo `Chn1aW6I` passed; independent review found only build-badge changes in four captures, with artwork intact. This supersedes the earlier Demo size and Home-return gaps only to the extent observed. Delayed loading is not installed PNG fallback after decode failure. Full-catalog, all-screen, Results, physical Quest and formal golden acceptance remain unproven. Server-only processing and the 512-large-Daily/256-elsewhere contract below are unchanged; private 128 textures remain unserved.
+
+Source attribution: successor publisher's `.plans/2026-12-11-shared-screens-release-candidate.md`, December 21 installed Home/artwork checkpoints through **2:20 PM ET**, inspected at local source pin `c6237a8575770716bad4eded96dc02edcd950360`. This pin is attribution, not a public citation or a new installation. Later frozen queue entries do not establish installed behavior.
+
+### Scheduled ledger: 42 more missing maps, no conversion credit
+
+The December 21 scheduled transfer to Spark B completed at **4:37:56 AM ET**. After one takedown, the owner reports **146,042 eligible = 9,726 ready bases + 136,164 remaining + 152 failed**. Remaining comprises **121,061 missing + 15,103 queued or leased**: 42 more missing maps than December 20, with ready, queued/leased and failed counts unchanged.
+
+All ready bases still need heuristic **1.2.8** variant work. The **9,664 analyzed bases need 173,237 selections** (9,599 × 18 + 65 × 7), and **62 bases remain unresolved**. These unchanged counts are inventory, not conversion attempts, completed selections or playback. Only scheduled monitoring and history QA continue; no new worker runs or conversion authority is established. See [unchanged playback credit](playlists-and-curation.md#december-21-more-missing-maps-no-new-playback-credit).
+
+Source: [December 21 scheduled ledger and unchanged variant totals](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/54a753ccea48014e80fefc646b9e0fde6a697f18/.plans/2026-12-10-beatsaver-spark-prebake.md).
+
 ## December 20 — server-only covers and a partially reduced variant backlog
 
 This update covers owner records after December 19 **4:02 PM ET** through December 20 **3:40 PM ET**. Installed observations are attributed to the owners, not fresh API, browser or gameplay checks by this docs pass. The package-cache and selected-stance delivery records below have no newer installation in the inspected window.

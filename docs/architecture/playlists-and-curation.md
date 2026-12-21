@@ -25,6 +25,18 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 21 — more missing maps, no new playback credit
+
+This update covers owner records after December 20 **3:40 PM ET** through December 21 **3:40 PM ET**. The scheduled transfer to Spark B completed at **4:37:56 AM ET**. After one takedown, the ledger reports **146,042 eligible maps: 9,726 ready bases, 136,164 remaining and 152 failed**. Remaining comprises **121,061 missing and 15,103 queued or leased**. Missing maps increased by 42 since December 20; ready, queued/leased and failed counts did not change.
+
+All ready bases still need heuristic **1.2.8** variant work: **9,664 analyzed bases need 173,237 selections** (9,599 × 18 + 65 × 7), with **62 unresolved bases**. This is inventory, not conversion attempts or new playback. The owner authorizes scheduled monitoring and history QA only and records no new playback or worker runs. Twelve scheduled history entries still do not establish publication.
+
+**No song may fail or skip; only complete start-to-Results runs earn credit.** The working coverage JSON remains on RC 0.1.10 `integration-dvRaTBLC.js`: **39/5,490 complete runs and 156/21,960 song checks**, emulated Quest only. All **61 dates**, including every held or missing combination, stay in the denominator; no date is fully verified. Physical Quest acceptance, published-history reconciliation and the installed full publication gate remain open. Latest's separate Boss Battle run and artwork observations add no RC playback credit or new run authority.
+
+The successor publisher adds bounded installed Home-return, full-texture and Demo displayed-size evidence. That advances artwork proof, not workout validation, all-screen coverage or PNG fallback after decode failure. The cover worker remains undeployed. See [December 21 installed artwork and limits](generated-chart-service-api.md#installed-artwork-home-returns-full-textures-and-demo-size).
+
+Sources: [December 21 scheduled totals and scope](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/54a753ccea48014e80fefc646b9e0fde6a697f18/.plans/2026-12-10-beatsaver-spark-prebake.md) and [working coverage JSON](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/54a753ccea48014e80fefc646b9e0fde6a697f18/ops/potd/coverage.json). These are attributed owner records, not fresh live checks by this docs pass.
+
 ## December 20 — ledger recovery without new playback credit
 
 This update covers owner records after December 19 **4:02 PM ET** through December 20 **3:40 PM ET**. The scheduled service exited 0 at **4:37:26 AM ET** after transferring and renaming the ledger on Spark B. No manual retry or worker launch occurred. The fresh chart ledger reports **146,000 eligible songs: 9,726 ready bases, 136,122 remaining and 152 failed**, after one takedown. Remaining comprises 121,019 missing and 15,103 queued or leased. This supersedes the December 19 stale-ledger checkpoint below, not playback validation.
