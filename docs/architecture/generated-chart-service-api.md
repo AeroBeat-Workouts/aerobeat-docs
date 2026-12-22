@@ -19,6 +19,30 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 22 — no fresh ledger; cached-playback repair not installed
+
+This update covers owner records after December 21 **3:40 PM ET** through December 22 **3:40 PM ET**. Installed observations below are attributed to owners; this docs pass performed no live API, browser, account or gameplay checks.
+
+### Scheduled ledger failed before reconciliation
+
+The scheduled service exited 1 at **4:36:16 AM ET** before reconciliation or transfer to Spark B. Node could not resolve `@aerobeat/web-contracts`; the service dependency directory was absent. The reason it disappeared is unknown. The inventory's **146,070 records across 1,491 pages is not an eligible count**. December 21 remains the last verified ledger: **146,042 eligible = 9,726 ready bases + 136,164 remaining + 152 failed**, with remaining split into **121,061 missing + 15,103 queued or leased**. The retained variant backlog is **173,237 selections across 9,664 analyzed bases, plus 62 unresolved bases**, not fresh December 22 progress. Recovery belongs to the service owner; no manual run or worker rollout is established.
+
+### Cached playback: lookahead is not proof of a package miss
+
+The owner's Pro single-song trial on Latest `integration-Dxq7riQf.js` reached visible Playlist Complete for Must be Christmas at **12:01 PM ET**, Flow Easy, turns and knees off, on Spark D with an emulated Quest 3. Both later December 22 four-song attempts stopped after 43 seconds without playback samples. Signed-in lookahead requested an ordinary `/v1/picks` operation alongside the next song's package GET, before its response. The runner blocked the request; no POST was sent. This is not evidence of a cache miss, conversion, athlete skip or completed workout. Backend storage checks found `117f9` base and Flow off/off packages for all five difficulties; signed delivery remained unverified.
+
+The client repair must defer activity until cached playback actually starts. The runner still blocks every pick without fabricated responses. Only a matching deferred activity pick for the cached song that starts may continue with an explicit `activity pick POST blocked` annotation; lookahead, selected or unknown picks, misses, skips and incomplete playback remain failures. The owner requires a fresh single-song trial before another four-song attempt, after the repair is installed and a test slot assigned. The existing **39 complete RC runs / 156 song checks** are unchanged; [daily coverage and admin-preview limits](playlists-and-curation.md#december-22-ledger-unavailable-single-song-success-is-not-daily-credit) preserve all **5,490 runs / 21,960 checks** required across 61 dates.
+
+### Installed artwork observations do not validate the staged repair
+
+The publisher's December 21 **11:13 PM ET** installed Home review records empty completion circles restored on hero and visible roulette covers without new clipping or distortion; the supplier separately reports 6/6 covers ready. This is bounded Guest Home artwork evidence, not signed-in history, every artwork surface or PNG fallback after decode failure. Server-only artwork processing and the 512-large-Daily/256-elsewhere contract remain unchanged.
+
+At December 22 **1:16 PM ET**, the publisher verified installed Game `06b64673` (`integration-BPOMFIyl.js`), UI `efdc0303`, renderer `f1c9ad8b` and Demo `79957cc5` (`index-ClPyy0EJ.js`). Guest Game emulation and Demo flat/emulation Avatar checks passed, but Game flat reported saber-texture errors. Those editor/Home checks do not establish signed-in picks or gameplay. Live automation was subsequently paused during API throttling; the deploy worker remained stopped.
+
+The cached-playback repair in Assembly `0a224bd2` (`integration-gdYLHAEc.js`) was **staged only**, over that installed tuple, with UI, renderer and Demo unchanged. The **3:27 PM ET** local Guest comparison reached empty Home on both builds but never Preview: daily/list requests failed with `net::ERR_FAILED`, without a visible HTTP status. It cannot rule out a Preview regression or prove signed-in behavior. An offline synthetic-catalog comparison began at **3:28 PM ET**; no result or new installation is established by this cutoff. Later handoffs remain separate, not installed fixes.
+
+Source attribution: service `.plans/2026-12-10-beatsaver-spark-prebake.md` at local pin `fa4146ecd9c2dd73a7f6218e95d688ee019d7a8c` (December 22 **1:01 PM ET**); publisher `.plans/2026-12-11-shared-screens-release-candidate.md` at local pin `226a0584d3c2bc81e9873be14b5d2df92928e387` (December 22 **2:55 PM ET**) plus inspected working-tree entries through **3:36 PM ET**. These pins identify inspected sources, not public citations or additional deployments.
+
 ## December 21 — installed artwork follow-up; unchanged variant work
 
 This update covers owner records after December 20 **3:40 PM ET** through December 21 **3:40 PM ET**. Installed checks are attributed to the publisher, not fresh API, browser or gameplay checks by this docs pass. The inspected service plans add no package-cache, selected-stance or cover-worker rollout in this window.

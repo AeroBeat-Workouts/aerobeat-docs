@@ -12,7 +12,7 @@ Frutiger Aqua `184f9d5` added `src/parts.js`, an optional `theme.parts` token su
 
 ### December 21 Latest theme intake — installed inclusion, bounded performance evidence
 
-The December 11 Aero source/private-preview limits below are historical, not the current Latest inclusion state. Seasonal frames, Winter snow, focused cover art, Aero meadow/balloon work and beat-reactive effects are included in Latest. At the December 21 **3:40 PM ET** source cutoff, the publisher's **2:17 PM ET** workout freeze holds Game **`3ad0baae`**, Demo **`25020b3e`** and shared UI **`6d6c58c`**. Later local queue candidates are not installed. This is Latest review intake, not RC or Live promotion or whole-game acceptance.
+The December 11 Aero source/private-preview limits below are historical, not the current Latest inclusion state. Seasonal frames, Winter snow, focused cover art, Aero meadow/balloon work and beat-reactive effects are included in Latest. At the historical December 21 **3:40 PM ET** source cutoff, the publisher's **2:17 PM ET** workout freeze held Game **`3ad0baae`**, Demo **`25020b3e`** and shared UI **`6d6c58c`**. The December 22 update below supersedes that installed tuple; the queued changes were not installed at the earlier cutoff. This is Latest review intake, not RC or Live promotion or whole-game acceptance.
 
 Earlier installed Guest Aqua emulation showed ten stereo captures without detached seasonal rims. Theme-picker source checks passed 16/16; isolated and installed combined Guest checks passed without writes. Owner local emulation used a **simulated beat clock and mock Pro**: Aqua shapes lift on ordinary beats only when enabled, while Fever acts in either setting; Winter lights and aurora brighten then return; Aero's selected rotor speeds up, air moves, and grass and distant blooms dip. New Year owner evidence covers beat reflections and workout fireworks, including three simultaneous Fever bursts and five triggered variants across four colors. Independent owner reviews passed, but these local mocked signals are not genuine signed workouts, full-playback or headset results.
 
@@ -22,7 +22,19 @@ The owner's separate physical Quest 3 comparisons found the v8 package change re
 
 December 21's installed cover-padding correction blends transparent padding with the existing panel draw. Routed public artwork on Winter matched the panel within two RGB levels flat and in both emulated eyes; natural square Winter art remained pixel-identical. The full 512 texture used two flat and four stereo draws. Demo evidence covers natural Home, not the routed artwork. These are bounded artwork checks, not a new theme-performance pass. Source: the publisher's dated intake record at locally inspected commit `c6237a85`, authored December 21 **3:39 PM ET**, within the cutoff; this local pin is attribution, not a public citation.
 
+### December 22: Aqua and portal intake; interim equipped avatar on Latest
+
+Aqua **`40c6d28`** shipped on December 21 at **11:51 PM ET**. Local Guest desktop and emulated Quest 2 checks passed; fresh installed comparisons showed no missing objects or holes in sampled forward views. Static captures do not verify head turns. Portal culling subsequently shipped in Game **`0b102039`**, renderer **`324cae0a`**: 35/35 tests plus For You passed, with bounded Home comparisons, **not an AR performance measurement**.
+
+The equipped avatar is no longer only an unintegrated December 12 packet. Game motion shipped overnight, and the December 22 corrected renderer **`f1c9ad8b`** restored a **24 mm Flow blade radius** and closed the emitter. The publisher verified Game **`06b64673`**, Demo **`79957cc5`** and shared UI **`efdc0303`** at **1:16 PM ET**. Derrick allowed this interim improvement on Latest; avatar animation and final visual approvals remain separate.
+
+Installed Guest A/B Flow and Boxing checks passed on Game IWER and Demo flat/IWER. **Game flat failed with three saber emission/base/metalrough texture errors**; local flat and installed emulation using the same bundle did not reproduce those errors. Static model GETs returned matching bytes, but that does not exclude transient material loss. Independent review of 24 installed captures found narrow cyan blades and closed gloves; an end-on emulated sample showed only flecks. Editor previews cannot establish gameplay fit, texture fidelity, physical Quest behavior or final human art acceptance. Live checks and further publication are held during API throttling; no rollback is authorized by these docs.
+
+Source: locally inspected publisher owner plan at **`226a0584`** plus dated December 22 observations through **3:36 PM ET**. These are local attributions, not invented public commit links. The earlier December 12 evidence below remains historical and does not gain new immersive-headset or performance credit from Latest inclusion.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
+
+**Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.
 
 The private ghost candidate now combines fitted male/female bodies, separate shirt/shorts/shoes and mode-specific equipment on one shared 31-joint skeleton. Recorded head and wrist poses drive the body; torso, legs and floor remain inferred, and unreachable hands do not stretch the arms. The renderer supports textured clothing, covered-skin removal and knee straps that bend with the same skeleton. This is a renderer/art handoff for Integration 467, not a game default, wardrobe feature or public model approval.
 
