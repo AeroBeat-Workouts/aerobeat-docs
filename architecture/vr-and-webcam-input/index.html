@@ -2864,15 +2864,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-22-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-23-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 22 source boundaries
+        Current release and December 23 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 22 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 23 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2990,6 +2990,17 @@
     <span class="md-ellipsis">
       
         December 22: Early Spawn installed; physical checks remain separate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#december-23-late-textures-corrected-bounded-input-and-memory-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 23: late textures corrected; bounded input and memory checks
       
     </span>
   </a>
@@ -3642,15 +3653,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-22-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-23-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 22 source boundaries
+        Current release and December 23 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 22 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 23 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3768,6 +3779,17 @@
     <span class="md-ellipsis">
       
         December 22: Early Spawn installed; physical checks remain separate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#december-23-late-textures-corrected-bounded-input-and-memory-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 23: late textures corrected; bounded input and memory checks
       
     </span>
   </a>
@@ -4122,7 +4144,7 @@
 <h1 id="vr-and-webcam-input">VR and Webcam Input<a class="headerlink" href="#vr-and-webcam-input" title="Permanent link">&para;</a></h1>
 <p>AeroBeat has two ways to play: a <strong>webcam</strong> in front of the athlete, or a <strong>VR headset</strong> in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.</p>
 <p><a id="current-release-and-december-21-source-boundaries"></a></p>
-<h2 id="current-release-and-december-22-source-boundaries">Current release and December 22 source boundaries<a class="headerlink" href="#current-release-and-december-22-source-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="current-release-and-december-23-source-boundaries">Current release and December 23 source boundaries<a class="headerlink" href="#current-release-and-december-23-source-boundaries" title="Permanent link">&para;</a></h2>
 <p>Stable <strong>0.1.2</strong> includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read <a href="../../operations/release-process/#current-release-state">release state</a> for exact artifacts and current acceptance limits.</p>
 <h3 id="calibration-approved-browser-local-policy-integration-in-progress">Calibration — approved browser-local policy, integration in progress<a class="headerlink" href="#calibration-approved-browser-local-policy-integration-in-progress" title="Permanent link">&para;</a></h3>
 <p>The December 11 policy keeps genuine measured calibration <strong>in this browser only</strong>, separately for webcam and VR. It is not loaded from or saved to an account. A valid local profile should skip measurement after entry; Settings or in-game Recalibrate clears only the current mode, preserves the other and opens calibration with Back. Switching webcam/VR requires a page refresh, not an in-app mode swap. Historical remote metrics are ignored; this change does not authorize deleting old server data.</p>
@@ -4171,8 +4193,13 @@
 <h3 id="december-22-early-spawn-installed-physical-checks-remain-separate">December 22: Early Spawn installed; physical checks remain separate<a class="headerlink" href="#december-22-early-spawn-installed-physical-checks-remain-separate" title="Permanent link">&para;</a></h3>
 <p>Derrick approved <strong>0.90× scoring</strong> and a one-line Preview tip on December 21. Early Spawn is now included on Latest: the owner verified Game <strong><code>8f7a0670</code></strong>, <code>integration-Y7te_Ufv.js</code>, at <strong>10:38 PM ET</strong>. Guest Preview showed the locked control beside No Hop, the tip “Notes, obstacles and bombs appear farther away, giving you more time to react.” and a separate “0.9× score” line. This supersedes the earlier review-only hold; it is not permission to activate Premium on a Guest account.</p>
 <p>The single authorized synthetic replay observed the flat note, bomb and wall by <strong>4.705 seconds</strong>, versus absent through <strong>5.550 seconds</strong> with Early Spawn off. In simulated VR they appeared at <strong>4.438 versus 14.007 seconds</strong>. All three fronts matched at <strong>15.10458 seconds</strong>; the wall rear cleared signs and video by <strong>0.50 and 0.55 world units</strong> in VR. Flat stills were not synchronized and sign/video clearance was measured in VR only. Fresh independent review found no blocking issue. The owner closed <code>tus4o</code>; the external issue stays in review/QA until release. Premium activation and physical-headset checks remain for Derrick's playtest.</p>
-<p>The December 22 publisher subsequently verified Game <strong><code>06b64673</code></strong>, Demo <strong><code>79957cc5</code></strong>, shared UI <strong><code>efdc0303</code></strong> and renderer <strong><code>f1c9ad8b</code></strong>. Guest Avatar A/B Flow and Boxing passed on Game IWER and Demo flat/IWER; <strong>Game flat failed with three saber texture errors</strong>. Static model reads matched published bytes, so missing published assets are unlikely, but transient material loss is not excluded. Preview scale and Home captures do not prove gameplay fit or texture fidelity. Live automation and further publication are held during API throttling; the staged <code>wky7j</code> Game <code>0a224bd2</code> is not installed. See the <a href="../../operations/release-process/#current-release-state">current release state</a>.</p>
+<p>At the historical December 22 cutoff, Game <strong><code>06b64673</code></strong>, Demo <strong><code>79957cc5</code></strong>, shared UI <strong><code>efdc0303</code></strong> and renderer <strong><code>f1c9ad8b</code></strong> were installed. Guest Avatar A/B Flow and Boxing passed on Game IWER and Demo flat/IWER; Game flat failed with three saber texture errors. The December 23 update below supersedes that hold and staged-only state, not the physical-device limits. Preview scale and Home captures do not prove gameplay fit or final human art acceptance. See the <a href="../../operations/release-process/#current-release-state">current release state</a>.</p>
 <p>Sources: locally inspected renderer owner plan at <strong><code>11936256</code></strong>, December 21 <strong>11:22 PM ET</strong>, and publisher owner plan at <strong><code>226a0584</code></strong> plus dated December 22 observations through <strong>3:36 PM ET</strong>. These are explicit local attributions, not public commit links. No new product run was performed for this documentation update.</p>
+<h3 id="december-23-late-textures-corrected-bounded-input-and-memory-checks">December 23: late textures corrected; bounded input and memory checks<a class="headerlink" href="#december-23-late-textures-corrected-bounded-input-and-memory-checks" title="Permanent link">&para;</a></h3>
+<p>The publisher's December 22 paired offline flat and stereo checks forced late saber loads: three texture errors on each baseline became <strong>zero on each candidate</strong>, with all three maps retained on both wrists. Independent review found no actionable regression. Game <strong><code>d13f84f0</code></strong> / UI <strong><code>1d31aa1f</code></strong> then shipped at <strong>5:17 PM ET</strong> and passed a guarded Guest Home → Preview check. This supersedes the older staged-only and unresolved late-load summaries; it is not a physical Quest or final art approval.</p>
+<p>Direct VR/AR transitions succeeded in offline checks, with release-to-request measurements of <strong>71 and 18 ms</strong>. Those checks did not exercise ordinary menu picking or live persistence. A later combined fixture showed the VR switch but partly cropped its orbs; the forward view did not establish the turned destination. Do not turn either observation into complete AR or physical-controller acceptance.</p>
+<p>On December 23, Game <strong><code>cb027843</code></strong> included Gameplay <strong><code>7b3b78c0</code></strong> bounded pose retention. Offline desktop and emulated VR Flow each reached <strong>147 judgments</strong> and scored without page errors, but low frame rates and many misses do <strong>not</strong> prove Quest stall removal. Boxing remained a supplier fixture gap on both builds. Game <strong><code>dbb4eecc</code></strong> then included Content Authoring <strong><code>5beab77c</code></strong>: with 201 stored packages, emulated VR crossed songs without page errors, and the import worker peaked at <strong>26.1 MB versus 202.9 MB</strong> on its supplier baseline. Independent review confirmed the transition, not the cause or removal of a physical Quest stall.</p>
+<p>The publisher subsequently recorded the <strong><code>50e15cd6</code></strong> installed Guest check passing at <strong>3:23 PM ET</strong>. Video-border correction <strong><code>ec01788a</code></strong> / UI <strong><code>9232a019</code></strong> shipped at <strong>3:26 PM ET</strong>, with all four served files matched. Three source checks and independent staged VR review found playing video filled the panel without inner blue margins. This supersedes the earlier pending Guest/staged-video checkpoint, not physical-headset acceptance. Further saber work was not established installed within the cutoff. Source: locally inspected publisher plan <strong><code>749f2187</code></strong> through <strong>3:16 PM ET</strong>, plus later-recorded owner observations at <strong><code>9e78fb58</code></strong> reporting the in-window <strong>3:23/3:26 PM ET</strong> results. The <strong>3:59 PM ET</strong> restart/performance entry is outside this pass. No new product run was performed for this documentation update.</p>
 <p>The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.</p>
 <p>For the whole-product picture, read <a href="../status-2026-11/">Status (2026-11)</a> and <a href="../overview/">Architecture overview</a> first.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
@@ -4549,7 +4576,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 20:49:19 UTC">December 22, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 21:13:11 UTC">December 23, 2026</span>
   </span>
 
     
