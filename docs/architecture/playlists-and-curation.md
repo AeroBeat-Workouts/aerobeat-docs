@@ -25,6 +25,33 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 23 — one Latest daily pass, separate from RC and advance checks
+
+This update covers owner records after December 22 **3:40 PM ET** through December 23 **3:48 PM ET**. The scheduled refresh recovered at **4:38 AM ET**, including reconciliation and transfer to Spark B, without a manual retry. Its **4:37:57 AM ET** ledger reports **146,106 eligible = 9,761 ready bases + 136,190 remaining + 155 failed**, after one takedown. Remaining comprises **121,119 missing + 15,071 queued or running**. Heuristic **1.2.8** regeneration still needs **9,182 analyzed bases plus 50 unresolved bases**; no fresh outstanding-selection total is established. Ledger recovery is not playback or complete selected-package coverage.
+
+### Complete workouts remain tied to their tested build
+
+The December 23 Ghost of Christmas daily completed in scheduled order **`11cfe → 1744 → 1f25d → 76a8`** on Latest **Game `682f3348` / UI `4b3ee983`**, served as **`integration-CZrTh2pB.js`**. Spark D IWER, an emulated headset, ran Flow Easy with turns and knees off at normal speed. Visible Results showed four songs and **15:39**. Slots 2–4 recorded `activity pick POST blocked` only at cached playback start; no skip or fatal pick occurred. The single-song prerequisite also completed, but earns no daily credit.
+
+**No song may fail or skip.** The working JSON now contains these separate build totals:
+
+| Tested build | Complete runs / required | Song checks / required | Scope |
+| :--- | :--- | :--- | :--- |
+| RC 0.1.10 `integration-dvRaTBLC.js` | **39/5,490** | **156/21,960** | Unchanged Spark D IWER record |
+| Latest Game `682f3348`, `integration-CZrTh2pB.js` | **1/5,490** | **4/21,960** | December 23 Flow Easy, turns/knees off, Spark D IWER |
+
+These totals must not be added together or transferred to a newer build. All **61 dates**, December 2–January 31, and every missing or held combination remain required; **no date is fully verified**. The JSON contains **527 evidence rows across multiple builds: 520 pass/complete, six fail/incomplete and one skip/incomplete**. Those rows are not 527 passing checks on one build. The owner's 130 historical four-song records all match scheduled order, but all are Flow with turns and knees off and none cover December 24 onward. They are not broad matrix coverage. Physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+### Newer Latest: trial only; Boxing and Mixed untested
+
+On **Game `50e15cd6` / UI `412e74d1`**, `integration-DDtoUlSy.js`, the **3:03–3:10 PM ET** Spark D IWER session completed Carol of the Bells alone, Flow Easy off/off, at normal speed: **756 samples through 234.041 of 234.105 seconds**, natural Results showing **3 minutes 54 seconds**. This adds no four-song credit. Boxing Easy decoded its first daily song but recorded no playback samples or end events before the runner blocked a selected slot-2 `1744` `/v1/picks` request. Mixed never started. **Both daily workouts remain untested**, not athlete failures or skips. The blocked request is not a server rejection; subsequent player behavior is unknown. This does not establish that the cached-playback issue is fixed for selected tracks.
+
+### Advance checks are setup, not acceptance
+
+At the **3:14 PM ET** owner checkpoint, 21 local workouts / 84 songs were assigned for December 24–30: Boxing Easy off/off, Mixed Easy off/off and Mixed Easy 90° with knees on. The **3:18 PM ET** amendment moved setup to Chip. These use the real Latest build locally with scheduled inputs, stubbed writes, no login and no live writes. **No advance outcomes are established by this cutoff.** Future local outcomes must stay separate from installed coverage and publication. Unreleased-date installed checks still require the review link and assigned admin test account, labeled `admin preview, unreleased date`; failed access is `not-checked`, with the date still required. This update authorizes no runs, conversions or curation.
+
+Source attribution: service prebake plan at local pin `22bf61c6e92e4aaaaece1b5454658e4888f99eee`, inspected through December 23 **3:18 PM ET**, and working `ops/potd/coverage.json` with SHA-256 `19f2c4fcabaa9536e4f4c65fe02037842cbc0a47fbe6ef759b8c92ecb379819d`. The [service update](generated-chart-service-api.md#december-23-ledger-recovered-one-build-specific-daily-pass) distinguishes the December 22 repair installation, later builds and their bounded checks. These are owner records and read-only JSON counts, not fresh gameplay validation by this docs pass.
+
 ## December 22 — ledger unavailable; single-song success is not daily credit
 
 This update covers owner records after December 21 **3:40 PM ET** through December 22 **3:40 PM ET**. The scheduled service exited 1 at **4:36:16 AM ET**, before reconciliation or transfer, because `@aerobeat/web-contracts` could not load with the service dependency directory absent. The completed inventory of **146,070 records across 1,491 pages is not an eligible-map total**. December 21 remains the last verified ledger: **146,042 eligible = 9,726 ready bases + 136,164 remaining + 152 failed**. There is no fresh variant total, manual retry or worker rollout in this record.

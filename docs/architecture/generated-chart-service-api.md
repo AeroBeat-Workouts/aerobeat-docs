@@ -19,6 +19,32 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 23 — ledger recovered; one build-specific daily pass
+
+This update covers owner records after December 22 **3:40 PM ET** through December 23 **3:48 PM ET**. These are attributed owner observations, not fresh API, browser, account or gameplay checks by this docs pass.
+
+### Reconciled ledger, not complete selected-chart coverage
+
+The automatic December 23 run finished at **4:38 AM ET**, including reconciliation and transfer to Spark B, without a manual retry. Its **4:37:57 AM ET** ledger reports 146,107 entries minus one takedown: **146,106 eligible = 9,761 ready bases + 136,190 remaining + 155 failed**. Remaining comprises **121,119 missing + 15,071 queued or running**. Heuristic **1.2.8** variant regeneration still needs **9,182 analyzed bases plus 50 unresolved bases**. This supersedes the December 21 verified counts and December 22 no-fresh-ledger state, not the distinction between a ready base and complete selections. No fresh outstanding-selection total, worker-ordering proof or playback credit follows from these counts.
+
+### Installed cached-playback repair and its observed limits
+
+The repair previously staged as Game `0a224bd2` (`integration-gdYLHAEc.js`) was installed December 22 at **3:46:34 PM ET**; the publisher matched the served HTML, bundle and metadata at **3:46:41 PM ET**. Guest Home → Preview followed. At **5:08 PM ET**, signed playback advanced from 0.011 to 6.459 seconds in 6.622 seconds without page errors or rate/service stops. Two guarded requests were unidentified, so this short check proves neither pick behavior, a transition nor a complete workout.
+
+Separately, the publisher recorded one natural four-track daily completion on installed Game `e4ba33dd` on Spark D. Four song submissions and one playlist submission returned HTTP 201; the reopened Personal board and fresh read showed grade E, no Fever and one completion. Home totals also advanced. The checkpoint does not identify the complete selected combination or ordered map IDs, so this is bounded signed-playback and persistence evidence, not additional matrix credit or proof for later builds.
+
+On December 23, Latest Game **`682f3348` / UI `4b3ee983`**, served as **`integration-CZrTh2pB.js`**, completed Ghost of Christmas on Spark D using IWER, an emulated headset: **`11cfe → 1744 → 1f25d → 76a8`**, Flow Easy, turns and knees off, normal speed. Visible Results showed all four songs and **15:39**. Slots 2–4 each recorded `activity pick POST blocked` at cached playback start; no skip or fatal pick occurred. This is **one complete run / four song checks on that build only**, not current-Latest or physical Quest acceptance. A separate Personal GET returned HTTP 200 and count 1, but blocked writes mean it does not establish score persistence.
+
+At **3:03–3:10 PM ET**, newer Latest **Game `50e15cd6` / UI `412e74d1`**, `integration-DDtoUlSy.js`, completed only the Carol of the Bells single-song Flow Easy off/off trial: **756 samples through 234.041 of 234.105 seconds**, natural Results showing **3 minutes 54 seconds**. The subsequent Boxing Easy daily decoded its first song but recorded no playback samples or end events. The runner intercepted a selected slot-2 `1744` `/v1/picks` request and stopped; Mixed never started. **Both workouts remain untested.** `ERR_BLOCKED_BY_CLIENT` is not a server rejection, athlete failure or skip. The real service response and subsequent player behavior are unknown; no product fix is inferred. Selected requests remain outside the ordinary cached-activity exception.
+
+### Later installed changes do not transfer playback credit
+
+The publisher records the import-worker fix live on Game `dbb4eecc` at **1:44 PM ET**. Emulated VR with 201 stored packages crossed songs without page errors; worker memory peaked at **26.1 MB**, versus the supplier's **202.9 MB** baseline. Installed Guest passed, but neither this nor synthetic gameplay proves the cause or removal of a physical Quest stall. Game `50e15cd6` / UI `412e74d1` shipped about **2:26 PM ET**, with all four served files matched. Its desktop/emulated-VR board review used fixtures; installed Guest subsequently passed at **3:23 PM ET**, superseding the pending state at **3:16 PM ET**. Video-fill fix `8542l` shipped at **3:26 PM ET** as Game `ec01788a` / UI `9232a019`, with all four served files matched. Three source checks and independent staged-VR review passed: the playing video filled the panel without inner blue margins. This is not physical-headset proof. The single-song trial and interrupted Boxing attempt above remain tied to tested Game `50e15cd6`; neither they nor earlier daily results transfer playback credit to `ec01788a`.
+
+See [December 23 coverage and advance-check limits](playlists-and-curation.md#december-23-one-latest-daily-pass-separate-from-rc-and-advance-checks). No song may fail or skip; every missing or held combination remains required, without pooling builds.
+
+Source attribution: service prebake plan at local repository pin `22bf61c6e92e4aaaaece1b5454658e4888f99eee`, inspected through its December 23 **3:18 PM ET** setup amendment; publisher release plan at local pin `749f2187bfa23981aae73ea29817a9bc2a8f4fe0`, inspected through **3:16 PM ET**. The **3:23 PM ET** Guest pass and **3:26 PM ET** video release are separately attributed to the publisher plan's later-recorded December 23 afternoon update, now committed at `9e78fb584fbc121e71ba8a55144c23a9012f6015`, not the earlier `749f2187` pin. Its **3:59 PM ET** restart and **4:04 PM ET** performance records fall after the frozen cutoff and are excluded. These identify inspected owner records, not public citations or new deployments by this docs pass.
+
 ## December 22 — no fresh ledger; cached-playback repair not installed
 
 This update covers owner records after December 21 **3:40 PM ET** through December 22 **3:40 PM ET**. Installed observations below are attributed to owners; this docs pass performed no live API, browser, account or gameplay checks.

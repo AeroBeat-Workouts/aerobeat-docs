@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 22 source boundaries
+## Current release and December 23 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -102,9 +102,19 @@ Derrick approved **0.90× scoring** and a one-line Preview tip on December 21. E
 
 The single authorized synthetic replay observed the flat note, bomb and wall by **4.705 seconds**, versus absent through **5.550 seconds** with Early Spawn off. In simulated VR they appeared at **4.438 versus 14.007 seconds**. All three fronts matched at **15.10458 seconds**; the wall rear cleared signs and video by **0.50 and 0.55 world units** in VR. Flat stills were not synchronized and sign/video clearance was measured in VR only. Fresh independent review found no blocking issue. The owner closed `tus4o`; the external issue stays in review/QA until release. Premium activation and physical-headset checks remain for Derrick's playtest.
 
-The December 22 publisher subsequently verified Game **`06b64673`**, Demo **`79957cc5`**, shared UI **`efdc0303`** and renderer **`f1c9ad8b`**. Guest Avatar A/B Flow and Boxing passed on Game IWER and Demo flat/IWER; **Game flat failed with three saber texture errors**. Static model reads matched published bytes, so missing published assets are unlikely, but transient material loss is not excluded. Preview scale and Home captures do not prove gameplay fit or texture fidelity. Live automation and further publication are held during API throttling; the staged `wky7j` Game `0a224bd2` is not installed. See the [current release state](../operations/release-process.md#current-release-state).
+At the historical December 22 cutoff, Game **`06b64673`**, Demo **`79957cc5`**, shared UI **`efdc0303`** and renderer **`f1c9ad8b`** were installed. Guest Avatar A/B Flow and Boxing passed on Game IWER and Demo flat/IWER; Game flat failed with three saber texture errors. The December 23 update below supersedes that hold and staged-only state, not the physical-device limits. Preview scale and Home captures do not prove gameplay fit or final human art acceptance. See the [current release state](../operations/release-process.md#current-release-state).
 
 Sources: locally inspected renderer owner plan at **`11936256`**, December 21 **11:22 PM ET**, and publisher owner plan at **`226a0584`** plus dated December 22 observations through **3:36 PM ET**. These are explicit local attributions, not public commit links. No new product run was performed for this documentation update.
+
+### December 23: late textures corrected; bounded input and memory checks
+
+The publisher's December 22 paired offline flat and stereo checks forced late saber loads: three texture errors on each baseline became **zero on each candidate**, with all three maps retained on both wrists. Independent review found no actionable regression. Game **`d13f84f0`** / UI **`1d31aa1f`** then shipped at **5:17 PM ET** and passed a guarded Guest Home → Preview check. This supersedes the older staged-only and unresolved late-load summaries; it is not a physical Quest or final art approval.
+
+Direct VR/AR transitions succeeded in offline checks, with release-to-request measurements of **71 and 18 ms**. Those checks did not exercise ordinary menu picking or live persistence. A later combined fixture showed the VR switch but partly cropped its orbs; the forward view did not establish the turned destination. Do not turn either observation into complete AR or physical-controller acceptance.
+
+On December 23, Game **`cb027843`** included Gameplay **`7b3b78c0`** bounded pose retention. Offline desktop and emulated VR Flow each reached **147 judgments** and scored without page errors, but low frame rates and many misses do **not** prove Quest stall removal. Boxing remained a supplier fixture gap on both builds. Game **`dbb4eecc`** then included Content Authoring **`5beab77c`**: with 201 stored packages, emulated VR crossed songs without page errors, and the import worker peaked at **26.1 MB versus 202.9 MB** on its supplier baseline. Independent review confirmed the transition, not the cause or removal of a physical Quest stall.
+
+The publisher subsequently recorded the **`50e15cd6`** installed Guest check passing at **3:23 PM ET**. Video-border correction **`ec01788a`** / UI **`9232a019`** shipped at **3:26 PM ET**, with all four served files matched. Three source checks and independent staged VR review found playing video filled the panel without inner blue margins. This supersedes the earlier pending Guest/staged-video checkpoint, not physical-headset acceptance. Further saber work was not established installed within the cutoff. Source: locally inspected publisher plan **`749f2187`** through **3:16 PM ET**, plus later-recorded owner observations at **`9e78fb58`** reporting the in-window **3:23/3:26 PM ET** results. The **3:59 PM ET** restart/performance entry is outside this pass. No new product run was performed for this documentation update.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 
