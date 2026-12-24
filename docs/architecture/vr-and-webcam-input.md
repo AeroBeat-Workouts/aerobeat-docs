@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 23 source boundaries
+## Current release and December 24 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -115,6 +115,18 @@ Direct VR/AR transitions succeeded in offline checks, with release-to-request me
 On December 23, Game **`cb027843`** included Gameplay **`7b3b78c0`** bounded pose retention. Offline desktop and emulated VR Flow each reached **147 judgments** and scored without page errors, but low frame rates and many misses do **not** prove Quest stall removal. Boxing remained a supplier fixture gap on both builds. Game **`dbb4eecc`** then included Content Authoring **`5beab77c`**: with 201 stored packages, emulated VR crossed songs without page errors, and the import worker peaked at **26.1 MB versus 202.9 MB** on its supplier baseline. Independent review confirmed the transition, not the cause or removal of a physical Quest stall.
 
 The publisher subsequently recorded the **`50e15cd6`** installed Guest check passing at **3:23 PM ET**. Video-border correction **`ec01788a`** / UI **`9232a019`** shipped at **3:26 PM ET**, with all four served files matched. Three source checks and independent staged VR review found playing video filled the panel without inner blue margins. This supersedes the earlier pending Guest/staged-video checkpoint, not physical-headset acceptance. Further saber work was not established installed within the cutoff. Source: locally inspected publisher plan **`749f2187`** through **3:16 PM ET**, plus later-recorded owner observations at **`9e78fb58`** reporting the in-window **3:23/3:26 PM ET** results. The **3:59 PM ET** restart/performance entry is outside this pass. No new product run was performed for this documentation update.
+
+### December 24: rows, hand input and webcam Boxing on Latest Game
+
+Latest Game **`4267c66f`** installed the Flow row and ±60° changes at **12:14 PM ET**. Saved 45° settings moved to 60°; 30° and 75° stayed unchanged. Staged camera and emulated VR Flow and Boxing each scored for 74–75 seconds. Fresh review found no persistent regression, although a passing VR note briefly overlapped the score. The installed Guest hero opened Preview; Time and Calories stayed inert, five assets returned HTTP 200 and no page errors occurred.
+
+Earlier hand-input step **`0df1cb30`** passed 66 targeted checks and an integrated emulated pinch-to-Preview journey. Its staged trace recorded 24 pose batches and 24 radius batches, with zero individual joint reads over 2.19 seconds. Independent review and installed Guest checks passed. These are bounded input and inclusion results, not physical hand-tracking comfort or a headset speed measurement.
+
+After Winter **`d99a70f9`** shipped at **1:39 PM ET**, webcam Boxing **`beb7a474`** shipped at **2:34 PM ET**. Both matched all four served hashes and passed installed Guest Home → Preview. Boxing's independent reviewer inspected eight captures and scoring: camera Boxing scored **14,450 over 138 judgments**, and all four camera/emulated VR mode checks scored for about 75 seconds. A brief note/score overlap remained. These short synthetic checks are not complete songs, four-song PotD runs or physical-device acceptance. Webcam Flow **`b0291bb5`** / Flow **`a4fc3db6`** remained next, not installed, at this pass's cutoff.
+
+The earlier playback investigation used a silent local song and offline API on `4267c66f`: 16 judgments, 900 points and an advancing 3.03–11.01 second audio clock. Derrick confirmed the incident was on the separate knee tuning page; the Coordinator cleared publishing at **1:34 PM ET**. That bounded Guest check does not prove live-service music, audible output or saved knee behavior. Almost haptics and reach changes were also included in earlier December 24 Game steps, with integrated camera/emulated VR scoring and independent review; no physical vibration or measured score-gain claim follows.
+
+Source: locally inspected publisher owner plan **`a6d194f7`**, through its December 24 **3:11 PM ET** checkpoint, within the frozen **3:40 PM ET** cutoff. The prior pass's excluded December 23 restart/performance entries are historical inputs to this update, not fresh physical acceptance. No new product run was performed for this documentation update.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 

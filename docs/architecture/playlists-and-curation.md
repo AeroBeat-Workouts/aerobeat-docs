@@ -25,6 +25,39 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 24 — live and local workouts stay build-specific
+
+This update covers events after December 23 **3:48 PM ET** through December 24 **3:40 PM ET**, including in-window events recorded later. It attributes owner records and read-only JSON counts; this docs pass performed no fresh gameplay, API or account checks. Curation remains stopped and the scheduled originals remain unchanged.
+
+### Live December 24 playback, not one combined Latest result
+
+The December 24 Night Before Christmas daily completed in scheduled order **`78ec → 74e5 → 37b9a → 74e9`**, with four-song Results showing **15:54**. Boxing Easy off/off, Mixed Easy off/off and Mixed Easy 90° with knees on passed at **3:24–4:16 AM ET** on `integration-Cr6zZSV9.js`. Flow Easy off/off passed at **6:03–6:20 AM ET** on newer `integration-DW6_s4uD.js`. All were IWER, an emulated headset on Cookie, not physical Quest tests.
+
+**No song may fail or skip.** The working JSON now records these separate build totals:
+
+| Tested build | Complete runs / required | Song checks / required | Scope |
+| :--- | :--- | :--- | :--- |
+| RC 0.1.10 `integration-dvRaTBLC.js` | **39/5,490** | **156/21,960** | Unchanged Spark D IWER record |
+| `integration-CZrTh2pB.js` | **1/5,490** | **4/21,960** | December 23 Flow Easy off/off, unchanged |
+| `integration-Cr6zZSV9.js` | **3/5,490** | **12/21,960** | December 24 Boxing/Mixed Easy recipes above |
+| `integration-DW6_s4uD.js` | **1/5,490** | **4/21,960** | December 24 Flow Easy off/off |
+
+Do not pool these builds or transfer credit to later Latest releases. The JSON contains **543 evidence rows across multiple builds: 536 pass/complete, six fail/incomplete and one skip/incomplete**, an increase of 16 pass/complete rows since the prior snapshot. Its top-level build still names the RC; each evidence row's build matters. Those rows are not 543 passing checks on one build. All **61 dates × 90 runs = 5,490 complete runs / 21,960 song checks per build** remain required, including missing and held combinations. No date is fully verified. Physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+The first three live runs saved playlist start/finish records but the runner wrongly blocked all 12 per-song history records. The later Flow run saved four `song_play` and two `playlist_play` records with HTTP 201 after the runner correction; account history was not read back. Successful playback, accepted writes and verified saved history are separate claims. See the [December 24 service evidence](generated-chart-service-api.md#december-24-more-ready-bases-separate-playback-and-history-evidence).
+
+### Offline advance results remain separate
+
+- **Easy Boxing/Mixed:** by December 24 **2:27 AM ET**, all **21 workouts / 84 songs** for December 24–30 passed in order on a local mirror of `integration-DDtoUlSy.js`: Boxing off/off, Mixed off/off and Mixed 90° with knees on. All Results screens were inspected. Earlier observation-gap failures later passed with the same three-second sampling limit; failed attempts are not extra credit.
+- **Easy Flow:** by **6:02 AM ET**, all **seven workouts / 28 songs** for December 24–30 passed in order on a local copy of `integration-Cr6zZSV9.js`, turns and knees off, with all Results inspected.
+- **Normal:** the **12:05 PM ET** checkpoint reports **14 of 24 workouts / 56 songs**, all in order with Results inspected, on a copy of `integration-DW6_s4uD.js`. December 25–27 passed Flow, Boxing and Mixed off/off plus Mixed 90° with knees on; December 28 passed Flow and Boxing off/off. The batch stopped at **11:59 AM ET** at the Coordinator's request. Ten workouts remain: December 28's two Mixed recipes and all four for December 29–30. Production had already moved to `integration-DPtah-WY.js`, so these local results do not cover the newer build.
+
+These offline checks used an emulated headset, no login and stubbed writes. They are owner-reported local playback evidence, not additions to the live JSON totals above, publication proof or physical Quest acceptance. Unreleased-date installed checks still require the review link and assigned admin test account, labeled **admin preview, unreleased date**; failed access is `not-checked`, with the date still required. This update authorizes no runs, conversions or curation.
+
+The daily catalog routine separately reports **146,163 eligible = 10,854 ready bases + 135,154 remaining + 155 failed**. Remaining is **121,176 missing + 13,978 queued or running**. Its outdated 1.2.8 variant backlog is **10,277 analyzed bases + 48 unresolved**; the planned December 25 switch to report against 1.2.15 is not a fresh current-target total or permission to repair published songs. Inventory progress does not earn workout credit.
+
+Source attribution: service prebake plan at local pin `6dba04b48846eb30ea7ba2d38d821e08fa0bae27`, through December 24 **12:05 PM ET**, and working `ops/potd/coverage.json` with SHA-256 `0a99f33c7ce6342e7ca77b9ec5c0390b092ed7cbbff95ba86e51116da4c74126`. The linked service update attributes the separate publisher records through **3:11 PM ET**. No actual post-cutoff outcome is included.
+
 ## December 23 — one Latest daily pass, separate from RC and advance checks
 
 This update covers owner records after December 22 **3:40 PM ET** through December 23 **3:48 PM ET**. The scheduled refresh recovered at **4:38 AM ET**, including reconciliation and transfer to Spark B, without a manual retry. Its **4:37:57 AM ET** ledger reports **146,106 eligible = 9,761 ready bases + 136,190 remaining + 155 failed**, after one takedown. Remaining comprises **121,119 missing + 15,071 queued or running**. Heuristic **1.2.8** regeneration still needs **9,182 analyzed bases plus 50 unresolved bases**; no fresh outstanding-selection total is established. Ledger recovery is not playback or complete selected-package coverage.

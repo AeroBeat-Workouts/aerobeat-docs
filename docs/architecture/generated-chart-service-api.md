@@ -19,6 +19,32 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 24 — more ready bases; separate playback and history evidence
+
+This update covers events after December 23 **3:48 PM ET** through December 24 **3:40 PM ET**, including in-window events recorded later. These are attributed owner observations, not fresh API, browser, account or gameplay checks by this docs pass.
+
+### Daily ledger and corrected variant target
+
+The December 24 automatic run finished at **4:38 AM ET**, exit 0, after reading **1,492 pages / 146,164 maps**. After one takedown: **146,163 eligible = 10,854 ready bases + 135,154 remaining + 155 failed**. Remaining comprises **121,176 missing + 13,978 queued or running**. Ready bases increased by **1,093** since December 23; no popular maps were missing. These are inventory counts, not complete selected-chart coverage, conversion-order proof or playback credit.
+
+The reported heuristic **1.2.8** backlog is **10,325 bases: 10,277 analyzed + 48 unresolved**. That target is now outdated: the owner records Sparks A and C converting at **1.2.15**. Reporting switches to 1.2.15 starting with the December 25 **4:00 AM ET** routine; this is a reporting change, not a measured 1.2.15 backlog or authorization to repair published songs. No fresh outstanding-selection count is established. Do not feed this pending list to catch-up conversion without a separate owner decision.
+
+### Complete playback and saved history are different checks
+
+On December 24 **3:24–4:16 AM ET**, production Latest `integration-Cr6zZSV9.js` completed the December 24 daily in Boxing Easy off/off, Mixed Easy off/off and Mixed Easy 90° with knees on: **three ordered four-song runs / 12 song checks**. Results showed Night Before Christmas, four songs and **15:54**. All nine picks returned HTTP 200 `done`, uncounted, without conversion. Six playlist start/finish records returned HTTP 201, but the runner wrongly blocked all 12 `song_play` records because they lacked a playlist ID. This is completed playback, **not proof of per-song history**.
+
+After the runner correction, Flow Easy off/off completed on newer Latest `integration-DW6_s4uD.js` at **6:03–6:20 AM ET**: **one ordered four-song run / four song checks**, with the same Results title and duration. All four `song_play` and both `playlist_play` records returned HTTP 201; three picks returned HTTP 200 `done`, uncounted, without conversion. The saved account history was **not read back**. App and hosted sign-out were verified for both live sessions. Both used IWER, an emulated headset, not a physical Quest. Earlier Boxing/Mixed credit does not carry to this newer build or later Latest releases.
+
+The owner also completed local advance checks and part of a Normal batch; [December 24 coverage](playlists-and-curation.md#december-24-live-and-local-workouts-stay-build-specific) separates those offline results from live evidence and the unchanged **61 dates × 90 required runs**. No song may fail or skip; missing and held combinations remain required.
+
+### Installed client observations do not close the service gaps
+
+The publisher records Results improvements installed December 23 at **5:54 PM ET**. Synthetic camera/emulated-VR completion retained compressed 256-pixel cover art and returned Home; a December 24 installed emulated-VR check retained the same live texture for **9.43 seconds**. Stubbed activity and silent local input do not prove live saved history or full-song playback. Recent and BeatSaver difficulty choices installed December 23 at **7:08 PM ET**. Subsequent installed Pro checks showed all six returned history entries, an empty completion ring on unfinished Mr. Blue Sky and checks on five finished entries. Daily Sarajevo offered Medium, Hard and Expert, not Expert+. These bounded observations do not establish every history or selected-package case.
+
+Latest Game continued changing through Winter at December 24 **1:39 PM ET** and webcam Boxing at **2:34 PM ET**. Served-file matching, installed Guest Home → Preview and short synthetic scoring checks do not transfer earlier daily playback credit. Webcam Flow remained queued in the **3:11 PM ET** publisher record. Recent's newer standalone-song change still awaited confirmation that server change `bpla8.1` was live; Radio remained held for its checks and explicit publication approval. No backend rollout or publication authority follows from this documentation update.
+
+Source attribution: service prebake plan at local pin `6dba04b48846eb30ea7ba2d38d821e08fa0bae27`, through its December 24 **12:05 PM ET** checkpoint; publisher release plan at local pin `a6d194f7ce51961e5bb9ba92e3eb4211ab2e9cd6`, through **3:11 PM ET**. The December 23 **3:59 PM ET** restart and **4:04 PM ET** performance records excluded from the prior daily pass now fall inside this window. The future December 25 reporting switch is a recorded plan, not a completed event. These pins identify inspected owner records, not public citations or new deployments by this docs pass.
+
 ## December 23 — ledger recovered; one build-specific daily pass
 
 This update covers owner records after December 22 **3:40 PM ET** through December 23 **3:48 PM ET**. These are attributed owner observations, not fresh API, browser, account or gameplay checks by this docs pass.

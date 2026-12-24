@@ -40,6 +40,16 @@ On December 23, installed Game **`b6cf62dc`** was checked with Guest Alt Rock Ru
 
 The preceding Game **`50e15cd6`** installed Guest check passed at **3:23 PM ET**. The old Demo tuple above must not be read as the newer Game pins. Source: locally inspected publisher owner plan **`749f2187`** through December 23 **3:16 PM ET**, plus later-recorded observations at **`9e78fb58`** reporting **3:23/3:26 PM ET** results within this pass. The **3:59 PM ET** restart/performance entry is excluded. This documentation adds no new product test or performance acceptance.
 
+### December 24: Winter contrast and equipment included; no general speed claim
+
+Winter **`d99a70f9`**, with renderer **`12b8553a`**, shipped on Latest Game at **1:39 PM ET** after independent review of eight frames against four references. Red walls and pink rims stood out while targets remained readable. Staged camera and emulated VR Flow and Boxing scored; a missing selected-profile echo in the synthetic Boxing service was fixed in the driver, not the product. All four served hashes matched and installed Guest Home → Preview passed. This is bounded obstacle-contrast evidence, not clearance of every older Winter video overlap or physical-headset performance.
+
+Replacement equipment shipped earlier as Game **`dd71a0ac`**, renderer **`f8e3260a`**, after camera/emulated VR Flow and Boxing, fresh review and installed Guest checks. It retained the intervening gameplay changes rather than using the rejected supplier pins. Later Game **`beb7a474`** retained Winter while installing webcam Boxing at **2:34 PM ET**. These inclusions do not grant final human saber/glove approval or transfer acceptance from Blender footage, static editor previews or a predecessor build.
+
+Performance work remains measured by its actual boundary. The owner reports deferred-tile Quest 2 worst Search opening falling **398 → 161 ms** and Library **225 → 107 ms**, but scroll-in still peaked at **59–141 ms**: the zero-over-50-ms target is unmet. A separate renderer comparison measured **83.8 versus 84.0 fps**, with no measurable gain. Integrated short workouts and identical sampled images do not establish a general headset speedup. Later control-priority menu work remained in QA, not installed.
+
+Source: locally inspected publisher owner plan **`a6d194f7`**, December 24 observations through **3:11 PM ET**, within the frozen **3:40 PM ET** cutoff. Demo, RC and stable release remain separate; this documentation performed no product test.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
 
 **Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.
