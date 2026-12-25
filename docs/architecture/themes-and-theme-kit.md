@@ -50,6 +50,16 @@ Performance work remains measured by its actual boundary. The owner reports defe
 
 Source: locally inspected publisher owner plan **`a6d194f7`**, December 24 observations through **3:11 PM ET**, within the frozen **3:40 PM ET** cutoff. Demo, RC and stable release remain separate; this documentation performed no product test.
 
+### December 25: sampled sign fixes, grip updates and measured menu improvement
+
+The earlier control-priority menu queue shipped on December 24 as Game **`94902da9`** / UI **`0794688e`**. Fresh review checked desktop and emulated VR captures and controller presses; all 20 comparisons stayed within 5%, with a largest difference of **4.975%**. Installed Guest, Library and Search passed. The physical Quest 2 comparison reported worst Search opening **161 → 62.6 ms**, Library **107 → 67.6 ms**, and Home return **192 → 48.3 ms**. Search and Library still missed the **50 ms** goal. This is a bounded menu comparison, not sustained gameplay or whole-theme performance clearance.
+
+Switch-sign renderer **`3d95c738`** shipped separately on Game **`da9d9ad6`** at **10:07 PM ET**, after fresh review of 12 sign images, 30 assertions and four short synthetic workouts. Winter's desktop tree still occluded the sign until the later **`a9359a44`** / renderer **`795840ac`** step, installed December 25 at **3:08 AM ET**. Eight before/after samples found both Winter signs clear of the tree with no visible emulated VR regression. Flow targets measured **3.6 m/s**, with a **2.52 m** wide, **42.3 m** lane in both views; Boxing lengths were **42.66/42.65 m**, with no matching target for a Boxing speed measurement.
+
+Bomb feedback renderer **`3b7e91f5`** and saber-clash renderer **`23d05b78`** subsequently shipped in separate Game steps, with installed Guest and short silent emulated VR Flow checks. Forced emulated samples showed explosions and contact sparks; they do not prove physical feedback or headset performance. Equipment then gained a centered grip, hilt texture, Straight **0°** rotation and **1.5× gloves**, last installed in Game **`9851a34e`** at **12:50 PM ET**. Installed Guest and emulated Flow passed at **12:58 PM ET**. These are inclusion and sampled rendering/scoring results, not final human comfort or art approval.
+
+The standalone saber tuning page corrected its defaults to Straight 0°, but adds no tuning controls to Latest. Review-index logo/sky previews are not Latest theme adoption. Source: locally inspected publisher plan **`b5677750`**, through December 25 **3:39 PM ET**, within the frozen **3:40 PM ET** cutoff. No product test was performed for this documentation.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
 
 **Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.

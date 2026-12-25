@@ -25,6 +25,49 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 25 — reporting switch and eight separate live builds
+
+This update covers events after December 24 **3:40 PM ET** through December 25 **3:40 PM ET**. It attributes owner records and read-only JSON counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.
+
+### Christmas Morning: complete runs, not combined Latest acceptance
+
+The December 25 daily completed in scheduled order **`11d65 → 3e7b7 → 74e1 → 11d4d`**. All 12 Results screens were inspected: Christmas Morning, four songs, **15:16**. Each of Easy, Normal and Hard passed Flow, Boxing and Mixed with turns/knees off, plus Mixed 90° with knees on. Easy ran **4:01–5:08 AM ET**, Normal **7:36–11:30 AM ET**, Hard **11:49 AM–1:51 PM ET**, using test account 2 and IWER on Cookie. This is live emulated-headset evidence, not physical Quest acceptance.
+
+**No song may fail or skip.** Grouping the working JSON by exact build, playlist, recipe, device and run evidence, and requiring all four matching scheduled slots, gives the following separate totals. Every row has its own **61 dates × 90 runs = 5,490 complete runs / 21,960 song checks** requirement:
+
+| Tested build | Complete runs / required | Song checks / required | Recorded live scope |
+| :--- | :--- | :--- | :--- |
+| RC 0.1.10 `integration-dvRaTBLC.js` | **39/5,490** | **156/21,960** | Earlier Spark D IWER, unchanged |
+| `integration-CZrTh2pB.js` | **1/5,490** | **4/21,960** | December 23 Flow Easy off/off, unchanged |
+| `integration-Cr6zZSV9.js` | **3/5,490** | **12/21,960** | December 24 Boxing/Mixed Easy, unchanged |
+| `integration-DW6_s4uD.js` | **1/5,490** | **4/21,960** | December 24 Flow Easy off/off, unchanged |
+| `integration-ByHkqbV_.js` | **2/5,490** | **8/21,960** | December 25 Easy Flow and Boxing off/off |
+| `integration-BV2X4tBQ.js` | **2/5,490** | **8/21,960** | December 25 Easy Mixed off/off and Mixed 90° knees on |
+| `integration-DCO3_CNc.js` | **1/5,490** | **4/21,960** | December 25 Normal Flow off/off |
+| `integration-D41lr-yT.js` | **2/5,490** | **8/21,960** | December 25 Normal Boxing and Mixed off/off |
+| `integration-DPop3MnU.js` | **1/5,490** | **4/21,960** | December 25 Normal Mixed 90° knees on |
+| `integration-7h7C_cNB.js` | **2/5,490** | **8/21,960** | December 25 Hard Flow and Boxing off/off |
+| `integration-DUGNLVLb.js` | **1/5,490** | **4/21,960** | December 25 Hard Mixed off/off |
+| `integration-DdM7SEJQ.js` | **1/5,490** | **4/21,960** | December 25 Hard Mixed 90° knees on |
+
+Latest changed during the batches; **no single build has all four recipes at any tested difficulty**. Do not pool these builds, older historical JSON results or offline checks, or transfer credit to subsequent Latest releases. The JSON now contains **591 evidence rows across multiple builds: 584 pass/complete, six fail/incomplete and one skip/incomplete**, up by 48 passing rows. Its top-level build still names the RC; the individual row build controls attribution. These are not 591 passing checks on one build. Every failed, skipped, missing or held combination stays required. No date is fully verified. Physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+The owner records **48 accepted `song_play` writes (HTTP 201)** across the three difficulties; the Easy batch additionally records eight `playlist_play` writes at HTTP 201 and 12 uncounted `done` picks without conversion. Saved account history was **not read back**. App and hosted sign-out were verified. Playback, accepted writes and verified saved history remain distinct; Normal/Hard pick and playlist-write totals are not inferred. See [December 25 service evidence](generated-chart-service-api.md#december-25-reporting-switched-playback-is-not-saved-history-readback).
+
+### Offline Normal batch completed separately
+
+By December 24 **10:46 PM ET**, all **24 Normal workouts / 96 songs** for December 25–30 passed in order, with all Results inspected: Flow, Boxing and Mixed off/off plus Mixed 90° with knees on. This supersedes the earlier 14/24 partial checkpoint. The copy remained **`integration-DW6_s4uD.js`**, with all **162 files** matching checksums after the runs. Newer production builds are not covered.
+
+The last six workouts first failed the unchanged three-second sampling check on Chip, then passed on Cookie using the same game copy and check. December 30 Mixed off/off lost 1.2 seconds of audio in the Chip attempt; the Cookie lag at that point was under 0.01 seconds, with at most 0.27 seconds in any song. The Chip stall did not repeat and its cause was not proved. Failed attempts are not erased or extra passes. These were emulated-headset checks with no login and stubbed writes: **offline, not live or physical Quest credit**, and not additions to the live table. Unreleased-date installed checks still require the review link and assigned admin account, labeled **admin preview, unreleased date**; failed access remains `not-checked`, with the date required.
+
+### Inventory reporting actually switched, not curation or publication
+
+The December 25 automatic routine finished at **4:38 AM ET**, exit 0: **146,209 eligible = 12,546 ready bases + 133,508 remaining + 155 failed**. Remaining comprises **121,222 missing + 12,286 queued or running**. The first actual **1.2.15** report records **12,142 bases needing regeneration: 12,094 analyzed + 48 unresolved**. December 24's 10,325 used **1.2.8** and is not a comparable backlog. These are inventory counts, not selection completion, conversion order, repair approval or workout credit. The script's removed Spark B copy first applies to the scheduled December 26 run; that outcome is not yet established.
+
+The publisher's installed Recent follow-up uses synthetic history and does not close real-account readback above. Radio remains a held candidate, with no inspected owner proof of the required real-server loop and explicit publication decision. Neither candidate preparation nor this docs update authorizes publication, new curation, conversions or runs.
+
+Source attribution: service prebake plan and coverage JSON at local pin `cb448994b143e705a28fb545339280556d94896d`, through December 25 **1:51 PM ET**. Plan SHA-256: `b17e561338cc926cde83bd87d59d840a730cc1dfec1554e7ad5a39a8540bb2cb`; coverage SHA-256: `ed482c061d6fc951ff1758998367d6f115433fade16c06ca47ca6836b9034746`. The linked service update separately attributes the publisher's clean committed record at `b5677750e5c6b0e05e9c817403d6737e6733e579`, through **3:39 PM ET**. These pins/hashes identify source observations, not new public or installed validation by this docs pass.
+
 ## December 24 — live and local workouts stay build-specific
 
 This update covers events after December 23 **3:48 PM ET** through December 24 **3:40 PM ET**, including in-window events recorded later. It attributes owner records and read-only JSON counts; this docs pass performed no fresh gameplay, API or account checks. Curation remains stopped and the scheduled originals remain unchanged.

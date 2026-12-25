@@ -19,6 +19,32 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 25 — reporting switched; playback is not saved-history readback
+
+This update covers events after December 24 **3:40 PM ET** through December 25 **3:40 PM ET**. These are attributed owner records and read-only source counts, not fresh API, account, browser or gameplay checks by this docs pass.
+
+### Actual 1.2.15 ledger outcome
+
+The December 25 automatic run finished at **4:38 AM ET**, exit 0, after reading **1,492 pages / 146,210 maps**. After one takedown: **146,209 eligible = 12,546 ready bases + 133,508 remaining + 155 failed**. Remaining comprises **121,222 missing + 12,286 queued or running**. Ready bases rose by **1,692** since December 24; no popular maps were missing. A ready base is not complete selected-chart coverage or playback credit.
+
+The owner explicitly records this as the **first completed count against variant version 1.2.15**: **12,142 bases need regeneration = 12,094 analyzed + 48 unresolved**. The inspected ledger source uses `reportedVariantVersion = '1.2.15'`. This is an observed reporting switch, not merely the prior plan. December 24's **10,325** used **1.2.8**, so the backlog totals are not comparable. No fresh outstanding-selection total, conversion-order proof or repair approval follows. Do not feed the pending list to catch-up conversion without a separate owner decision.
+
+The Spark B copy was removed from the daily script at `5f066f6`; its first scheduled run without that copy is December 26 **4:00 AM ET**, still future at this cutoff. Existing Spark B files were left alone. This source change is not proof that a copy-free run has completed.
+
+### December 25 live playback and accepted writes
+
+Christmas Morning completed in scheduled order **`11d65 → 3e7b7 → 74e1 → 11d4d`**, with all 12 Results screens inspected: four songs, **15:16**. The owner reports four Easy recipes at **4:01–5:08 AM ET**, four Normal at **7:36–11:30 AM ET**, and four Hard at **11:49 AM–1:51 PM ET**. Each difficulty covered Flow, Boxing and Mixed with turns/knees off, plus Mixed 90° with knees on. Latest changed between runs: **eight exact builds**, with no one build covering all four recipes at any difficulty. The [December 25 coverage table](playlists-and-curation.md#december-25-reporting-switch-and-eight-separate-live-builds) preserves their separate denominators.
+
+All **48 `song_play` writes returned HTTP 201**; the Easy batch also records **eight `playlist_play` writes at HTTP 201** and **12 picks at HTTP 200 `done`**, uncounted, with no conversion. The account history was **not read back**. Do not infer Normal/Hard playlist-write or pick totals from the Easy batch. App and hosted sign-out were verified. These used test account 2 and IWER, an emulated headset on Cookie, not physical Quest. Accepted writes are not verified saved history, and earlier runs do not validate newer Latest builds.
+
+### Installed client follow-ups remain bounded
+
+The publisher records webcam Flow installed December 24 at **3:43 PM ET** as Game `b0291bb5`, all four served hashes matched and installed Guest passed. Four staged synthetic workouts were still playing at 75–76 seconds; these are not natural full-song completions. Separate VR Flow `59283e7f` was installed at **4:31 PM ET**, with Guest passing at **4:54 PM ET**; VR punch `972efca4` was served at **5:13 PM ET**, with Guest passing by **6:12 PM ET**. These checks do not add daily coverage, physical timing or saved-history credit.
+
+The December 25 publisher record confirms the Recent server prerequisite live, followed by client Game `0bea7eb4` / `integration-DCO3_CNc.js` installed at **6:25 AM ET**. Installed synthetic signed-in desktop **4/4** and emulated VR **8/8** checks passed; the later logged Guest reruns passed **8/8**, with empty history and no recurrence of the intermittent texture error. This supersedes the prior pending prerequisite, not proof of a real signed account's standalone-song history or a confirmed texture fix. Radio remains a **candidate, not a publication**: the inspected records supply no completed real-server loop and explicit “publish Radio” outcome. Its publication hold remains.
+
+Source attribution: service prebake plan at local pin `cb448994b143e705a28fb545339280556d94896d`, through December 25 **1:51 PM ET** (SHA-256 `b17e561338cc926cde83bd87d59d840a730cc1dfec1554e7ad5a39a8540bb2cb`); publisher plan at clean local pin `b5677750e5c6b0e05e9c817403d6737e6733e579`, through **3:39 PM ET** (SHA-256 `bf4cc38506a4ee124a0777238a2c4928998a1fc254ee57cb5f2f63a12bb979c4`). These are source attributions, not public citations or new deployments by this docs pass.
+
 ## December 24 — more ready bases; separate playback and history evidence
 
 This update covers events after December 23 **3:48 PM ET** through December 24 **3:40 PM ET**, including in-window events recorded later. These are attributed owner observations, not fresh API, browser, account or gameplay checks by this docs pass.

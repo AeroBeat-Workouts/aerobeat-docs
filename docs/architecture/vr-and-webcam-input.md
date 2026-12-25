@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 24 source boundaries
+## Current release and December 25 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -127,6 +127,20 @@ After Winter **`d99a70f9`** shipped at **1:39 PM ET**, webcam Boxing **`beb7a474
 The earlier playback investigation used a silent local song and offline API on `4267c66f`: 16 judgments, 900 points and an advancing 3.03–11.01 second audio clock. Derrick confirmed the incident was on the separate knee tuning page; the Coordinator cleared publishing at **1:34 PM ET**. That bounded Guest check does not prove live-service music, audible output or saved knee behavior. Almost haptics and reach changes were also included in earlier December 24 Game steps, with integrated camera/emulated VR scoring and independent review; no physical vibration or measured score-gain claim follows.
 
 Source: locally inspected publisher owner plan **`a6d194f7`**, through its December 24 **3:11 PM ET** checkpoint, within the frozen **3:40 PM ET** cutoff. The prior pass's excluded December 23 restart/performance entries are historical inputs to this update, not fresh physical acceptance. No new product run was performed for this documentation update.
+
+### December 25: installed timing, setup and equipment; bounded physical AR result
+
+The previous cutoff's queued webcam Flow **`b0291bb5`** shipped on December 24 at **3:43 PM ET**, with four served hashes matched, installed Guest Preview and fresh eight-frame review. Camera Flow scored **6,750 over 153 judgments**; four staged synthetic mode checks were still playing at 75–76 seconds. VR Flow **`59283e7f`** followed at **4:31 PM ET**, with installed Guest verified at **4:54 PM ET**; VR punch **`972efca4`** shipped at **5:13 PM ET**, with Guest verified at **6:12 PM ET**. These separate steps do not establish complete songs, physical timing or cross-build acceptance.
+
+Lane/Ghost **`12ce69c2`** subsequently shipped with installed Guest checks. In sampled silent Mixed360 emulation, TURN RIGHT and double arrows remained legible through **92,464 ms**; the **93,232 ms** frame was post-hit/pre-cut, not after the lane change, and the new lane was centered by **94,939 ms**. That is not continuous visibility or physical-headset proof. Later Mix capture startup and first-song binding fixes were installed separately; only a unit check exercised sibling rebinding.
+
+One physical boundary did pass: the owner reports a write-blocked Quest 2 run on **`a6533cc+`** at December 24 **7:55 PM ET** entering immersive AR in **738 ms**, with two views and no spatial-data prompt or first-view timeout, versus the earlier 15.1-second timeout. This narrow AR-start result does not clear gameplay, haptics, all headsets or subsequent builds.
+
+December 25 Setup **`6b38d827`** / UI **`e3a6afab`** was installed at **5:34 AM ET**. Seven simulated device profiles passed, including enabled Touch reached by a real swipe/click on the portrait tablet fixture and emulated headset VR startup. These are simulated devices, not physical tablet or headset results. The camera calibration test stand-in was repaired separately in **`6cc11c08`** at **10:10 AM ET**; passing its left/right/Seated assertions is test-coverage repair, not a new calibration feature.
+
+Latest's controller equipment then changed in separate reviewed steps: centered grip **`0ed26e58`**, textured hilt **`14edb159`**, Straight **0°** rotation **`95b698b4`** at **12:08 PM ET**, and **1.5× gloves `9851a34e`** at **12:50 PM ET**. Installed Guest and short silent emulated VR Flow checks passed for each. The last scored **34,750 points and 147 judgments at 70 seconds**, with zero errors. The standalone tuning page's corrected Straight 0° defaults are not new Latest tuning controls. Physical angle, comfort, performance and exported recording checks remain separate.
+
+Source: locally inspected publisher plan **`b5677750`**, including December 24's previously excluded **3:43 PM ET** installation and December 25 observations through **3:39 PM ET**, within the frozen **3:40 PM ET** cutoff. This is owner-evidence documentation, not a new product run.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 
