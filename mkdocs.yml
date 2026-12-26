@@ -51,6 +51,7 @@ nav:
     - Verification Standard: operations/verification-standard.md
     - Release Process: operations/release-process.md
     - Recovery Runbook: operations/recovery-runbook.md
+    - Quest 2 Performance: operations/quest2-performance.md
   - Release Notes: releases/changelog.md
   - Guides:
     - Contributing Workflow: guides/contributing_workflow.md
