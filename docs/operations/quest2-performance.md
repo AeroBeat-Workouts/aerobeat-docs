@@ -6,16 +6,16 @@ This page lists which parts of AeroBeat run below 90 frames per second (fps) on 
 
 **Owner:** the t4ia3 performance lane. Update this page after every Quest 2 run and every performance change that goes live.
 
-Last updated: December 25, 2026, 7:55 PM ET.
+Last updated: December 25, 2026, 11:50 PM ET.
 
 ## Where AeroBeat runs below 90 fps
 
 | Area | Measured on Quest 2 | Source and date | Fix in progress |
 |---|---|---|---|
-| VR menu idle, Frutiger Aqua | 74 fps | menuidle run, Dec 25 10:54 AM ET (Latest) | Sky drawn last: 83 fps on the same run. Awaiting final checks |
-| VR menu idle, Frutiger Aero | 66 fps | same | Sky drawn last: 71 fps. Aero is still short of 90; it is the heaviest theme (162 draws per frame) |
-| VR menu idle, Winter Holidays | 86 fps | same | Sky drawn last: 90 fps |
-| VR menu idle, New Year's | 90 fps | same | Already at 90. Sky drawn last cuts GPU time from 9.5 to 8.4 ms |
+| VR menu idle, Frutiger Aqua | 74 fps | menuidle run, Dec 25 10:54 AM ET (Latest) | Sky drawn last: 83 fps on the same run. **Live in Latest** (assembly 81b4d76f, Dec 25 late evening); on-headset theme-switch/AR/gameplay checks still to run |
+| VR menu idle, Frutiger Aero | 66 fps | same | Sky drawn last (live): 71 fps. Aero is still short of 90; it is the heaviest theme (162 draws per frame) |
+| VR menu idle, Winter Holidays | 86 fps | same | Sky drawn last (live): 90 fps |
+| VR menu idle, New Year's | 90 fps | same | Already at 90. Sky drawn last (live) cuts GPU time from 9.5 to 8.4 ms |
 | Open Search | Worst frame 57 ms, 3 frames over 50 ms. Results start to appear 853 ms after selecting | menufps run, Dec 25 10:51 AM ET | Search speed work (target 0.4 s): about 210 ms on desktop emulation, not yet run on Quest |
 | Open Library | Worst frame 63 ms, 51 frames over 22 ms, 67 fps while opening | same | Shared cover-texture cache for Search and Library, in prototype |
 | Open Home | Worst frame 67 ms, 2 frames over 50 ms | same | Menu long-frame work, not shipped |
