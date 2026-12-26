@@ -25,6 +25,38 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 26 — copy-free ledger and current-date playback
+
+This update covers events after December 25 **3:40 PM ET** through frozen December 26 **3:40 PM ET**. These are attributed owner records and read-only JSON counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.
+
+### Wild Ride: three exact builds, not complete matrix coverage
+
+The December 26 daily completed in scheduled order **`195f → 10377 → affa → 4e6f`**. The owner reports 12 inspected Results screens across Easy, Normal and Hard: Wild Ride, four songs, **15:44**, test account 2 with IWER on Cookie. Each difficulty covered Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. These are live emulated-headset runs, not physical Quest acceptance.
+
+**No song may fail or skip.** Grouping the actual coverage JSON by exact build, playlist, recipe, device and journey, and requiring all four matching scheduled slots to pass completely, gives these current-date totals. Every build independently requires **61 dates × 90 = 5,490 complete start-to-Results runs / 21,960 ordered song checks**:
+
+| Tested build | Complete runs / required | Song checks / required | December 26 scope |
+| :--- | :--- | :--- | :--- |
+| `integration-l5MnSABB.js` | **2/5,490** | **8/21,960** | Easy Flow and Boxing off/off |
+| `integration-DMTsAWj4.js` | **6/5,490** | **24/21,960** | Easy Mixed off/off and Mixed 90° knees on; all four Normal recipes |
+| `integration-DCFUh1-K.js` | **5/5,490** | **20/21,960** | All four Hard recipes; Expert Flow off/off only |
+
+Easy ran **4:01–5:09 AM ET**; Latest changed at **4:24 AM ET**, so neither Easy build covers all four recipes. Normal ran **5:15–6:22 AM ET**, Hard **6:44–7:51 AM ET**; each has its four recipes on one exact build. The additional Expert Flow journey `zD01UR` ran **9:51–10:07 AM ET**. Its inspected artifact records four ordered completed tracks at normal speed, Results and no error. It is JSON/journey evidence for one Expert run, not all Expert recipes or a new owner assertion of visual Results review. No Expert write totals are inferred.
+
+The JSON contains **643 evidence rows across multiple builds: 636 pass/complete, six fail/incomplete and one skip/incomplete**, up by **52 passing rows**. It is not 643 passing checks on one build. Its top-level RC build does not override individual row builds. Earlier build totals in the [December 25 table](#december-25-reporting-switch-and-eight-separate-live-builds) remain unchanged, including RC 0.1.10's **39/5,490 runs / 156/21,960 checks**. Do not pool historical builds, these three builds or offline checks, or transfer credit to newer Latest. Every failed, skipped, missing or held combination stays required. No date is fully verified. Physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+The owner records **48 `song_play` writes accepted with HTTP 201** across Easy, Normal and Hard; saved account history was **not read back**. App and hosted sign-out were verified for those sessions. Playback, accepted writes and verified saved history are distinct. No additional Expert, playlist-write or pick totals are established here. See [December 26 service evidence and client limits](generated-chart-service-api.md#december-26-first-copy-free-ledger-completed-live-evidence-stays-build-specific).
+
+### Scheduled ledger actually completed without the Spark B copy
+
+The automatic routine finished December 26 at **4:39 AM ET**, exit 0: the first actual run without the Spark B copy, not just the prior plan. The local ledger is timestamped **4:39:08 AM ET**, and the inspected daily script ends at local reconciliation without a copy command. Existing Spark B files were left alone.
+
+After **1,493 pages / 146,280 maps** and one takedown, **146,279 eligible = 14,243 ready bases + 131,881 remaining + 155 failed**. Remaining is **121,293 missing + 10,588 queued or running**; ready increased by **1,697**, with no popular maps missing. Variant regeneration at **1.2.15** needs **12,890 bases = 12,844 analyzed + 46 unresolved**, up **748** against the same target. Ready catalog output is not current selected-package coverage, conversion-order proof, repair approval or workout credit.
+
+Radio's separate publication decision and installation are now recorded, superseding the earlier candidate hold. Its bounded Guest and Pro API checks do not establish signed Pro browser playback, saved history, daily matrix credit or authority for new curation. Later silent station-history checks include Radio in Recent, superseding the earlier exclusion without proving real-account installed persistence.
+
+Source attribution: service plan and coverage at local pin `bb4d5d45ee295e3d3fd8ee3aa58cabd635be9216`. Plan SHA-256 `89b64228ac82e9295e87a78e877ab72990ba24f756b3b91332c4a5b8203bea24`; coverage SHA-256 `e656bbb96c23f956988c6572fb15b821cf045407512f447ae4a348df8d8675d5`. The linked service update identifies the actual ledger/script and publisher sources separately. These identify inspected artifacts, not new public or installed validation by this docs pass.
+
 ## December 25 — reporting switch and eight separate live builds
 
 This update covers events after December 24 **3:40 PM ET** through December 25 **3:40 PM ET**. It attributes owner records and read-only JSON counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.

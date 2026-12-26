@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 25 source boundaries
+## Current release and December 26 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -141,6 +141,18 @@ December 25 Setup **`6b38d827`** / UI **`e3a6afab`** was installed at **5:34 AM 
 Latest's controller equipment then changed in separate reviewed steps: centered grip **`0ed26e58`**, textured hilt **`14edb159`**, Straight **0°** rotation **`95b698b4`** at **12:08 PM ET**, and **1.5× gloves `9851a34e`** at **12:50 PM ET**. Installed Guest and short silent emulated VR Flow checks passed for each. The last scored **34,750 points and 147 judgments at 70 seconds**, with zero errors. The standalone tuning page's corrected Straight 0° defaults are not new Latest tuning controls. Physical angle, comfort, performance and exported recording checks remain separate.
 
 Source: locally inspected publisher plan **`b5677750`**, including December 24's previously excluded **3:43 PM ET** installation and December 25 observations through **3:39 PM ET**, within the frozen **3:40 PM ET** cutoff. This is owner-evidence documentation, not a new product run.
+
+### December 26: installed exit, hazard and webcam transition corrections
+
+The December 25 input updates above have newer, separately reviewed descendants. Game **`71182796`** installed on December 25 at **6:29 PM ET** and passed three emulated VR exits without resize: 90°, 180° and a turned full-circle lane returned Home and Start facing forward. This supersedes the earlier missing-Home-after-exit defect for those sampled emulated paths, not physical headset acceptance.
+
+The subsequent hazard correction **`9cf838ab`** installed on December 25 at **10:07 PM ET**. A matching served-copy emulated check recorded one wall-contact entry, one exit and **zero false releases**, versus 33 previously. Its separate recovery check still failed at 299 ms (16/17 overall); the owner's sampling explanation is not a passing result. Radio countdown/song-change and warm-up fixes later installed separately. Silent staged Radio tests exercise those paths, but do not establish signed installed Radio playback or physical haptic acceptance.
+
+Webcam **`85f215ad`** installed December 26 at **12:10 AM ET** after six transition tests and fresh review. A simulated-camera three-song check showed the camera and T-pose card before song one, neither at either change, and all three songs finishing without page errors; its first calibration attempt timed out. Installed Guest and a short emulated VR Flow check passed. The three-song evidence is staged simulation, not a physical webcam or installed-playlist pass.
+
+Texture correction **`32dac54a`** / renderer **`4422eeb3`** installed at **1:12 AM ET**. Forced loading takeover checks and installed short emulated Flow and Boxing reported no texture or page errors. These bounded results do not clear every later texture issue, final equipment design, physical controller comfort or complete-song coverage. Latest subsequently reached cover-cache Game **`315b1cf87`** / UI **`2135851`**, bundle **`tHogg2ub`**, at **10:48 AM ET**; phone Preview remained staged/restacked, not installed, at the cutoff.
+
+Source: locally inspected publisher plan **`84f7b833`**, through December 26 **3:32 PM ET**, within the frozen **3:40 PM ET** cutoff. This documentation performed no product test. Current real-headset measurements and explicit unmeasured areas are maintained separately in [Quest 2 performance](../operations/quest2-performance.md); short synthetic scoring checks are not fps or PotD acceptance.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 

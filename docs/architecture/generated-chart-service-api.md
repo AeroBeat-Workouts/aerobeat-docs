@@ -19,6 +19,34 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 26 — first copy-free ledger completed; live evidence stays build-specific
+
+This update covers events after December 25 **3:40 PM ET** through frozen December 26 **3:40 PM ET**. It attributes owner records and read-only artifacts, not fresh API, account, browser or gameplay checks by this docs pass.
+
+### Actual first scheduled run without the Spark B copy
+
+The December 26 automatic routine finished at **4:39 AM ET**, exit 0. The owner explicitly identifies it as the first run without the Spark B copy. The inspected daily script ends after local reconciliation, with no copy command, and the actual local ledger is timestamped **4:39:08 AM ET**. This is a completed outcome, not just December 25's plan; existing Spark B files were left alone.
+
+The run read **1,493 pages / 146,280 maps**. After one takedown: **146,279 eligible = 14,243 ready bases + 131,881 remaining + 155 failed**. Remaining comprises **121,293 missing + 10,588 queued or running**. Ready rose by **1,697** since December 25; no popular maps were missing. At **1.2.15**, **12,890 bases need regeneration = 12,844 analyzed + 46 unresolved**, up **748** against the same target. These counts prove neither conversion order, current selected packages nor playback; no repair approval follows.
+
+### December 26 live playback is not verified saved history
+
+Wild Ride completed in scheduled order **`195f → 10377 → affa → 4e6f`**. The owner reports all 12 Easy, Normal and Hard Results screens inspected: four songs, **15:44**, test account 2 with IWER on Cookie, not a physical Quest. Easy ran **4:01–5:09 AM ET** across two builds; Normal ran **5:15–6:22 AM ET** on `integration-DMTsAWj4.js`; Hard ran **6:44–7:51 AM ET** on `integration-DCFUh1-K.js`. Each difficulty covered Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. Only Normal and Hard each have all four recipes on one exact build.
+
+The current coverage JSON additionally records Expert Flow off/off on `integration-DCFUh1-K.js`, journey `zD01UR`, **9:51–10:07 AM ET**. Its inspected journey records four ordered completed tracks, normal speed and the Results route without an error. This is one extra complete run, not all four Expert recipes or an owner claim that every Expert Results screen was reviewed. The [December 26 coverage table](playlists-and-curation.md#december-26-copy-free-ledger-and-current-date-playback) keeps all three tested builds separate from older history and the full matrix.
+
+The owner records **48 accepted `song_play` writes (HTTP 201)** for Easy, Normal and Hard. Saved account history was **not read back**. App and hosted sign-out were verified for those sessions. No Expert write, playlist-write or pick totals are inferred. Accepted writes, completed playback and verified saved history remain separate claims; none validates a later Latest build.
+
+### Client publication advanced, not the playback matrix
+
+The publisher's December 25 **3:46 PM ET** installed arrow retest passed over loaded artwork, resolving the prior phone failure. At **4:13 PM ET**, the installed long-description check reached the final line and returned through Close. These checks do not prove account persistence or full-song playback.
+
+Radio is no longer merely a held candidate: the owner records Derrick's explicit publication decision at December 25 **4:26 PM ET**, installation at **7:00 PM ET** as Assembly `c05eebf8` / UI `0918c461`, bundle `BMOXox38`, and completed publishing checks by **7:09 PM ET**. Served hashes, Guest and short silent emulated Flow passed. Guest phone taps retained the Premium lock and Recent selection; the Pro pool 3 authentication, athlete and station-list reads returned HTTP 200 for a paid non-admin with 16 distinct stations. **Signed Pro browser Preview, stats and badges were not verified on Latest; no live Radio media or physical-headset playback was proved.**
+
+Later station history `85a61e2b` includes Radio in Recent; the exact staged silent check retained one station before and after reload with repaired fixture durations. This supersedes the earlier Radio exclusion, not a real-account installed readback. Subsequent countdown, warm-up and cover-cache installations likewise do not inherit daily credit. At the **3:32 PM ET** publisher checkpoint, Preview was restacked and building, **not installed**; latest installed cover-cache bundle `tHogg2ub` had matched served hashes, Guest, short emulated Flow and visible Library → Search → Library covers. Visible art is not a cache hit-rate measurement.
+
+Source attribution: service local pin `bb4d5d45ee295e3d3fd8ee3aa58cabd635be9216`, prebake plan SHA-256 `89b64228ac82e9295e87a78e877ab72990ba24f756b3b91332c4a5b8203bea24`; actual ledger SHA-256 `10df43dce350ca3bb4098695ed4f303c5e104e1e28747bc17b335b7658ccfcd5`; daily script SHA-256 `ea1b6003e28599d17a104ec4002beeeb651c45e7929b1f1536aa59b0eb4b0edd`. Publisher local pin `84f7b83353d92a4ec996c285bf0b7997860f194d`, plan SHA-256 `60a5fb15b098894b0266b361b84c6de418b8d56ef2abe81e10520ad6a0026062`, through December 26 **3:32 PM ET**. These identify inspected sources, not public citations or new deployments by this docs pass.
+
 ## December 25 — reporting switched; playback is not saved-history readback
 
 This update covers events after December 24 **3:40 PM ET** through December 25 **3:40 PM ET**. These are attributed owner records and read-only source counts, not fresh API, account, browser or gameplay checks by this docs pass.

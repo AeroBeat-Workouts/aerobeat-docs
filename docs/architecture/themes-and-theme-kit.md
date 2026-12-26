@@ -60,6 +60,14 @@ Bomb feedback renderer **`3b7e91f5`** and saber-clash renderer **`23d05b78`** su
 
 The standalone saber tuning page corrected its defaults to Straight 0°, but adds no tuning controls to Latest. Review-index logo/sky previews are not Latest theme adoption. Source: locally inspected publisher plan **`b5677750`**, through December 25 **3:39 PM ET**, within the frozen **3:40 PM ET** cutoff. No product test was performed for this documentation.
 
+### December 26: sky and Aero optimizations installed; headset follow-up remains
+
+Sky draw-last **`81b4d76f`** installed on December 25 at **11:33 PM ET**, after staged checks and fresh review. Installed Guest and short silent emulated VR Flow passed; sampled Aqua lane and distant markings remained visible without sky occlusion. Publication was explicitly cleared without the physical Quest 2 theme-switch, AR and gameplay checks, which remain unverified. Do not transfer earlier per-theme measurements to a new installed build.
+
+Aero optimization **`657a5df73`**, using theme **`e53c25a2`**, subsequently installed on Latest. It removes an unused **8 MiB** texture; the effect on Quest fps is **not yet measured**. Paired settled emulated Aero → Winter → Aero captures returned to populated Home with the correct skies. All 102 static requests passed; the strict console check still failed on five unimplemented synthetic API reads, also present on the comparison. Fresh review found no candidate-only regression. This resolves the earlier staging hold, not the physical-headset or console-cleanliness gaps.
+
+Use the living [Quest 2 performance table](../operations/quest2-performance.md) for real-headset numbers, their dates and explicit “Never measured” areas. The t4ia3 performance lane owns all measurements and updates them after each headset run or live performance step. This garden pass reviewed its structure and wording without changing numbers. Source for installed inclusion: locally inspected publisher plan **`84f7b833`**, within the December 26 **3:40 PM ET** cutoff. No product or headset test was performed for this documentation.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
 
 **Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.
