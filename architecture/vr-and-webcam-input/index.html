@@ -2892,15 +2892,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-26-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-27-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 26 source boundaries
+        Current release and December 27 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 26 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 27 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3062,6 +3062,17 @@
     <span class="md-ellipsis">
       
         December 26: installed exit, hazard and webcam transition corrections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#december-27-fresh-webcam-calibration-and-signed-screen-rotation-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 27: fresh webcam calibration and signed-screen rotation installed
       
     </span>
   </a>
@@ -3714,15 +3725,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-26-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-27-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 26 source boundaries
+        Current release and December 27 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 26 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 27 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3884,6 +3895,17 @@
     <span class="md-ellipsis">
       
         December 26: installed exit, hazard and webcam transition corrections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#december-27-fresh-webcam-calibration-and-signed-screen-rotation-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 27: fresh webcam calibration and signed-screen rotation installed
       
     </span>
   </a>
@@ -4238,7 +4260,7 @@
 <h1 id="vr-and-webcam-input">VR and Webcam Input<a class="headerlink" href="#vr-and-webcam-input" title="Permanent link">&para;</a></h1>
 <p>AeroBeat has two ways to play: a <strong>webcam</strong> in front of the athlete, or a <strong>VR headset</strong> in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.</p>
 <p><a id="current-release-and-december-21-source-boundaries"></a></p>
-<h2 id="current-release-and-december-26-source-boundaries">Current release and December 26 source boundaries<a class="headerlink" href="#current-release-and-december-26-source-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="current-release-and-december-27-source-boundaries">Current release and December 27 source boundaries<a class="headerlink" href="#current-release-and-december-27-source-boundaries" title="Permanent link">&para;</a></h2>
 <p>Stable <strong>0.1.2</strong> includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read <a href="../../operations/release-process/#current-release-state">release state</a> for exact artifacts and current acceptance limits.</p>
 <h3 id="calibration-approved-browser-local-policy-integration-in-progress">Calibration — approved browser-local policy, integration in progress<a class="headerlink" href="#calibration-approved-browser-local-policy-integration-in-progress" title="Permanent link">&para;</a></h3>
 <p>The December 11 policy keeps genuine measured calibration <strong>in this browser only</strong>, separately for webcam and VR. It is not loaded from or saved to an account. A valid local profile should skip measurement after entry; Settings or in-game Recalibrate clears only the current mode, preserves the other and opens calibration with Back. Switching webcam/VR requires a page refresh, not an in-app mode swap. Historical remote metrics are ignored; this change does not authorize deleting old server data.</p>
@@ -4313,6 +4335,12 @@
 <p>Webcam <strong><code>85f215ad</code></strong> installed December 26 at <strong>12:10 AM ET</strong> after six transition tests and fresh review. A simulated-camera three-song check showed the camera and T-pose card before song one, neither at either change, and all three songs finishing without page errors; its first calibration attempt timed out. Installed Guest and a short emulated VR Flow check passed. The three-song evidence is staged simulation, not a physical webcam or installed-playlist pass.</p>
 <p>Texture correction <strong><code>32dac54a</code></strong> / renderer <strong><code>4422eeb3</code></strong> installed at <strong>1:12 AM ET</strong>. Forced loading takeover checks and installed short emulated Flow and Boxing reported no texture or page errors. These bounded results do not clear every later texture issue, final equipment design, physical controller comfort or complete-song coverage. Latest subsequently reached cover-cache Game <strong><code>315b1cf87</code></strong> / UI <strong><code>2135851</code></strong>, bundle <strong><code>tHogg2ub</code></strong>, at <strong>10:48 AM ET</strong>; phone Preview remained staged/restacked, not installed, at the cutoff.</p>
 <p>Source: locally inspected publisher plan <strong><code>84f7b833</code></strong>, through December 26 <strong>3:32 PM ET</strong>, within the frozen <strong>3:40 PM ET</strong> cutoff. This documentation performed no product test. Current real-headset measurements and explicit unmeasured areas are maintained separately in <a href="../../operations/quest2-performance/">Quest 2 performance</a>; short synthetic scoring checks are not fps or PotD acceptance.</p>
+<h3 id="december-27-fresh-webcam-calibration-and-signed-screen-rotation-installed">December 27: fresh webcam calibration and signed-screen rotation installed<a class="headerlink" href="#december-27-fresh-webcam-calibration-and-signed-screen-rotation-installed" title="Permanent link">&para;</a></h3>
+<p>The earlier staged phone Preview state is superseded by later Latest installations. Webcam recovery now shows a Back panel only while calibration is stalled, keeps it through rotation, returns to the input chooser and removes it when tracking recovers. The replacement <strong><code>552875a10</code></strong> / UI <strong><code>7332d18</code></strong>, bundle <strong><code>ButtjGd2</code></strong>, installed at <strong>11:08 AM ET</strong> after independent review and staged mode checks. Installed simulated-camera checks covered stalled Back, chooser, retry, rotation and late recovery at four browser sizes. These are not physical-camera results.</p>
+<p>Signed-screen rotation then shipped separately at <strong>12:01 PM ET</strong> as <strong><code>f7b57d06f</code></strong> / UI <strong><code>b9398f4</code></strong>, bundle <strong><code>CkWnUKbb</code></strong>. Staged checks retained 8/8 portrait and 6/6 selectable landscape states, including Workspace and Retry after rotation. Seventeen desktop states outside the version label and six emulated VR panels matched the comparison. Installed Guest, short camera/emulated VR scoring and later Guest rotation checks passed. Synthetic signed fixtures do not prove genuine account access or physical devices.</p>
+<p>Later webcam changes preserved the existing gameplay corrections and installed separately. Fresh T-pose <strong><code>0ee2da331</code></strong> installed at <strong>2:49 PM ET</strong> after the real test-account workout ended and sign-out was confirmed; it supersedes saved webcam calibration reuse on entry. The earlier browser-local policy above is historical for that webcam entry behavior, not permission to erase account data or change VR restoration. Latest then reached <strong><code>a710bfd47</code></strong> / UI <strong><code>1c38e6c</code></strong>, bundle <strong><code>BjmESxMs</code></strong>, at <strong>3:18 PM ET</strong>, with four served files matched. Installed Pro verification was still pending at the cutoff. Do not transfer earlier scoring, calibration or account results to this tuple.</p>
+<p>VR playlist transitions were also corrected and installed separately as <strong><code>a505ac461</code></strong> / UI <strong><code>cbcabd2</code></strong>, bundle <strong><code>BAdnzpFk</code></strong>, at <strong>3:43 AM ET</strong>. The matching offline served copy completed three songs without visible interruption at either change; this was not a public-URL playlist run. A subsequent private chart-preparation candidate remained uninstalled and did not meet the Quest 2 target. Current measured transition hitches and the one-run comparison belong in the <a href="../../operations/quest2-performance/">Quest 2 performance table</a>, not a claim that song changes are hitch-free.</p>
+<p>Source: locally inspected publisher plan <strong><code>2e2abe28</code></strong>, through December 27 <strong>3:30 PM ET</strong>, within the frozen <strong>3:40 PM ET</strong> cutoff. No product test was performed for this documentation.</p>
 <p>The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.</p>
 <p>For the whole-product picture, read <a href="../status-2026-11/">Status (2026-11)</a> and <a href="../overview/">Architecture overview</a> first.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
@@ -4689,7 +4717,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 21:02:39 UTC">December 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 21:09:42 UTC">December 27, 2026</span>
   </span>
 
     
