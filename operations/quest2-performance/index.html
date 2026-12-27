@@ -3301,7 +3301,7 @@
 <p>This page lists which parts of AeroBeat run below 90 frames per second (fps) on a real Meta Quest 2. Every number comes from a real headset run. Desktop and emulator numbers are not used here.</p>
 <p><strong>Target:</strong> 90 fps, which is 11.1 ms per frame. A frame over 50 ms is a visible hitch.</p>
 <p><strong>Owner:</strong> the t4ia3 performance lane. Update this page after every Quest 2 run and every performance change that goes live.</p>
-<p>Last updated: December 26, 2026, 8:10 PM ET.</p>
+<p>Last updated: December 27, 2026, 8:30 AM ET.</p>
 <h2 id="where-aerobeat-runs-below-90-fps">Where AeroBeat runs below 90 fps<a class="headerlink" href="#where-aerobeat-runs-below-90-fps" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3393,9 +3393,9 @@
 </tr>
 <tr>
 <td>Song change between playlist songs (Up Next)</td>
-<td>Each change takes about 6.45 s; worst frames 326 and 348 ms, at song end into the countdown</td>
-<td>kit run, Dec 26 about 7:50 PM ET (Latest, 3-song playlist)</td>
-<td>Bead tn7go: about 290–310 ms of one main-thread task per change, partly <code>configureGameplayFromContent</code></td>
+<td>Latest (game a505ac4): worst frames 110 and 67 ms; 16–17 frames over 21 ms per change, 667–723 ms in total; song end to the "3" countdown 0.3–0.44 s. Was 326 and 348 ms on Dec 26 at 7:50 PM ET</td>
+<td>kit run, Dec 27 about 7:40 AM ET (Guest, whole songs, 1 run)</td>
+<td>Bead tn7go v3 (game 8d73e68, not live): chart setup <code>configureGameplayFromContent</code> drops from 25–66 ms to about 7 ms, but worst frames are 79 and 91 ms, now in next-song loading. "3" comes about 0.1–0.2 s later. Derrick: still "some hitching"</td>
 </tr>
 <tr>
 <td>Radio, next song</td>
@@ -3430,7 +3430,7 @@
 <li>60 s of gameplay on Winter Holidays, plus Boxing and Knees on one theme.</li>
 <li>AR gameplay fps.</li>
 <li>VR Home idle and screen opens on the rebuilt kit, after the Search change and cover cache.</li>
-<li>A CPU profile of song changes for bead tn7go.</li>
+<li>Next-song loading frames (79–91 ms) for bead tn7go, with more than one run per build.</li>
 </ol>
 
 
@@ -3452,7 +3452,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 01:10:20 UTC">December 27, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 13:28:38 UTC">December 27, 2026</span>
   </span>
 
     
