@@ -19,6 +19,38 @@ source of truth when this page and the code disagree.
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
 
+## December 27 — repaired ledger is not a successful full scheduled run
+
+This update covers events after December 26 **3:40 PM ET** through frozen December 27 **3:40 PM ET**. It attributes owner records and read-only artifacts, not fresh API, account, browser or gameplay checks by this docs pass.
+
+### Scheduled failure, then second-half repair
+
+The December 27 **4:00 AM ET** job refreshed the catalog, then failed at **4:36 AM ET** because it borrowed AWS libraries from the removed `.paired-014-recordings-aws` checkout. Fix `d506a8b7` gives `ops/spark-prebake/` its own package manifest and lockfile; a fresh checkout needs `npm ci` in that directory. The owner reports **10/10 tests passing** with `node --preserve-symlinks --test ops/spark-prebake/*.test.mjs`. Without the job's flag, two files still cannot resolve a linked package, a pre-existing limitation. This docs pass did not rerun that suite.
+
+The repaired ledger is timestamped **7:33:55 AM ET** and combines the morning catalog with a rerun of the job's second half. After one takedown: **146,341 eligible = 16,832 ready bases + 129,354 remaining + 155 failed**. Remaining is **121,355 missing + 7,999 queued or running**; no popular maps are missing. Ready increased by **2,589** since December 26. At **1.2.15**, **15,203 bases need regeneration = 15,157 analyzed + 46 unresolved**, up **2,313** against the same target. The daily script still has no Spark B copy. **The full December 27 scheduled run failed; December 28 at 4:00 AM ET remains the first full timed verification of the repair.** These inventory counts prove neither selected-package completion, conversion order nor playback, and do not lift the December 13 or 17 holds or authorize repairs.
+
+### All five difficulties passed assigned recipes, across four builds
+
+The owner reports December 27 Grand Prix Sprint completed in scheduled order **`ae82 → 164b0 → 1abd3 → 3b190`**, four songs, **15:02**. All **20 assigned workouts / 80 ordered song checks** passed, with all 20 Results screens inspected. Each difficulty covered Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. Easy, Normal and Hard used Spark B; Expert and ExpertPlus used Chip, with test account 2 and emulated headsets, not physical Quest.
+
+Latest changed between runs: `integration-DzUbiRsC.js` has **13 complete runs / 52 song checks**, `integration-ButtjGd2.js` **1/4**, `integration-CkWnUKbb.js` **4/16**, and `integration-DSpinjqI.js` **2/8**. These are **20 runs across four builds, not 20 on each**, and not the date's full 90-workout matrix. Each build retains its own **5,490-run / 21,960-check** requirement across 61 dates. See the [December 27 exact-build table](playlists-and-curation.md#december-27-repaired-ledger-and-four-build-daily-playback).
+
+All **80 `song_play` writes were accepted with HTTP 201**, but saved account history was **not read back**. The first Expert Mixed 90° attempt stopped before play because the runner waited for calibration already restored by the game; runner fix `9fc09709` accepts either fresh calibration or restored Home. ExpertPlus Mixed was stopped three times before play at load 5.7, above the unchanged 5.6 limit, then passed after competing work paused. Stopped attempts are not playback passes or grounds to shrink the denominator.
+
+### Late December 26 evidence and Guest phone limits
+
+The December 26 Expert owner checkpoint now confirms all four Results screens inspected, including the previously recorded Flow journey `zD01UR`. The three newly counted Expert runs use `integration-tHogg2ub.js` (Boxing) and `integration-DuY9Xsfq.js` (both Mixed recipes). Mixed 90° first stalled before play at **4:16 PM ET**; its fresh-session retry passed, with no cause established. ExpertPlus later passed four workouts across `integration-4VYWsW8n.js` and `integration-1VxBbRDA.js`, two per build. Build guards stopped earlier Mixed launches before loading. Both difficulty batches accepted **16 `song_play` writes each at HTTP 201**, without history readback; sign-out was verified after successful workouts. These records do not add the earlier Flow run twice or erase stopped attempts.
+
+At December 26 **7:37 PM ET**, Guest Flow Easy off/off reached Wild Ride Results in an **850×390 emulated phone** on `integration-B1vbviKj.js`, journey `5AI2w6`: four ordered songs, **15:44**, no page errors. It used a simulated webcam with two actual still frames, not a real phone or live camera feed, and earns **no Daily coverage credit**. The script blocked one `POST /v1/charts/readiness` write. Touch and Mouse remain menu-only; Webcam is required to start a phone workout. Earlier setup/checker stops are retained as limitations, not additional passes.
+
+### Installed client checks do not close history or physical-device gaps
+
+The publisher records Library Preview installed as `DC_yxHAU`, followed by chart picker `DhjxYE-5`; bounded installed checks covered Library/station controls and retained Expert+ with a mixed-turn workout. The December 27 `DzUbiRsC` Song Personal check showed synthetic Fever history (46,650 and four completions), **not real-account readback of the Daily writes above**. Later `CkWnUKbb` signed-screen rotation checks and short silent webcam/emulated-headset workouts likewise do not establish a real signed account or full Daily coverage.
+
+Webcam changes were installed as `DSpinjqI` at **2:09 PM ET**, fresh calibration as `Bhv1KtFC` at **2:49 PM ET**, and `BjmESxMs` at **3:18 PM ET**, with four served files matching each owner checkpoint. None inherits prior-build playback credit. At the **3:30 PM ET** publisher checkpoint, the installed Pro check still held the Chip quiet window; fonts, saber and later Radio work remained queued, not newly installed. Existing Radio publication is not authority for those later changes or new curation.
+
+Source attribution: service local pin `baf0f7ad3d8f5fbd070e3d15dfc4a9ca142041ad`, plan SHA-256 `94c77ca5ce4e8c71c48b93e4d24761aed8a8d832369f7261394a9e8a04e9fda3`; repaired ledger SHA-256 `acbecb9f0b9996d3c0742b4c4329a090ea236fb6b69b183b60b5bb4c3823b3f4`; daily script SHA-256 `ea1b6003e28599d17a104ec4002beeeb651c45e7929b1f1536aa59b0eb4b0edd`. Publisher local pin `2e2abe28403d352290eb8717b68fbd5ae9dace83`, plan SHA-256 `461813ebda70405b72ca5c9ea9035de2fcff216fbc5a32bf16953b80412f5f4b`, through December 27 **3:30 PM ET**. These identify inspected artifacts, not new deployments or product validation by this docs pass.
+
 ## December 26 — first copy-free ledger completed; live evidence stays build-specific
 
 This update covers events after December 25 **3:40 PM ET** through frozen December 26 **3:40 PM ET**. It attributes owner records and read-only artifacts, not fresh API, account, browser or gameplay checks by this docs pass.

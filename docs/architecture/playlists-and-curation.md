@@ -25,6 +25,52 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 27 — repaired ledger and four-build Daily playback
+
+This update covers events after December 26 **3:40 PM ET** through frozen December 27 **3:40 PM ET**. These are attributed owner records and read-only source counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.
+
+### Grand Prix Sprint: 20 assigned workouts, not 20 on every build
+
+The owner reports all **20 assigned workouts / 80 songs** passed in scheduled order **`ae82 → 164b0 → 1abd3 → 3b190`**, with all 20 Results screens inspected: Grand Prix Sprint, four songs, **15:02**. Easy, Normal and Hard ran on Spark B; Expert and ExpertPlus ran on Chip. Each difficulty covered Flow, Boxing and Mixed with turns/knees off, plus Mixed 90° with knees on. These used test account 2 and emulated headsets, not physical Quest.
+
+**No song may fail or skip.** Grouping the coverage JSON by exact build, playlist/date, recipe, device and journey, and requiring all four matching scheduled slots to pass completely, gives the following separate totals. Every build independently requires **61 dates × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**:
+
+| Tested build | Complete runs / required | Song checks / required | December 27 scope |
+| :--- | :--- | :--- | :--- |
+| `integration-DzUbiRsC.js` | **13/5,490** | **52/21,960** | All four Easy, Normal and Hard recipes; Expert Flow off/off |
+| `integration-ButtjGd2.js` | **1/5,490** | **4/21,960** | Expert Boxing off/off |
+| `integration-CkWnUKbb.js` | **4/5,490** | **16/21,960** | Expert Mixed off/off and Mixed 90° knees on; ExpertPlus Flow and Boxing off/off |
+| `integration-DSpinjqI.js` | **2/5,490** | **8/21,960** | ExpertPlus Mixed off/off and Mixed 90° knees on |
+
+These are **20 of the date's 90 recipes across four builds**, not 20 on each build or a fully verified date. Do not pool builds or transfer credit to later Latest. The runner's first Expert Mixed 90° attempt stopped before play while waiting for calibration the game had already restored; fix `9fc09709` accepts either state. ExpertPlus Mixed stopped three times before play at load 5.7, above the unchanged 5.6 limit, then passed after competing work paused. Stopped attempts do not earn playback credit or remove required combinations.
+
+The service accepted all **80 `song_play` records with HTTP 201**; saved account history was **not read back**. Accepted writes, completed playback and verified saved history remain separate. Physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+### December 26 follow-through stays on its own builds
+
+The later Expert checkpoint confirms all four Results screens inspected. Flow `zD01UR` was already counted on `integration-DCFUh1-K.js`; do not count it twice. The additional three Expert and four ExpertPlus runs are:
+
+| Tested build | Complete runs / required | Song checks / required | Additional December 26 scope |
+| :--- | :--- | :--- | :--- |
+| `integration-tHogg2ub.js` | **1/5,490** | **4/21,960** | Expert Boxing off/off |
+| `integration-DuY9Xsfq.js` | **2/5,490** | **8/21,960** | Expert Mixed off/off and Mixed 90° knees on |
+| `integration-4VYWsW8n.js` | **2/5,490** | **8/21,960** | ExpertPlus Flow and Boxing off/off |
+| `integration-1VxBbRDA.js` | **2/5,490** | **8/21,960** | ExpertPlus Mixed off/off and Mixed 90° knees on |
+
+Expert Mixed 90° first stalled before any song at **4:16 PM ET**, then passed in a fresh session; the cause remains unknown. ExpertPlus build guards stopped earlier Mixed launches before loading, not during playback. The two difficulty batches each accepted **16 `song_play` writes at HTTP 201**, without account-history readback. Sign-out was verified after successful workouts. Together with the earlier records, December 26 passed the four assigned recipes at all five difficulties, **across seven exact builds**, not its full matrix on one build.
+
+The JSON now contains **751 evidence rows across multiple builds: 744 pass/complete, six fail/incomplete and one skip/incomplete**, up by **108 passing rows**: 28 additional December 26 checks and 80 December 27 checks. Its top-level RC build does not override row builds. Earlier exact-build totals in the [December 26 table](#december-26-copy-free-ledger-and-current-date-playback) and [December 25 table](#december-25-reporting-switch-and-eight-separate-live-builds) remain unchanged, including RC 0.1.10's **39/5,490 runs / 156/21,960 checks**. Retain every failed, skipped, held and missing row or required combination; no later retry erases a failure or reduces a denominator. No date is fully verified.
+
+### Guest phone and repaired inventory are not Daily credit
+
+The December 26 **7:37 PM ET** Guest run reached Wild Ride Results on `integration-B1vbviKj.js`, journey `5AI2w6`: Flow Easy off/off, four songs in order, **15:44**, no page errors. It was an **850×390 emulated phone with a simulated webcam**, using two actual still frames, not a real phone or live camera feed, and earns **no Daily coverage credit**. One readiness POST was blocked. Touch and Mouse only browse menus; Webcam is required to start. Earlier test setup/checker stops are not extra passes.
+
+The December 27 scheduled ledger refreshed the catalog but **failed at 4:36 AM ET** on AWS libraries borrowed from a removed checkout. Fix `d506a8b7` supplies an owned package manifest/lockfile; fresh checkouts need `npm ci` under `ops/spark-prebake/`. The **7:33:55 AM ET** repaired ledger combines the morning catalog with a second-half rerun: **146,341 eligible = 16,832 ready bases + 129,354 remaining + 155 failed**. Remaining is **121,355 missing + 7,999 queued or running**, with no popular maps missing. At **1.2.15**, regeneration needs **15,203 bases = 15,157 analyzed + 46 unresolved**. Ready rose by **2,589** and same-target regeneration by **2,313** since December 26. The December 28 **4:00 AM ET** job remains the first full timed verification of the repair; do not call December 27 a successful full scheduled run. Inventory is not selected-package completion, conversion order, repair approval, publication or playback credit; the December 13 and 17 holds remain.
+
+The publisher's installed Library/Radio controls, synthetic Song Personal history and short silent client checks do not close the real-account readback or Daily matrix gaps above. Later builds inherit no credit. See [December 27 service and client limits](generated-chart-service-api.md#december-27-repaired-ledger-is-not-a-successful-full-scheduled-run).
+
+Source attribution: service plan and coverage at local pin `baf0f7ad3d8f5fbd070e3d15dfc4a9ca142041ad`. Plan SHA-256 `94c77ca5ce4e8c71c48b93e4d24761aed8a8d832369f7261394a9e8a04e9fda3`; coverage SHA-256 `4617c282f19555ed29bafd3e17a5d4e683905bcda79ddea8e73115da0c4a1c54`. The linked service update separately pins the repaired ledger, daily script and publisher record. These identify inspected sources, not new public or installed validation by this docs pass.
+
 ## December 26 — copy-free ledger and current-date playback
 
 This update covers events after December 25 **3:40 PM ET** through frozen December 26 **3:40 PM ET**. These are attributed owner records and read-only JSON counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.

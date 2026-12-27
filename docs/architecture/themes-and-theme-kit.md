@@ -68,6 +68,16 @@ Aero optimization **`657a5df73`**, using theme **`e53c25a2`**, subsequently inst
 
 Use the living [Quest 2 performance table](../operations/quest2-performance.md) for real-headset numbers, their dates and explicit “Never measured” areas. The t4ia3 performance lane owns all measurements and updates them after each headset run or live performance step. This garden pass reviewed its structure and wording without changing numbers. Source for installed inclusion: locally inspected publisher plan **`84f7b833`**, within the December 26 **3:40 PM ET** cutoff. No product or headset test was performed for this documentation.
 
+### December 27: headset measurements and theme-font correction still in review
+
+The living [Quest 2 performance table](../operations/quest2-performance.md) now includes the owner's December 26 theme/AR/gameplay runs and December 27 whole-song transition comparison. These are actual headset measurements, with dated builds and explicit unmeasured areas. They supersede the earlier statement that no follow-up theme/AR/gameplay run had occurred, but do not certify newer Latest builds or sustained 90 fps. The t4ia3 lane retains measurement ownership; this garden pass reviewed wording and structure only.
+
+Latest included the reviewed Flow avatar step with renderer **`e629e4a6`** on December 26. Its 28 flat and 28 emulated VR comparisons matched outside the avatar; installed inclusion and synthetic scoring do not establish final human art or physical motion acceptance. The selected default logo D also shipped, with the review picker removed. That is not adoption of a new theme.
+
+A separate December 27 Winter defect was reproduced: canvas labels requested Aqua Sans although only Selawik was registered, so they fell back to serif. The active-theme font binding and input-heading spacing correction remained **private, not installed**, at the **3:40 PM ET** cutoff. Cold Setup captures showed the intended font on all four themes, but signed Home navigation and theme-switch/geometry checks remained unfinished. Latest was **`a710bfd47`** / UI **`1c38e6c`**, bundle **`BjmESxMs`**; do not attribute the private font fix to it. Further saber and Radio patches remained queued.
+
+Source: locally inspected publisher plan **`2e2abe28`**, including its December 27 **3:30 PM ET** quiet-window record. This documentation performed no product or headset test.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
 
 **Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.

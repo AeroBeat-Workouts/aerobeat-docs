@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 26 source boundaries
+## Current release and December 27 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -153,6 +153,18 @@ Webcam **`85f215ad`** installed December 26 at **12:10 AM ET** after six transit
 Texture correction **`32dac54a`** / renderer **`4422eeb3`** installed at **1:12 AM ET**. Forced loading takeover checks and installed short emulated Flow and Boxing reported no texture or page errors. These bounded results do not clear every later texture issue, final equipment design, physical controller comfort or complete-song coverage. Latest subsequently reached cover-cache Game **`315b1cf87`** / UI **`2135851`**, bundle **`tHogg2ub`**, at **10:48 AM ET**; phone Preview remained staged/restacked, not installed, at the cutoff.
 
 Source: locally inspected publisher plan **`84f7b833`**, through December 26 **3:32 PM ET**, within the frozen **3:40 PM ET** cutoff. This documentation performed no product test. Current real-headset measurements and explicit unmeasured areas are maintained separately in [Quest 2 performance](../operations/quest2-performance.md); short synthetic scoring checks are not fps or PotD acceptance.
+
+### December 27: fresh webcam calibration and signed-screen rotation installed
+
+The earlier staged phone Preview state is superseded by later Latest installations. Webcam recovery now shows a Back panel only while calibration is stalled, keeps it through rotation, returns to the input chooser and removes it when tracking recovers. The replacement **`552875a10`** / UI **`7332d18`**, bundle **`ButtjGd2`**, installed at **11:08 AM ET** after independent review and staged mode checks. Installed simulated-camera checks covered stalled Back, chooser, retry, rotation and late recovery at four browser sizes. These are not physical-camera results.
+
+Signed-screen rotation then shipped separately at **12:01 PM ET** as **`f7b57d06f`** / UI **`b9398f4`**, bundle **`CkWnUKbb`**. Staged checks retained 8/8 portrait and 6/6 selectable landscape states, including Workspace and Retry after rotation. Seventeen desktop states outside the version label and six emulated VR panels matched the comparison. Installed Guest, short camera/emulated VR scoring and later Guest rotation checks passed. Synthetic signed fixtures do not prove genuine account access or physical devices.
+
+Later webcam changes preserved the existing gameplay corrections and installed separately. Fresh T-pose **`0ee2da331`** installed at **2:49 PM ET** after the real test-account workout ended and sign-out was confirmed; it supersedes saved webcam calibration reuse on entry. The earlier browser-local policy above is historical for that webcam entry behavior, not permission to erase account data or change VR restoration. Latest then reached **`a710bfd47`** / UI **`1c38e6c`**, bundle **`BjmESxMs`**, at **3:18 PM ET**, with four served files matched. Installed Pro verification was still pending at the cutoff. Do not transfer earlier scoring, calibration or account results to this tuple.
+
+VR playlist transitions were also corrected and installed separately as **`a505ac461`** / UI **`cbcabd2`**, bundle **`BAdnzpFk`**, at **3:43 AM ET**. The matching offline served copy completed three songs without visible interruption at either change; this was not a public-URL playlist run. A subsequent private chart-preparation candidate remained uninstalled and did not meet the Quest 2 target. Current measured transition hitches and the one-run comparison belong in the [Quest 2 performance table](../operations/quest2-performance.md), not a claim that song changes are hitch-free.
+
+Source: locally inspected publisher plan **`2e2abe28`**, through December 27 **3:30 PM ET**, within the frozen **3:40 PM ET** cutoff. No product test was performed for this documentation.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 
