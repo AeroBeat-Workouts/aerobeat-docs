@@ -6,7 +6,7 @@ This page lists which parts of AeroBeat run below 90 frames per second (fps) on 
 
 **Owner:** the t4ia3 performance lane. Update this page after every Quest 2 run and every performance change that goes live.
 
-Last updated: December 26, 2026, 8:10 PM ET.
+Last updated: December 27, 2026, 8:30 AM ET.
 
 ## Where AeroBeat runs below 90 fps
 
@@ -25,7 +25,7 @@ Last updated: December 26, 2026, 8:10 PM ET.
 | Gameplay, New Year's, Flow, VR | Median 11.3 ms; 95% under 16.6 ms; worst frame 263 ms; 86 of 3642 frames over 21 ms | same | — |
 | Gameplay, Winter Holidays | **Never measured** | — | — |
 | Gameplay in Boxing and Knees modes | **Never measured** | — | — |
-| Song change between playlist songs (Up Next) | Each change takes about 6.45 s; worst frames 326 and 348 ms, at song end into the countdown | kit run, Dec 26 about 7:50 PM ET (Latest, 3-song playlist) | Bead tn7go: about 290–310 ms of one main-thread task per change, partly `configureGameplayFromContent` |
+| Song change between playlist songs (Up Next) | Latest (game a505ac4): worst frames 110 and 67 ms; 16–17 frames over 21 ms per change, 667–723 ms in total; song end to the "3" countdown 0.3–0.44 s. Was 326 and 348 ms on Dec 26 at 7:50 PM ET | kit run, Dec 27 about 7:40 AM ET (Guest, whole songs, 1 run) | Bead tn7go v3 (game 8d73e68, not live): chart setup `configureGameplayFromContent` drops from 25–66 ms to about 7 ms, but worst frames are 79 and 91 ms, now in next-song loading. "3" comes about 0.1–0.2 s later. Derrick: still "some hitching" |
 | Radio, next song | Worst frames 140 ms (next song loading), 128 ms (into the countdown), 101 ms (song end) | kit run, Dec 26 about 8 PM ET | Radio lane (bead xydoa) |
 | AR passthrough | Entering AR: worst frame 255 ms, 18 frames over 21 ms. Back to VR Home: worst 230 ms, 36 frames over 21 ms | kit run, Dec 26 about 7:40 PM ET | AR gameplay fps **never measured** |
 | Switching theme in VR | To Aqua: worst 36 ms. To Aero: **worst 878 ms**, 35 frames over 21 ms. Back to Aqua: worst 190 ms | same | Bead rqniy for the Aero stall |
@@ -43,4 +43,4 @@ Last updated: December 26, 2026, 8:10 PM ET.
 1. 60 s of gameplay on Winter Holidays, plus Boxing and Knees on one theme.
 2. AR gameplay fps.
 3. VR Home idle and screen opens on the rebuilt kit, after the Search change and cover cache.
-4. A CPU profile of song changes for bead tn7go.
+4. Next-song loading frames (79–91 ms) for bead tn7go, with more than one run per build.
