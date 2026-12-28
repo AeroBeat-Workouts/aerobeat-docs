@@ -2668,6 +2668,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-28-full-timed-ledger-passed-playback-and-timing-remain-bounded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 28 — full timed ledger passed; playback and timing remain bounded
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="December 28 — full timed ledger passed; playback and timing remain bounded">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#first-successful-full-timed-run-after-the-repair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First successful full timed run after the repair
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-exact-build-passed-20-of-the-dates-90-workouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One exact build passed 20 of the date's 90 workouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#five-repaired-song-timing-checks-were-measured-not-heard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Five repaired-song timing checks were measured, not heard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#december-27-repaired-ledger-is-not-a-successful-full-scheduled-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4447,6 +4497,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#december-28-full-timed-ledger-passed-playback-and-timing-remain-bounded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 28 — full timed ledger passed; playback and timing remain bounded
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="December 28 — full timed ledger passed; playback and timing remain bounded">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#first-successful-full-timed-run-after-the-repair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First successful full timed run after the repair
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-exact-build-passed-20-of-the-dates-90-workouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One exact build passed 20 of the date's 90 workouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#five-repaired-song-timing-checks-were-measured-not-heard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Five repaired-song timing checks were measured, not heard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#december-27-repaired-ledger-is-not-a-successful-full-scheduled-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5708,14 +5808,29 @@ contract: routes, payloads, and the error codes an athlete's app can branch on.<
 <p>The service is owned by <code>aerobeat-bsgen-service</code>. It does <strong>not</strong> own sign-in. It
 consumes a trust decision from the existing identity system (Amazon Cognito), then keeps
 its own athlete records: tier, roles, preferences and athlete rating.</p>
-<p>This page is current as of 2026-12-01 (bsgen-service commit <code>0b6c5a4</code>, aerobeat-web-api
-commit <code>3789129</code>). The handler in <code>aerobeat-bsgen-service/src/api/handler.js</code> is the
-source of truth when this page and the code disagree.</p>
+<p>The base API contract below was checked on December 1, 2026 (bsgen-service commit
+<code>0b6c5a4</code>, aerobeat-web-api commit <code>3789129</code>). Dated updates distinguish later source,
+operational and client evidence through December 28 <strong>3:40 PM ET</strong>. The handler in
+<code>aerobeat-bsgen-service/src/api/handler.js</code> remains the source of truth when this page
+and the code disagree.</p>
 <p><strong>December 6 source-only update:</strong> the approved guest/public-music changes are described in <a href="../account-identity-and-entitlements/#december-6-source-change-not-a-live-entitlement-assertion">Account entitlements</a>; they do not establish a current live rollout. Selected lane plans can successfully finish with <code>selectedMusicalProfile</code>, <code>laneChangesAvailable: false</code> and message <code>no lane changes available for this song</code>. This expected no-gap result is not <code>generation_failed</code>, positive choreography or permission to fall back silently. The client must display unavailability and disable that lane choice. The cold first stored result now uses the same metadata helper as warm reconversion; concurrent selections retain their own profiles while sharing one base generation job. Eight handler/cache regressions pass on source <code>7e83b27</code>; native choreography and installed deployment are separate checks. Invalid requests and genuine compute/conversion failures keep their existing taxonomy.</p>
 <p><strong>December 4 addition:</strong> the <a href="#friends-ghosts">Friends ghosts</a> and
 <a href="#account-achievements">account achievements</a> sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.</p>
+<h2 id="december-28-full-timed-ledger-passed-playback-and-timing-remain-bounded">December 28 — full timed ledger passed; playback and timing remain bounded<a class="headerlink" href="#december-28-full-timed-ledger-passed-playback-and-timing-remain-bounded" title="Permanent link">&para;</a></h2>
+<p>This update covers events after December 27 <strong>3:40 PM ET</strong> through frozen December 28 <strong>3:40 PM ET</strong>. These are attributed owner records and read-only source counts, not fresh API, account, browser or gameplay checks by this docs pass.</p>
+<h3 id="first-successful-full-timed-run-after-the-repair">First successful full timed run after the repair<a class="headerlink" href="#first-successful-full-timed-run-after-the-repair" title="Permanent link">&para;</a></h3>
+<p>The December 28 <strong>4:00 AM ET</strong> ledger job completed automatically in <strong>39 minutes</strong>, the first successful full timed run since fix <code>d506a8b7</code>. This supersedes the pending verification in the December 27 entry, without relabeling that day's failed full run as successful. <strong>146,391 eligible = 18,986 ready bases + 127,250 remaining + 155 failed</strong>. Remaining includes <strong>7,860 queued or running</strong>; no popular maps are missing. <strong>16,511 converted songs await variants at 1.2.15</strong>. Ready increased by <strong>2,154</strong> and the same-target variant backlog by <strong>1,308</strong> since the repaired December 27 ledger. These inventory counts are not selected-package completion, conversion-order proof or playback credit. The December 13 and 17 holds remain unchanged; no repair approval follows.</p>
+<h3 id="one-exact-build-passed-20-of-the-dates-90-workouts">One exact build passed 20 of the date's 90 workouts<a class="headerlink" href="#one-exact-build-passed-20-of-the-dates-90-workouts" title="Permanent link">&para;</a></h3>
+<p>The owner reports Neon Coast Drive completed in scheduled order <strong><code>31ad → 22e1 → 48a7 → 127ae</code></strong>, four songs, <strong>15:43</strong>, with all 20 Results screens inspected by the <strong>10:40 AM ET</strong> checkpoint. All <strong>20 assigned workouts / 80 ordered song checks</strong> ran on <code>integration-Bf3EcSNb.js</code>, Game <code>55c8ef085</code>: Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on, at each of five difficulties. These used test account 2 and an emulated headset on Chip, not physical Quest. This is <strong>20/90 for December 28</strong>, not a fully verified date; the build's full requirement remains <strong>5,490 runs / 21,960 checks across 61 dates</strong>. See the <a href="../playlists-and-curation/#december-28-one-build-daily-playback-and-successful-timed-ledger">December 28 exact-build coverage</a>.</p>
+<p>All <strong>80 <code>song_play</code> writes returned HTTP 201</strong>; saved account history was <strong>not read back</strong>. Playback, accepted writes and verified saved history remain separate. Later builds inherit no credit. The publisher's separate <strong>2:41 PM ET</strong> R5 checkpoint records simulated-VR song-two playback on <code>D3_r-I_k</code> / <code>j9AxCx1J</code> using a stand-in account API, not later signed Daily evidence, real-account readback or matrix credit.</p>
+<p><strong>Drive and session caveats are separate from coverage.</strong> Chip's USB work drive dropped at <strong>6:14 AM ET</strong> after a hub over-current fault, interrupting Normal Boxing. That workout was rerun in full, not credited from the interrupted attempt. Other sessions recovered the drive in software at <strong>6:32 AM ET</strong>; no new drive fault was logged through <strong>10:40 AM ET</strong>, but the cause is not fixed. Sign-out for the lost session could not be verified. A new sign-in/sign-out passed at <strong>6:33 AM ET</strong>, and later sign-outs were verified, but the app revokes only its own session: the lost session may remain unrevoked.</p>
+<h3 id="five-repaired-song-timing-checks-were-measured-not-heard">Five repaired-song timing checks were measured, not heard<a class="headerlink" href="#five-repaired-song-timing-checks-were-measured-not-heard" title="Permanent link">&para;</a></h3>
+<p>At the <strong>12:03 PM ET</strong> checkpoint, signed-out Guest Search → play → Results passed for <strong><code>97eb</code>, <code>184bb</code>, <code>491cb</code>, <code>26a66</code> and <code>96aa</code></strong> on <code>integration-CosVPlMQ.js</code>, Game <code>2858555d2</code>: Flow Expert, turns/knees off, Chip emulated headset. First and last note times matched Backend3 within <strong>1 ms</strong>. These are <strong>5 of 207 repaired songs in one mode and difficulty</strong>, not the Daily matrix or complete repair acceptance.</p>
+<p>The decoded-audio loudness comparison passed <strong>23/25 song parts within 10 ms</strong>. The first part of <code>97eb</code> and last part of <code>96aa</code> remained ambiguous and missed the predeclared rule. A follow-up restricted to sounds above <strong>5 kHz</strong> placed both within 10 ms in every part; deliberately wrong timings failed both comparisons. <strong>Sync was measured, not heard.</strong> The spectral follow-up does not erase the original two ambiguous parts or establish listening/physical-device acceptance.</p>
+<p>The five plain teal Results covers were a runner artifact: it blocked the read-only <code>POST /v1/charts/readiness</code> used for Search covers, not a demonstrated game defect. Guest runners now allow it; a separate <code>184bb</code> replay on <code>integration-CfBZcxfX.js</code>, journey <code>Y5biVl</code>, showed the actual cover. This is a bounded cover retest, not new Daily credit.</p>
+<p>Source attribution: service local pin <code>14b41995d88c5a0bcf5596c9d0896ed764e9a53a</code>, through December 28 <strong>12:03 PM ET</strong>; plan SHA-256 <code>a4ced219a353c92a8c36ac26b68d0782af3f16f553e758931542ad7b070a2e06</code>. The linked coverage section pins the separately counted JSON. The frozen publisher plan's SHA-256 is <code>cd5c591f629b383793bf4e6c9a33abb35191c648d44797dba1ddb66147f3e2e4</code>; its separate R5 event is December 28 <strong>2:41 PM ET</strong>. These identify inspected owner artifacts, not new deployments or product validation by this docs pass.</p>
 <h2 id="december-27-repaired-ledger-is-not-a-successful-full-scheduled-run">December 27 — repaired ledger is not a successful full scheduled run<a class="headerlink" href="#december-27-repaired-ledger-is-not-a-successful-full-scheduled-run" title="Permanent link">&para;</a></h2>
 <p>This update covers events after December 26 <strong>3:40 PM ET</strong> through frozen December 27 <strong>3:40 PM ET</strong>. It attributes owner records and read-only artifacts, not fresh API, account, browser or gameplay checks by this docs pass.</p>
 <h3 id="scheduled-failure-then-second-half-repair">Scheduled failure, then second-half repair<a class="headerlink" href="#scheduled-failure-then-second-half-repair" title="Permanent link">&para;</a></h3>
@@ -7811,7 +7926,7 @@ No fresh deployment or live test was performed for this documentation pass.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 21:09:42 UTC">December 27, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:55:21 UTC">December 28, 2026</span>
   </span>
 
     
