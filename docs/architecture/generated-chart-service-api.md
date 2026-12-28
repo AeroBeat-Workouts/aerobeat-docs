@@ -8,9 +8,11 @@ The service is owned by `aerobeat-bsgen-service`. It does **not** own sign-in. I
 consumes a trust decision from the existing identity system (Amazon Cognito), then keeps
 its own athlete records: tier, roles, preferences and athlete rating.
 
-This page is current as of 2026-12-01 (bsgen-service commit `0b6c5a4`, aerobeat-web-api
-commit `3789129`). The handler in `aerobeat-bsgen-service/src/api/handler.js` is the
-source of truth when this page and the code disagree.
+The base API contract below was checked on December 1, 2026 (bsgen-service commit
+`0b6c5a4`, aerobeat-web-api commit `3789129`). Dated updates distinguish later source,
+operational and client evidence through December 28 **3:40 PM ET**. The handler in
+`aerobeat-bsgen-service/src/api/handler.js` remains the source of truth when this page
+and the code disagree.
 
 **December 6 source-only update:** the approved guest/public-music changes are described in [Account entitlements](account-identity-and-entitlements.md#december-6-source-change-not-a-live-entitlement-assertion); they do not establish a current live rollout. Selected lane plans can successfully finish with `selectedMusicalProfile`, `laneChangesAvailable: false` and message `no lane changes available for this song`. This expected no-gap result is not `generation_failed`, positive choreography or permission to fall back silently. The client must display unavailability and disable that lane choice. The cold first stored result now uses the same metadata helper as warm reconversion; concurrent selections retain their own profiles while sharing one base generation job. Eight handler/cache regressions pass on source `7e83b27`; native choreography and installed deployment are separate checks. Invalid requests and genuine compute/conversion failures keep their existing taxonomy.
 
@@ -18,6 +20,32 @@ source of truth when this page and the code disagree.
 [account achievements](#account-achievements) sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
+
+## December 28 — full timed ledger passed; playback and timing remain bounded
+
+This update covers events after December 27 **3:40 PM ET** through frozen December 28 **3:40 PM ET**. These are attributed owner records and read-only source counts, not fresh API, account, browser or gameplay checks by this docs pass.
+
+### First successful full timed run after the repair
+
+The December 28 **4:00 AM ET** ledger job completed automatically in **39 minutes**, the first successful full timed run since fix `d506a8b7`. This supersedes the pending verification in the December 27 entry, without relabeling that day's failed full run as successful. **146,391 eligible = 18,986 ready bases + 127,250 remaining + 155 failed**. Remaining includes **7,860 queued or running**; no popular maps are missing. **16,511 converted songs await variants at 1.2.15**. Ready increased by **2,154** and the same-target variant backlog by **1,308** since the repaired December 27 ledger. These inventory counts are not selected-package completion, conversion-order proof or playback credit. The December 13 and 17 holds remain unchanged; no repair approval follows.
+
+### One exact build passed 20 of the date's 90 workouts
+
+The owner reports Neon Coast Drive completed in scheduled order **`31ad → 22e1 → 48a7 → 127ae`**, four songs, **15:43**, with all 20 Results screens inspected by the **10:40 AM ET** checkpoint. All **20 assigned workouts / 80 ordered song checks** ran on `integration-Bf3EcSNb.js`, Game `55c8ef085`: Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on, at each of five difficulties. These used test account 2 and an emulated headset on Chip, not physical Quest. This is **20/90 for December 28**, not a fully verified date; the build's full requirement remains **5,490 runs / 21,960 checks across 61 dates**. See the [December 28 exact-build coverage](playlists-and-curation.md#december-28-one-build-daily-playback-and-successful-timed-ledger).
+
+All **80 `song_play` writes returned HTTP 201**; saved account history was **not read back**. Playback, accepted writes and verified saved history remain separate. Later builds inherit no credit. The publisher's separate **2:41 PM ET** R5 checkpoint records simulated-VR song-two playback on `D3_r-I_k` / `j9AxCx1J` using a stand-in account API, not later signed Daily evidence, real-account readback or matrix credit.
+
+**Drive and session caveats are separate from coverage.** Chip's USB work drive dropped at **6:14 AM ET** after a hub over-current fault, interrupting Normal Boxing. That workout was rerun in full, not credited from the interrupted attempt. Other sessions recovered the drive in software at **6:32 AM ET**; no new drive fault was logged through **10:40 AM ET**, but the cause is not fixed. Sign-out for the lost session could not be verified. A new sign-in/sign-out passed at **6:33 AM ET**, and later sign-outs were verified, but the app revokes only its own session: the lost session may remain unrevoked.
+
+### Five repaired-song timing checks were measured, not heard
+
+At the **12:03 PM ET** checkpoint, signed-out Guest Search → play → Results passed for **`97eb`, `184bb`, `491cb`, `26a66` and `96aa`** on `integration-CosVPlMQ.js`, Game `2858555d2`: Flow Expert, turns/knees off, Chip emulated headset. First and last note times matched Backend3 within **1 ms**. These are **5 of 207 repaired songs in one mode and difficulty**, not the Daily matrix or complete repair acceptance.
+
+The decoded-audio loudness comparison passed **23/25 song parts within 10 ms**. The first part of `97eb` and last part of `96aa` remained ambiguous and missed the predeclared rule. A follow-up restricted to sounds above **5 kHz** placed both within 10 ms in every part; deliberately wrong timings failed both comparisons. **Sync was measured, not heard.** The spectral follow-up does not erase the original two ambiguous parts or establish listening/physical-device acceptance.
+
+The five plain teal Results covers were a runner artifact: it blocked the read-only `POST /v1/charts/readiness` used for Search covers, not a demonstrated game defect. Guest runners now allow it; a separate `184bb` replay on `integration-CfBZcxfX.js`, journey `Y5biVl`, showed the actual cover. This is a bounded cover retest, not new Daily credit.
+
+Source attribution: service local pin `14b41995d88c5a0bcf5596c9d0896ed764e9a53a`, through December 28 **12:03 PM ET**; plan SHA-256 `a4ced219a353c92a8c36ac26b68d0782af3f16f553e758931542ad7b070a2e06`. The linked coverage section pins the separately counted JSON. The frozen publisher plan's SHA-256 is `cd5c591f629b383793bf4e6c9a33abb35191c648d44797dba1ddb66147f3e2e4`; its separate R5 event is December 28 **2:41 PM ET**. These identify inspected owner artifacts, not new deployments or product validation by this docs pass.
 
 ## December 27 — repaired ledger is not a successful full scheduled run
 

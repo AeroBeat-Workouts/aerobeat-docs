@@ -25,6 +25,34 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 28 — one-build Daily playback and successful timed ledger
+
+This update covers events after December 27 **3:40 PM ET** through frozen December 28 **3:40 PM ET**. These are attributed owner records and read-only counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.
+
+### Neon Coast Drive: 20 of 90 workouts on one build
+
+The owner reports all **20 assigned workouts / 80 ordered song checks** passed on `integration-Bf3EcSNb.js`, Game `55c8ef085`, with all 20 Results screens inspected by **10:40 AM ET**: Neon Coast Drive, four songs, **15:43**, order **`31ad → 22e1 → 48a7 → 127ae`**. Each of five difficulties passed Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. These used test account 2 and an emulated headset on Chip, not physical Quest.
+
+**No song may fail or skip.** Grouping raw coverage by exact build, playlist/date, recipe, device and journey, and requiring all four matching scheduled slots to pass completely, gives:
+
+| Tested build | Complete runs / required | Song checks / required | December 28 scope |
+| :--- | :--- | :--- | :--- |
+| `integration-Bf3EcSNb.js` | **20/5,490** | **80/21,960** | Four assigned recipes at all five difficulties; **20/90** for this date |
+
+Every exact build independently requires **61 dates × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**. No date is fully verified. Do not pool builds or transfer earlier credit to later Latest.
+
+The JSON contains **831 evidence rows across multiple builds: 824 pass/complete, six fail/incomplete and one skip/incomplete**, up by **80 passing rows** since December 27. Its top-level RC build does not override individual row builds. Earlier exact-build totals remain unchanged, including the [four December 27 builds](#december-27-repaired-ledger-and-four-build-daily-playback) and RC 0.1.10's **39/5,490 runs / 156/21,960 checks**. Retain failed, skipped and incomplete evidence; missing or held combinations stay required. Physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+The service accepted all **80 `song_play` writes with HTTP 201**; saved account history was **not read back**. Accepted writes, completed playback and verified saved history are different claims. The interrupted Normal Boxing attempt earned no completion credit; its full rerun passed. Chip's USB fault and the potentially unrevoked lost account session are separate operational caveats, not grounds to erase the interruption or reduce coverage requirements. See [December 28 service evidence and limits](generated-chart-service-api.md#december-28-full-timed-ledger-passed-playback-and-timing-remain-bounded).
+
+### Ledger success and repaired-song measurements are not matrix credit
+
+The December 28 **4:00 AM ET** job completed automatically in **39 minutes**, the first full timed success after `d506a8b7`. This resolves the prior pending verification, not December 27's failed full run. **146,391 eligible = 18,986 ready bases + 127,250 remaining + 155 failed**; remaining includes **7,860 queued or running**, with no popular maps missing. **16,511 converted songs await variants at 1.2.15**. Ready rose by **2,154** and the same-target variant backlog by **1,308** since December 27. Inventory counts prove neither selected-package completion, conversion order nor playback, and do not lift the December 13 or 17 holds or authorize repairs.
+
+Five repaired-song Guest Search → Results checks on `integration-CosVPlMQ.js` covered **5/207 songs, Flow Expert off/off only**, not this Daily matrix. Timing was **measured, not heard**: first/last notes matched Backend3 within 1 ms; the plain loudness check passed 23/25 parts within 10 ms, with the first part of `97eb` and last part of `96aa` ambiguous. The above-5-kHz follow-up passed all parts for those two songs but does not erase the original ambiguity or prove listening/physical-device acceptance. The separate cover replay on `integration-CfBZcxfX.js` likewise adds no Daily credit.
+
+Source attribution: service plan and coverage at local pin `14b41995d88c5a0bcf5596c9d0896ed764e9a53a`, plan through December 28 **12:03 PM ET**. Plan SHA-256 `a4ced219a353c92a8c36ac26b68d0782af3f16f553e758931542ad7b070a2e06`; coverage SHA-256 `1048c458ec20ca400d0e1c1f6aa800452cf5d04f18461e853629ca30e1cd5fbc`. These identify inspected sources, not new public or installed validation by this docs pass.
+
 ## December 27 — repaired ledger and four-build Daily playback
 
 This update covers events after December 26 **3:40 PM ET** through frozen December 27 **3:40 PM ET**. These are attributed owner records and read-only source counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.

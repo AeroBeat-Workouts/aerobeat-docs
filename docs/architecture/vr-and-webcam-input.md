@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 27 source boundaries
+## Current release and December 28 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -165,6 +165,20 @@ Later webcam changes preserved the existing gameplay corrections and installed s
 VR playlist transitions were also corrected and installed separately as **`a505ac461`** / UI **`cbcabd2`**, bundle **`BAdnzpFk`**, at **3:43 AM ET**. The matching offline served copy completed three songs without visible interruption at either change; this was not a public-URL playlist run. A subsequent private chart-preparation candidate remained uninstalled and did not meet the Quest 2 target. Current measured transition hitches and the one-run comparison belong in the [Quest 2 performance table](../operations/quest2-performance.md), not a claim that song changes are hitch-free.
 
 Source: locally inspected publisher plan **`2e2abe28`**, through December 27 **3:30 PM ET**, within the frozen **3:40 PM ET** cutoff. No product test was performed for this documentation.
+
+### December 28: hand selection, portrait and offline browser paths installed
+
+Latest Game reached **`a478cd636`** / UI **`a1b7375`**, Flow bundle **`DjdE9J5y`**, installed at **3:22 PM ET** after fresh review. All six public files matched. Both installed Flow checks passed: returning Left stayed silent, while changing to two arms produced the correct cue; both reached play. This supersedes the earlier phone early-Left startup stall for the tested descendant, not every physical-camera path.
+
+Earlier overnight calibration **`94c50dc86`** / **`DaO3Q47J`** passed immediate Left and reload Right with 13 joints and no page errors. Silent synthetic Radio advanced **43.21 and 5.79 seconds** using normal Resume after held-T-pose pauses; this proves neither genuine entitlement nor live audible playback. Stereo VR and synthetic-Pro AR browser checks passed, not physical headset runs. Full-grid one-handed play had separately passed four installed webcam/emulated-stereo journeys, each 14/14 checks and 20/20 geometry checks. The later renderer guard checks passed **12/12**, with six first guards rated Great in emulated VR; desktop displayed the pose but did not score the holds.
+
+Portrait camera options and the menu backdrop correction installed separately. Default/current/fill/tight/low retained the floor join, later high and invalid-input checks passed, and landscape/emulated XR stayed unchanged. A menu comparison reproduced unsolicited closing before the fix; the installed served-copy menu stayed open **24/24** phone-size checks. These are browser-size checks, not physical-phone acceptance. Synthetic webcam input-size experiments also installed: **`cvEdge=64`** calibrated at 64×36, while the default remained canvas-480 without a diagnostic readout. Recorded synthetic poses and timing are not real-camera heat or moving-wrist measurements.
+
+Offline opening **`55c8ef085`** / **`Bf3EcSNb`** passed 27 installed assertions across desktop, phone-size and simulated VR: reopen disconnected, list downloads, play offline and restore Daily after reconnect. Its later worker update **`4962b9f0`** / **`RNDVOVGp`** passed the first ordinary online reopen with old storage retained, removed the old cached copy and reopened offline without retry. A later phone reconnect/Daily check initially remained missing; the separate installed **`CosVPlMQ`** phone rerun subsequently passed with a stand-in API. Do not transfer that synthetic service result to real account history or all future builds.
+
+The installed next-song R5 worker check reached song two in simulated VR with a stand-in API and no page errors. It is not a full ordered playlist, Quest 2 speed result or PotD matrix cell. The separate live Boxing camera pose had the intended height and pitch, but was not a Boxing playthrough; the parent Boxing QA remains open.
+
+Source: frozen publisher owner plan at **`cf036084`** plus its uncommitted observations through December 28 **3:32 PM ET**, within the **3:40 PM ET** cutoff. No product, browser or headset test was performed for this documentation.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 

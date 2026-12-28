@@ -78,6 +78,18 @@ A separate December 27 Winter defect was reproduced: canvas labels requested Aqu
 
 Source: locally inspected publisher plan **`2e2abe28`**, including its December 27 **3:30 PM ET** quiet-window record. This documentation performed no product or headset test.
 
+### December 28: theme font fix installed; measured performance remains build-bound
+
+The December 27 private theme-font/spacing state above was superseded at **4:09 PM ET**. Game **`0b6851ec7`** / UI **`09bfea3`**, bundle **`CnxTRTNI`**, installed after fresh review and GO, with all four served files matched. Four cold themes showed the intended fonts; desktop and emulated VR Aqua → Winter switches drew Selawik, and Aqua canvas comparisons matched the parent. These were local build checks plus verified delivery, not a new installed browser run. The earlier paired suite retained the same 16 failures; this is not a full-suite pass.
+
+Later chooser spacing work installed at **11:30 PM ET** on December 27 as **`03f8b8b75`** / UI **`b3d93ff`**, bundle **`BQ11N9MP`**. The revised expanded and collapsed states retained 24 design units below controls; fresh review covered six Aero screenshots, followed by three installed Guest viewport checks. This supersedes the earlier collapsed-only proposal, not all screen-layout acceptance.
+
+The combined portrait/guard renderer **`4151e52d6`** installed December 28 on Game **`1d806670d`**, bundle **`CfBZcxfX`**, at **1:25 PM ET**. Comparison captures on Iris Xe matched **16/16 desktop, 16/16 phone-size and one stereo emulated VR view**; both eyes contained notes. Matching Chromium headless shell passed the strict console check without filtering; full Chrome separately requested a missing favicon. Installed guard checks passed 12/12, including six Great judgments in emulated VR, but desktop did not score the holds. Portrait checks passed 11/13, including all four Flow settings. The remaining two are not silently converted to passes, and the separate Boxing camera pose is not a playthrough.
+
+Fever first-entry investigation is **parked at P3, not fixed**. Three newer Quest 2 runs on **`1cf60c744`** did not reproduce the paired entry stall, but the last still missed 90 fps and had later gaps up to **379 ms**. The text-measurement trial **`1eaa6a1`** showed no consistent benefit and must not be described as installed. Boxing beat-line delivery is likewise separate from its outstanding Quest 2 speed comparison. Use the [living Quest 2 performance table](../operations/quest2-performance.md) for owner measurements and explicit unmeasured areas; this garden pass changes no measurements and certifies no newer build.
+
+Source: frozen publisher plan **`cf036084`** plus uncommitted owner observations through December 28 **3:32 PM ET**, within the **3:40 PM ET** cutoff. Latest subsequently reached Game **`a478cd636`** / UI **`a1b7375`**; predecessor captures do not automatically clear it. No product or headset test was performed for this documentation.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
 
 **Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.
