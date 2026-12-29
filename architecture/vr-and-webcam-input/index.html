@@ -2892,15 +2892,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-28-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-29-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 28 source boundaries
+        Current release and December 29 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 28 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 29 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3084,6 +3084,17 @@
     <span class="md-ellipsis">
       
         December 28: hand selection, portrait and offline browser paths installed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#december-29-pointer-play-camera-controls-and-pacing-installed-signed-boxing-still-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 29: pointer play, camera controls and pacing installed; signed Boxing still open
       
     </span>
   </a>
@@ -3736,15 +3747,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-28-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-december-29-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 28 source boundaries
+        Current release and December 29 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 28 source boundaries">
+    <nav class="md-nav" aria-label="Current release and December 29 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3928,6 +3939,17 @@
     <span class="md-ellipsis">
       
         December 28: hand selection, portrait and offline browser paths installed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#december-29-pointer-play-camera-controls-and-pacing-installed-signed-boxing-still-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        December 29: pointer play, camera controls and pacing installed; signed Boxing still open
       
     </span>
   </a>
@@ -4282,7 +4304,7 @@
 <h1 id="vr-and-webcam-input">VR and Webcam Input<a class="headerlink" href="#vr-and-webcam-input" title="Permanent link">&para;</a></h1>
 <p>AeroBeat has two ways to play: a <strong>webcam</strong> in front of the athlete, or a <strong>VR headset</strong> in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.</p>
 <p><a id="current-release-and-december-21-source-boundaries"></a></p>
-<h2 id="current-release-and-december-28-source-boundaries">Current release and December 28 source boundaries<a class="headerlink" href="#current-release-and-december-28-source-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="current-release-and-december-29-source-boundaries">Current release and December 29 source boundaries<a class="headerlink" href="#current-release-and-december-29-source-boundaries" title="Permanent link">&para;</a></h2>
 <p>Stable <strong>0.1.2</strong> includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read <a href="../../operations/release-process/#current-release-state">release state</a> for exact artifacts and current acceptance limits.</p>
 <h3 id="calibration-approved-browser-local-policy-integration-in-progress">Calibration — approved browser-local policy, integration in progress<a class="headerlink" href="#calibration-approved-browser-local-policy-integration-in-progress" title="Permanent link">&para;</a></h3>
 <p>The December 11 policy keeps genuine measured calibration <strong>in this browser only</strong>, separately for webcam and VR. It is not loaded from or saved to an account. A valid local profile should skip measurement after entry; Settings or in-game Recalibrate clears only the current mode, preserves the other and opens calibration with Back. Switching webcam/VR requires a page refresh, not an in-app mode swap. Historical remote metrics are ignored; this change does not authorize deleting old server data.</p>
@@ -4370,6 +4392,13 @@
 <p>Offline opening <strong><code>55c8ef085</code></strong> / <strong><code>Bf3EcSNb</code></strong> passed 27 installed assertions across desktop, phone-size and simulated VR: reopen disconnected, list downloads, play offline and restore Daily after reconnect. Its later worker update <strong><code>4962b9f0</code></strong> / <strong><code>RNDVOVGp</code></strong> passed the first ordinary online reopen with old storage retained, removed the old cached copy and reopened offline without retry. A later phone reconnect/Daily check initially remained missing; the separate installed <strong><code>CosVPlMQ</code></strong> phone rerun subsequently passed with a stand-in API. Do not transfer that synthetic service result to real account history or all future builds.</p>
 <p>The installed next-song R5 worker check reached song two in simulated VR with a stand-in API and no page errors. It is not a full ordered playlist, Quest 2 speed result or PotD matrix cell. The separate live Boxing camera pose had the intended height and pitch, but was not a Boxing playthrough; the parent Boxing QA remains open.</p>
 <p>Source: frozen publisher owner plan at <strong><code>cf036084</code></strong> plus its uncommitted observations through December 28 <strong>3:32 PM ET</strong>, within the <strong>3:40 PM ET</strong> cutoff. No product, browser or headset test was performed for this documentation.</p>
+<h3 id="december-29-pointer-play-camera-controls-and-pacing-installed-signed-boxing-still-open">December 29: pointer play, camera controls and pacing installed; signed Boxing still open<a class="headerlink" href="#december-29-pointer-play-camera-controls-and-pacing-installed-signed-boxing-still-open" title="Permanent link">&para;</a></h3>
+<p>Latest Game reached Assembly <strong><code>0c3fc1986</code></strong> / UI <strong><code>75b8974</code></strong>, renderer <strong><code>edd2f88</code></strong>, bundle <strong><code>BL5NeCJS</code></strong>, at <strong>3:28 PM ET</strong>. The Workout Interrupted, hand-colour and webcam-disconnect changes matched all 355 staged files and six public files. Their installed owner checks were scheduled after this pass's <strong>3:40 PM ET</strong> cutoff and remain pending here. No Demo change was reported.</p>
+<p>Earlier pointer play <strong><code>9019815b2</code></strong> / <strong><code>CYQYgmpj</code></strong> passed four installed silent Guest workouts: Mouse Right/Left and emulated portrait split/Right scored hits without camera or calibration requests. Mouse Left and touch Right resumed with the HUD visible and scored new hits. Rapid taps on a physical phone remain unverified. Camera controls later installed as <strong><code>6a3b3a3fe</code></strong> / <strong><code>DXZ2dI5k</code></strong>; six installed checks covered phone-size, guarded phone, desktop, closer preset and unchanged defaults after recovery. These browser checks are not physical-camera acceptance.</p>
+<p>Portrait HUD <strong><code>31b8e2e68</code></strong> / <strong><code>CsbG4KRA</code></strong> passed 15/15 installed checks, including three sizes, slider and unchanged landscape. Its successor <strong><code>f489e27d9</code></strong> / <strong><code>d4sowM6X</code></strong> passed 8/8 installed phone-size Flow/Boxing checks, retaining lane scaling and keeping Pause above nearby notes. Webcam pacing <strong><code>1dbc4e6c0</code></strong> / <strong><code>B_dJ0q7t</code></strong> separately ran 16 seconds of silent synthetic Boxing: drawing changed from 59.7 to 19.3 and back to 60 frames per second while updates stayed near 60. This is not a physical-phone performance measurement.</p>
+<p>Moto <strong><code>c65bdc002</code></strong> / UI <strong><code>11c4ba9</code></strong>, bundle <strong><code>C-64CdYw</code></strong>, subsequently passed installed silent Guest checks at 412×810. The centered 3→2→1 countdown remained visible, tracking loss from 1 through the first beat and a later 3.6-second loss did not interrupt play, and live calibration changed from 18 to 28 before resuming. No page errors were reported. That bounded Guest result does not clear the separate signed webcam Boxing gate: earlier authorized runs timed out at sign-in, Between or Pause, with sign-out verified but <strong>Miss, Good and Great untested</strong>. The next run was scheduled for <strong>3:45 PM ET</strong>, outside this cutoff. A timeout alone does not establish a game defect. Physical Quest 2 Boxing remains unverified and waits for Derrick after January 5.</p>
+<p>Derrick confirmed on December 29 that he can move the VR keyboard on his headset. Position memory remains open: dismiss and reopen it in the same VR session, then check that it returns to the moved position. The older 216/216 emulation result does not answer that physical-headset question.</p>
+<p>Source: frozen publisher plan <strong><code>d668cbf9</code></strong>, through December 29 <strong>3:28 PM ET</strong>, event cutoff <strong>3:40 PM ET</strong>. No product, browser or headset test was performed for this documentation. Exact-build Daily playback is reported separately in <a href="../playlists-and-curation/">playback boundaries</a>; it does not certify the newer Latest tuple.</p>
 <p>The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.</p>
 <p>For the whole-product picture, read <a href="../status-2026-11/">Status (2026-11)</a> and <a href="../overview/">Architecture overview</a> first.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
@@ -4746,7 +4775,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 20:55:21 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:54:28 UTC">December 29, 2026</span>
   </span>
 
     
