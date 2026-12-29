@@ -90,6 +90,16 @@ Fever first-entry investigation is **parked at P3, not fixed**. Three newer Ques
 
 Source: frozen publisher plan **`cf036084`** plus uncommitted owner observations through December 28 **3:32 PM ET**, within the **3:40 PM ET** cutoff. Latest subsequently reached Game **`a478cd636`** / UI **`a1b7375`**; predecessor captures do not automatically clear it. No product or headset test was performed for this documentation.
 
+### December 29: renderer comparison accepted; private performance trials stay private
+
+The renderer's note-material correction passed the unchanged console gate. On December 29 at **2:38 PM ET**, the owner recorded accepted desktop, phone-size and corrected isolated two-eye comparisons, with installed and staged targets aligned. The isolated comparison matched exactly; animated water differs between frames, so the whole scene was **not** pixel-identical. Earlier mono captures with a zero-width right viewport were discarded and are not stereo evidence. This closes that renderer comparison, not signed Boxing gameplay or physical-headset acceptance.
+
+Private performance trials remain separate from Latest. **`7345bcbd`** must not install because crossed sabers render incorrectly. **`ea66bf55`** was rejected after Quest 2 comparisons showed worse GPU time and missed frames in Mixed, Flow and Boxing. The later owner-reported 14-run comparison of **`1aa71fce`** against **`6936882a`** gained only **0.51–0.55 fps**, with unchanged GPU time and draw counts; no standalone installation was requested. Those reported comparisons do not establish physical Boxing gameplay correctness, sustained 90 fps or a newer Latest pass.
+
+Preview builds **`20a6eb177`** / **`BYBzVTWu`** and later **`ee319c032`** / **`D-36DKC_`** were handed to their owners, not published or installed by this lane. The latter passed 87 tests and all 355 transferred files; a handoff is not a headset verdict. Current Latest is separately **`0c3fc1986`** / UI **`75b8974`**, renderer **`edd2f88`**, bundle **`BL5NeCJS`**. It inherits no private performance credit.
+
+Use the [living Quest 2 performance table](../operations/quest2-performance.md) for maintained measurements and explicit gaps. Its t4ia3 owner retains measurement updates; this pass reviewed wording and structure without changing numbers. Source: frozen publisher **`d668cbf9`**, within December 29 **3:40 PM ET**. No product or headset test was performed for this documentation.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
 
 **Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.

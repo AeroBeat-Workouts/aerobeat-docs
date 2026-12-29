@@ -25,6 +25,38 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 29 — one-build Daily playback and manually repaired ledger
+
+This update covers events after December 28 **3:40 PM ET** through frozen December 29 **3:40 PM ET**. These are attributed owner records and read-only counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; the scheduled December 29 original remains unchanged, not its held celebration revision.
+
+### Hero of Time: 20 of 90 workouts on one build
+
+The actual scheduled ledger contains **61 dates, December 2–January 31**, each with four ordered map IDs. December 29 is `daily-2026-12-29-release`, order **`c7b2 → 11d08 → e7c1 → 1bf76`**. The owner reports all **20 assigned workouts / 80 ordered song checks** passed on `integration-CsbG4KRA.js`, Game `31b8e2e68`, by **9:56 AM ET**. All 20 Results screens were inspected: Hero of Time, four songs, **15:49**. Each of five difficulties covered Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. Test account 2 ran on Chip with an emulated headset, not physical Quest.
+
+**No song may fail or skip.** Grouping the frozen coverage rows by exact build, playlist/date, mode, difficulty, turns, knees, device, run type and journey, and requiring slots 1–4 to match all four scheduled maps with pass/complete evidence, gives:
+
+| Tested build and device | Complete runs / required | Song checks / required | December 29 scope |
+| :--- | :--- | :--- | :--- |
+| `integration-CsbG4KRA.js`, Chip emulated headset | **20/5,490** | **80/21,960** | Four assigned recipes at all five difficulties; **20/90** for this date |
+
+Every exact build independently requires **3 modes × 3 turn settings × 2 knees settings × 5 difficulties = 90 runs per date**; **61 × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**. This build is missing completion evidence for **5,470 required runs / 21,880 checks**, including 70 of December 29's 90 recipes. Keep missing and held combinations required. No date is fully verified. Do not pool builds or devices, transfer earlier credit to later Latest, or count emulator results as physical Quest acceptance.
+
+The JSON contains **911 evidence rows across multiple builds: 904 pass/complete, six fail/incomplete and one skip/incomplete**, up by **80 passing rows** since December 28. Its top-level RC build does not override individual row builds. Earlier exact-build/device evidence remains historical and unchanged, including December 28's Chip build **20/5,490 runs / 80/21,960 checks** and RC 0.1.10's **39/5,490 runs / 156/21,960 checks**. These are not a pooled total. Retain failed, skipped, incomplete and missing evidence; physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+The first Easy attempt at **4:23 AM ET** failed all four workouts at song 1 because the runner expected the old song-length measurement. It left four playlist starts and no song plays, and is **not represented as four successful runs or added to the JSON's six historical failed rows**. Retain this owner-recorded failure alongside the JSON; the corrected runner's later passes do not erase it. All **80 successful `song_play` writes returned HTTP 201**, but saved account history was **not read back**. Accepted writes, complete playback and verified saved history remain separate.
+
+### Explicit Daily end, not estimated clearance
+
+The publisher's **10:10 AM ET** record explicitly reports Daily owner completion at **9:56 AM ET**, all 20 workouts passed, account 2 signed out and Chip slot 1 free. That owner completion ends the Daily hold; the earlier **10:30 AM ET estimate does not**. The server-side **4:12 AM ET** sign-out retired December 28's lost account 2 session; every sign-out after the separate **4:22 AM ET** button-check cleanup was verified. Account 3's later transition-hold release is a different event, not the Daily release.
+
+### Scheduled count failure and later packages are not matrix credit
+
+The December 29 **4:00 AM ET** ledger job failed at the count step after borrowed AWS packages disappeared. Fix `e1b1fad` provides an owned copy; the **5:09:07 AM ET** ledger is a manual count-step rerun, not successful completion of the full scheduled job. **The next scheduled run is the first full timed verification of this repair.** After one takedown: **146,508 eligible = 20,225 ready bases + 126,128 remaining + 155 failed**. Remaining is **113,045 missing + 13,083 queued or running**, with no popular maps missing. At **1.2.15**, regeneration needs **17,760 bases = 17,714 analyzed + 46 unresolved**. Inventory is not selected-package completion, conversion-order proof, publication or playback; the December 13 and 17 holds remain unchanged.
+
+Chip's separate silent-read investigation and the publisher's internal-storage reproduction bound the inspected package comparisons, not new gameplay acceptance. Later installed history/bookmark checks do not read back these Daily writes. Latest `BL5NeCJS` at **3:28 PM ET** inherits no `CsbG4KRA` credit. See [December 29 service evidence and limits](generated-chart-service-api.md#december-29-scheduled-count-failed-one-build-daily-playback-passed).
+
+Source attribution: frozen service plan and coverage at local pin `917e58e668ff219d70c03dbb443bf9633664d679`. Plan SHA-256 `f8020648b39356fad749a967cc1816f6032eed83028064ca8c75e07cb2249050`; coverage SHA-256 `82a174f53482fa82ee287567c912adf420b6ef751944b918a35af9de370b372d`. The linked service update separately pins the actual local ledger, daily script and publisher record. These identify inspected artifacts, not public or installed validation by this docs pass.
+
 ## December 28 — one-build Daily playback and successful timed ledger
 
 This update covers events after December 27 **3:40 PM ET** through frozen December 28 **3:40 PM ET**. These are attributed owner records and read-only counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.

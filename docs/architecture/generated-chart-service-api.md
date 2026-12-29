@@ -10,7 +10,7 @@ its own athlete records: tier, roles, preferences and athlete rating.
 
 The base API contract below was checked on December 1, 2026 (bsgen-service commit
 `0b6c5a4`, aerobeat-web-api commit `3789129`). Dated updates distinguish later source,
-operational and client evidence through December 28 **3:40 PM ET**. The handler in
+operational and client evidence through December 29 **3:40 PM ET**. The handler in
 `aerobeat-bsgen-service/src/api/handler.js` remains the source of truth when this page
 and the code disagree.
 
@@ -20,6 +20,32 @@ and the code disagree.
 [account achievements](#account-achievements) sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
+
+## December 29 — scheduled count failed; one-build Daily playback passed
+
+This update covers events after December 28 **3:40 PM ET** through frozen December 29 **3:40 PM ET**. These are attributed owner records and read-only source counts, not fresh API, account, browser or gameplay checks by this docs pass.
+
+### Manual ledger repair is not a successful full scheduled run
+
+The December 29 **4:00 AM ET** job failed at its count step because borrowed AWS packages had disappeared from a shared folder. Fix `e1b1fad` supplies an owned copy; the count step was rerun by hand. **The next scheduled run is the first full timed verification of this fix.** December 28's successful run remains historical, not evidence that December 29 succeeded automatically.
+
+The actual local ledger is timestamped **5:09:07 AM ET**: **146,508 eligible = 20,225 ready bases + 126,128 remaining + 155 failed**, after one takedown from 146,509 catalog entries. Remaining is **113,045 missing + 13,083 queued or running**; no popular maps are missing. At **1.2.15**, **17,760 bases need regeneration = 17,714 analyzed + 46 unresolved**. Ready rose by **1,239** and the analyzed same-target backlog by **1,203** since December 28. These inventory counts are not selected-package completion, conversion-order proof or playback credit. The December 13 and 17 holds remain unchanged; no repair approval follows.
+
+### Hero of Time passed 20 of 90 workouts on one exact build
+
+The owner reports all **20 assigned workouts / 80 ordered song checks** passed on `integration-CsbG4KRA.js`, Game `31b8e2e68`, by **9:56 AM ET**. All 20 Results screens were inspected: Hero of Time, four songs, **15:49**, scheduled order **`c7b2 → 11d08 → e7c1 → 1bf76`**. Each of five difficulties covered Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. These used test account 2 and an emulated headset on Chip, not physical Quest. **No song may fail or skip.** This is **20/90 for December 29**, not a fully verified date. The build independently requires **61 dates × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**. See the [December 29 exact-build coverage](playlists-and-curation.md#december-29-one-build-daily-playback-and-manually-repaired-ledger).
+
+All **80 `song_play` writes returned HTTP 201**; saved account history was **not read back**. Accepted writes, complete playback and verified saved history remain separate. The first Easy attempt at **4:23 AM ET** failed all four workouts at song 1 because the runner expected the old song-length measurement. Runner fixes `92da710` and `6a63c07` follow the new length measurement and menu layout and allow cover-loading reads; other playback checks are unchanged. The failed attempt left four playlist starts and no song plays. It earns no credit and is retained separately from the passing coverage rows.
+
+All account 2 sessions were ended server-side at **4:12 AM ET**, retiring December 28's unverified lost session. A second server sign-out at **4:22 AM ET** ended the moved-button check; every later sign-out was verified. **The explicit Daily owner completion and sign-out at 9:56 AM ET**, recorded by the publisher at **10:10 AM ET** with Chip slot 1 free, ends the Daily hold. The earlier **10:30 AM ET estimate is not clearance**. Account 3's separate **11:25 AM ET** transition-hold release does not establish the Daily end.
+
+### Drive investigation and later client releases stay separate
+
+At **12:19 PM ET**, the service owner reported a silent bad read of a build-tool file created December 28 at **9:31 PM ET**: a 16 KiB stretch in the in-memory copy was shifted, while the on-drive file was good and the kernel logged no error. This is distinct from December 28's morning drive drop. The USB path is suspected, not proven; an idle **0 bad reads / 5.7 GB** repeat does not clear it under build load. The publisher's **12:35 PM ET** follow-through reproduced Latest on internal storage: **355 staged files and six public checksums matched**, and cached/direct reads agreed for **7,455 files in 21 USB folders**. Future builds stay on internal storage. This bounds the inspected package comparison; it neither establishes the fault's cause nor adds playback credit.
+
+Later installed workout-history and bookmark checks are not readback of these 80 Daily writes. By **3:28 PM ET**, Latest had advanced to Assembly `0c3fc1986`, UI `75b8974`, renderer `edd2f88`, entry `BL5NeCJS`; it inherits no Daily credit from `CsbG4KRA`. Signed Boxing had paused before grading and signed out at **11:25 AM ET**; Miss/Good/Great samples remained unverified. Its later booked check and the installed-change review were still pending at this cutoff, not completed results.
+
+Source attribution: frozen service plan at local pin `917e58e668ff219d70c03dbb443bf9633664d679`, through December 29 **12:19 PM ET**, SHA-256 `f8020648b39356fad749a967cc1816f6032eed83028064ca8c75e07cb2249050`; actual local ledger SHA-256 `e13db43fc21ed70275594ad018d7a2fc64f7e00b8f3a2f3129f5623b146fd79a`; daily script SHA-256 `fe3a2b546f7f99160707f2bc4bddc934f63fd1e145ddea331919276adf98f44f`. Frozen publisher plan at local pin `d668cbf988edc9b19d4269d5b4446595f79d142f`, through **3:28 PM ET**, SHA-256 `4cff88edbaab30870b4f39ac3174b8c203adbf7cf0bc4492df5eee5c9b9902fa`. The linked coverage section pins the separately counted JSON. These identify inspected owner artifacts, not deployments or product validation by this docs pass.
 
 ## December 28 — full timed ledger passed; playback and timing remain bounded
 

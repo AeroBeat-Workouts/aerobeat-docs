@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 28 source boundaries
+## Current release and December 29 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -179,6 +179,20 @@ Offline opening **`55c8ef085`** / **`Bf3EcSNb`** passed 27 installed assertions 
 The installed next-song R5 worker check reached song two in simulated VR with a stand-in API and no page errors. It is not a full ordered playlist, Quest 2 speed result or PotD matrix cell. The separate live Boxing camera pose had the intended height and pitch, but was not a Boxing playthrough; the parent Boxing QA remains open.
 
 Source: frozen publisher owner plan at **`cf036084`** plus its uncommitted observations through December 28 **3:32 PM ET**, within the **3:40 PM ET** cutoff. No product, browser or headset test was performed for this documentation.
+
+### December 29: pointer play, camera controls and pacing installed; signed Boxing still open
+
+Latest Game reached Assembly **`0c3fc1986`** / UI **`75b8974`**, renderer **`edd2f88`**, bundle **`BL5NeCJS`**, at **3:28 PM ET**. The Workout Interrupted, hand-colour and webcam-disconnect changes matched all 355 staged files and six public files. Their installed owner checks were scheduled after this pass's **3:40 PM ET** cutoff and remain pending here. No Demo change was reported.
+
+Earlier pointer play **`9019815b2`** / **`CYQYgmpj`** passed four installed silent Guest workouts: Mouse Right/Left and emulated portrait split/Right scored hits without camera or calibration requests. Mouse Left and touch Right resumed with the HUD visible and scored new hits. Rapid taps on a physical phone remain unverified. Camera controls later installed as **`6a3b3a3fe`** / **`DXZ2dI5k`**; six installed checks covered phone-size, guarded phone, desktop, closer preset and unchanged defaults after recovery. These browser checks are not physical-camera acceptance.
+
+Portrait HUD **`31b8e2e68`** / **`CsbG4KRA`** passed 15/15 installed checks, including three sizes, slider and unchanged landscape. Its successor **`f489e27d9`** / **`d4sowM6X`** passed 8/8 installed phone-size Flow/Boxing checks, retaining lane scaling and keeping Pause above nearby notes. Webcam pacing **`1dbc4e6c0`** / **`B_dJ0q7t`** separately ran 16 seconds of silent synthetic Boxing: drawing changed from 59.7 to 19.3 and back to 60 frames per second while updates stayed near 60. This is not a physical-phone performance measurement.
+
+Moto **`c65bdc002`** / UI **`11c4ba9`**, bundle **`C-64CdYw`**, subsequently passed installed silent Guest checks at 412×810. The centered 3→2→1 countdown remained visible, tracking loss from 1 through the first beat and a later 3.6-second loss did not interrupt play, and live calibration changed from 18 to 28 before resuming. No page errors were reported. That bounded Guest result does not clear the separate signed webcam Boxing gate: earlier authorized runs timed out at sign-in, Between or Pause, with sign-out verified but **Miss, Good and Great untested**. The next run was scheduled for **3:45 PM ET**, outside this cutoff. A timeout alone does not establish a game defect. Physical Quest 2 Boxing remains unverified and waits for Derrick after January 5.
+
+Derrick confirmed on December 29 that he can move the VR keyboard on his headset. Position memory remains open: dismiss and reopen it in the same VR session, then check that it returns to the moved position. The older 216/216 emulation result does not answer that physical-headset question.
+
+Source: frozen publisher plan **`d668cbf9`**, through December 29 **3:28 PM ET**, event cutoff **3:40 PM ET**. No product, browser or headset test was performed for this documentation. Exact-build Daily playback is reported separately in [playback boundaries](playlists-and-curation.md); it does not certify the newer Latest tuple.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 
