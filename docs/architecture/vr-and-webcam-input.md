@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 29 source boundaries
+## Current release and December 30 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -193,6 +193,18 @@ Moto **`c65bdc002`** / UI **`11c4ba9`**, bundle **`C-64CdYw`**, subsequently pas
 Derrick confirmed on December 29 that he can move the VR keyboard on his headset. Position memory remains open: dismiss and reopen it in the same VR session, then check that it returns to the moved position. The older 216/216 emulation result does not answer that physical-headset question.
 
 Source: frozen publisher plan **`d668cbf9`**, through December 29 **3:28 PM ET**, event cutoff **3:40 PM ET**. No product, browser or headset test was performed for this documentation. Exact-build Daily playback is reported separately in [playback boundaries](playlists-and-curation.md); it does not certify the newer Latest tuple.
+
+### December 30: signed Boxing passed; calibration and VR recovery installed
+
+The previously pending December 29 checks now have owner results. At **3:56 PM ET**, signed paid webcam Boxing on **`BL5NeCJS`** showed legible Good, Great and Miss, with combo reset and verified sign-out. The earlier **3:45 PM ET** attempt paused before swings and does not count. Seven separate installed checks covered interrupted VR recovery and flat return, two camera-reconnection sizes, deliberate pause and both themes’ hand colours. VR was emulated; physical Quest 2 Boxing still waits for Derrick after January 5. Same-session keyboard position memory remains open.
+
+On December 30, Latest progressed through Guest calibration/Add Song fixes, the **`b3cc0a117`** speed candidate, account changes, camera-error recovery and VR resume fixes. Camera recovery on **`a7b8c09fb`** passed **8/8** installed checks: desktop and phone-size webcam cases returned Home, and emulated VR/AR Retry and Back worked. VR recovery on **`fe3f53d8e`** passed **42** installed browser assertions across rejoin, turned lane, exit, reset and slow recovery, without page errors. These are bounded browser/synthetic-service checks, not physical-headset, real-account or complete-song proof.
+
+Current Latest is **`fbb6a9afe`** / UI **`91dbfc872`**, entry **`D6S0ch0P`**, installed at **2:49 PM ET**. Nine installed silent emulated-VR turn checks passed on Half, Full and Off. Half/Full incoming entities enabled **3.2–43.2 ms** after warning start, with correct destination rotations and no missing samples through 250 ms after each cut. Entity enable times are not first visible pixels; Off was high above the lane in sampled images. This does not certify a physical Quest or full Daily.
+
+Calibration centering and Camera Menu Controls remain **staged, not installed** on Game **`01557b706`** / UI **`eb909fabb`**, entry **`DODbb2dG`**. Desktop, phone-size and emulated VR reached Home; None was the default and Two-Hand Hold survived reload. The wrist-beaker capture stopped on load, so supplemental evidence, fresh no-extra-controls review and separate install GO remain required. No Daily or song playback was proved by that stage.
+
+Source: publisher owner record within December 30 **3:40 PM ET**, latest observed entry **3:28 PM ET**. No product, browser or headset test was performed for this documentation. [Daily playback credit](playlists-and-curation.md) belongs to its exact earlier build, not this Latest tuple.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 

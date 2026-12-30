@@ -100,6 +100,18 @@ Preview builds **`20a6eb177`** / **`BYBzVTWu`** and later **`ee319c032`** / **`D
 
 Use the [living Quest 2 performance table](../operations/quest2-performance.md) for maintained measurements and explicit gaps. Its t4ia3 owner retains measurement updates; this pass reviewed wording and structure without changing numbers. Source: frozen publisher **`d668cbf9`**, within December 29 **3:40 PM ET**. No product or headset test was performed for this documentation.
 
+### December 30: sky descent and turn approach installed; comparisons remain bounded
+
+Early Spawn installed December 29 at **9:52 PM ET** on Game **`28f89863b`** / UI **`3e9149c`** / renderer **`cfaff9f`**. Staged stereo controls showed note, obstacle and bomb descent at Half/Full/Off. Installed signed emulated-VR Half showed Flow, punch, guard and obstacle descent, with no premature targets across 24 changes and verified logout. Bomb evidence remained staged. Mouse is a one-hand negative control: its chart removes bombs and obstacles before rendering, so a mouse run cannot prove their descent. Off was preserved by source comparison and an observed control, not a parent A/B.
+
+The later **`fbb6a9afe`** turn correction installed December 30 at **2:49 PM ET** with UI **`91dbfc872`**, entry **`D6S0ch0P`**. Half/Full now admit the incoming destination segment during its XR turn warning rather than withholding it until the cut. Nine installed silent emulated-VR checks confirmed destination rotation, approaching entity positions and uninterrupted samples through 250 ms after each cut. Enabled-entity timing is not first-visible-pixel timing or physical-headset perception. Off remains a separate control; this is not complete Daily acceptance.
+
+The speed candidate installed earlier as **`b3cc0a117`** after Derrick’s approval and fresh appearance/rejoin review. Synthetic VR picture and resume checks do not establish a physical speed result. Paired broad tests had matching existing failures and heap-exhausted next-song runs, not a green full suite. **`5979feba8`** / **`UsJce3YG`** is a separate retained hitch-comparison package and must never install; its supplier command passed 24/26 and stopped before later groups. Do not turn a verified package handoff into a performance verdict.
+
+Calibration/menu **`DODbb2dG`** remains staged pending below-fold wrist-beaker evidence, independent no-extra-controls review and separate install GO. The earlier private rejection and comparison history above remains build-bound. Use the [living Quest 2 performance table](../operations/quest2-performance.md) for measurements; t4ia3 retains those updates. This pass reviewed its wording/structure without changing numbers.
+
+Source: frozen publisher **`6a8ebf43`**, through December 30 **3:28 PM ET**, event cutoff **3:40 PM ET**. This documentation performed no product or headset test.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
 
 **Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.

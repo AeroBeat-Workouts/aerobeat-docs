@@ -25,6 +25,36 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 30 — Party Prep and first scheduled ledger success after the fix
+
+This update covers events after December 29 **3:40 PM ET** through frozen December 30 **3:40 PM ET**. These are attributed owner records and read-only counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.
+
+### Party Prep: 20 of 90 workouts on one build
+
+The scheduled JSON contains **61 dates, December 2–January 31**, each with four ordered map IDs. December 30 is `daily-2026-12-30`, order **`5d1f → 3694 → 6d63 → 348`**. The owner reports all **20 assigned workouts / 80 ordered song checks** passed by **10:22 AM ET** on `integration-Ch4GcN3m.js`, Game `eeafad5b5`, UI `fe59eb3`. All 20 Results screens were inspected: Party Prep, four songs, **15:58**. Each of five difficulties passed Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. These used test account 2 on Chip slot 1 with IWER, an emulated headset, not physical Quest.
+
+**No song may fail or skip.** Grouping the frozen coverage rows by exact build, playlist/date, mode, difficulty, turns, knees, hardware, run type and journey, and requiring slots 1–4 to match the scheduled maps with pass/complete evidence, gives:
+
+| Tested build and device | Complete runs / required | Song checks / required | December 30 scope |
+| :--- | :--- | :--- | :--- |
+| `integration-Ch4GcN3m.js`, Chip IWER | **20/5,490** | **80/21,960** | Four assigned recipes at all five difficulties; **20/90** for this date |
+
+Each exact build independently requires **3 modes × 3 turn settings × 2 knees settings × 5 difficulties = 90 runs per date**; **61 × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**. This build lacks completion evidence for **5,470 required runs / 21,880 checks**, including 70 of December 30's 90 recipes. Missing and held combinations stay required. No date is fully verified. Do not pool builds or devices, count emulator results as physical Quest acceptance or transfer earlier credit to later Latest.
+
+The JSON contains **991 evidence rows across multiple builds: 984 pass/complete, six fail/incomplete and one skip/incomplete**, up by **80 passing rows** since December 29. Its top-level RC build does not override individual row builds. Historical exact-build/device totals remain unchanged, including December 29's `CsbG4KRA` and December 28's `Bf3EcSNb`, each **20/5,490 runs / 80/21,960 checks**, and RC 0.1.10's **39/5,490 runs / 156/21,960 checks**. These are not a pooled total. Physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+Easy Boxing, Mixed and Mixed 90° first failed **before any song loaded** because the runner waited for setup after saved headset calibration opened Home. Fix `d7d88c8` accepts Home in VR; song checks are unchanged. The failed attempts remain in Easy run `a`, outside the successful JSON rows, and earn no credit. They are not additional entries in the JSON's six historical failed rows. Retain failed, skipped and incomplete attempts; later passes do not erase them or shrink the denominator.
+
+All **80 successful `song_play` writes returned HTTP 201**, but saved account history was **not read back**. Accepted writes, complete playback and verified saved history are separate claims. All account 2 sessions ended server-side at **4:09 AM ET**; every later sign-out was verified. The publisher explicitly confirmed Daily completion at **10:22 AM ET** in its **10:25 AM ET** record; the earlier **10:30 AM ET** estimate is not clearance evidence.
+
+### Scheduled ledger success is not playback or publication credit
+
+The December 30 ledger job passed at **4:40 AM ET**, the first actual scheduled success after December 29's owned-copy fix `e1b1fad`. This resolves the pending verification, not December 29's failed full job. **146,616 eligible = 22,550 ready bases + 123,911 remaining + 155 failed**. Remaining includes **10,759 queued or running**, with no popular songs missing. **20,085 bases await 1.2.15 variants, including 46 unresolved**. Ready and the same-target variant backlog each rose by **2,325** since December 29. Inventory counts are not selected-package completion, conversion-order proof, publication or playback; the December 13 and 17 holds remain unchanged, with no repair approval.
+
+Later installed History/Bookmarks checks are not readback of these Daily writes. Signed silent Boxing grades and silent emulated-VR turn checks add no full-run credit. Latest subsequently advanced to Game `fbb6a9afe` / UI `91dbfc872`, entry `D6S0ch0P`; the later `DODbb2dG` package remained staged and held at **3:28 PM ET**. Neither inherits `Ch4GcN3m` coverage. See [December 30 service evidence and client limits](generated-chart-service-api.md#december-30-scheduled-ledger-repair-verified-party-prep-passed-on-one-build).
+
+Source attribution: frozen service plan SHA-256 `8cc23f31fc3b296a9797ed4f1810003e033d5cbc13796c431b908ec08db7038d`; frozen coverage JSON SHA-256 `e07ce0e14589f941bb329d3ad1441a8ad87fa8f9428a055c41fef9241359bd7f`. The linked service update pins the separate frozen publisher record. These identify inspected artifacts, not public or installed validation by this docs pass.
+
 ## December 29 — one-build Daily playback and manually repaired ledger
 
 This update covers events after December 28 **3:40 PM ET** through frozen December 29 **3:40 PM ET**. These are attributed owner records and read-only counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; the scheduled December 29 original remains unchanged, not its held celebration revision.

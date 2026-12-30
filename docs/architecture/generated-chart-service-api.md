@@ -10,7 +10,7 @@ its own athlete records: tier, roles, preferences and athlete rating.
 
 The base API contract below was checked on December 1, 2026 (bsgen-service commit
 `0b6c5a4`, aerobeat-web-api commit `3789129`). Dated updates distinguish later source,
-operational and client evidence through December 29 **3:40 PM ET**. The handler in
+operational and client evidence through December 30 **3:40 PM ET**. The handler in
 `aerobeat-bsgen-service/src/api/handler.js` remains the source of truth when this page
 and the code disagree.
 
@@ -20,6 +20,30 @@ and the code disagree.
 [account achievements](#account-achievements) sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
+
+## December 30 — scheduled ledger repair verified; Party Prep passed on one build
+
+This update covers events after December 29 **3:40 PM ET** through frozen December 30 **3:40 PM ET**. These are attributed owner records and read-only source counts, not fresh API, account, browser or gameplay checks by this docs pass.
+
+### First scheduled success after the owned-copy fix
+
+The service owner records the December 30 scheduled ledger job passing at **4:40 AM ET**, its first scheduled run since December 29's owned AWS-package-copy fix `e1b1fad`. This is the first actual timed proof of that fix, superseding the pending verification in the December 29 entry. It does not turn December 29's manual count-step rerun into a successful scheduled job.
+
+**146,616 eligible = 22,550 ready bases + 123,911 remaining + 155 failed**. Remaining includes **10,759 queued or running**; no popular songs are missing. **20,085 bases await 1.2.15 variants, including 46 unresolved**. Ready and the same-target variant backlog each increased by **2,325** since December 29. These inventory counts prove neither selected-package completion, conversion order nor playback. The December 13 and 17 holds remain unchanged; no repair approval follows.
+
+### Party Prep passed 20 of 90 workouts on one exact build
+
+By **10:22 AM ET**, the owner reports all **20 assigned workouts / 80 ordered song checks** passed on `integration-Ch4GcN3m.js`, Game `eeafad5b5`, UI `fe59eb3`. All 20 Results screens were inspected: Party Prep, four songs, **15:58**, scheduled order **`5d1f → 3694 → 6d63 → 348`**. Each of five difficulties covered Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. Test account 2 used IWER, an emulated headset on Chip slot 1, not physical Quest. **No song may fail or skip.** This is **20/90 for December 30**, not a fully verified date. The exact build independently requires **61 dates × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**. See the [December 30 exact-build coverage](playlists-and-curation.md#december-30-party-prep-and-first-scheduled-ledger-success-after-the-fix).
+
+All **80 `song_play` writes returned HTTP 201**; saved account history was **not read back**. Accepted writes, completed playback and verified saved history remain separate. Easy Boxing, Mixed and Mixed 90° first failed before any song loaded: the runner waited for setup after the game restored saved headset calibration directly to Home. Fix `d7d88c8` accepts Home in VR without changing song checks. The failed attempts remain in Easy run `a` and earn no credit. All account 2 sessions were ended server-side at **4:09 AM ET**; every later sign-out was verified. The publisher's **10:25 AM ET** record confirms the Daily finished at **10:22 AM ET**; the earlier **10:30 AM ET** estimate is not the completion evidence.
+
+### Later installed checks do not transfer playback or history credit
+
+The prior pending signed webcam Boxing check completed on December 29 at **3:56 PM ET**: independent QA confirmed legible Good, Great and Miss, combo reset and verified sign-out on `BL5NeCJS` using a silent fixture. The **3:45 PM ET** attempt had paused before swings and earns no grade evidence. Physical Quest 2 Boxing remains owed after January 5. Separate installed recovery and hand-colour checks later passed **7/7** in emulated VR and camera layouts; these are not full Daily runs.
+
+Later installed History, Billing and Bookmarks checks used their own builds and read-only account evidence. They do not read back the 80 Party Prep writes. Latest subsequently advanced beyond `Ch4GcN3m`: by December 30 **2:49 PM ET**, Game `fbb6a9afe` / UI `91dbfc872`, entry `D6S0ch0P`, was installed. Its **9/9** silent emulated-VR turn checks passed by **2:54 PM ET**, not physical Quest or a full Daily. The later calibration/Camera Menu Controls package `DODbb2dG` remained staged and held for supplemental evidence and separate approval at **3:28 PM ET**. The test-only `UsJce3YG` package must not be installed; its unit command stopped at **24/26**, with later groups unrun, not a green suite. None of these packages inherits Party Prep credit.
+
+Source attribution: frozen service plan through December 30 **10:22 AM ET**, SHA-256 `8cc23f31fc3b296a9797ed4f1810003e033d5cbc13796c431b908ec08db7038d`; frozen publisher plan through **3:28 PM ET**, SHA-256 `c6d610256c3720e72b1c98c2ff3c462d7bd6bb68939f1714bb4cef0f0c94481a`. The linked coverage section pins the independently counted JSON. These identify inspected owner artifacts, not deployments or product validation by this docs pass.
 
 ## December 29 — scheduled count failed; one-build Daily playback passed
 
