@@ -112,6 +112,16 @@ Calibration/menu **`DODbb2dG`** remains staged pending below-fold wrist-beaker e
 
 Source: frozen publisher **`6a8ebf43`**, through December 30 **3:28 PM ET**, event cutoff **3:40 PM ET**. This documentation performed no product or headset test.
 
+### December 31: New Year’s and revised Half/Full reveal installed
+
+Latest Game **`0471f5427`** / UI **`fa5e2a0`** / renderer **`53aceab`**, entry **`BL7GgTNA`**, installed at **3:20 PM ET**. This combines the New Year’s update with a changed Half/Full requirement: incoming lane icons stay hidden until the actual glass trigger, rather than appearing during the warning as described in the December 30 checkpoint. Warning signs, chart times and hit rules remain unchanged. Signed staged emulated-VR checks covered hidden, landed-fading and airborne targets; an extended Full run captured all three states over **2,463 frames**. Frame analysis found no early visibility in **1,677 Half and 6,358 Full icon samples** and confirmed falling entity height. These are not physical-headset perception or complete Daily results. Installed Guest passed **36/36** silent fixture checks at **3:25 PM ET** across af9 Hard and aa3 Expert in flat and emulated VR, with the exact entry hash and zero page errors; that is a separate bounded result.
+
+New Year’s staged IWER checks passed **6/6**, and Aqua **3/3**. The separate synthetic lane fixture hid incoming icons before its trigger and faded landed icons afterward, with normal spawn unchanged. Its fixed vertical position does not prove descent. The signed workout samples above supply the separate descent observation. Fresh staged review found no actionable issue before installation; package matching is not a replacement for installed athlete checks.
+
+The earlier calibration/menu package **`DODbb2dG`** installed December 30 at **4:33 PM ET**, superseding its staged-only status above. Performance work also advanced through separate builds. The December 31 physical Quest 2 comparisons of **`01a4fe222`** and **`310dda016`** completed their assigned songs, but neither the average frame rate nor a clean exit proves 90 fps or resolved stutters. A rejected one-pass candidate **`d0629a333`** produced a blank blue view on Quest 2 and stopped after five of eight parts despite a clean process exit; it must not be counted as a pass. Emulator fallback pictures had not exercised that physical path.
+
+Keep measurements with t4ia3 in the [living Quest 2 performance table](../operations/quest2-performance.md). This pass reviewed its wording and structure without changing measurements or filling its “Never measured” gaps. Source: publisher owner record through December 31 **3:25 PM ET**, event cutoff **3:40 PM ET**. This documentation performed no product or headset test.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
 
 **Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.

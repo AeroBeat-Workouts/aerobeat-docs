@@ -25,6 +25,36 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## December 31 — Countdown Party and the overnight Daily schedule
+
+This update covers events after December 30 **3:40 PM ET** through frozen December 31 **3:40 PM ET**. These are attributed owner records and read-only counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.
+
+### Countdown Party: 20 of 90 workouts on one build
+
+The scheduled JSON still contains **61 dates, December 2–January 31**, each with four ordered map IDs. December 31 is `daily-2026-12-31`, order **`4e81 → 7b68 → 5d8d → 75f`**. By **5:36 AM ET**, the owner reports all **20 assigned workouts / 80 ordered song checks** passed without reruns on `integration-CdaAhEQP.js`, Game `f6494100a`, UI `fa5e2a09f`. All 20 Results screens were inspected: Countdown Party, four songs, **16:07**. Each of five difficulties passed Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. Test account 2 used Chip slot 1 with IWER, an emulated headset, not physical Quest.
+
+**No song may fail or skip.** Grouping the frozen coverage rows by exact build, playlist/date, mode, difficulty, turns, knees, hardware, run type and journey, and requiring slots 1–4 to match the scheduled maps with pass/complete evidence, gives:
+
+| Tested build and device | Complete runs / required | Song checks / required | December 31 scope |
+| :--- | :--- | :--- | :--- |
+| `integration-CdaAhEQP.js`, Chip IWER | **20/5,490** | **80/21,960** | Four assigned recipes at all five difficulties; **20/90** for this date |
+
+Every exact build independently requires **3 modes × 3 turn settings × 2 knees settings × 5 difficulties = 90 runs per date**; **61 × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**. This build lacks completion evidence for **5,470 required runs / 21,880 checks**, including 70 of December 31's 90 recipes. Missing and held combinations stay required. No date is fully verified. Do not pool builds, devices, accounts or playback types, transfer earlier credit to later Latest, or count emulator success as physical Quest acceptance.
+
+The JSON contains **1,071 evidence rows across multiple builds: 1,064 pass/complete, six fail/incomplete and one skip/incomplete**, up by **80 passing rows** since December 30. The calendar and all 991 older evidence rows are unchanged. The top-level RC build does not override individual row builds. Historical exact-build/device totals remain unchanged, including December 30's `Ch4GcN3m`, December 29's `CsbG4KRA` and December 28's `Bf3EcSNb`, each **20/5,490 runs / 80/21,960 checks**. Retain failed, skipped and incomplete attempts; later passes neither erase them nor shrink the denominator. Physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+All **80 `song_play` writes returned HTTP 201**; saved account history was **not read back**. Accepted writes, completed playback and verified saved history remain separate. All account 2 sessions ended server-side on December 30 at **11:16 PM ET**; every later sign-out was verified. The JSON rows do not carry an account field: account 2 attribution comes from the owner record, not an inferred cross-account aggregate.
+
+### Overnight timing and repaired packages do not widen authority
+
+The source owner records nightly preparation at **11:25 PM ET**, starting only after the API serves the new date, with an estimated **5:40 AM ET** finish. The default release at **05:00 UTC** is midnight ET in standard time and **1:00 AM ET** during daylight saving. Sign-in checks before release must use the date then live. Installs, API deploys, live-song repairs and heavy Chip work wait for the explicit Daily-done note; an estimate does not release the hold. This is attributed operating policy, not action authority for this docs pass.
+
+The scheduled ledger passed at **4:40 AM ET**: **146,654 eligible = 25,541 ready bases + 120,958 remaining + 155 failed**. Remaining includes **7,766 queued or running**, with no popular songs missing. **23,076 bases await 1.2.15 variants, including 46 unresolved**. Ready and the same-target variant backlog each rose by **2,991**. Inventory is not selected-package completion, conversion-order proof, publication or playback; the December 13 and 17 holds remain unchanged.
+
+The owner reports new tempo-repaired packages serving for `5a7c` (January 13), `6f60` (January 14) and `33321` (January 31), but **no live playback since the December 30 repairs**. Do not award Daily credit for package delivery. See [December 31 service evidence and limits](generated-chart-service-api.md#december-31-overnight-daily-passed-ledger-and-repair-evidence-stay-separate).
+
+Source attribution: frozen service plan lines 5–31, SHA-256 `4e6390f1e895cfb452c6c2c8d59e74af8df3b10ef72ea881e785bf21349af5cd`; frozen coverage JSON SHA-256 `50c3406e43afb6aaa18bb0c6945c80195b9faedc2cb4fe6ac0ed8b09a8236a5e` (calendar lines 4–64, December 31 evidence lines 67–146). These identify inspected artifacts, not public or installed validation by this docs pass.
+
 ## December 30 — Party Prep and first scheduled ledger success after the fix
 
 This update covers events after December 29 **3:40 PM ET** through frozen December 30 **3:40 PM ET**. These are attributed owner records and read-only counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.

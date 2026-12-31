@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 30 source boundaries
+## Current release and December 31 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -205,6 +205,18 @@ Current Latest is **`fbb6a9afe`** / UI **`91dbfc872`**, entry **`D6S0ch0P`**, in
 Calibration centering and Camera Menu Controls remain **staged, not installed** on Game **`01557b706`** / UI **`eb909fabb`**, entry **`DODbb2dG`**. Desktop, phone-size and emulated VR reached Home; None was the default and Two-Hand Hold survived reload. The wrist-beaker capture stopped on load, so supplemental evidence, fresh no-extra-controls review and separate install GO remain required. No Daily or song playback was proved by that stage.
 
 Source: publisher owner record within December 30 **3:40 PM ET**, latest observed entry **3:28 PM ET**. No product, browser or headset test was performed for this documentation. [Daily playback credit](playlists-and-curation.md) belongs to its exact earlier build, not this Latest tuple.
+
+### December 31: blade-tip scoring and lane visibility; browser recovery still open
+
+December 30’s staged calibration/menu package **`01557b706`** / **`DODbb2dG`** installed at **4:33 PM ET**, after the wrist-option evidence and independent review were complete. The earlier staged-only paragraph is historical. Later Flow scoring **`b1975e798`**, gameplay **`1171b283c`**, installed at **8:32 PM ET**. Installed checks observed three Great wrist flicks, three Great inverse reversals and three stationary wrong-direction results; all **51 replay judgments** matched. This is bounded silent replay evidence, not a physical-controller or complete-song result.
+
+Current Latest subsequently reached **`0471f5427`** / UI **`fa5e2a0`** / renderer **`53aceab`**, entry **`BL7GgTNA`**, installed December 31 at **3:20 PM ET**. The combined New Year’s and Half/Full lane change passed signed staged emulated-VR hidden, fading and airborne checks. An extended Full sample captured all three states over **2,463 frames**. Signed frame analysis also confirmed falling height, with no early visibility across **1,677 Half and 6,358 Full icon samples**. The synthetic lane fixture is separate: its constant vertical position proves visibility/fade boundaries, not descent or workout timing. Installed Guest verification passed at **3:25 PM ET**: **36/36** checks across Hard af9 and Expert aa3 in flat and emulated VR, with the exact entry hash and zero page errors. These silent fixture checks are separate from the signed staged visual evidence and the overnight Daily; do not transfer the earlier build’s complete-playlist credit.
+
+The reported Quest browser **Resume/Quit** problem remains unresolved. Derrick saw the browser-owned controls stop responding after pressing Meta during VR/AR and opening Review in a second tab. The automated HOME attempt ended XR before opening Review, so it did not reproduce the required live-session state or either physical click. No speculative fix was applied; the next step requires Derrick’s song-state clarification and separately approved physical Resume and Quit traces. Same-session keyboard position memory also remains open.
+
+Standalone glove and knee tuners were updated separately without changing Latest Game. Glove recovery uses real hidden-tab, Resume and seek checks; hosted Guard-to-Idle and fresh calibration passed. Knee playback resumed after its coordinator fix, but screenshot timing, physical webcam feel, haptics and Quest performance remain separate gaps. These tools do not establish installed game strike acceptance.
+
+Source: publisher owner record through December 31 **3:25 PM ET**, event cutoff **3:40 PM ET**. This documentation performed no product, browser or headset test. See [exact-build Daily playback](playlists-and-curation.md) and the [living Quest 2 performance table](../operations/quest2-performance.md) for their separately owned evidence.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 

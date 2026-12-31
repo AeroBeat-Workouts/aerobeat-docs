@@ -10,7 +10,7 @@ its own athlete records: tier, roles, preferences and athlete rating.
 
 The base API contract below was checked on December 1, 2026 (bsgen-service commit
 `0b6c5a4`, aerobeat-web-api commit `3789129`). Dated updates distinguish later source,
-operational and client evidence through December 30 **3:40 PM ET**. The handler in
+operational and client evidence through December 31 **3:40 PM ET**. The handler in
 `aerobeat-bsgen-service/src/api/handler.js` remains the source of truth when this page
 and the code disagree.
 
@@ -20,6 +20,32 @@ and the code disagree.
 [account achievements](#account-achievements) sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
+
+## December 31 — overnight Daily passed; ledger and repair evidence stay separate
+
+This update covers events after December 30 **3:40 PM ET** through frozen December 31 **3:40 PM ET**. These are attributed owner records and read-only source counts, not fresh API, account, browser or gameplay checks by this docs pass.
+
+### Countdown Party passed 20 of 90 workouts on one exact build
+
+By **5:36 AM ET**, the service owner reports all **20 assigned workouts / 80 ordered song checks** passed without reruns on `integration-CdaAhEQP.js`, Game `f6494100a`, UI `fa5e2a09f`. All 20 Results screens were inspected: Countdown Party, four songs, **16:07**, scheduled order **`4e81 → 7b68 → 5d8d → 75f`**. Each of five difficulties covered Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. Test account 2 used Chip slot 1 with IWER, an emulated headset, not physical Quest.
+
+**No song may fail or skip.** This is **20/90 for December 31**, not a fully verified date. Every exact build independently requires **61 dates × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**. Neither earlier builds nor later Latest inherit these results. See the [December 31 exact-build coverage](playlists-and-curation.md#december-31-countdown-party-and-the-overnight-daily-schedule).
+
+All **80 `song_play` writes returned HTTP 201**; saved account history was **not read back**. Accepted writes, completed playback and verified saved history remain separate. All account 2 sessions were ended server-side on December 30 at **11:16 PM ET**; every later sign-out was verified.
+
+### Overnight schedule is owner policy, not estimated completion
+
+The owner records approval to prepare nightly at **11:25 PM ET**, start only once the API serves the new date and expect completion around **5:40 AM ET**. The default `daily.releaseHourUtc` is **05:00 UTC**: midnight ET in standard time, **1:00 AM ET** during daylight saving. Before the change, sign-in checks must use the date then live; a December 30 check using the next date timed out, a runner mistake rather than a demonstrated Latest fault.
+
+Installs, API deploys, live-song repairs and heavy Chip work wait for the explicit Daily-done note, not the estimated finish. This documents the source owner's operating policy; it grants this docs pass no scheduling, deployment, account or hardware authority. The service records server maintenance at **2:30 AM ET** overlapping this run without visible effect: **169 API checks from 2:16–3:15 AM ET returned HTTP 200**. That bounded observation is not uninterrupted-service or gameplay proof outside the inspected run.
+
+### Ledger growth and repaired packages are not playback
+
+The December 31 scheduled ledger passed at **4:40 AM ET**: **146,654 eligible = 25,541 ready bases + 120,958 remaining + 155 failed**. Remaining includes **7,766 queued or running**; popular songs missing: **0**. **23,076 bases await 1.2.15 variants, including 46 unresolved**. Ready and the same-target variant backlog each rose by **2,991** since December 30. Inventory proves neither selected-package completion, conversion order, publication nor playback. The December 13 and 17 holds remain unchanged.
+
+Backend3 repaired the tempo of `5a7c` (January 13), `6f60` (January 14) and `33321` (January 31) on December 30. The owner reports the new packages serving, but **no live playback since repair**. Package delivery does not close those playback gaps or authorize more repairs.
+
+Source attribution: frozen service plan, December 31 section lines 5–31, SHA-256 `4e6390f1e895cfb452c6c2c8d59e74af8df3b10ef72ea881e785bf21349af5cd`. The linked coverage section pins the separately counted JSON. These identify inspected owner artifacts, not deployments or product validation by this docs pass.
 
 ## December 30 — scheduled ledger repair verified; Party Prep passed on one build
 
