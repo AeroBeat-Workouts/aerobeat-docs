@@ -2892,15 +2892,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-31-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-january-1-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 31 source boundaries
+        Current release and January 1 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 31 source boundaries">
+    <nav class="md-nav" aria-label="Current release and January 1 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3117,6 +3117,17 @@
     <span class="md-ellipsis">
       
         December 31: blade-tip scoring and lane visibility; browser recovery still open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#january-1-webcam-recovery-and-gloves-installed-vr-recovery-checked-separately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        January 1: Webcam recovery and gloves installed; VR recovery checked separately
       
     </span>
   </a>
@@ -3769,15 +3780,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#current-release-and-december-31-source-boundaries" class="md-nav__link">
+  <a href="#current-release-and-january-1-source-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Current release and December 31 source boundaries
+        Current release and January 1 source boundaries
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Current release and December 31 source boundaries">
+    <nav class="md-nav" aria-label="Current release and January 1 source boundaries">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3994,6 +4005,17 @@
     <span class="md-ellipsis">
       
         December 31: blade-tip scoring and lane visibility; browser recovery still open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#january-1-webcam-recovery-and-gloves-installed-vr-recovery-checked-separately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        January 1: Webcam recovery and gloves installed; VR recovery checked separately
       
     </span>
   </a>
@@ -4348,7 +4370,7 @@
 <h1 id="vr-and-webcam-input">VR and Webcam Input<a class="headerlink" href="#vr-and-webcam-input" title="Permanent link">&para;</a></h1>
 <p>AeroBeat has two ways to play: a <strong>webcam</strong> in front of the athlete, or a <strong>VR headset</strong> in the browser. Both end up producing the same thing for the judge: two equipment poses (one per hand) at a moment in song time. The judge, scoring and charts are shared. Only the input path and the room geometry differ.</p>
 <p><a id="current-release-and-december-21-source-boundaries"></a></p>
-<h2 id="current-release-and-december-31-source-boundaries">Current release and December 31 source boundaries<a class="headerlink" href="#current-release-and-december-31-source-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="current-release-and-january-1-source-boundaries">Current release and January 1 source boundaries<a class="headerlink" href="#current-release-and-january-1-source-boundaries" title="Permanent link">&para;</a></h2>
 <p>Stable <strong>0.1.2</strong> includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read <a href="../../operations/release-process/#current-release-state">release state</a> for exact artifacts and current acceptance limits.</p>
 <h3 id="calibration-approved-browser-local-policy-integration-in-progress">Calibration — approved browser-local policy, integration in progress<a class="headerlink" href="#calibration-approved-browser-local-policy-integration-in-progress" title="Permanent link">&para;</a></h3>
 <p>The December 11 policy keeps genuine measured calibration <strong>in this browser only</strong>, separately for webcam and VR. It is not loaded from or saved to an account. A valid local profile should skip measurement after entry; Settings or in-game Recalibrate clears only the current mode, preserves the other and opens calibration with Back. Switching webcam/VR requires a page refresh, not an in-app mode swap. Historical remote metrics are ignored; this change does not authorize deleting old server data.</p>
@@ -4455,6 +4477,11 @@
 <p>The reported Quest browser <strong>Resume/Quit</strong> problem remains unresolved. Derrick saw the browser-owned controls stop responding after pressing Meta during VR/AR and opening Review in a second tab. The automated HOME attempt ended XR before opening Review, so it did not reproduce the required live-session state or either physical click. No speculative fix was applied; the next step requires Derrick’s song-state clarification and separately approved physical Resume and Quit traces. Same-session keyboard position memory also remains open.</p>
 <p>Standalone glove and knee tuners were updated separately without changing Latest Game. Glove recovery uses real hidden-tab, Resume and seek checks; hosted Guard-to-Idle and fresh calibration passed. Knee playback resumed after its coordinator fix, but screenshot timing, physical webcam feel, haptics and Quest performance remain separate gaps. These tools do not establish installed game strike acceptance.</p>
 <p>Source: publisher owner record through December 31 <strong>3:25 PM ET</strong>, event cutoff <strong>3:40 PM ET</strong>. This documentation performed no product, browser or headset test. See <a href="../playlists-and-curation/">exact-build Daily playback</a> and the <a href="../../operations/quest2-performance/">living Quest 2 performance table</a> for their separately owned evidence.</p>
+<h3 id="january-1-webcam-recovery-and-gloves-installed-vr-recovery-checked-separately">January 1: Webcam recovery and gloves installed; VR recovery checked separately<a class="headerlink" href="#january-1-webcam-recovery-and-gloves-installed-vr-recovery-checked-separately" title="Permanent link">&para;</a></h3>
+<p>Latest Game reached <strong><code>2da200ec8</code></strong>, entry <strong><code>ede5aYLL</code></strong>, installed at <strong>2:50 PM ET</strong>. Incoming bombs and walls now follow the Half/Full note reveal rather than appearing early. Controlled staged emulated-VR checks found them hidden at <strong>8,899 ms</strong>, airborne and visible at <strong>8,900 ms</strong>, with landed opacity <strong>0, 0.5 and 1</strong> at <strong>8,900, 9,075 and 9,250 ms</strong>; Normal stayed unchanged. These are staged synthetic timing checks, not installed Guest hazard timing or physical-headset proof. Installed signed-out Guest passed <strong>51/51</strong> at <strong>2:58 PM ET</strong>: 36 standard Hard/Expert desktop/emulated-VR checks, six desktop recovery checks and nine VR recovery checks. Leaving VR held the song at <strong>0:06</strong> and re-entry resumed there, with zero page errors. A transient internal pause-timestamp warning cleared on restart; its separate follow-up remains open.</p>
+<p>Webcam start recovery installed on Latest at <strong>8:32 PM ET on December 31</strong>, and separately on Live at <strong>8:37 PM ET</strong>. Radio recovery then reached Live <strong><code>577398238</code></strong> at <strong>8:58 PM ET</strong> and Latest <strong><code>bd7ea9d22</code></strong> at <strong>9:13 PM ET</strong>. Installed Guest checks passed on each exact package; a staged offline station-fetch failure recovered automatically in about <strong>1.5 seconds</strong> without manual Retry. Earlier repeated Expert AudioContext errors were not reproduced in five paired double-start checks per build; their cause remains unknown, not proved fixed by those passes.</p>
+<p>Measured Webcam glove recovery shipped January 1 at <strong>6:30 AM ET</strong> on <strong><code>7a6ecba76</code></strong>, entry <strong><code>7xBQO15B</code></strong>. Fresh staged review checked actual wrist retraction, partial returns and settling; the rejected predecessor used null wrist histories and a timer, so its green focused tests were insufficient. Installed Guest Flow passed <strong>36/36</strong> separately. That does not establish signed-in Webcam Boxing acceptance, physical punch feel or lost-input timeout behavior, which remains source-only. Moto’s standalone synthetic Webcam Home comparison uses a smaller drawing buffer; no physical-phone performance result is claimed.</p>
+<p>The broader browser-owned Meta/second-tab Resume/Quit report and physical same-session keyboard-position question remain separate from the bounded recovery check above. High VR notes cut off on Latest were reproduced; <strong><code>d90f7-on-3gz8v</code> / <code>7720723d0</code></strong> remained build-only at the source cutoff, with no installation authorized by this documentation. Source: frozen publisher owner record through January 1 <strong>3:09 PM ET</strong>, event cutoff <strong>3:40 PM ET</strong>. No product, browser or headset test was performed for this documentation.</p>
 <p>The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.</p>
 <p>For the whole-product picture, read <a href="../status-2026-11/">Status (2026-11)</a> and <a href="../overview/">Architecture overview</a> first.</p>
 <h2 id="terms">Terms<a class="headerlink" href="#terms" title="Permanent link">&para;</a></h2>
@@ -4831,7 +4858,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 20:52:09 UTC">December 31, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 20:52:09 UTC">January 1, 2027</span>
   </span>
 
     
