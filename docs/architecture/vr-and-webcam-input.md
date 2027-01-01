@@ -4,7 +4,7 @@ AeroBeat has two ways to play: a **webcam** in front of the athlete, or a **VR h
 
 <a id="current-release-and-december-21-source-boundaries"></a>
 
-## Current release and December 31 source boundaries
+## Current release and January 1 source boundaries
 
 Stable **0.1.2** includes the shared menu and hosted flat/VR paths. The old webcam-only 0.0.158 snapshot is not current deployment truth. 0.1.3 was skipped after a physical Quest failure; build40 must not promote. Private 0.1.4 was an earlier review candidate, not stable; newer Latest work and the separately frozen candidate must not inherit its results. Read [release state](../operations/release-process.md#current-release-state) for exact artifacts and current acceptance limits.
 
@@ -217,6 +217,16 @@ The reported Quest browser **Resume/Quit** problem remains unresolved. Derrick s
 Standalone glove and knee tuners were updated separately without changing Latest Game. Glove recovery uses real hidden-tab, Resume and seek checks; hosted Guard-to-Idle and fresh calibration passed. Knee playback resumed after its coordinator fix, but screenshot timing, physical webcam feel, haptics and Quest performance remain separate gaps. These tools do not establish installed game strike acceptance.
 
 Source: publisher owner record through December 31 **3:25 PM ET**, event cutoff **3:40 PM ET**. This documentation performed no product, browser or headset test. See [exact-build Daily playback](playlists-and-curation.md) and the [living Quest 2 performance table](../operations/quest2-performance.md) for their separately owned evidence.
+
+### January 1: Webcam recovery and gloves installed; VR recovery checked separately
+
+Latest Game reached **`2da200ec8`**, entry **`ede5aYLL`**, installed at **2:50 PM ET**. Incoming bombs and walls now follow the Half/Full note reveal rather than appearing early. Controlled staged emulated-VR checks found them hidden at **8,899 ms**, airborne and visible at **8,900 ms**, with landed opacity **0, 0.5 and 1** at **8,900, 9,075 and 9,250 ms**; Normal stayed unchanged. These are staged synthetic timing checks, not installed Guest hazard timing or physical-headset proof. Installed signed-out Guest passed **51/51** at **2:58 PM ET**: 36 standard Hard/Expert desktop/emulated-VR checks, six desktop recovery checks and nine VR recovery checks. Leaving VR held the song at **0:06** and re-entry resumed there, with zero page errors. A transient internal pause-timestamp warning cleared on restart; its separate follow-up remains open.
+
+Webcam start recovery installed on Latest at **8:32 PM ET on December 31**, and separately on Live at **8:37 PM ET**. Radio recovery then reached Live **`577398238`** at **8:58 PM ET** and Latest **`bd7ea9d22`** at **9:13 PM ET**. Installed Guest checks passed on each exact package; a staged offline station-fetch failure recovered automatically in about **1.5 seconds** without manual Retry. Earlier repeated Expert AudioContext errors were not reproduced in five paired double-start checks per build; their cause remains unknown, not proved fixed by those passes.
+
+Measured Webcam glove recovery shipped January 1 at **6:30 AM ET** on **`7a6ecba76`**, entry **`7xBQO15B`**. Fresh staged review checked actual wrist retraction, partial returns and settling; the rejected predecessor used null wrist histories and a timer, so its green focused tests were insufficient. Installed Guest Flow passed **36/36** separately. That does not establish signed-in Webcam Boxing acceptance, physical punch feel or lost-input timeout behavior, which remains source-only. Moto’s standalone synthetic Webcam Home comparison uses a smaller drawing buffer; no physical-phone performance result is claimed.
+
+The broader browser-owned Meta/second-tab Resume/Quit report and physical same-session keyboard-position question remain separate from the bounded recovery check above. High VR notes cut off on Latest were reproduced; **`d90f7-on-3gz8v` / `7720723d0`** remained build-only at the source cutoff, with no installation authorized by this documentation. Source: frozen publisher owner record through January 1 **3:09 PM ET**, event cutoff **3:40 PM ET**. No product, browser or headset test was performed for this documentation.
 
 The remaining sections retain older implementation detail unless individually dated; do not use them as a current release tuple or headset acceptance claim.
 

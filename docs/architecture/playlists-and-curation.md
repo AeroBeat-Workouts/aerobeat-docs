@@ -25,6 +25,34 @@ Track scheduled playlists, reconciled published history and per-combination resu
 
 Authority: Derrick decision, December 14, 2026 (Pico Coordinator record). The service records the approved coverage/publication checks and complete-playthrough rule in its [prebake plan](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/.plans/2026-12-10-beatsaver-spark-prebake.md#L43-L48). The [working coverage table](https://github.com/AeroBeat-Workouts/aerobeat-bsgen-service/blob/6eb0784/ops/potd/coverage.json) is source evidence, not an installed tracker or publication proof.
 
+## January 1 — New Year Daily and exact-build coverage
+
+This update covers events after December 31 **3:40 PM ET** through January 1, 2027 **3:40 PM ET**. These are attributed owner records and read-only counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.
+
+### New Year, New You: 20 of 90 workouts on one build
+
+The scheduled JSON still contains **61 dates, December 2–January 31**, each with four ordered map IDs. January 1 is `daily-2027-01-01`, order **`318f → 271dc → 7f35 → 6366`**. The owner reports all **20 assigned workouts / 80 ordered song checks** passed without reruns from **12:00:49–5:35 AM ET** on `integration-CFs4rMSq.js`, Game `424ab4a2`, UI `8a7e4be`. All 20 Results screens were inspected: New Year, New You, four songs, **16:03**. Each of five difficulties passed Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. Test account 2 used Chip slot 1 with IWER, an emulated headset, not physical Quest.
+
+**No song may fail or skip.** Grouping the coverage rows by exact build, playlist/date, mode, difficulty, turns, knees, hardware, run type and journey, and requiring slots 1–4 to match the scheduled maps with pass/complete evidence, gives:
+
+| Tested build and device | Complete runs / required | Song checks / required | January 1 scope |
+| :--- | :--- | :--- | :--- |
+| `integration-CFs4rMSq.js`, Chip IWER | **20/5,490** | **80/21,960** | Four assigned recipes at all five difficulties; **20/90** for this date |
+
+Every exact build independently requires **3 modes × 3 turn settings × 2 knees settings × 5 difficulties = 90 runs per date**; **61 × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**. This build lacks completion evidence for **5,470 required runs / 21,880 checks**, including 70 of January 1's 90 recipes. Missing and held combinations stay required. No date is fully verified. Do not pool builds, devices, accounts or playback types, transfer earlier credit to later Latest, or count emulator success as physical Quest acceptance.
+
+The JSON contains **1,151 evidence rows across multiple builds: 1,144 pass/complete, six fail/incomplete and one skip/incomplete**, up by **80 passing rows** since December 31. The calendar and all 1,071 older evidence rows are unchanged. The top-level RC build does not override individual row builds. Historical exact-build/device totals remain unchanged, including December 31's `CdaAhEQP`, December 30's `Ch4GcN3m` and December 29's `CsbG4KRA`, each **20/5,490 runs / 80/21,960 checks**. Retain failed, skipped and incomplete attempts; later passes neither erase them nor shrink the denominator. Physical Quest acceptance, published-history reconciliation and installed full publication enforcement remain open.
+
+The service initially described first-song package retries in Easy, Hard, Expert and ExpertPlus Boxing. The publisher's **6:02 AM ET** inspection instead leaves the classification open: failed `318f` requests preceded selected Boxing success by **1.69–2.05 seconds**, but the logs lack selector and browser reason. A canceled Preview download is suspected, not a confirmed retry or selected-package failure; no retryable HTTP 503 was observed. All 20 Boxing songs passed. Runner `d6b1a98` adds diagnostics for the next scheduled Daily, not evidence that it has run. Retain the request failures without relabeling them as four failed or skipped songs. All **80 `song_play` writes returned HTTP 201**; saved account history was **not read back**. Accepted writes, completed playback and verified saved history remain separate. All account 2 sessions ended server-side on December 31 at **11:15 PM ET**; every later sign-out was verified. Coverage rows have no account field: account 2 attribution comes from the owner record, not an inferred cross-account aggregate.
+
+### Actual overnight outcomes, not estimates or package credit
+
+The publisher's explicit **5:39 AM ET** Daily-done record confirms completion and freeze release at **5:35 AM ET**, with the next block at **11:00 PM ET**. The earlier **5:40 AM ET** estimate is not the clearance evidence. The new owner procedure adds a live-site Guest check just after midnight and a Daily-done marker after the explicit note, with the next conversion batch waiting for the marker. The service record describes that procedure, not proof the marker was written. The separate **12:00 AM ET** live-site Guest check, Game `577398238`, inspected setup and the Daily tile only, not playback or sign-in; it earns no matrix credit.
+
+The scheduled ledger passed at **4:40 AM ET**: **146,706 eligible = 27,697 ready bases + 118,854 remaining + 155 failed**. Remaining includes **8,102 queued or running**, with no popular songs missing. **25,232 bases await 1.2.15 variants, including 46 unresolved**. Ready and the same-target variant backlog each rose by **2,156**. Inventory is not selected-package completion, conversion-order proof, publication or playback; the December 13 and 17 holds remain unchanged. No new live-playback evidence closes the tempo-repair gaps for `5a7c`, `6f60` or `33321`. See [January 1 service evidence and limits](generated-chart-service-api.md#january-1-new-year-daily-passed-retries-and-inventory-remain-separate).
+
+Source attribution: frozen service plan January 1 section lines 5–29, SHA-256 `004e301e28af4ff32123df3f33dfca97639723a91e7845f01ca9e92fa115fa5e`; coverage calendar lines 4–64 and January 1 evidence lines 67–146, SHA-256 `c8eefd80b0f709a33b0d0e5f1063e63360fd87589adc4fcfaaf932a58f065a09`. The linked service update pins actual ledger line 1 and frozen publisher lines 81–83 and 93. These identify inspected artifacts, not public or installed validation by this docs pass.
+
 ## December 31 — Countdown Party and the overnight Daily schedule
 
 This update covers events after December 30 **3:40 PM ET** through frozen December 31 **3:40 PM ET**. These are attributed owner records and read-only counts, not fresh gameplay, API or account checks by this docs pass. Curation stays stopped; scheduled originals and held replacements remain unchanged.

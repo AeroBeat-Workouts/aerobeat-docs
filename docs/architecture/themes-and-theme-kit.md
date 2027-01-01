@@ -122,6 +122,16 @@ The earlier calibration/menu package **`DODbb2dG`** installed December 30 at **4
 
 Keep measurements with t4ia3 in the [living Quest 2 performance table](../operations/quest2-performance.md). This pass reviewed its wording and structure without changing measurements or filling its “Never measured” gaps. Source: publisher owner record through December 31 **3:25 PM ET**, event cutoff **3:40 PM ET**. This documentation performed no product or headset test.
 
+### January 1: themed controls and hazard reveal installed; high-note fix still build-only
+
+Themed fullscreen, recenter and sound controls installed December 31 at **9:40 PM ET** on Game **`424ab4a2`** / UI **`8a7e4be`**, entry **`CFs4rMSq`**. Staged desktop and emulated-VR theme checks passed **20/20**. Three phone assertions looked outside the menu and failed; reviewed open-menu captures showed matching white icons on New Year’s, Aqua and Winter Holidays. Installed Guest standard checks passed **36/36**; phone automation remained **2/3**, not an all-green phone suite. The overnight Daily subsequently completed on this exact Game/UI entry, separately from those synthetic checks.
+
+January 1 Latest **`2da200ec8`** / **`ede5aYLL`** adds incoming bombs and walls to the same Half/Full visibility and fade map as notes. Controlled staged emulated-VR checks covered the reveal boundary and unchanged Normal behavior, with fresh review of nine hazard captures and traces. Installed Guest later passed **51/51** standard and recovery checks, but did not establish exact installed hazard timing. High notes cut off in VR were separately reproduced on Latest; **`7720723d0`** remained a build-only correction at the cutoff, awaiting New Year’s facing-water and Winter facing-away checks. Do not call that pending correction installed or use one facing direction as whole-theme clearance.
+
+Measured Webcam glove recovery also installed separately on **`7a6ecba76`**. Staged real wrist-history replay and fresh review superseded the rejected timer-only predecessor, while installed Guest Flow checks do not prove physical Boxing feel or final equipment approval. Standalone knee guide **`c06bface`** / **`BP2xi9XN`** was published at **1:58 PM ET** without changing Latest; desktop contact was within **0.44 ms**, while the VR capture was **43 ms before contact** and does not prove VR scoring. Moto’s smaller-buffer comparison is synthetic Webcam evidence, not phone performance.
+
+Quest 2 allocation candidates **`873588fe8`** and **`a26acef3b`** were installed in separate approved steps after their comparisons and installed Guest checks. Completed assigned songs and reduced allocation are not sustained 90 fps or a blanket stutter fix; broad suites still retained failures and skips. Keep dated measurements with t4ia3 in the [living Quest 2 performance table](../operations/quest2-performance.md); this pass changes no measurements or “Never measured” gaps. Source: frozen publisher record through January 1 **3:09 PM ET**, cutoff **3:40 PM ET**. No product or headset test was performed for this documentation.
+
 ### December 12 ghosts — equipped motion delivered for integration, not immersive acceptance
 
 **Historical December 12 handoff:** Latest inclusion is superseded by the December 22 update above; its physical-device limits remain unchanged.

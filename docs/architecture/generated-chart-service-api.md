@@ -10,7 +10,7 @@ its own athlete records: tier, roles, preferences and athlete rating.
 
 The base API contract below was checked on December 1, 2026 (bsgen-service commit
 `0b6c5a4`, aerobeat-web-api commit `3789129`). Dated updates distinguish later source,
-operational and client evidence through December 31 **3:40 PM ET**. The handler in
+operational and client evidence through January 1, 2027 **3:40 PM ET**. The handler in
 `aerobeat-bsgen-service/src/api/handler.js` remains the source of truth when this page
 and the code disagree.
 
@@ -20,6 +20,30 @@ and the code disagree.
 [account achievements](#account-achievements) sections below describe current source
 contracts, not a claim that this source revision is deployed in production. Their dated
 operator evidence is identified separately from game acceptance.
+
+## January 1 — New Year Daily passed; retries and inventory remain separate
+
+This update covers events after December 31 **3:40 PM ET** through January 1, 2027 **3:40 PM ET**. These are attributed owner records and read-only source counts, not fresh API, account, browser or gameplay checks by this docs pass.
+
+### New Year, New You passed 20 of 90 workouts on one exact build
+
+The service owner reports all **20 assigned workouts / 80 ordered song checks** passed without reruns from **12:00:49–5:35 AM ET** on `integration-CFs4rMSq.js`, Game `424ab4a2`, UI `8a7e4be`. All 20 Results screens were inspected: New Year, New You, four songs, **16:03**, scheduled order **`318f → 271dc → 7f35 → 6366`**. Each of five difficulties covered Flow, Boxing and Mixed off/off, plus Mixed 90° with knees on. Test account 2 used Chip slot 1 with IWER, an emulated headset, not physical Quest.
+
+**No song may fail or skip.** This is **20/90 for January 1**, not a fully verified date. Each exact build independently requires **61 dates × 90 = 5,490 complete ordered four-song start-to-Results runs / 21,960 song checks**. Neither earlier builds nor later Latest inherit these results. See the [January 1 exact-build coverage](playlists-and-curation.md#january-1-new-year-daily-and-exact-build-coverage).
+
+The service owner initially described a song 1 package retry in Easy, Hard, Expert and ExpertPlus Boxing. The publisher's **6:02 AM ET** log inspection found failed `318f` requests **1.69–2.05 seconds** before successful selected Boxing responses, with all 20 Boxing songs passed. A canceled Preview download is suspected, **not a confirmed retry or selected-package failure**: the older failure logs lack the selector and browser reason, and no retryable HTTP 503 was observed. Runner `d6b1a98` adds those fields for the next scheduled Daily; that investigation remains pending, with no fix or extra workout performed. The request failures remain recorded but earn no failed-song classification without that evidence. All **80 `song_play` writes returned HTTP 201**; saved account history was **not read back**. Accepted writes, completed playback and verified saved history remain separate. All account 2 sessions ended server-side on December 31 at **11:15 PM ET**; every later sign-out was verified.
+
+### Actual completion and the new nightly handoff are distinct
+
+The publisher's explicit **5:39 AM ET** Daily-done record confirms all 20 workouts / 80 songs passed and the freeze lifted at **5:35 AM ET**; the next block starts **11:00 PM ET**. This is actual hold-release evidence, not the earlier **5:40 AM ET** estimate. Its new nightly policy adds a live-site Guest check just after midnight, before the Latest run, and a Daily-done marker on Pico after the explicit completion note. The next conversion batch waits for that marker; if a run stops early, the marker waits for the Coordinator to say the run is over. The service record specifies this procedure but does not itself prove the marker was written. This documents owner policy, not scheduling or backend authority for this docs pass.
+
+The separate live-site Guest check at **12:00 AM ET**, Game `577398238`, covered setup and the January 1 Daily tile on Home only: no song playback or sign-in. It adds no matrix or account-history credit to the Latest build above.
+
+### Scheduled ledger growth is not selected-package or playback completion
+
+The January 1 scheduled ledger passed at **4:40 AM ET**: **146,706 eligible = 27,697 ready bases + 118,854 remaining + 155 failed**. Remaining is **110,752 missing + 8,102 queued or running**; popular songs missing: **0**. **25,232 bases await 1.2.15 variants = 25,186 analyzed + 46 unresolved**. Ready and the same-target variant backlog each rose by **2,156** since December 31. Inventory proves neither selected-package completion, conversion order, publication nor playback. The December 13 and 17 holds remain unchanged. No new live-playback evidence closes the previously reported tempo-repair gaps for `5a7c`, `6f60` or `33321`.
+
+Source attribution: frozen service plan January 1 section lines 5–29, SHA-256 `004e301e28af4ff32123df3f33dfca97639723a91e7845f01ca9e92fa115fa5e`; actual ledger line 1, timestamp **4:40:56 AM ET**, SHA-256 `4f61cb5fcb8b20611039a109b4c8274b159f944e2138e052aa539e431a24b69b`. Frozen publisher lines 81–83 and 93 supply the request investigation and explicit Daily-done note, SHA-256 `c0de764c2c64fc0748351d7451216a3c9f2ca932a13e855628ff431fcce67f2d`. The linked coverage section pins the separately counted JSON. These are owner evidence, not new deployments or product validation by this docs pass.
 
 ## December 31 — overnight Daily passed; ledger and repair evidence stay separate
 
